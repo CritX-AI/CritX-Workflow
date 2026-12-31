@@ -423,10 +423,16 @@ def wait_for(name, version):
 
 def snapshot(directory):
     with (directory / "Cargo.lock").open("rb") as stream:
-        packages = tomllib.load(stream)["package"]
-    entries = {(p["name"], p["version"]): (p.get("source"), p.get("checksum")) for p in packages}
-    if len(entries) != len(packages):
+        rows = tomllib.load(stream)["package"]
+    entries = {(p["name"], p["version"]): (p.get("source"), p.get("checksum")) for p in rows}
+    if len(entries) != len(rows):
         raise ValueError("ambiguous package name and version in Cargo.lock")
+    names = {name for name, _ in entries}
+    for package in rows:
+        for dependency in package.get("dependencies", []):
+            name, *rest = dependency.split()
+            if name not in names or rest and (name, rest[0]) not in entries:
+                raise ValueError(f"missing Cargo.lock entry for {dependency}")
     return entries
 
 
@@ -440,6 +446,197 @@ def registry_lock():
             raise ValueError(f"unexpected path dependency {name}")
         expected[name, version] = (REGISTRY, wait_for(name, version))
     return expected
+
+
+def published_fork():
+    version = PACKAGES[VENDOR][0]
+    checksum = lookup(VENDOR, version)
+    if checksum is None:
+        return None
+    data = get(f"https://static.crates.io/crates/{VENDOR}/{archive_key(VENDOR)}", packages.MAX_ARCHIVE - 1)
+    if sha256(data) != checksum:
+        raise ValueError(f"{VENDOR} download differs from its sparse index checksum")
+    return data
+
+
+def metadata(source):
+    """Derive both wire formats from the normalized manifest Cargo put in the archive."""
+    manifest = tomllib.loads((source / "Cargo.toml").read_text(encoding="utf-8"))
+    package = manifest["package"]
+    if package.get("readme") != "README.md":
+        raise ValueError("the packaged manifest must use README.md")
+    deps = []
+    for target, table in [(None, manifest), *manifest.get("target", {}).items()]:
+        for section, kind in (("dependencies", "normal"), ("build-dependencies", "build"),
+                              ("dev-dependencies", "dev")):
+            for alias, spec in table.get(section, {}).items():
+                if isinstance(spec, str):
+                    spec = {"version": spec}
+                if set(spec) - {"version", "package", "features", "optional", "default-features"}:
+                    raise ValueError(f"{alias} must resolve to a crates.io dependency")
+                # Cargo expands an unqualified requirement into a caret range.
+                req = spec["version"]
+                if not re.fullmatch(r"[=~^]?[0-9]+(?:\.[0-9]+){0,2}(?:-[a-zA-Z0-9.-]+)?", req):
+                    raise ValueError(f"unsupported requirement for {alias}")
+                deps.append(dict(name=spec.get("package", alias), version_req="^" + req if req[0].isdigit() else req,
+                                 features=spec.get("features", []), optional=spec.get("optional", False),
+                                 default_features=spec.get("default-features", True), kind=kind, target=target,
+                                 registry=None, explicit_name_in_toml=alias if "package" in spec else None))
+    return dict(name=package["name"], vers=package["version"], deps=deps, features=manifest.get("features", {}),
+                authors=package.get("authors", []), description=package["description"], homepage=package["homepage"],
+                documentation=package.get("documentation"), repository=package["repository"], badges={},
+                readme=(source / "README.md").read_text(encoding="utf-8"), readme_file=package["readme"],
+                keywords=package.get("keywords", []), categories=package.get("categories", []),
+                license=package["license"], license_file=package.get("license-file"),
+                links=package.get("links"), rust_version=package.get("rust-version"))
+
+
+def check_archive(archive, stage, locked, name, extracted):
+    """Check packaged files, the local root and every upstream or previously sealed provider."""
+    version, directory = PACKAGES[name]
+    source, digest = packages.unpack(archive, extracted, name, stage)
+    if (source / "Cargo.toml.orig").read_bytes() != (stage / directory / "Cargo.toml").read_bytes():
+        raise ValueError(f"{name} source manifest differs from the checked commit")
+    packaged = snapshot(source)
+    if packaged.get((name, version)) != (None, None):
+        raise ValueError(f"missing local package {name} {version}")
+    for key, binding in packaged.items():
+        if binding != locked.get(key) or (key != (name, version) and binding[0] != REGISTRY):
+            raise ValueError(f"unlocked dependency {key} in {archive.name}")
+    meta = metadata(source)
+    locked[name, version] = (REGISTRY, digest)
+    return meta
+
+
+def index_path(name):
+    name = name.lower()
+    prefix = {1: "1", 2: "2", 3: f"3/{name[0]}"}.get(len(name), f"{name[:2]}/{name[2:4]}")
+    return f"{prefix}/{name}"
+
+
+def overlay_add(overlay, row, data):
+    name, version = row["name"], row["vers"]
+    index = overlay / "index" / index_path(name)
+    index.parent.mkdir(parents=True, exist_ok=True)
+    with (overlay / f"{name}-{version}.crate").open("xb") as archive:
+        archive.write(data)
+    with index.open("a", encoding="utf-8") as entries:
+        print(json.dumps(row, separators=(",", ":")), file=entries)
+
+
+def index_line(meta, checksum):
+    deps = []
+    for dep in meta["deps"]:
+        item = {k: dep[k] for k in ("name", "features", "optional", "default_features", "target", "kind")}
+        item["req"] = dep["version_req"]
+        if alias := dep["explicit_name_in_toml"]:
+            item.update(name=alias, package=dep["name"])
+        deps.append(item)
+    features, features2 = {}, {}
+    for key, values in meta["features"].items():
+        table = features2 if any(v.startswith("dep:") or "?/" in v for v in values) else features
+        table[key] = values
+    return dict(name=meta["name"], vers=meta["vers"], deps=deps, cksum=checksum, features=features, features2=features2,
+                yanked=False, links=meta["links"], rust_version=meta["rust_version"], v=2)
+
+
+def populate(home, overlay, locked):
+    """Copy only the locked versions from Cargo's private sparse index and archive cache."""
+    index, = (home / "registry/index").iterdir()
+    cache, = (home / "registry/cache").iterdir()
+    if not index.name.startswith("index.crates.io-") or index.name != cache.name:
+        raise ValueError("expected one matching crates.io index and archive cache")
+    for (name, version), (source, checksum) in locked.items():
+        if name in PACKAGES:
+            continue
+        raw = read_file(index / ".cache" / index_path(name), MAX_API)
+        if raw[:1] != b"\x03":
+            raise ValueError("unknown Cargo sparse cache version")
+        # Five header bytes, etag, then NUL-delimited version and JSON pairs.
+        parts = raw[5:].split(b"\0")
+        line, = (parts[i + 1] for i in range(1, len(parts) - 1, 2) if parts[i] == version.encode())
+        row = strict_json(line)
+        data = read_file(cache / f"{name}-{version}.crate", MAX_API)
+        if (source != REGISTRY or row["name"] != name or row["vers"] != version
+                or row["cksum"] != checksum or sha256(data) != checksum):
+            raise ValueError(f"index, cache and lock disagree for {name} {version}")
+        overlay_add(overlay, row, data)
+    (home / "config.toml").write_text(
+        '[source.crates-io]\nreplace-with = "sealed"\n[source.sealed]\n'
+        f'local-registry = {json.dumps(str(overlay))}\n[net]\noffline = true\n', encoding="utf-8")
+
+
+def cargo(cwd, home, *args):
+    env = dict(os.environ, CARGO_HOME=str(home))
+    subprocess.run(["cargo", *args], cwd=cwd, env=env, check=True)
+
+
+def install(work, home, offline):
+    """Install from the selected registry without path dependencies or workspace patches."""
+    root = work / "installed"
+    for name in ("critx-runners", "critx-workflow"):
+        flags = ["--offline"] if offline else []
+        if name == "critx-workflow":
+            flags += ["--features", "mcp"]
+        cargo(work if offline else ROOT, home, "install", name, "--version", "=" + packages.VERSION, "--locked",
+              *flags, "--root", root)
+    for name in ("critx-workflow", "critx-workflow-mcp", "critx-runners"):
+        text = subprocess.check_output([root / "bin" / name, "--version"], cwd=work, text=True).strip()
+        reported = text.partition(" (")[0] if name == "critx-workflow" else text
+        if reported != f"{name} {packages.VERSION}":
+            raise ValueError(f"installed {name} reported an unexpected version")
+        print(text, flush=True)
+
+
+def package_crates(work, locked, published_vendor, install_bins):
+    stage, home, overlay = work / "stage", work / "cargo-home", work / "overlay"
+    populate(home, overlay, locked)
+    lock = (stage / "Cargo.lock").read_bytes()
+    sealed = {}
+    target = Path(os.environ.get("CARGO_TARGET_DIR", work / "target"))
+    for name, (version, _) in PACKAGES.items():
+        cargo(stage, home, "package", "--no-verify", "--offline", "--locked", "--registry", "crates-io",
+              "-p", name, "--target-dir", target)
+        if (stage / "Cargo.lock").read_bytes() != lock:
+            raise ValueError("packaging changed the staged lock")
+        key = archive_key(name)
+        archive = target / "package" / key
+        meta = check_archive(archive, stage, locked, name, work / "extracted")
+        data = read_file(archive)
+        overlay_add(overlay, index_line(meta, locked[name, version][1]), data)
+        if name == VENDOR and published_vendor is not None:
+            if data != published_vendor:
+                raise ValueError(f"published {key} differs from the packaged fork")
+            print(f"{key} already published with identical bytes")
+            if install_bins:
+                continue
+        sealed[key] = data
+    if install_bins:
+        install(work, home, offline=True)
+    return sealed
+
+
+def seal_crates(version, output, install_bins=True):
+    if version != packages.VERSION:
+        raise ValueError("seal the checked workspace version")
+    with tempfile.TemporaryDirectory(prefix="workflow-seal-") as directory:
+        work = Path(directory).resolve()
+        stage, home = work / "stage", work / "cargo-home"
+        packages.stage_tree(ROOT, stage)
+        home.mkdir()
+        (work / "rust-toolchain.toml").write_bytes((stage / "rust-toolchain.toml").read_bytes())
+        # Only the temporary export resolves sibling paths to their published versions.
+        locked = registry_lock()
+        cargo(stage, home, "update", "--workspace")
+        if snapshot(stage) != locked:
+            raise ValueError("unexpected package, version, source or checksum change in Cargo.lock")
+        cargo(stage, home, "fetch", "--locked")
+        published = published_fork()
+        sealed = package_crates(work, locked, published, install_bins)
+        output.mkdir(parents=True)
+        for key, data in sealed.items():
+            (output / key).write_bytes(data)
+            print(f"{key} sha256={sha256(data)}")
 
 
 def publish(stage, token):
@@ -490,6 +687,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("gate")
+    seal = commands.add_parser("seal-crates")
+    seal.add_argument("version")
+    seal.add_argument("output", type=Path)
+    seal.add_argument("--no-install", action="store_true", help="build only for a publish comparison")
     commands.add_parser("fetch-bundle").add_argument("output", type=Path)
     compare = commands.add_parser("compare-rebuild")
     compare.add_argument("sealed", type=Path)
@@ -503,6 +704,8 @@ def main():
     args = parser.parse_args()
     if args.command == "gate":
         gate()
+    elif args.command == "seal-crates":
+        seal_crates(args.version, args.output, not args.no_install)
     elif args.command == "fetch-bundle":
         fetch_bundle(args.output)
     elif args.command == "compare-rebuild":

@@ -211,3 +211,68 @@ class InventoryTests(unittest.TestCase):
             (self.sealed / release.archive_key(NAMES[-1])).write_bytes(b"other")
             with self.assertRaisesRegex(ValueError, "sealed length"):
                 release.compare_rebuild(self.sealed, rebuilt)
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_metadata_and_overlay_share_registry_dependency_semantics(self):
+        with tempfile.TemporaryDirectory() as work:
+            source = Path(work)
+            (source / "README.md").write_text("package readme")
+            manifest = source / "Cargo.toml"
+            manifest.write_text("""
+[package]
+name = "app"
+version = "1.0.0"
+license = "MIT"
+description = "Application"
+homepage = "https://example.test/"
+repository = "https://example.test/src"
+readme = "README.md"
+[features]
+extra = ["dep:renamed"]
+[dependencies]
+renamed = { version = "=1.2.3-critx.1", package = "fork", optional = true, default-features = false }
+[build-dependencies]
+build = "1.3"
+[target.'cfg(unix)'.dev-dependencies]
+test = { version = "2", features = ["derive"] }
+""")
+            meta = release.metadata(source)
+            self.assertEqual(meta["readme"], "package readme")
+            normal, build, dev = meta["deps"]
+            self.assertEqual((normal["name"], normal["explicit_name_in_toml"]), ("fork", "renamed"))
+            self.assertEqual((build["kind"], build["version_req"]), ("build", "^1.3"))
+            self.assertEqual((dev["target"], dev["kind"], dev["features"]), ("cfg(unix)", "dev", ["derive"]))
+            row = release.index_line(meta, release.sha256(b"bytes"))
+            release.overlay_add(source, row, b"bytes")
+            self.assertEqual(json.loads((source / "index/3/a/app").read_bytes()), row)
+            self.assertEqual((source / "app-1.0.0.crate").read_bytes(), b"bytes")
+            dep = row["deps"][0]
+            self.assertEqual((dep["name"], dep["package"], dep["req"]), ("renamed", "fork", "=1.2.3-critx.1"))
+            self.assertTrue(dep["optional"])
+            self.assertFalse(dep["default_features"])
+            manifest.write_text(manifest.read_text().replace('package = "fork"', 'path = "../fork"'))
+            with self.assertRaisesRegex(ValueError, "crates.io"):
+                release.metadata(source)
+
+    def test_overlay_checks_cache_against_lock_and_index(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            index = root / "registry/index/index.crates.io-xyz/.cache/3/d"
+            cache = root / "registry/cache/index.crates.io-xyz"
+            index.mkdir(parents=True)
+            cache.mkdir(parents=True)
+            checksum = release.sha256(b"locked")
+            row = json.dumps(dict(name="dep", vers="1.0.0", cksum=checksum)).encode()
+            (index / "dep").write_bytes(b"\x03\x02\0\0\0etag\x001.0.0\0" + row + b"\0")
+            lock = {("dep", "1.0.0"): (release.REGISTRY, checksum)}
+            archive = cache / "dep-1.0.0.crate"
+            archive.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "disagree"):
+                release.populate(root, root / "overlay", lock)
+            archive.write_bytes(b"locked")
+            release.populate(root, root / "overlay", lock)
+            config = release.tomllib.loads((root / "config.toml").read_text())
+            self.assertTrue(config["net"]["offline"])
+            self.assertEqual(config["source"]["crates-io"]["replace-with"], "sealed")
+            self.assertEqual(config["source"]["sealed"]["local-registry"], str(root / "overlay"))
