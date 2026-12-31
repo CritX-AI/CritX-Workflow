@@ -188,7 +188,7 @@ Workflow follows child summaries to raw capture spans. It checks each complete s
 Inspect a supplied batch
 :::
 
-`context capture` canonicalizes each JSON message array on ingestion. `raw_sha256` identifies those canonical bytes. `context expand` and `context portable` recover slices of that representation byte for byte. If you need the original JSON whitespace outside strings, keep the source file alongside the private session archive.
+`context capture` canonicalizes each JSON message array on ingestion. `raw_sha256` identifies those canonical bytes. `context expand` and `context portable` recover slices of that representation byte for byte. If you need the original uncanonicalized JSON bytes, keep the source file alongside the private session archive.
 
 On Windows, macOS, and Linux, `context portable` and `critx-workflow-mcp --root ABS_WORKSPACE --portable` use pure Rust to verify and page through a supplied batch without opening local storage.
 
