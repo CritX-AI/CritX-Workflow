@@ -72,7 +72,7 @@ jobs:
 
   linux:
     needs: siblings
-    timeout-minutes: 90
+    timeout-minutes: 150
     if: >-
       github.event_name == 'pull_request' ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
@@ -234,6 +234,18 @@ jobs:
           suite=$1
           config=$2
           shift 2
+          # Workspace admission checks every path component, including the
+          # platform's temporary directory (e.g. /var on macOS).
+          if [[ $RUNNER_OS == Windows ]]; then
+            tmp="$RUNNER_TEMP/test-tmp"
+            if [[ $suite == workflow-runner ]]; then tmp=$TMPDIR; fi
+            mkdir -p "$tmp"
+            win_tmp=$(cygpath -w "$(cd -P "$tmp" && pwd)")
+            export TMP="$win_tmp" TEMP="$win_tmp"
+          else
+            TMPDIR=$(cd -P "${TMPDIR:-/tmp}" && pwd)
+            export TMPDIR
+          fi
           common=(--locked --offline --target "$TARGET" --target-dir "$RUNNER_TEMP/target" "$@")
           if [[ $suite != foundation ]]; then common+=(--no-default-features); fi
           if [[ $suite != foundation && $suite != infrastructure-smoke ]]; then common+=(--config ci/cargo-siblings.toml); fi
@@ -255,6 +267,15 @@ jobs:
         if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: cargo fetch --locked --config ci/cargo-siblings.toml --target "$TARGET"
+      - name: Build ReGen for Workflow conversions
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' && steps.regen.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          cargo fetch --locked --manifest-path ../ReGen/Cargo.toml --target "$TARGET"
+          cargo build --locked --offline --manifest-path ../ReGen/Cargo.toml -p regen-cli --features workload --bin regen --target "$TARGET" --target-dir "$RUNNER_TEMP/regen-target"
+          bin="$RUNNER_TEMP/regen-target/$TARGET/debug"
+          if [[ $RUNNER_OS == Windows ]]; then bin=$(cygpath -w "$bin"); fi
+          echo "$bin" >> "$GITHUB_PATH"
       - name: workflow-combined
         if: &workflow-ready ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
@@ -312,8 +333,6 @@ jobs:
         run: |
           if [[ $RUNNER_OS == Windows ]]; then
             tmp=$(mktemp -d "$RUNNER_TEMP/runner-fixtures.XXXXXXXX")
-            win_tmp=$(cygpath -w "$tmp")
-            export TMP="$win_tmp" TEMP="$win_tmp"
           else
             tmp=$(mktemp -d /tmp/runner-fixtures.XXXXXXXX)
           fi
@@ -588,7 +607,7 @@ jobs:
 
   macos:
     needs: siblings
-    timeout-minutes: 90
+    timeout-minutes: 150
     if: >-
       github.event_name == 'pull_request' ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
@@ -608,7 +627,7 @@ jobs:
 
   windows:
     needs: siblings
-    timeout-minutes: 90
+    timeout-minutes: 150
     if: >-
       github.event_name == 'pull_request' ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||

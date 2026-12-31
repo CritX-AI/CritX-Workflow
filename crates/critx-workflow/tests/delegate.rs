@@ -449,7 +449,8 @@ fn status_preserves_data_but_list_escapes_controls_and_summarizes_skips() -> std
     let warning = String::from_utf8_lossy(&result.stderr);
     assert_eq!(warning.lines().count(), 1);
     assert!(warning.contains("warning:") && warning.contains("skipped 2"));
-    assert!(warning.contains("rc-next/delegations") && warning.contains("run.json"));
+    assert!(warning.contains("rc-next/delegations") || warning.contains(r"rc-next\delegations"));
+    assert!(warning.contains("run.json"));
     assert!(!warning.contains(&*f.0.path().to_string_lossy()));
     let status = f.cli().args(["status", "valid"]).output()?;
     assert!(status.status.success());
