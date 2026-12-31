@@ -17,7 +17,8 @@ async fn studio_brief_leaves_the_checkout_unchanged() -> Test {
         for entry in fs::read_dir(dir)? {
             let entry = entry?;
             let path = entry.path();
-            let metadata = entry.metadata()?;
+            // Windows directory listings can carry cached last-write times.
+            let metadata = fs::symlink_metadata(&path)?;
             let bytes = if metadata.is_dir() {
                 files.extend(snapshot(&path)?);
                 Vec::new()
@@ -86,7 +87,14 @@ async fn studio_brief_leaves_the_checkout_unchanged() -> Test {
             Some(&json!("critx.repo-brief/1"))
         );
         assert_eq!(record.pointer("/result/overlay_sha256").is_some(), legacy);
-        assert!(snapshot(&root)? == before, "brief changed the checkout");
+        let after = snapshot(&root)?;
+        if let Some(path) = before
+            .keys()
+            .chain(after.keys())
+            .find(|path| before.get(*path) != after.get(*path))
+        {
+            return Err(format!("brief changed {}", path.strip_prefix(&root)?.display()).into());
+        }
     }
     client.cancel().await?;
     assert!(child.wait().await?.success());

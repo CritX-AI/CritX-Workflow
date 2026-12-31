@@ -679,7 +679,7 @@ async fn mcp_critx_repo_graph_serves_queries_and_enforces_root_boundaries() -> T
     );
 
     let sbom = client.call_tool(call(json!({"action":"sbom"}))).await?;
-    assert_eq!(sbom.is_error, Some(false));
+    assert_eq!(sbom.is_error, Some(false), "{:?}", sbom.structured_content);
     assert_eq!(
         sbom.structured_content
             .as_ref()
