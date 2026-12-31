@@ -6,8 +6,8 @@
     "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
     "root_goal": "G1",
     "revision": {
-      "number": 31,
-      "predecessor_sha256": "sha256:3957c9b24180a598b1ae29df64a9692485a2bef913912eb397ce17dfe402d8aa"
+      "number": 32,
+      "predecessor_sha256": "sha256:41dcd96d90d477635ea1efbfb449a69a0d26352307ed7a01cfd1a703851af642"
     },
     "modules": []
   },
@@ -24,7 +24,7 @@
     {
       "id": "C1",
       "kind": "context",
-      "statement": "Workflow 0.2 revision 31 binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani records report four verified decision harnesses and three verified production harnesses for native permissions, observation ordinals and outbox phases within their stated bounds. The Review support-label property remains open at unwind 1. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
+      "statement": "Workflow 0.2 revision 32 binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani records report four verified decision harnesses and three verified production harnesses for native permissions, observation ordinals and outbox phases within their stated bounds. The Review support-label property remains open at unwind 1. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -852,7 +852,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/repo_graph.rs",
-        "sha256": "sha256:16ac78dade2edca637d2971ba5a908ab2aa49d455b2dd96bbb6af700d4bd23bc",
+        "sha256": "sha256:e5678515029f65374532e408567f2677917620cb20976097a76f27fd59304021",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"

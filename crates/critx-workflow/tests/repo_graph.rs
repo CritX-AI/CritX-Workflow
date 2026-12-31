@@ -518,11 +518,58 @@ fn collect_files(base: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -
 }
 
 #[cfg(unix)]
+fn verify_bubble_books(views_dir: &Path) -> TestResult {
+    for (folder, label, technical) in [
+        ("bubbles", "schemas", "~1.5 MiB, 1 file"),
+        (
+            "semantic",
+            "schemas/telemetry.schema.json",
+            "~1.5 MiB, 1 package",
+        ),
+    ] {
+        let book: Value =
+            serde_json::from_slice(&fs::read(views_dir.join(folder).join("bubble-book.json"))?)?;
+        assert_eq!(
+            book.pointer("/views/0/layout/metric"),
+            Some(&json!("bytes"))
+        );
+        assert!(!book.to_string().contains(" · "));
+        let mut found = false;
+        for view in book["views"].as_array().ok_or("missing views")? {
+            for node in view["nodes"].as_array().ok_or("missing nodes")? {
+                let category = node
+                    .pointer("/metadata/attributes/bubble_type")
+                    .and_then(Value::as_str);
+                assert!(
+                    matches!(
+                        category,
+                        Some("rust" | "proof" | "test" | "schema" | "docs" | "tooling")
+                    ),
+                    "{node}"
+                );
+                // A symbol view can repeat its parent file's label.
+                if node["label"] == label && node.get("child").is_some() {
+                    assert_eq!(category, Some("schema"));
+                    assert_eq!(node["technical"], technical);
+                    found = true;
+                }
+            }
+        }
+        assert!(found, "missing {label} in {folder}");
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
 #[test]
 fn render_dir_emits_valid_regen_graph_ledger_and_multi_view_architecture_book() -> TestResult {
     let tmp = tempfile::tempdir()?;
     let ws = tmp.path().canonicalize()?.join("ws");
     create_sample_workspace(&ws)?;
+    let schema = ws.join("schemas/telemetry.schema.json");
+    let mut bytes = fs::read(&schema)?;
+    bytes.resize(1536 * 1024, b' ');
+    fs::write(schema, bytes)?;
     let regen_bin = find_or_mock_regen(tmp.path())?;
     let views_dir = tmp.path().join("rendered-views");
 
@@ -577,13 +624,7 @@ fn render_dir_emits_valid_regen_graph_ledger_and_multi_view_architecture_book() 
     for page in ["sbom/index.html", "bubbles/index.html"] {
         assert!(views_dir.join(page).is_file() && ledger.contains(&format!("../{page}")));
     }
-    let book: Value =
-        serde_json::from_slice(&fs::read(views_dir.join("bubbles/bubble-book.json"))?)?;
-    assert_eq!(
-        book.pointer("/views/0/layout/metric")
-            .and_then(Value::as_str),
-        Some("bytes")
-    );
+    verify_bubble_books(&views_dir)?;
     let bytes = fs::read(views_dir.join("sbom/sbom.cdx.json"))?;
     assert_eq!(
         built.pointer("/result/render/sbom_sha256"),
