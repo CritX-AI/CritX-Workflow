@@ -886,7 +886,7 @@ fn digest_of(value: &Value) -> Digest {
 /// The two fixed states of a hosted publication of the inventory with this SHA-256:
 /// `(open, complete)`. A resolver binds `before = Some(open)` and `after = complete`.
 ///
-/// The reading after a run is a table with one row per child (the draft first): found with the
+/// The reading after a run is a table with one row per child (draft first if present): found with the
 /// expected bytes, absent, or other. Every row found is `complete`. No row other and at least one
 /// absent is `open`, which is also the state before the first dispatch: the job, dispatched for
 /// the absent children only, would bring it to `complete` without overwriting anything. Any row
@@ -1814,6 +1814,46 @@ impl Github {
 // ---------------------------------------------------------------------------------------------
 // hosted.release
 
+/// These rows have already been matched in order against the sealed inventory.
+/// A crate-only publication has a transfer draft but no destination on GitHub.
+fn publication_inputs(rows: &[Row]) -> Result<(Vec<&str>, String), String> {
+    let children: Vec<_> = rows
+        .iter()
+        .filter(|r| r.read == "absent")
+        .map(|r| r.child.as_str())
+        .collect();
+    let draft = rows
+        .iter()
+        .find(|r| r.child == "release-draft" && r.read == "found")
+        .and_then(|r| r.release)
+        .map_or_else(String::new, |id| id.to_string());
+    if draft.is_empty() != children.contains(&"release-draft")
+        && !rows.iter().all(|r| r.child.starts_with("crate:"))
+    {
+        return Err("bind the destination release or select its creation".into());
+    }
+    Ok((children, draft))
+}
+
+#[test]
+fn crate_only_dispatch_has_no_destination_draft() {
+    let row = |id: &str, read: &str| Row {
+        child: id.into(),
+        read: read.into(),
+        length: None,
+        sha256: None,
+        release: None,
+    };
+    let pending = row("crate:app@1.0.0", "absent");
+    let mut rows = [row("crate:lib@1.0.0", "found"), pending];
+    assert_eq!(
+        publication_inputs(&rows),
+        Ok((vec!["crate:app@1.0.0"], String::new()))
+    );
+    rows[0] = row("release-draft", "found");
+    assert!(publication_inputs(&rows).is_err());
+}
+
 impl Github {
     fn hosted_record(
         &self,
@@ -2374,21 +2414,7 @@ impl Github {
             );
         }
         {
-            let children: Vec<&str> = reading
-                .rows
-                .iter()
-                .filter(|r| r.read == "absent")
-                .map(|r| r.child.as_str())
-                .collect();
-            let draft = reading
-                .rows
-                .iter()
-                .find(|r| r.child == "release-draft" && r.read == "found")
-                .and_then(|r| r.release)
-                .map_or_else(String::new, |id| id.to_string());
-            if draft.is_empty() != children.contains(&"release-draft") {
-                return Err("bind the destination release or select its creation".into());
-            }
+            let (children, draft) = publication_inputs(&reading.rows)?;
             let bundle = self.bundle(round, claim, &record, &inventory)?;
             let rebuild: Vec<_> = inventory
                 .files
