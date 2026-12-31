@@ -2,13 +2,16 @@
 """Release contracts. Hosted and registry requests stay in the test process or on loopback."""
 
 from contextlib import redirect_stdout
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import tempfile
+from threading import Thread
 import unittest
 from unittest.mock import patch
 
@@ -71,7 +74,8 @@ class DispatchTests(unittest.TestCase):
 
     def test_checkout_and_annotated_tag(self):
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=release.ROOT, text=True).strip()
-        digest = release.sha256((release.ROOT / release.WORKFLOW).read_bytes())
+        digest = release.sha256(subprocess.check_output(
+            ["git", "cat-file", "blob", f"HEAD:{release.WORKFLOW}"], cwd=release.ROOT))
         inputs = dict(PUBLISH, commit=head, workflow_sha256=digest)
         env = environment(f"refs/tags/v{VERSION}", head)
         with patch.dict(os.environ, env, DISPATCH_INPUTS=json.dumps(inputs)):
@@ -246,6 +250,7 @@ test = { version = "2", features = ["derive"] }
             row = release.index_line(meta, release.sha256(b"bytes"))
             release.overlay_add(source, row, b"bytes")
             self.assertEqual(json.loads((source / "index/3/a/app").read_bytes()), row)
+            self.assertEqual(row["features2"], {"extra": ["dep:renamed"]})
             self.assertEqual((source / "app-1.0.0.crate").read_bytes(), b"bytes")
             dep = row["deps"][0]
             self.assertEqual((dep["name"], dep["package"], dep["req"]), ("renamed", "fork", "=1.2.3-critx.1"))
@@ -276,3 +281,197 @@ test = { version = "2", features = ["derive"] }
             self.assertTrue(config["net"]["offline"])
             self.assertEqual(config["source"]["crates-io"]["replace-with"], "sealed")
             self.assertEqual(config["source"]["sealed"]["local-registry"], str(root / "overlay"))
+
+
+TOKEN = "fixture-secret-registry"
+OWNER = "fixture-owner"
+
+
+class MockRegistry(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def reply(self, status, data):
+        if not isinstance(data, bytes):
+            data = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header("Content-Length", str(len(data)))
+        if status == 429:
+            self.send_header("Retry-After", "2")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        registry = self.server
+        if self.headers.get("Authorization"):
+            return self.reply(403, {})
+        for name, data in registry.crates.items():
+            version, _ = release.PACKAGES[name]
+            checksum = release.sha256(data)
+            if self.path == f"/api/v1/crates/{name}/owners":
+                return self.reply(200, {"users": [{"login": registry.owner}]})
+            if self.path == f"/api/v1/crates/{name}":
+                entry = dict(crate=name, num=version, yanked=False, checksum=registry.api_checksum or checksum)
+                return self.reply(200, dict(crate=dict(id=name), versions=[entry]))
+            if self.path == f"/index/{release.index_path(name)}" and not registry.hide_index:
+                return self.reply(200, dict(name=name, vers=version, yanked=False, cksum=checksum))
+            if self.path == f"/crates/{name}/{release.archive_key(name)}":
+                return self.reply(200, registry.download or data)
+        self.reply(404, {})
+
+    def do_PUT(self):
+        if self.path != "/api/v1/crates/new" or self.headers.get("Authorization") != TOKEN:
+            return self.reply(403, {})
+        body = self.rfile.read(int(self.headers["Content-Length"]))
+        end = 4 + int.from_bytes(body[:4], "little")
+        meta = json.loads(body[4:end])
+        data = body[end + 4:]
+        if len(data) != int.from_bytes(body[end:end + 4], "little"):
+            return self.reply(400, {})
+        name = meta["name"]
+        registry = self.server
+        registry.puts.append((name, data))
+        status = registry.replies.pop(0) if registry.replies else 200
+        if status in (200, 503):
+            registry.crates[name] = data
+            return self.reply(status, {"ok": True})
+        self.reply(status, {"errors": [{"detail": "denied " + TOKEN}]})
+
+
+class RegistryTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.stage, self.sealed = root / "stage", root / "sealed"
+        self.sealed.mkdir()
+        catalog = {name: release.PACKAGES[name] for name in NAMES[:3]}
+        self.enterContext(patch.object(release, "PACKAGES", catalog))
+        self.data = {n: self.archive(n) for n in catalog}
+        self.inventory = self.sealed / release.INVENTORY
+        self.head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=release.ROOT, text=True).strip()
+        workflow = subprocess.check_output(["git", "cat-file", "blob", f"HEAD:{release.WORKFLOW}"], cwd=release.ROOT)
+        digest = release.make_inventory(self.sealed, VERSION, self.head, release.REPOSITORY, [])
+        inputs = dict(PUBLISH, commit=self.head, workflow_sha256=release.sha256(workflow),
+                      inventory_sha256=digest, rebuild="")
+        env = environment(f"refs/tags/v{VERSION}", self.head)
+        self.enterContext(patch.dict(os.environ, env, DISPATCH_INPUTS=json.dumps(inputs), NO_PROXY="127.0.0.1",
+                                     CRATES_IO_OWNER=OWNER, CRATES_IO_TOKEN=TOKEN))
+        self.enterContext(patch.object(release, "github", return_value={"object": {"type": "commit", "sha": self.head}}))
+        self.enterContext(patch.object(release.packages, "stage_tree",
+                                      side_effect=lambda _, dst: shutil.copytree(self.stage, dst)))
+        self.enterContext(patch.object(release, "registry_lock", side_effect=lambda: {
+            (name, version): (None, None) for name, (version, _) in catalog.items()}))
+        self.server = server = HTTPServer(("127.0.0.1", 0), MockRegistry)
+        self.addCleanup(server.server_close)
+        server.crates, server.puts, server.replies = {}, [], []
+        server.owner, server.hide_index, server.api_checksum, server.download = OWNER, False, None, None
+        thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(server.shutdown)
+        base = f"http://127.0.0.1:{server.server_port}"
+        self.enterContext(patch.multiple(release, API=base + "/api/v1", INDEX=base + "/index", STATIC=base + "/crates"))
+        self.log = self.enterContext(redirect_stdout(io.StringIO()))
+
+    def archive(self, name):
+        version, directory = release.PACKAGES[name]
+        crate = self.stage / directory
+        (crate / "src").mkdir(parents=True)
+        vendor = name == release.VENDOR
+        repo = "https://github.com/microsoft/duroxide-pg" if vendor else release.packages.REPOSITORY
+        manifest = f"""[package]
+name = "{name}"
+version = "{version}"
+description = "Fixture"
+readme = "README.md"
+license = "{"MIT" if vendor else "SUL-1.0"}"
+repository = "{repo}"
+homepage = "{release.packages.HOMEPAGE}"
+publish = ["crates-io"]
+"""
+        files = {"Cargo.toml": manifest, "Cargo.toml.orig": manifest,
+                 "Cargo.lock": f'[[package]]\nname = "{name}"\nversion = "{version}"\n',
+                 "src/lib.rs": "", "README.md": "fixture", "LICENSE": "fixture"}
+        path = self.sealed / release.archive_key(name)
+        with tarfile.open(path, "w:gz") as archive:
+            for key, text in files.items():
+                (crate / key).write_text(text)
+                archive.add(crate / key, arcname=f"{name}-{version}/{key}")
+        return path.read_bytes()
+
+    def test_preflight_sealed_put_retry_confirm_and_settle(self):
+        self.assertEqual(list(release.settle(self.inventory, ",".join(SELECTED)).values()), ["open", "open"])
+        release.preflight(self.sealed)
+        self.assertIn("not written yet", self.log.getvalue())
+        self.assertFalse(self.server.puts)
+        self.server.replies = [429, 200, 503]  # The last reply is ambiguous, but the bytes arrived.
+        with patch.object(release.time, "sleep") as sleep:
+            release.publish_crates(self.sealed)
+        sleep.assert_called_once_with(3)
+        self.assertEqual(self.server.puts, [(n, self.data[n]) for n in (NAMES[1], NAMES[1], NAMES[2])])
+        markers = [line.split()[0] for line in self.log.getvalue().splitlines() if COMMON["correlation"] in line]
+        self.assertEqual(markers, "BEGIN START SEND SEND END START SEND END FINISH".split())
+        self.assertNotIn(TOKEN, self.log.getvalue())
+        self.assertEqual(list(release.settle(self.inventory, "").values()), ["open", "applied", "applied"])
+        release.preflight(self.sealed)
+        self.assertIn("already written", self.log.getvalue())
+        release.publish_crates(self.sealed)
+        self.assertEqual(len(self.server.puts), 3)
+        self.assertIn("already-present-identical", self.log.getvalue())
+
+    def test_owner_index_api_and_download_disagreements_hold(self):
+        name = NAMES[1]
+        self.server.crates[name] = self.data[name]
+        for attr, bad in [("owner", "different"), ("hide_index", True), ("api_checksum", "0" * 64),
+                          ("download", b"changed")]:
+            with self.subTest(attr=attr), patch.object(self.server, attr, bad):
+                with self.assertRaises(ValueError):
+                    release.preflight(self.sealed)
+                self.assertEqual(release.settle(self.inventory, SELECTED[0])[SELECTED[0]], "held")
+        self.server.crates[name] = b"different archive"
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            release.publish_crates(self.sealed)
+        self.assertFalse(self.server.puts)
+
+    def test_refusal_stops_later_children_and_redacts_secrets(self):
+        self.server.replies = [403]
+        with self.assertRaises(release.Refused):
+            release.publish_crates(self.sealed)
+        log = self.log.getvalue()
+        self.assertIn("refused", log)
+        self.assertIn("crates stopped", log)
+        self.assertNotIn(TOKEN, log)
+        self.assertEqual(len(self.server.puts), 1)
+        with patch.dict(os.environ, GH_TOKEN="test-gh-token"):
+            self.assertEqual(release.redact(f"{TOKEN}\ntest-gh-token"), "*** ***")
+        with patch.dict(os.environ, CRATES_IO_TOKEN=TOKEN + "\n"), self.assertRaises(ValueError):
+            release.publish_crates(self.sealed)
+
+    def test_expiry_is_checked_immediately_before_the_put(self):
+        with patch.object(release, "check_expiry", side_effect=[None, None, ValueError("expired")]):
+            with self.assertRaisesRegex(ValueError, "expired"):
+                release.publish_crates(self.sealed)
+        self.assertFalse(self.server.puts)
+
+    def test_changed_unselected_file_blocks_every_upload(self):
+        (self.sealed / release.archive_key(release.VENDOR)).write_bytes(b"bad")
+        with self.assertRaisesRegex(ValueError, "sealed length"):
+            release.publish_crates(self.sealed)
+        self.assertFalse(self.server.puts)
+
+    def test_only_a_served_vendor_can_be_omitted(self):
+        self.inventory.unlink()
+        (self.sealed / release.archive_key(release.VENDOR)).unlink()
+        digest = release.make_inventory(self.sealed, VERSION, self.head, release.REPOSITORY, [])
+        inputs = json.loads(os.environ["DISPATCH_INPUTS"])
+        inputs["inventory_sha256"] = digest
+        os.environ["DISPATCH_INPUTS"] = json.dumps(inputs)
+        with self.assertRaisesRegex(ValueError, "missing sealed or published"):
+            release.preflight(self.sealed)
+        self.server.crates[release.VENDOR] = self.data[release.VENDOR]
+        release.preflight(self.sealed)
+        self.server.download = b"changed"
+        with self.assertRaisesRegex(ValueError, "index checksum"):
+            release.preflight(self.sealed)
+        self.assertFalse(self.server.puts)

@@ -5,8 +5,11 @@
 import argparse
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
+import http.client
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -16,6 +19,7 @@ import tempfile
 import time
 import tomllib
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 if __package__:
@@ -29,6 +33,9 @@ WORKFLOW = ".github/workflows/release.yml"
 FORMAT = "regen.release-inventory/1"
 INVENTORY = "inventory.json"
 REGISTRY = "registry+https://github.com/rust-lang/crates.io-index"
+INDEX = "https://index.crates.io"
+API = "https://crates.io/api/v1"
+STATIC = "https://static.crates.io/crates"
 MAX_INVENTORY = 1024 * 1024
 MAX_INDEX = 4 * 1024 * 1024
 MAX_API = 16 * 1024 * 1024
@@ -77,7 +84,11 @@ def get(url, limit, *, github=False, asset=False, missing=False):
         with urlopen(request, timeout=30) as response:
             if response.status != 200:
                 raise ValueError(f"unexpected HTTP status {response.status}")
-            return read_bounded(response, limit)
+            data = read_bounded(response, limit)
+            length = response.getheader("Content-Length")
+            if length is not None and int(length) != len(data):
+                raise ValueError("incomplete HTTP response")
+            return data
     except HTTPError as error:
         error.close()
         if missing and error.code == 404:
@@ -216,9 +227,9 @@ def native_ci(commit):
                        "workflow_runs")
         for run in runs:
             event, run_id = run.get("event"), run.get("id")
-            if (run.get("head_sha") != commit or not isinstance(event, str) or not event
+            if (run.get("head_sha") != commit or not isinstance(event, str) or not event.strip()
                     or event == "pull_request" or run.get("status") != "completed"
-                    or run.get("conclusion") != "success" or type(run_id) is not int or run_id <= 0):
+                    or run.get("conclusion") != "success" or type(run_id) is not int or not 0 < run_id < 2**64):
                 continue
             jobs = ci_page(f"runs/{run_id}/jobs?per_page=100", "jobs")
             passed = {job.get("name") for job in jobs
@@ -236,7 +247,7 @@ def gate():
         check_tag(dispatch)
     try:
         run = native_ci(dispatch.commit)
-    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, RecursionError):
         if dispatch.mode == "publish":
             raise
         print("ci.yml status unavailable. Rehearsal can run in parallel.")
@@ -266,8 +277,9 @@ def load_inventory(raw, dispatch=None):
     doc = strict_json(raw)
     if (not isinstance(doc, dict)
             or set(doc) != {"format", "repository", "version", "commit", "files", "children"}
-            or doc["format"] != FORMAT or not REPO.fullmatch(doc["repository"])
-            or doc["version"] != packages.VERSION or not COMMIT.fullmatch(doc["commit"])):
+            or doc["format"] != FORMAT or doc["version"] != packages.VERSION
+            or not isinstance(doc["repository"], str) or not REPO.fullmatch(doc["repository"])
+            or not isinstance(doc["commit"], str) or not COMMIT.fullmatch(doc["commit"])):
         raise ValueError("invalid Workflow release inventory")
     repo = os.environ.get("GITHUB_REPOSITORY", doc["repository"])
     if repo.lower() != doc["repository"].lower() or dispatch and doc["commit"] != dispatch.commit:
@@ -280,7 +292,8 @@ def load_inventory(raw, dispatch=None):
                 or set(entry) - {"reproducible"} != {"key", "length", "sha256"}
                 or type(entry.get("reproducible", False)) is not bool
                 or type(entry["length"]) is not int or not 0 < entry["length"] < packages.MAX_ARCHIVE
-                or not SHA256.fullmatch(entry["sha256"]) or entry["key"] in files):
+                or not isinstance(entry["sha256"], str) or not SHA256.fullmatch(entry["sha256"])
+                or not isinstance(entry["key"], str) or entry["key"] in files):
             raise ValueError("invalid or duplicate inventory file")
         files[entry["key"]] = entry
     expected = [n for n in PACKAGES if n != VENDOR or archive_key(n) in files]
@@ -328,8 +341,8 @@ def fetch_bundle(output):
     check_tag(dispatch)
     release, asset_id = dispatch.bundle.split("/")
     draft = github(f"releases/{release}")
-    if (draft.get("id") != int(release) or draft.get("draft") is not True
-            or not draft.get("tag_name") or draft["tag_name"] == f"v{dispatch.version}"):
+    if (type(draft.get("id")) is not int or draft["id"] != int(release) or draft.get("draft") is not True
+            or not isinstance(draft.get("tag_name"), str) or draft["tag_name"] in ("", f"v{dispatch.version}")):
         raise ValueError("bundle must be a separate unpublished transfer draft")
     assets = github(f"releases/{release}/assets?per_page=100")
     if (not isinstance(assets, list) or not 1 < len(assets) <= len(PACKAGES) + 1
@@ -376,40 +389,30 @@ def compare_rebuild(sealed, rebuilt):
         print(f"Matched {key} sha256={sha256(data[key])}")
 
 
-def unique_fields(pairs):
-    fields = dict(pairs)
-    if len(fields) != len(pairs):
-        raise ValueError("duplicate sparse index field")
-    return fields
-
-
-def lookup(name, version):
-    """Only a missing crate or a valid index without this version permits upload."""
-    url = f"https://index.crates.io/{name[:2]}/{name[2:4]}/{name}"
-    request = Request(url, headers={"User-Agent": f"critx-workflow release ({packages.REPOSITORY})"})
-    try:
-        with urlopen(request, timeout=15) as response:
-            data = response.read(MAX_INDEX + 1)
-            if response.status != 200 or not data or len(data) > MAX_INDEX:
-                raise ValueError(f"unexpected sparse index response for {name}")
-    except HTTPError as error:
-        if error.code == 404:
-            return None
-        raise
-
+def sparse_versions(name):
+    data = get(f"{INDEX}/{index_path(name)}", MAX_INDEX, missing=True)
+    if data is None:
+        return None
+    if not data or data.count(b"\n") > 4096:
+        raise ValueError(f"empty or oversized sparse index for {name}")
     versions = {}
     for number, line in enumerate(data.splitlines(), 1):
         if number > 4096 or len(line) > 262144:
             raise ValueError(f"sparse index limit exceeded for {name}")
-        row = json.loads(line.decode("utf-8"), object_pairs_hook=unique_fields)
+        row = strict_json(line)
         if (row["name"] != name or not isinstance(row["vers"], str) or not row["vers"]
-                or row["vers"] in versions or not re.fullmatch("[0-9a-f]{64}", row["cksum"])
+                or row["vers"] in versions or not SHA256.fullmatch(row["cksum"])
                 or not isinstance(row["yanked"], bool)):
             raise ValueError(f"invalid sparse index entry for {name} at line {number}")
-        if row["vers"] == version and row["yanked"]:
-            raise ValueError(f"{name} {version} has been yanked")
-        versions[row["vers"]] = row["cksum"]
-    return versions.get(version)
+        versions[row["vers"]] = row
+    return versions
+
+
+def lookup(name, version):
+    row = (sparse_versions(name) or {}).get(version)
+    if row and row["yanked"]:
+        raise ValueError(f"{name} {version} has been yanked")
+    return row and row["cksum"]
 
 
 def wait_for(name, version):
@@ -453,7 +456,7 @@ def published_fork():
     checksum = lookup(VENDOR, version)
     if checksum is None:
         return None
-    data = get(f"https://static.crates.io/crates/{VENDOR}/{archive_key(VENDOR)}", packages.MAX_ARCHIVE - 1)
+    data = get(f"{STATIC}/{VENDOR}/{archive_key(VENDOR)}", packages.MAX_ARCHIVE - 1)
     if sha256(data) != checksum:
         raise ValueError(f"{VENDOR} download differs from its sparse index checksum")
     return data
@@ -504,6 +507,8 @@ def check_archive(archive, stage, locked, name, extracted):
         if binding != locked.get(key) or (key != (name, version) and binding[0] != REGISTRY):
             raise ValueError(f"unlocked dependency {key} in {archive.name}")
     meta = metadata(source)
+    if {d["name"] for d in meta["deps"]} - {n for n, _ in packaged}:
+        raise ValueError(f"{name} has a manifest dependency missing from the packaged lock")
     locked[name, version] = (REGISTRY, digest)
     return meta
 
@@ -588,7 +593,7 @@ def install(work, home, offline):
         print(text, flush=True)
 
 
-def package_crates(work, locked, published_vendor, install_bins):
+def package_crates(work, locked, published_vendor, install_bins, rebuild=()):
     stage, home, overlay = work / "stage", work / "cargo-home", work / "overlay"
     populate(home, overlay, locked)
     lock = (stage / "Cargo.lock").read_bytes()
@@ -608,7 +613,7 @@ def package_crates(work, locked, published_vendor, install_bins):
             if data != published_vendor:
                 raise ValueError(f"published {key} differs from the packaged fork")
             print(f"{key} already published with identical bytes")
-            if install_bins:
+            if key not in rebuild:
                 continue
         sealed[key] = data
     if install_bins:
@@ -619,6 +624,7 @@ def package_crates(work, locked, published_vendor, install_bins):
 def seal_crates(version, output, install_bins=True):
     if version != packages.VERSION:
         raise ValueError("seal the checked workspace version")
+    rebuild = checked_dispatch().rebuild if not install_bins and "DISPATCH_INPUTS" in os.environ else ()
     with tempfile.TemporaryDirectory(prefix="workflow-seal-") as directory:
         work = Path(directory).resolve()
         stage, home = work / "stage", work / "cargo-home"
@@ -632,11 +638,225 @@ def seal_crates(version, output, install_bins=True):
             raise ValueError("unexpected package, version, source or checksum change in Cargo.lock")
         cargo(stage, home, "fetch", "--locked")
         published = published_fork()
-        sealed = package_crates(work, locked, published, install_bins)
+        sealed = package_crates(work, locked, published, install_bins, rebuild)
         output.mkdir(parents=True)
         for key, data in sealed.items():
             (output / key).write_bytes(data)
             print(f"{key} sha256={sha256(data)}")
+
+
+def owner():
+    login = os.environ.get("CRATES_IO_OWNER", "")
+    if not re.fullmatch(r"[a-zA-Z0-9._:-]{1,200}", login):
+        raise ValueError("set CRATES_IO_OWNER in the release environment")
+    return login
+
+
+def confirm(name, data, checksum):
+    if checksum != sha256(data):
+        raise ValueError(f"{name} index checksum differs from the sealed archive")
+    if get(f"{STATIC}/{name}/{archive_key(name)}", packages.MAX_ARCHIVE - 1) != data:
+        raise ValueError(f"{name} registry download differs from the sealed archive")
+
+
+def crate_state(name, data, login):
+    """Only consistent API and index absence permits a new upload."""
+    version = PACKAGES[name][0]
+    indexed = sparse_versions(name)
+    response = get(f"{API}/crates/{name}", MAX_API, missing=True)
+    if indexed is None and response is None:
+        return "new"
+    if indexed is None or response is None:
+        raise ValueError(f"{name} API and index disagree on crate existence")
+    details = strict_json(response)
+    if details["crate"]["id"] != name:
+        raise ValueError(f"registry returned another crate for {name}")
+    if login:
+        owners = strict_json(get(f"{API}/crates/{name}/owners", MAX_INVENTORY))
+        if login not in {user["login"] for user in owners["users"]}:
+            raise ValueError(f"CRATES_IO_OWNER does not own {name}")
+    versions = details["versions"]
+    if not isinstance(versions, list) or not versions or len(versions) > 4096:
+        raise ValueError(f"invalid API version list for {name}")
+    by_version = {v["num"]: v for v in versions}
+    if (len(by_version) != len(versions) or (version in by_version) != (version in indexed)
+            or not all(isinstance(v, str) and v for v in by_version)):
+        raise ValueError(f"{name} API and index disagree on the version")
+    if version not in indexed:
+        return "absent"
+    api, row = by_version[version], indexed[version]
+    if (row["yanked"] or api["yanked"] is not False or api["checksum"] != row["cksum"]
+            or api.get("crate") != name):
+        raise ValueError(f"{name} is yanked or the API and index disagree")
+    confirm(name, data, row["cksum"])
+    return "present"
+
+
+def checked_crates(sealed, dispatch):
+    """Inspect every archive before any write, including the providers of selected crates."""
+    archives = load_sealed(sealed, dispatch)
+    locked = registry_lock()
+    selected = {}
+    with tempfile.TemporaryDirectory(prefix="workflow-read-") as directory:
+        work = Path(directory)
+        stage = work / "stage"
+        packages.stage_tree(ROOT, stage)
+        for name in PACKAGES:
+            key = archive_key(name)
+            data = archives.get(key)
+            if name == VENDOR and data is None:
+                data = published_fork()
+                if data is None:
+                    raise ValueError(f"missing sealed or published {key}")
+            archive = work / key
+            archive.write_bytes(data)
+            meta = check_archive(archive, stage, locked, name, work / "extracted")
+            if child_id(name) in dispatch.children:
+                selected[name] = (meta, data)
+    return selected
+
+
+def preflight(sealed):
+    dispatch = checked_dispatch()
+    login = owner()
+    for name, (_, data) in checked_crates(sealed, dispatch).items():
+        state = crate_state(name, data, login)
+        print(f"Preflight {child_id(name)}: " + ("already written" if state == "present" else "not written yet"))
+    check_expiry(dispatch)
+
+
+def upload_body(meta, data):
+    encoded = json.dumps(meta, separators=(",", ":")).encode()
+    return len(encoded).to_bytes(4, "little") + encoded + len(data).to_bytes(4, "little") + data
+
+
+def put(body, token, send):
+    """Transmit the prepared PUT once. Never follow a redirect with registry credentials."""
+    url = urlsplit(API + "/crates/new")
+    transport = http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection
+    connection = transport(url.hostname, url.port, timeout=60)
+    try:
+        connection.connect()
+        connection.putrequest("PUT", url.path)
+        connection.putheader("Authorization", token)
+        connection.putheader("User-Agent", f"critx-workflow release ({packages.REPOSITORY})")
+        connection.putheader("Content-Type", "application/octet-stream")
+        connection.putheader("Content-Length", str(len(body)))
+        send()
+        connection.endheaders(body)
+        response = connection.getresponse()
+        return response.status, response.getheader("Retry-After"), read_bounded(response, MAX_INVENTORY)
+    finally:
+        connection.close()
+
+
+def retry_delay(header, new):
+    if header and len(header) <= 64:
+        if re.fullmatch("[0-9]{1,6}", header):
+            return int(header) + 1
+        try:
+            return max(1, math.ceil(parsedate_to_datetime(header).timestamp() - time.time()) + 1)
+        except (ValueError, OverflowError, TypeError):
+            pass
+    return 605 if new else 65
+
+
+class Refused(ValueError):
+    """The provider refused this child or the next send would exceed its limits."""
+
+
+def publish_one(dispatch, name, meta, data, login, token, emit, budget):
+    body = upload_body(meta, data)
+    for attempt in range(1, 7):
+        state = crate_state(name, data, login)
+        if state == "present":
+            return "already-present-identical", budget
+        check_expiry(dispatch)
+        check_tag(dispatch)
+        sent = False
+
+        def send():
+            nonlocal sent
+            emit("SEND", child_id(name), str(attempt))
+            check_expiry(dispatch)
+            sent = True
+
+        try:
+            status, retry, reply = put(body, token, send)
+        except (OSError, http.client.HTTPException):
+            if not sent:
+                raise
+            # A lost reply can mean the PUT succeeded. Read back, never blindly resend.
+            break
+        if status == 429:
+            delay = retry_delay(retry, state == "new")
+            if attempt == 6 or delay > budget or time.time() + delay >= dispatch.expires.timestamp():
+                raise Refused("HTTP 429 exceeds the retry budget or dispatch deadline")
+            print(f"HTTP 429 for {name}, waiting {delay} seconds", flush=True)
+            time.sleep(delay)
+            budget -= delay
+            continue
+        if status < 500:
+            if status != 200 or not isinstance(result := strict_json(reply), dict) or result.get("errors"):
+                raise Refused(f"registry refused {name} (HTTP {status})")
+        break
+    checksum = wait_for(name, PACKAGES[name][0])
+    confirm(name, data, checksum)
+    return "applied", budget
+
+
+def publish_crates(sealed):
+    dispatch = checked_dispatch()
+    login = owner()
+    token = os.environ.get("CRATES_IO_TOKEN", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.~+/=-]{16,512}", token):
+        raise ValueError("set a valid CRATES_IO_TOKEN in the release environment")
+    selected = checked_crates(sealed, dispatch)
+    run = "run=" + os.environ["GITHUB_RUN_ID"]
+
+    def emit(marker, *fields):
+        print(redact(" ".join((marker, dispatch.correlation, *fields))), flush=True)
+
+    emit("BEGIN", "crates", run, "attempt=1", "inventory=" + dispatch.inventory_sha256,
+         "children=" + ",".join(dispatch.children))
+    status = "stopped"
+    budget = 2 * 60 * 60  # Total rate-limit sleep across the 180-minute job.
+    try:
+        for name, (meta, data) in selected.items():
+            emit("START", child_id(name))
+            try:
+                outcome, budget = publish_one(dispatch, name, meta, data, login, token, emit, budget)
+            except Exception as error:
+                emit("END", child_id(name), "refused" if isinstance(error, Refused) else "failed", str(error))
+                raise
+            emit("END", child_id(name), outcome)
+        status = "completed"
+    finally:
+        emit("FINISH", "crates", status, run)
+
+
+def settle(inventory, children):
+    """Read destinations after interruption. Only identical registry bytes count as applied."""
+    files = load_inventory(read_file(inventory, MAX_INVENTORY))
+    names = {child_id(n): n for n in PACKAGES if archive_key(n) in files}
+    wanted = children.split(",") if children else list(names)
+    if len(set(wanted)) != len(wanted) or set(wanted) - names.keys():
+        raise ValueError("settle only unique children of this inventory")
+    verdicts = {}
+    for child, name in names.items():
+        if child not in wanted:
+            continue
+        key = archive_key(name)
+        try:
+            data = check_bytes(files[key], read_file(inventory.parent / key))
+            state = crate_state(name, data, os.environ.get("CRATES_IO_OWNER"))
+            verdict = "applied" if state == "present" else "open"
+            reason = "identical bytes" if verdict == "applied" else "absent"
+        except Exception as error:
+            verdict, reason = "held", redact(str(error))
+        verdicts[child] = verdict
+        print(child, verdict, reason, sep="\t")
+    return verdicts
 
 
 def publish(stage, token):
@@ -680,7 +900,7 @@ def redact(message):
         secret = os.environ.get(key)
         if secret:
             message = message.replace(secret, "***")
-    return " ".join(message.split())[:500]
+    return " ".join(message.split())[:1024]
 
 
 def main():
@@ -701,6 +921,12 @@ def main():
     inventory.add_argument("--commit", required=True)
     inventory.add_argument("--repository", default=REPOSITORY)
     inventory.add_argument("--reproducible", action="append", default=[], metavar="KEY")
+    for action in ("preflight", "publish-crates"):
+        commands.add_parser(action).add_argument("sealed", type=Path)
+    commands.add_parser("install", help="verify the live registry installations")
+    settling = commands.add_parser("settle", help="read the current registry destinations without writing")
+    settling.add_argument("inventory", type=Path)
+    settling.add_argument("--children", default="", help="comma-separated child IDs, default all")
     args = parser.parse_args()
     if args.command == "gate":
         gate()
@@ -710,6 +936,15 @@ def main():
         fetch_bundle(args.output)
     elif args.command == "compare-rebuild":
         compare_rebuild(args.sealed, args.rebuilt)
+    elif args.command == "preflight":
+        preflight(args.sealed)
+    elif args.command == "publish-crates":
+        publish_crates(args.sealed)
+    elif args.command == "install":
+        install(Path(os.environ["RUNNER_TEMP"]), Path(os.environ["CARGO_HOME"]), offline=False)
+    elif args.command == "settle":
+        if "held" in settle(args.inventory, args.children).values():
+            sys.exit(1)
     elif args.command == "inventory":
         print(make_inventory(args.directory, args.version, args.commit, args.repository, args.reproducible))
 
