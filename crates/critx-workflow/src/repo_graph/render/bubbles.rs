@@ -205,16 +205,11 @@ impl<'a> Group<'a> {
                 &[(packages, "package"), (tests, "test"), (gsn, "GSN node")],
             )
         };
-        // A nonempty layout needs a positive area even for a zero-byte file.
-        #[expect(
-            clippy::cast_precision_loss,
-            reason = "The scan bounds 16,384 files to 2 MiB each, below the exact integer limit of f64."
-        )]
-        let weight = self.bytes.max(1) as f64;
         serde_json::Map::from_iter([
             ("id".into(), id.into()),
             ("label".into(), truncate_text(label, 52).into()),
-            ("weight".into(), weight.into()),
+            // A nonempty layout needs a positive area even for a zero-byte file.
+            ("weight".into(), json!(self.bytes.max(1))),
             ("metadata".into(), self.category.metadata()),
             ("technical".into(), technical.into()),
             ("description".into(), description.into()),
@@ -851,6 +846,7 @@ mod tests {
             let forward = books(&graph);
             graph.nodes.reverse();
             for book in &forward {
+                assert_eq!(book.pointer("/views/0/nodes/0/weight"), Some(&json!(44)));
                 assert_eq!(
                     book.pointer("/views/0/nodes/0/metadata/attributes/bubble_type"),
                     Some(&json!(expected)),
