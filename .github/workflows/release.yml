@@ -8,8 +8,14 @@ on:
         description: "Release tag (vMAJOR.MINOR.PATCH) to publish or resume"
         required: true
         type: string
+      allow_unverified_ci:
+        description: "Publish even if the tagged commit has no verified successful native CI run"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: release-crates
@@ -47,7 +53,7 @@ jobs:
       - name: Prepare Arch checkout tools
         run: |
           echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
-          pacman -Sy --noconfirm --needed git gcc make pkgconf openssl python curl ca-certificates
+          pacman -Sy --noconfirm --needed git gcc make pkgconf openssl python curl ca-certificates jq
           [[ $(uname -m) == x86_64 && $(getconf GNU_LIBC_VERSION) == 'glibc 2.44' ]] || {
             echo '::error::Expected x86_64 with glibc 2.44.'
             exit 1
@@ -83,6 +89,26 @@ jobs:
           if not os.environ["CRATES_IO_OWNER"].strip() or os.environ["HAS_TOKEN"] != "true":
               raise SystemExit("Set CRATES_IO_OWNER and CRATES_IO_TOKEN in the release environment.")
           PY
+
+      - name: Require successful native CI for the tagged commit
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.allow_unverified_ci }}
+        working-directory: critx-workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          runs="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs"
+          for page in {1..10}; do
+            result=$(curl -fsSL --max-time 30 --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" \
+              "$runs?head_sha=$head&status=completed&per_page=100&page=$page" |
+              jq -er --arg head "$head" '
+                if any(.workflow_runs[]; .head_sha == $head and .status == "completed" and .conclusion == "success")
+                then "success" elif (.workflow_runs | length) == 100 then "more" else "done" end')
+            if [[ $result == success ]]; then exit 0; fi
+            if [[ $result != more ]]; then break; fi
+          done
+          echo "::error::No successful ci.yml run found for $head."
+          exit 1
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
