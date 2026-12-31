@@ -54,11 +54,89 @@ fn with_counts(mut text: String, counts: &[(usize, &str)]) -> String {
     text
 }
 
+// Declaration order breaks ties after byte and file counts, independently of
+// the precedence of the file classification rules.
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+enum BubbleType {
+    Rust,
+    Proof,
+    Test,
+    Schema,
+    Docs,
+    Tooling,
+}
+
+impl BubbleType {
+    fn classify(path: &str, kind: NodeKind) -> Self {
+        let name = trailing_segments(path, 1);
+        let ext = name.rsplit_once('.').map_or("", |(_, ext)| ext);
+        let has_segment = |names: &[&str]| path.split('/').any(|part| names.contains(&part));
+        if matches!(kind, NodeKind::GsnGoal | NodeKind::GsnSolution)
+            || ext == "lean"
+            || matches!(
+                name,
+                "assurance-case.json" | "assurance-set.json" | "cert-input.json"
+            )
+            || has_segment(&["proofs", "kani", "evidence"])
+        {
+            Self::Proof
+        } else if kind == NodeKind::Test
+            || name.starts_with("test_")
+            || name.ends_with("_test.rs")
+            || name.contains(".test.")
+            || has_segment(&["tests", "fuzz", "benches", "fixtures"])
+        {
+            Self::Test
+        } else if matches!(ext, "rs" | "c" | "cpp" | "cc" | "h" | "hpp" | "wasm") {
+            Self::Rust
+        } else if matches!(ext, "toml" | "yaml" | "yml" | "json")
+            || matches!(name, "Cargo.lock" | "critx-guidelines.lock")
+            || has_segment(&["schemas", "rules", "profiles"])
+        {
+            Self::Schema
+        } else if matches!(
+            ext,
+            "md" | "rst" | "adoc" | "html" | "tera" | "scss" | "css" | "svg"
+        ) || has_segment(&["docs", "guide", "chapters", "policies"])
+        {
+            Self::Docs
+        } else {
+            // Scripts, CI, Dockerfiles and unrecognized files share the fallback.
+            Self::Tooling
+        }
+    }
+
+    fn metadata(self) -> Value {
+        json!({"attributes": {"bubble_type": self}})
+    }
+}
+
+#[derive(Default)]
+struct TypeTotals(BTreeMap<BubbleType, (u128, usize)>);
+
+impl TypeTotals {
+    fn add_file(&mut self, path: &str, node: &GraphNode) {
+        let category = BubbleType::classify(path, node.kind);
+        let (bytes, files) = self.0.entry(category).or_default();
+        *bytes += u128::from(node.byte_len.unwrap_or(1024).max(1));
+        *files += 1;
+    }
+
+    fn dominant(self) -> BubbleType {
+        self.0
+            .into_iter()
+            .max_by_key(|&(category, totals)| (totals, std::cmp::Reverse(category)))
+            .map_or(BubbleType::Tooling, |(category, _)| category)
+    }
+}
+
 struct Group<'a> {
     prefix: String,
     files: Files<'a>,
     bytes: u64,
     unique_files: usize,
+    category: BubbleType,
     folded: bool,
 }
 
@@ -66,16 +144,20 @@ impl<'a> Group<'a> {
     fn new(prefix: String, files: Files<'a>) -> Self {
         // Tests and GSN nodes often share a file with many other nodes.
         let mut seen = BTreeSet::new();
-        let bytes = files
-            .iter()
-            .filter(|(path, _)| seen.insert(*path))
-            .map(|(_, node)| node.byte_len.unwrap_or(1024))
-            .fold(0, u64::saturating_add);
+        let mut bytes = 0u64;
+        let mut types = TypeTotals::default();
+        for &(path, node) in &files {
+            if seen.insert(path) {
+                bytes = bytes.saturating_add(node.byte_len.unwrap_or(1024));
+                types.add_file(path, node);
+            }
+        }
         Self {
             prefix,
             files,
             bytes,
             unique_files: seen.len(),
+            category: types.dominant(),
             folded: false,
         }
     }
@@ -105,7 +187,7 @@ impl<'a> Group<'a> {
         let technical = format!("{}, {contents}", format_bytes(self.bytes));
         let prefix = truncate_text(&self.prefix, 124);
         let description = if packages == 0 && tests == 0 && gsn == 0 {
-            with_counts(prefix, &[(self.unique_files, "file")])
+            format!("{prefix}, {}", counted(self.unique_files, "file"))
         } else {
             with_counts(
                 prefix,
@@ -122,6 +204,7 @@ impl<'a> Group<'a> {
             ("id".into(), id.into()),
             ("label".into(), truncate_text(label, 52).into()),
             ("weight".into(), weight.into()),
+            ("metadata".into(), self.category.metadata()),
             ("technical".into(), technical.into()),
             ("description".into(), description.into()),
         ])
@@ -269,6 +352,15 @@ fn root_labels(groups: &[Group<'_>]) -> Vec<String> {
         .collect()
 }
 
+fn empty_node() -> Value {
+    json!({
+        "id": "empty", "label": "No files", "weight": 1.0,
+        "metadata": BubbleType::Tooling.metadata(),
+        "technical": "0 B, 0 files",
+        "description": "No indexed paths in this selection."
+    })
+}
+
 /// Build a breadth-first repository and directory book with byte-weighted bubbles.
 #[must_use]
 pub fn build_regen_bubble_book(graph: &GraphView) -> Value {
@@ -319,10 +411,7 @@ pub fn build_regen_bubble_book(graph: &GraphView) -> Value {
             nodes.push(Value::Object(node));
         }
         if nodes.is_empty() {
-            nodes.push(
-                json!({"id":"empty","label":"No files","weight":1.0,"technical":"0 B, 0 files",
-                "description":"No indexed paths in this selection."}),
-            );
+            nodes.push(empty_node());
         }
         let title = if parent.is_empty() {
             &graph.workspace_name
@@ -355,59 +444,33 @@ pub fn semantic(graph: &GraphView) -> Value {
         (0..files.len()).collect::<Vec<_>>(),
     )]);
     while let Some((id, level, title, indices)) = queue.pop_front() {
-        let mut groups = BTreeMap::<String, Vec<usize>>::new();
-        for idx in indices {
-            let Some((key, _, _, owner, pkg, _)) = files.get(idx) else {
-                continue;
-            };
-            groups
-                .entry(
-                    match level {
-                        0 => *owner,
-                        1 => *pkg,
-                        _ => *key,
-                    }
-                    .to_owned(),
-                )
-                .or_default()
-                .push(idx);
-        }
         let mut nodes = vec![];
         let mut endpoints = BTreeMap::new();
-        let mut ranked: Vec<_> = groups.into_iter().collect();
-        ranked.sort_by_key(|(name, ids)| (std::cmp::Reverse(ids.len()), name.clone()));
+        let ranked = semantic_groups(&files, indices, level);
         let omitted = ranked.len().saturating_sub(MAX_NODES);
         for (i, (name, ids)) in ranked.into_iter().take(MAX_NODES).enumerate() {
             let mut weight = 0u64;
+            let mut types = TypeTotals::default();
             let mut overlap = 0;
             let mut flags = 0;
             let mut package_names = BTreeSet::new();
             for index in &ids {
-                if let Some((_, n, all, _, pkg, refs)) = files.get(*index) {
+                if let Some((path, n, all, _, pkg, refs)) = files.get(*index) {
                     package_names.insert(*pkg);
                     overlap += refs;
                     weight = weight.saturating_add(n.byte_len.unwrap_or(0));
+                    types.add_file(path, n);
                     for row in all {
                         endpoints.insert(row.id.as_str(), i);
                         flags += usize::from(stale.contains(row.id.as_str()));
                     }
                 }
             }
+            let subsystem = graph.subsystems.iter().find(|s| s.id == name);
             if level == 0 {
-                endpoints.insert(
-                    graph
-                        .subsystems
-                        .iter()
-                        .find(|g| g.id == name)
-                        .map_or("Unassigned", |g| g.id.as_str()),
-                    i,
-                );
+                endpoints.insert(subsystem.map_or("Unassigned", |s| s.id.as_str()), i);
             }
-            let label = graph
-                .subsystems
-                .iter()
-                .find(|s| s.id == name)
-                .map_or(name.as_str(), |s| s.title.as_str());
+            let label = subsystem.map_or(name, |s| s.title.as_str());
             let technical = with_counts(
                 format_bytes(weight),
                 &[
@@ -416,10 +479,12 @@ pub fn semantic(graph: &GraphView) -> Value {
                 ],
             );
             let description = with_counts(
-                name.clone(),
+                name.to_owned(),
                 &[(ids.len(), "file"), (overlap, "other membership")],
             );
+            let category = types.dominant();
             let mut row = json!({"id":format!("n{i}"),"label":truncate_text(label,52),"weight":weight.max(1),
+                "metadata":category.metadata(),
                 "technical":truncate_text(&technical,58),
                 "description":truncate_text(&description,164)});
             let ordinal = views.len() + queue.len() + 1;
@@ -429,20 +494,20 @@ pub fn semantic(graph: &GraphView) -> Value {
                     if let Some(obj) = row.as_object_mut() {
                         obj.insert("child".into(), json!(child));
                     }
-                    queue.push_back((child, level + 1, name, ids));
+                    queue.push_back((child, level + 1, name.to_owned(), ids));
                 } else if let Some((key, n, all, _, _, _)) =
                     ids.first().and_then(|idx| files.get(*idx))
                 {
                     if let Some(obj) = row.as_object_mut() {
                         obj.insert("child".into(), json!(child));
                     }
-                    views.push(symbol_view(graph, &child, key, n, all));
+                    views.push(symbol_view(graph, &child, key, n, all, category));
                 }
             }
             nodes.push(row);
         }
         if nodes.is_empty() {
-            nodes.push(json!({"id":"empty","label":"No files","weight":1}));
+            nodes.push(empty_node());
         }
         let edges = semantic_edges(graph, &endpoints, &stale);
         let omissions = if omitted == 0 {
@@ -466,6 +531,29 @@ type PrimaryFile<'a> = (
     &'a str,
     usize,
 );
+
+fn semantic_groups<'a>(
+    files: &[PrimaryFile<'a>],
+    indices: Vec<usize>,
+    level: usize,
+) -> Vec<(&'a str, Vec<usize>)> {
+    let mut groups = BTreeMap::<&str, Vec<usize>>::new();
+    for index in indices {
+        if let Some((key, _, _, owner, pkg, _)) = files.get(index) {
+            let name = match level {
+                0 => *owner,
+                1 => *pkg,
+                _ => *key,
+            };
+            groups.entry(name).or_default().push(index);
+        }
+    }
+    // Stable sort preserves name order for groups of equal size.
+    let mut ranked: Vec<_> = groups.into_iter().collect();
+    ranked.sort_by_key(|(_, ids)| std::cmp::Reverse(ids.len()));
+    ranked
+}
+
 fn primary_files(graph: &GraphView) -> Vec<PrimaryFile<'_>> {
     let mut membership = BTreeMap::<&str, BTreeSet<&str>>::new();
     for group in &graph.subsystems {
@@ -525,6 +613,7 @@ fn symbol_view(
     key: &str,
     n: &GraphNode,
     all: &[&GraphNode],
+    category: BubbleType,
 ) -> Value {
     let mut details = vec![];
     for symbol in &n.symbols {
@@ -571,9 +660,19 @@ fn symbol_view(
     } else {
         format!(", {omitted} omitted")
     };
-    let items:Vec<_>=details.into_iter().take(MAX_NODES).enumerate().map(|(index,(label,desc))|json!({
-                        "id":format!("item-{index}"),"weight":1,"label":truncate_text(&label,52),"description":truncate_text(&desc,160)
-                    })).collect();
+    let items: Vec<_> = details
+        .into_iter()
+        .take(MAX_NODES)
+        .enumerate()
+        .map(|(index, (label, desc))| {
+            json!({
+                "id": format!("item-{index}"), "weight": 1,
+                "metadata": category.metadata(),
+                "label": truncate_text(&label, 52),
+                "description": truncate_text(&desc, 160)
+            })
+        })
+        .collect();
     json!({"id":child,"title":truncate_text(key,58),"size":"fit",
                         "description":truncate_text(&format!("Symbols and assurance{omissions}. Query {}",n.id),172),
                         "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":items,"edges":[]})
@@ -708,8 +807,71 @@ mod tests {
                 book.pointer("/views/0/nodes/0/description"),
                 Some(&json!(description))
             );
-            assert!(!book.to_string().contains(" · "));
+            assert_eq!(
+                book.pointer("/views/0/nodes/0/metadata/attributes/bubble_type"),
+                Some(&json!("proof"))
+            );
+            assert!(!book.to_string().contains('·'));
         }
+    }
+
+    #[test]
+    fn bubble_types_match_whole_segments_filenames_and_node_kinds_in_order() {
+        for (path, kind, expected) in [
+            ("tests/proofs/check.rs", NodeKind::Test, "proof"),
+            ("kani/goal.rs", NodeKind::Module, "proof"),
+            ("evidence/input.json", NodeKind::Asset, "proof"),
+            ("case/assurance-set.json", NodeKind::Asset, "proof"),
+            ("src/lib.rs", NodeKind::GsnSolution, "proof"),
+            ("src/lib.rs", NodeKind::Test, "test"),
+            ("fixtures/contract.schema.json", NodeKind::Asset, "test"),
+            ("test_reader.py", NodeKind::Module, "test"),
+            ("app/unit_test.rs", NodeKind::Module, "test"),
+            ("runner.test.ts", NodeKind::Module, "test"),
+            ("contests/driver.hpp", NodeKind::Module, "rust"),
+            ("docs/demo.wasm", NodeKind::Asset, "rust"),
+            ("rules/README.md", NodeKind::Asset, "schema"),
+            ("Cargo.lock", NodeKind::Asset, "schema"),
+            ("service.yaml", NodeKind::Asset, "schema"),
+            ("guide/intro", NodeKind::Asset, "docs"),
+            ("icon.svg", NodeKind::Asset, "docs"),
+            ("scripts/build.sh", NodeKind::Asset, "tooling"),
+            ("unknown", NodeKind::Asset, "tooling"),
+        ] {
+            assert_eq!(json!(BubbleType::classify(path, kind)), expected, "{path}");
+        }
+    }
+
+    #[test]
+    fn both_books_rank_unique_paths_by_bytes_then_count_then_type_order() {
+        let check = |graph: &GraphView, expected: &str| {
+            for book in [build_regen_bubble_book(graph), semantic(graph)] {
+                assert_eq!(
+                    book.pointer("/views/0/nodes/0/metadata/attributes/bubble_type"),
+                    Some(&json!(expected))
+                );
+            }
+        };
+        let mut graph = test_graph(&[], &[]);
+        check(&graph, "tooling");
+        let mut proof = module_node("mix/check.lean", 0);
+        proof.byte_len = None;
+        graph.nodes.push(proof);
+        graph.nodes.push(module_node("mix/script.sh", 1023));
+        check(&graph, "proof");
+        graph.nodes.push(module_node("mix/lib.rs", 1024));
+        check(&graph, "rust");
+        graph.nodes.push(module_node("mix/intro.md", 1023));
+        graph.nodes.push(module_node("mix/empty.md", 0));
+        check(&graph, "docs");
+        graph.nodes.push(module_node("mix/tests/run.rs", 1025));
+        let mut test = module_node("mix/tests/run.rs", 1025);
+        test.id = "test:run".into();
+        test.kind = NodeKind::Test;
+        graph.nodes.push(test);
+        check(&graph, "test");
+        graph.nodes.push(module_node("mix/Cargo.toml", 1026));
+        check(&graph, "schema");
     }
 
     #[test]
