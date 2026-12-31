@@ -6,8 +6,8 @@
     "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
     "root_goal": "G1",
     "revision": {
-      "number": 32,
-      "predecessor_sha256": "sha256:41dcd96d90d477635ea1efbfb449a69a0d26352307ed7a01cfd1a703851af642"
+      "number": 33,
+      "predecessor_sha256": "sha256:1217d087381556b2777bf236509b5307b67ed82bd14c08325c7a56d70c07c400"
     },
     "modules": []
   },
@@ -485,7 +485,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/delegate.rs",
-        "sha256": "sha256:d9030a0ac10351f03273a3c5dfda85514b018cb7126ef5d83eb4b338206e9d31",
+        "sha256": "sha256:31a8880c2f2233504965e8864a563be79fd0d1bc63d69785ef860ba2a8cb0f47",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -852,7 +852,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/repo_graph.rs",
-        "sha256": "sha256:e5678515029f65374532e408567f2677917620cb20976097a76f27fd59304021",
+        "sha256": "sha256:4c0cf9e4f50dc9beec6f6fa6c7cd5457252a7041db92762b9fd05be07b66e044",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -867,7 +867,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/add_loop/graph.rs",
-        "sha256": "sha256:4270ea165455f79c28b236e2d789f33b1b27cfdde78e0cad108fbaac5fc1d078",
+        "sha256": "sha256:138f300fab77eb6076634140c0a4f3759fd30344aa348394a0670ae25ae25472",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -891,7 +891,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/add_loop.rs",
-        "sha256": "sha256:d757fe081f574c79c1b22d01fcefbe6af0c5dca2ab8f945bd7446762ee78c671",
+        "sha256": "sha256:15d94d639c1003ea9f31ed0be52bdc04aa43e89aa1fd56593b15ffe498835caa",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -906,7 +906,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/add_loop.rs",
-        "sha256": "sha256:a3a64a62358e789869d1c4f4469eb329bf8fc2a86c1f175392dadceaafa76f92",
+        "sha256": "sha256:c19d8fef817a8cf31ff5c4dff67d2c7a6a08d6fe6316aaa054a1879aa9988186",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -921,7 +921,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/add_loop/files.rs",
-        "sha256": "sha256:213e20697e6d8329562f7dd2e8c5d38de3dca2a5609b8c0bc521659155709866",
+        "sha256": "sha256:e110211448bc1059e527f4a341a514653ec6d064298ebe9cfccb41d3441382b5",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1075,7 +1075,7 @@
       "defeated": true,
       "evidence": {
         "path": "crates/critx-workflow/src/repo_graph/mod.rs",
-        "sha256": "sha256:2e0cee1441178757471ff8c9b771d3a5afe5650544c0ab63c1211323e89590c0",
+        "sha256": "sha256:c5f4c83ad7f6f81cf38c571d5c03620ffd9099d52ab5d4397256d4f101182408",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1297,7 +1297,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/mcp.rs",
-        "sha256": "sha256:b6c8963af3960ac87c50b98df660e2ad5d7c9814a0695608d8f629ca94a9720f",
+        "sha256": "sha256:6e0aa2e56e1d9321ef923bb4f328c7c2ce0b47c40cb58b9b459b5502c35dfa58",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1372,7 +1372,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-review/tests/review_studio.rs",
-        "sha256": "sha256:99d879a22e5cd0bb81d868e6155c57c1d0760844ddd03f75eca6d5072bb8754a",
+        "sha256": "sha256:5184f213421475faf95e362598828690467d6e80e6e77ff47f381866b566399a",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1546,7 +1546,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/verify/execution.rs",
-        "sha256": "sha256:602c8bb763e6eb9259e0e751049e2a7bb08865145095dbac99b810bcd2a659c1",
+        "sha256": "sha256:454bf02047dd0617000944d18d2bf728a86409d3bc7bf25020fbad24f45f1735",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1647,7 +1647,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/verify/execution.rs",
-        "sha256": "sha256:602c8bb763e6eb9259e0e751049e2a7bb08865145095dbac99b810bcd2a659c1",
+        "sha256": "sha256:454bf02047dd0617000944d18d2bf728a86409d3bc7bf25020fbad24f45f1735",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
