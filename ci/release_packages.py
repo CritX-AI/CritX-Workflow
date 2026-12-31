@@ -859,42 +859,6 @@ def settle(inventory, children):
     return verdicts
 
 
-def publish(stage, token):
-    locked = snapshot(stage)
-    lock_bytes = (stage / "Cargo.lock").read_bytes()
-    target = stage / "target"
-    for name, (version, _) in PACKAGES.items():
-        # Cargo replaces path edges in a dependent's archive with registry
-        # bindings. Check that generated lock against the confirmed predecessors.
-        flags = ["-p", name, "--registry", "crates-io", "--target-dir", target]
-        if name in (VENDOR, "critx-state", "critx-context", "critx-review"):
-            flags.append("--locked")  # No local edges to rewrite in these four archives.
-        subprocess.run(["cargo", "package", "--no-verify", *flags], cwd=stage, check=True)
-        if (stage / "Cargo.lock").read_bytes() != lock_bytes:
-            raise ValueError("packaging changed the staged lock")
-        archive = target / "package" / f"{name}-{version}.crate"
-        with tempfile.TemporaryDirectory() as tmp:
-            source, local_sha256 = packages.unpack(archive, Path(tmp), name, stage)
-            packaged = snapshot(source)
-        if packaged.get((name, version)) != (None, None):
-            raise ValueError(f"missing local package {name} {version}")
-        for key, binding in packaged.items():
-            if binding != locked.get(key) or (key != (name, version) and binding[0] != REGISTRY):
-                raise ValueError(f"unlocked dependency {key} in {archive.name}")
-
-        checksum = lookup(name, version)
-        if checksum is None:
-            subprocess.run(["cargo", "publish", *flags], cwd=stage, check=True,
-                           env={**os.environ, "CARGO_REGISTRY_TOKEN": token})
-            checksum = wait_for(name, version)
-        elif checksum == local_sha256:
-            print(f"{name} {version} already indexed, skipping upload", flush=True)
-        if checksum != local_sha256:
-            raise ValueError(f"crates.io checksum mismatch for {name} {version}")
-        print(f"Confirmed {name} {version} sha256={checksum}", flush=True)
-        locked[name, version] = (REGISTRY, checksum)
-
-
 def redact(message):
     for key in ("CRATES_IO_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"):
         secret = os.environ.get(key)
