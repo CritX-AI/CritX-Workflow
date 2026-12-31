@@ -410,7 +410,10 @@ fn semantics(
     {
         return Ok(false);
     }
-    reviews.select(&facts, lock.as_ref());
+    reviews.select(&facts, Some(case), lock.as_ref());
+    if !graph::verify(reader, bundle, expected, reviews)? {
+        return Ok(false);
+    }
     for reference in &bundle.reviews {
         reviews.inspect(reader, reference, &reader.regular(&reference.key)?)?;
     }
@@ -455,13 +458,7 @@ fn semantics(
     {
         return Ok(false);
     }
-    graph::verify(
-        reader,
-        bundle,
-        expected,
-        &mut reviews.required,
-        facts.unresolved + reviews.objections,
-    )
+    Ok(true)
 }
 
 pub(super) fn status(

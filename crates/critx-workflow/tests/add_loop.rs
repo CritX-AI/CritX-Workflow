@@ -117,6 +117,7 @@ fn bundle_closes_all_citations_and_rejects_resealed_omissions() -> Test {
     let ws = tmp.path();
     fixture(ws)?;
     project(ws)?;
+    review_originals(ws)?;
     fs::write(
         ws.join("review.json"),
         serde_json::to_vec(&clean_review()?)?,
@@ -860,9 +861,9 @@ fn failed_preflight_and_unmet_gates_leave_the_workspace_graph_untouched() -> Tes
 
 // The caller may select an independent ADD reader for the same disposable
 // originals. A source-only test installation has no external tool dependency.
-fn examine_if_selected(dir: &Path) -> Test {
+fn examine_bundle(dir: &Path, exit: i32) -> Test<Option<Value>> {
     let Some(cert) = std::env::var_os("CRITX_CERT_BIN") else {
-        return Ok(());
+        return Ok(None);
     };
     let output = Command::new(cert)
         .current_dir(dir)
@@ -877,8 +878,14 @@ fn examine_if_selected(dir: &Path) -> Test {
             "json",
         ])
         .output()?;
-    assert!(output.status.success(), "{output:?}");
-    let report: Value = serde_json::from_slice(&output.stdout)?;
+    assert_eq!(output.status.code(), Some(exit), "{output:?}");
+    Ok(Some(serde_json::from_slice(&output.stdout)?))
+}
+
+fn examine_if_selected(dir: &Path) -> Test {
+    let Some(report) = examine_bundle(dir, 0)? else {
+        return Ok(());
+    };
     let rows = report
         .get("obligations")
         .and_then(Value::as_array)
@@ -939,12 +946,58 @@ fn clean_judgements_supply_challenge_credit_without_counter_goals() -> Test {
         "review.json",
     ];
     fs::write(ws.join("review.json"), serde_json::to_vec(&saved)?)?;
-    assert_eq!(gate(&run(ws, &seal, 0)?, "CHALLENGE")?, "pass");
+    let check = ["add", "check", "--auto-graph", "--review", "review.json"];
+    let draft = "originals/draft-1.md";
+    review_originals(ws)?;
+    fs::remove_file(ws.join(draft))?;
+    for stale in [false, true] {
+        if stale {
+            fs::write(ws.join(draft), "changed")?;
+        }
+        for args in [check.as_slice(), seal.as_slice()] {
+            let result = run(ws, args, 1)?;
+            assert_eq!(gate(&result, "CHALLENGE")?, "unmet");
+            assert_eq!(
+                result.pointer("/review_coverage/approved_reviews"),
+                Some(&json!(0))
+            );
+        }
+        assert!(!ws.join("out").exists());
+    }
+    review_originals(ws)?;
+    for args in [check.as_slice(), seal.as_slice()] {
+        let result = run(ws, args, 0)?;
+        assert_eq!(gate(&result, "CHALLENGE")?, "pass");
+        assert_eq!(
+            result.pointer("/review_coverage/covered_units"),
+            Some(&json!(0))
+        );
+    }
+    let out = ws.join("out");
+    let inventory = read_inventory(&fs::read(out.join("inventory.json"))?, &Limits::default())?;
+    for key in [draft, "source.json"] {
+        assert!(inventory.contains(&Bytes::of(Key::parse(key)?, &fs::read(ws.join(key))?)));
+    }
     run(ws, &["add", "status", "--bundle", "out"], 0)?;
-    examine_if_selected(&ws.join("out"))?;
+    examine_if_selected(&out)?;
+
+    // A refused bundle leaves no output. Give CERT the same two defects
+    // independently in the previously sealed handoff.
+    fs::remove_file(out.join(draft))?;
+    for stale in [false, true] {
+        if stale {
+            fs::write(out.join(draft), "changed")?;
+        }
+        assert_unverified(ws)?;
+        if let Some(report) = examine_bundle(&out, 1)? {
+            let rows = report["obligations"].as_array().ok_or("obligations")?;
+            assert!(rows.iter().any(|row|
+                row["criterion"] == "add-gates-complete" && row["outcome"] == "fail"
+            ), "{report}");
+        }
+    }
     set_field(&mut saved, "/judgements", json!([]))?;
     fs::write(ws.join("review.json"), serde_json::to_vec(&saved)?)?;
-    let check = ["add", "check", "--auto-graph", "--review", "review.json"];
     assert_eq!(gate(&run(ws, &check, 1)?, "CHALLENGE")?, "unmet");
     Ok(())
 }
@@ -1094,6 +1147,7 @@ fn status_rechecks_inner_claims_after_resealing() -> Test {
     let ws = tmp.path();
     let case = fixture(ws)?;
     project(ws)?;
+    review_originals(ws)?;
     fs::write(
         ws.join("review.json"),
         serde_json::to_vec(&clean_review()?)?,
@@ -2672,6 +2726,7 @@ mod captures {
         assert_eq!(citations.as_array().ok_or("array")?.len(), 3);
         fixture(ws)?;
         project(ws)?;
+        super::review_originals(ws)?;
         fs::write(
             ws.join("review.json"),
             serde_json::to_vec(&clean_review()?)?,
