@@ -11,10 +11,54 @@ const MAX_EDGES: usize = 64;
 
 type Files<'a> = Vec<(&'a str, &'a GraphNode)>;
 
+fn format_bytes(bytes: u64) -> String {
+    const KIB: u64 = 1 << 10;
+    const MIB: u64 = 1 << 20;
+    const GIB: u64 = 1 << 30;
+
+    if bytes < KIB {
+        return format!("{bytes} B");
+    }
+    if bytes < MIB {
+        return if bytes.is_multiple_of(KIB) {
+            format!("{} KiB", bytes / KIB)
+        } else {
+            format!("~{} KiB", (bytes + KIB / 2) / KIB)
+        };
+    }
+    let (unit, suffix) = if bytes < GIB {
+        (MIB, "MiB")
+    } else {
+        (GIB, "GiB")
+    };
+    if bytes.is_multiple_of(unit) {
+        return format!("{} {suffix}", bytes / unit);
+    }
+    let unit = u128::from(unit);
+    let tenths = (u128::from(bytes) * 10 + unit / 2) / unit;
+    format!("~{}.{} {suffix}", tenths / 10, tenths % 10)
+}
+
+fn counted(count: usize, noun: &str) -> String {
+    let suffix = if count == 1 { "" } else { "s" };
+    format!("{count} {noun}{suffix}")
+}
+
+fn with_counts(mut text: String, counts: &[(usize, &str)]) -> String {
+    for &(count, noun) in counts {
+        if count > 0 {
+            text.push_str(", ");
+            text.push_str(&counted(count, noun));
+        }
+    }
+    text
+}
+
 struct Group<'a> {
     prefix: String,
     files: Files<'a>,
     bytes: u64,
+    unique_files: usize,
     folded: bool,
 }
 
@@ -31,6 +75,7 @@ impl<'a> Group<'a> {
             prefix,
             files,
             bytes,
+            unique_files: seen.len(),
             folded: false,
         }
     }
@@ -52,14 +97,20 @@ impl<'a> Group<'a> {
                 .unwrap_or(&self.prefix)
                 .trim_start_matches('/')
         });
-        let description = format!(
-            "{} · {packages} packages · {tests} tests · {gsn} GSN nodes",
-            truncate_text(&self.prefix, 124)
-        );
-        let size = if self.bytes < 1024 {
-            format!("{} B", self.bytes)
+        let contents = if modules > 0 {
+            counted(modules, "module")
         } else {
-            format!("{} KiB", self.bytes.div_ceil(1024))
+            counted(self.unique_files, "file")
+        };
+        let technical = format!("{}, {contents}", format_bytes(self.bytes));
+        let prefix = truncate_text(&self.prefix, 124);
+        let description = if packages == 0 && tests == 0 && gsn == 0 {
+            with_counts(prefix, &[(self.unique_files, "file")])
+        } else {
+            with_counts(
+                prefix,
+                &[(packages, "package"), (tests, "test"), (gsn, "GSN node")],
+            )
         };
         // A nonempty layout needs a positive area even for a zero-byte file.
         #[expect(
@@ -71,10 +122,7 @@ impl<'a> Group<'a> {
             ("id".into(), id.into()),
             ("label".into(), truncate_text(label, 52).into()),
             ("weight".into(), weight.into()),
-            (
-                "technical".into(),
-                format!("{size} · {modules} modules").into(),
-            ),
+            ("technical".into(), technical.into()),
             ("description".into(), description.into()),
         ])
     }
@@ -143,13 +191,7 @@ fn split<'a>(parent: &str, files: Files<'a>, roots: &[String]) -> Vec<Group<'a>>
         let tail = sorted.split_off(MAX_NODES - 1);
         let files = tail.into_iter().flat_map(|group| group.files).collect();
         let mut other = Group::new(String::new(), files);
-        let count = other
-            .files
-            .iter()
-            .map(|(p, _)| p)
-            .collect::<BTreeSet<_>>()
-            .len();
-        other.prefix = format!("other ({count} files)");
+        other.prefix = format!("other ({} files)", other.unique_files);
         other.folded = true;
         sorted.push(other);
     }
@@ -278,7 +320,7 @@ pub fn build_regen_bubble_book(graph: &GraphView) -> Value {
         }
         if nodes.is_empty() {
             nodes.push(
-                json!({"id":"empty","label":"No files","weight":1.0,"technical":"0 B · 0 modules",
+                json!({"id":"empty","label":"No files","weight":1.0,"technical":"0 B, 0 files",
                 "description":"No indexed paths in this selection."}),
             );
         }
@@ -344,7 +386,7 @@ pub fn semantic(graph: &GraphView) -> Value {
                 if let Some((_, n, all, _, pkg, refs)) = files.get(*index) {
                     package_names.insert(*pkg);
                     overlap += refs;
-                    weight += n.byte_len.unwrap_or(0);
+                    weight = weight.saturating_add(n.byte_len.unwrap_or(0));
                     for row in all {
                         endpoints.insert(row.id.as_str(), i);
                         flags += usize::from(stale.contains(row.id.as_str()));
@@ -366,9 +408,20 @@ pub fn semantic(graph: &GraphView) -> Value {
                 .iter()
                 .find(|s| s.id == name)
                 .map_or(name.as_str(), |s| s.title.as_str());
+            let technical = with_counts(
+                format_bytes(weight),
+                &[
+                    (package_names.len(), "package"),
+                    (flags, "stale annotation"),
+                ],
+            );
+            let description = with_counts(
+                name.clone(),
+                &[(ids.len(), "file"), (overlap, "other membership")],
+            );
             let mut row = json!({"id":format!("n{i}"),"label":truncate_text(label,52),"weight":weight.max(1),
-                "technical":truncate_text(&format!("{weight} B · {} packages · {flags} stale",package_names.len()),58),
-                "description":truncate_text(&format!("{name} · {} files · {overlap} other memberships",ids.len()),164)});
+                "technical":truncate_text(&technical,58),
+                "description":truncate_text(&description,164)});
             let ordinal = views.len() + queue.len() + 1;
             if ordinal < MAX_VIEWS {
                 let child = format!("level-{}-{ordinal}", level + 1);
@@ -392,8 +445,13 @@ pub fn semantic(graph: &GraphView) -> Value {
             nodes.push(json!({"id":"empty","label":"No files","weight":1}));
         }
         let edges = semantic_edges(graph, &endpoints, &stale);
+        let omissions = if omitted == 0 {
+            String::new()
+        } else {
+            format!(" {} omitted.", counted(omitted, "group"))
+        };
         views.push(json!({"id":id,"title":truncate_text(&title,58),"size":"fit",
-            "description":format!("Primary owner by file. {omitted} groups omitted. Use repo-graph query for the complete selection."),
+            "description":format!("Primary owner by file.{omissions} Use repo-graph query for the complete selection."),
             "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":nodes,"edges":edges}));
     }
     json!({"format":"regen.diagram/1","id":"semantic-architecture","root":"root","title":"Subsystems and assurance",
@@ -472,7 +530,7 @@ fn symbol_view(
     for symbol in &n.symbols {
         details.push((
             symbol.name.clone(),
-            format!("{} · {key}:{}", symbol.kind, symbol.line),
+            format!("{}, {key}:{}", symbol.kind, symbol.line),
         ));
     }
     let local: BTreeSet<_> = all.iter().map(|v| v.id.as_str()).collect();
@@ -488,7 +546,7 @@ fn symbol_view(
         };
         details.push((
             target.clone(),
-            format!("{} · {}", edge.kind.as_str(), edge.id),
+            format!("{}, {}", edge.kind.as_str(), edge.id),
         ));
     }
     for note in graph
@@ -498,23 +556,26 @@ fn symbol_view(
     {
         details.push((
             note.id.clone(),
-            format!(
-                "{:?} · {:?} · {} citations",
-                note.author,
-                note.status,
-                note.citations.len()
+            with_counts(
+                format!("{:?}, {:?}", note.author, note.status),
+                &[(note.citations.len(), "citation")],
             ),
         ));
     }
     if details.is_empty() {
         details.push((n.label.clone(), n.id.clone()));
     }
-    let total = details.len();
+    let omitted = details.len().saturating_sub(MAX_NODES);
+    let omissions = if omitted == 0 {
+        String::new()
+    } else {
+        format!(", {omitted} omitted")
+    };
     let items:Vec<_>=details.into_iter().take(MAX_NODES).enumerate().map(|(index,(label,desc))|json!({
                         "id":format!("item-{index}"),"weight":1,"label":truncate_text(&label,52),"description":truncate_text(&desc,160)
                     })).collect();
     json!({"id":child,"title":truncate_text(key,58),"size":"fit",
-                        "description":truncate_text(&format!("Symbols and assurance · {} omitted. Query {}",total.saturating_sub(MAX_NODES),n.id),172),
+                        "description":truncate_text(&format!("Symbols and assurance{omissions}. Query {}",n.id),172),
                         "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":items,"edges":[]})
 }
 fn semantic_edges(
@@ -599,6 +660,55 @@ mod tests {
             edges: Vec::new(),
             subsystems: Vec::new(),
             annotations: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn binary_sizes_mark_only_rounded_values() {
+        for (bytes, expected) in [
+            (0, "0 B"),
+            (1023, "1023 B"),
+            (1024, "1 KiB"),
+            (1535, "~1 KiB"),
+            (1536, "~2 KiB"),
+            ((1 << 20) - 1, "~1024 KiB"),
+            (1 << 20, "1 MiB"),
+            ((1 << 20) + 1, "~1.0 MiB"),
+            (52_491 * 1024, "~51.3 MiB"),
+            ((1 << 30) - 1, "~1024.0 MiB"),
+            (1 << 30, "1 GiB"),
+            (5 << 28, "~1.3 GiB"),
+            (u64::MAX, "~17179869184.0 GiB"),
+        ] {
+            assert_eq!(format_bytes(bytes), expected, "{bytes} bytes");
+        }
+    }
+
+    #[test]
+    fn directory_and_semantic_books_show_distinct_files_and_populated_counts() {
+        let mut graph = test_graph(&[], &[]);
+        let mut goal = module_node("case.json", 52_491 * 1024);
+        goal.kind = NodeKind::GsnGoal;
+        let mut solution = goal.clone();
+        solution.id = "solution".into();
+        solution.kind = NodeKind::GsnSolution;
+        graph.nodes.extend([goal, solution]);
+
+        let directory = build_regen_bubble_book(&graph);
+        let semantic = semantic(&graph);
+        for (book, technical, description) in [
+            (&directory, "~51.3 MiB, 1 file", "case.json, 2 GSN nodes"),
+            (&semantic, "~51.3 MiB, 1 package", "Unassigned, 1 file"),
+        ] {
+            assert_eq!(
+                book.pointer("/views/0/nodes/0/technical"),
+                Some(&json!(technical))
+            );
+            assert_eq!(
+                book.pointer("/views/0/nodes/0/description"),
+                Some(&json!(description))
+            );
+            assert!(!book.to_string().contains(" · "));
         }
     }
 
