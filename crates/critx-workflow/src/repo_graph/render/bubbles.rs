@@ -11,6 +11,17 @@ const MAX_EDGES: usize = 64;
 
 type Files<'a> = Vec<(&'a str, &'a GraphNode)>;
 
+// Both books count each path once, so prefer the file itself over tests and citations.
+fn primary_node_key(node: &GraphNode) -> (u8, bool, &str) {
+    let rank = match node.kind {
+        NodeKind::Module => 0,
+        NodeKind::Package | NodeKind::Contract | NodeKind::Asset => 1,
+        NodeKind::Test => 2,
+        _ => 3,
+    };
+    (rank, node.package.is_none(), &node.id)
+}
+
 fn format_bytes(bytes: u64) -> String {
     const KIB: u64 = 1 << 10;
     const MIB: u64 = 1 << 20;
@@ -369,7 +380,7 @@ pub fn build_regen_bubble_book(graph: &GraphView) -> Value {
         .iter()
         .filter_map(|node| node.path.as_deref().map(|path| (path, node)))
         .collect();
-    files.sort_by_key(|(_, node)| node.kind != NodeKind::Module);
+    files.sort_by(|(_, a), (_, b)| primary_node_key(a).cmp(&primary_node_key(b)));
     let initial = match graph.include_roots.as_slice() {
         [one] => one.clone(),
         _ => String::new(),
@@ -575,7 +586,7 @@ fn primary_files(graph: &GraphView) -> Vec<PrimaryFile<'_>> {
     }
     let mut files = vec![];
     for (key, mut nodes) in keys {
-        nodes.sort_by_key(|n| (n.kind != NodeKind::Module, n.package.is_none(), &n.id));
+        nodes.sort_by(|a, b| primary_node_key(a).cmp(&primary_node_key(b)));
         let Some(n) = nodes.first() else {
             continue;
         };
@@ -812,6 +823,41 @@ mod tests {
                 Some(&json!("proof"))
             );
             assert!(!book.to_string().contains('·'));
+        }
+    }
+
+    #[test]
+    fn both_books_prefer_files_over_gsn_citations_in_either_node_order() {
+        let books = |graph: &GraphView| [build_regen_bubble_book(graph), semantic(graph)];
+        for (path, kind, id, expected) in [
+            ("Cargo.toml", NodeKind::Package, "pkg:Cargo.toml", "schema"),
+            ("api.schema.json", NodeKind::Contract, "id:api", "schema"),
+            ("README.md", NodeKind::Asset, "id:asset", "docs"),
+        ] {
+            let mut graph = test_graph(&[], &[]);
+            let file = GraphNode {
+                id: id.into(),
+                kind,
+                package: (kind == NodeKind::Package).then(|| "sample".into()),
+                ..module_node(path, 44)
+            };
+            let citation = GraphNode {
+                id: "gsn-solution:Sn1".into(),
+                kind: NodeKind::GsnSolution,
+                byte_len: None,
+                ..module_node(path, 0)
+            };
+            graph.nodes.extend([citation, file]);
+            let forward = books(&graph);
+            graph.nodes.reverse();
+            for book in &forward {
+                assert_eq!(
+                    book.pointer("/views/0/nodes/0/metadata/attributes/bubble_type"),
+                    Some(&json!(expected)),
+                    "{path}"
+                );
+            }
+            assert_eq!(forward, books(&graph), "{path}");
         }
     }
 
