@@ -97,17 +97,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           head=$(git rev-parse HEAD)
-          runs="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs"
+          ci_page() {
+            curl -fsSL --max-time 30 --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/$1" |
+              jq -ecs --arg key "$2" 'select(length == 1) | .[0][$key] | arrays | select(length <= 100)'
+          }
           for page in {1..10}; do
-            result=$(curl -fsSL --max-time 30 --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" \
-              "$runs?head_sha=$head&status=completed&per_page=100&page=$page" |
-              jq -er --arg head "$head" '
-                if any(.workflow_runs[]; .head_sha == $head and .status == "completed" and .conclusion == "success")
-                then "success" elif (.workflow_runs | length) == 100 then "more" else "done" end')
-            if [[ $result == success ]]; then exit 0; fi
-            if [[ $result != more ]]; then break; fi
+            runs=$(ci_page "workflows/ci.yml/runs?head_sha=$head&status=completed&per_page=100&page=$page" workflow_runs) || break
+            # A pull request can report the head SHA while testing a synthetic merge.
+            candidates=$(jq -c --arg head "$head" '
+              .[] | select(.head_sha == $head and .event != "pull_request" and
+                           .status == "completed" and .conclusion == "success" and
+                           (.event | type == "string" and length > 0)) | .id' <<< "$runs") || break
+            while IFS= read -r run_id; do
+              [[ $run_id =~ ^[0-9]+$ ]] || continue
+              # A successful run can still have skipped native jobs.
+              if ci_page "runs/$run_id/jobs?per_page=100" jobs | jq -e '
+                [.[] | select(.status == "completed" and .conclusion == "success") | .name] as $passed |
+                (["x86_64-unknown-linux-gnu", "aarch64-apple-darwin", "x86_64-pc-windows-msvc"] - $passed) == []
+              ' >/dev/null; then
+                exit 0
+              fi
+            done <<< "$candidates"
+            if [[ $(jq length <<< "$runs") != 100 ]]; then break; fi
           done
-          echo "::error::No successful ci.yml run found for $head."
+          echo "::error::No completed full-matrix ci.yml run (Linux, macOS, Windows) found for standalone commit $head."
           exit 1
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
