@@ -290,6 +290,10 @@ if mode == "generic-argument":
         chunk(json.dumps({"base": "old" if request == "Stale" else base, "changes": [change]}))
     send(id=prompt, result={"stopReason": "end_turn"})
     sys.exit(0)
+if mode == "generic-review" and context["request"] == "Echo remarks":
+    chunk(json.dumps(context["remarks"]))
+    send(id=prompt, result={"stopReason": "end_turn"})
+    sys.exit(0)
 if mode in ("generic-field", "agy-field"):
     assert context["text"] and isinstance(context["remarks"],list)
 elif mode in ("generic-review", "generic-mcp"):

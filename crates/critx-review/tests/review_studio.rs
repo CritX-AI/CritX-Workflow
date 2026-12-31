@@ -151,6 +151,66 @@ fn launch(work: &Path, ready: impl FnOnce(&str)) -> studio::Result<studio::Finis
         });
         data.insert(key, body.to_vec());
     }
+    if work.join("ask-context").exists() {
+        let start = std::str::from_utf8(DRAFT).unwrap().find("Pending").unwrap() as u64;
+        for id in [
+            "overlap",
+            "unmatched",
+            "rejected",
+            "resolved",
+            "adjacent",
+            "point",
+        ] {
+            let mut remark = r.remarks[0].clone();
+            remark.id = id.into();
+            remark.text = format!("{id} finding");
+            match id {
+                "unmatched" => remark.unmatched_reason = Some("Imported without a match".into()),
+                "adjacent" => {
+                    remark.anchor.target = Target::Span {
+                        span: Span {
+                            start: start - 1,
+                            end: start,
+                        },
+                    }
+                }
+                "point" => {
+                    remark.anchor.target = Target::Span {
+                        span: Span { start, end: start },
+                    }
+                }
+                _ => {}
+            }
+            r.remarks.push(remark);
+        }
+        for (remark, action) in [
+            (
+                "rejected",
+                Action::Reject {
+                    reason: "Already checked".into(),
+                },
+            ),
+            (
+                "resolved",
+                Action::Resolve {
+                    reason: "Same issue".into(),
+                    support: Resolution::Disposition("reject".into()),
+                },
+            ),
+        ] {
+            r.dispositions.push(Disposition {
+                id: if remark == "rejected" {
+                    "reject"
+                } else {
+                    "resolve"
+                }
+                .into(),
+                remark: remark.into(),
+                actor: "ops".into(),
+                action,
+            });
+        }
+    }
     if work.join("add-remarks").exists() {
         let mut remarks = r.remarks[..2].to_vec();
         for (i, n) in remarks.iter_mut().enumerate() {
@@ -675,6 +735,93 @@ fn informational_agent_tasks_never_become_proposals_or_decisions() {
             && saved.proposals.is_empty()
             && saved.edits.is_empty()
     );
+}
+
+#[cfg(feature = "acp")]
+#[test]
+fn ask_sends_and_records_only_the_selected_current_remarks() {
+    let root = tempfile::tempdir().unwrap();
+    std::fs::write(root.path().join("ask-context"), []).unwrap();
+    let server = Server::start(root.path());
+    let mut v = server.state();
+    let cell = element(&v, "Pending");
+    let ask = |target: &str, remark: Option<&str>| {
+        json!({"type":"ask","task":"explain","document":"draft.md","target":target,
+            "remark":remark,"request":"Echo remarks"})
+    };
+    let refused = |v: &Value, id| {
+        let mut invalid = ask(&cell, Some(id));
+        invalid["revision"] = v["revision"].clone();
+        let (status, error) = server.http("/api/action", Some(&invalid), "");
+        assert_eq!(status, 400, "{error}");
+        assert_eq!(
+            serde_json::from_str::<Value>(&error).unwrap()["code"],
+            "agent_remark"
+        );
+    };
+    refused(&v, "unmatched");
+    let unit = v["units"][0]["id"].clone();
+    server.act(
+        &mut v,
+        json!({"type":"judge","unit":unit,"verdict":"finding","remarks":["readiness"]}),
+    );
+    let overlap = json!({"id":"overlap","text":"overlap finding"});
+    let cases = [
+        (ask(&cell, Some("overlap")), json!([overlap])),
+        (ask("document", None), json!([])),
+        (
+            ask(&cell, None),
+            json!([
+                {"id":"readiness","text":"The dry run still needs an owner."},
+                overlap,
+                {"id":"point","text":"point finding"}
+            ]),
+        ),
+    ];
+    for (request, expected) in &cases {
+        server.act(&mut v, request.clone());
+        let reply = v["remarks"].as_array().unwrap().last().unwrap();
+        let sent: Value = serde_json::from_str(reply["text"].as_str().unwrap()).unwrap();
+        assert_eq!(&sent, expected);
+    }
+    server.act(&mut v, json!({"type":"save"}));
+    let work = root.path().join("field-notes");
+    let saved = decode(
+        &std::fs::read(work.join("review/handoff-r1.json")).unwrap(),
+        &Limits::default(),
+    )
+    .unwrap();
+    let originals = store::originals(&saved).unwrap();
+    let turns: Vec<_> = saved
+        .evidence
+        .iter()
+        .filter(|e| e.key().as_str().starts_with("turns/"))
+        .collect();
+    assert_eq!(turns.len(), cases.len());
+    for (turn, (_, expected)) in turns.iter().zip(&cases) {
+        let pin = &originals[turn.key()];
+        let body = std::fs::read(work.join("blobs").join(pin.sha256.as_str())).unwrap();
+        assert_eq!(Bytes::of(turn.key().clone(), &body), *pin);
+        assert_eq!(
+            &serde_json::from_slice::<Value>(&body).unwrap()["remarks"],
+            expected
+        );
+    }
+    #[cfg(feature = "mutate")]
+    {
+        // Editing another cell leaves a projected display position for the old remark.
+        let other = element(&v, "Verified");
+        server.act(
+            &mut v,
+            json!({"type":"edit","document":"draft.md","target":other,"text":"Reviewed"}),
+        );
+        refused(&v, "readiness");
+        server.act(&mut v, ask(&cell, None));
+        assert_eq!(
+            v["remarks"].as_array().unwrap().last().unwrap()["text"],
+            "[]"
+        );
+    }
 }
 
 #[test]
