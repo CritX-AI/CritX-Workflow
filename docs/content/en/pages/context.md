@@ -188,9 +188,11 @@ Workflow follows child summaries to raw capture spans. It checks each complete s
 Inspect a supplied batch
 :::
 
-On Windows, macOS, and Linux, `context portable` (and `critx-workflow-mcp --root ABS_WORKSPACE --portable`) executes pure-Rust canonicalization, `raw_sha256` verification, and bounded byte-range paging without opening local storage.
+`context capture` canonicalizes each JSON message array on ingestion. `raw_sha256` identifies those canonical bytes. `context expand` and `context portable` recover slices of that representation byte for byte. If you need the original JSON whitespace outside strings, keep the source file alongside the private session archive.
 
-1. Pipe an `inspect` request with `messages`, `offset`, `limit`, and optional `expected_sha256` into `critx-workflow context portable`. Expect exit `0` with canonical byte slice `bytes`, `raw_sha256`, and `next_offset`; if `expected_sha256` is supplied and a single message byte changed, the command fails closed with a digest mismatch.
+On Windows, macOS, and Linux, `context portable` and `critx-workflow-mcp --root ABS_WORKSPACE --portable` use pure Rust to verify and page through a supplied batch without opening local storage.
+
+Pipe an `inspect` request with `messages`, `offset`, `limit`, and optional `expected_sha256` into `critx-workflow context portable`. Expect exit `0` with the requested `bytes`, `raw_sha256`, and `next_offset`. If the digest of the canonical bytes differs from `expected_sha256`, the command reports a digest mismatch.
 
 ```sh
 echo '{"action":"inspect","messages":[{"role":"user","content":"Use monotonic time"}],"offset":0,"limit":256}' | critx-workflow context portable
