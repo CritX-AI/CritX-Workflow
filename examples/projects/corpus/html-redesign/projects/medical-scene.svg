@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="med-title med-desc">
+<title id="med-title">A Scanner, Clearly: the picture and its name</title>
+<desc id="med-desc">A quiet bedside illustration separates a portable brain scanner, its frame-identity gate, the clinical display and independent physical protection. Normal frames carry matching round identity tokens. After restart, an amber diamond token represents old metadata on new data; incoming transport reaches the gate but is not accepted. The intended mitigation withholds the misleading display. Five visual story moments add a study token, a mismatched label, two separate boundaries, an unavailable image and an unfinished evidence book. Abstract image shapes are not diagnostic scans. The figures explain requirements, not a verified assembled device or exposure behavior.</desc>
+<defs>
+ <radialGradient id="med-room" cx=".43" cy=".4" r=".78"><stop stop-color="#25364d"/><stop offset=".62" stop-color="#131e32"/><stop offset="1" stop-color="#0a1323"/></radialGradient>
+ <linearGradient id="med-shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6d9f4"/><stop offset=".48" stop-color="#a2accd"/><stop offset="1" stop-color="#6c7ba6"/></linearGradient>
+ <linearGradient id="med-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6ddff"/><stop offset="1" stop-color="#8e84c2"/></linearGradient>
+ <linearGradient id="med-blanket" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83c2ca"/><stop offset="1" stop-color="#4b7b94"/></linearGradient>
+ <radialGradient id="med-glow"><stop stop-color="#b9afff" stop-opacity=".17"/><stop offset="1" stop-color="#b9afff" stop-opacity="0"/></radialGradient>
+ <g id="med-image-shape" fill="none" stroke="#b8c4e0" stroke-width="3.5" stroke-linecap="round"><path d="M-17 0C-34-25-4-41 0-20C9-43 37-22 20 0C40 26 8 44 0 23C-14 45-38 23-17 0Z"/><path d="M0-16V20M-15-10L-8-4M8 9L18 14" opacity=".5"/></g>
+ <g id="med-sheet"><rect x="-31" y="-39" width="62" height="78" rx="11" fill="#20354b" stroke="#9ccbdc" stroke-width="2"/><path d="M-18 7L-10-4-1 9 9-13 19 2" fill="none" stroke="#b7c8e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="1000" height="600" rx="24" fill="url(#med-room)"/>
+<!-- The room is quiet; equipment and the person remain the visual protagonists. -->
+<g data-story-focus="environment">
+ <ellipse cx="410" cy="303" rx="365" ry="255" fill="url(#med-glow)"/>
+ <path d="M60 421Q486 387 947 426" fill="none" stroke="#5c6d87" stroke-opacity=".2" stroke-width="2"/>
+ <ellipse cx="400" cy="452" rx="292" ry="35" fill="#060e1c" opacity=".55"/>
+ <ellipse cx="841" cy="430" rx="96" ry="21" fill="#060e1c" opacity=".55"/>
+ <path d="M83 365V174Q83 137 119 137H171" fill="none" stroke="#667890" stroke-opacity=".15" stroke-width="3"/>
+</g>
+<!-- A simple bed and blanket: readable at thumbnail scale, without a miniature machinery catalogue. -->
+<g data-story-focus="environment">
+ <path d="M304 331 402 303 676 341 629 378 309 357Z" fill="#a9c0ce"/>
+ <path d="M310 349 629 378V394L310 365Z" fill="#526b86"/>
+ <path d="M629 378 676 341V359L629 394Z" fill="#34516c"/>
+ <path d="M393 369V421M623 391V443M663 366V419" fill="none" stroke="#6e859e" stroke-width="11" stroke-linecap="round"/>
+ <path d="M393 415 623 438 663 413" fill="none" stroke="#3d5874" stroke-width="9" stroke-linejoin="round"/>
+ <g fill="#101f31" stroke="#849bb3" stroke-width="5"><circle cx="393" cy="435" r="13"/><circle cx="623" cy="455" r="13"/><circle cx="663" cy="432" r="11"/></g>
+ <path d="M336 322Q357 294 393 300L429 313 535 316Q611 321 652 345L625 366 363 340Z" fill="url(#med-blanket)"/>
+ <path d="M405 308Q419 322 424 339M481 319 504 347M575 327 596 357" fill="none" stroke="#c1e3e5" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g data-inspectable="acquisition" data-story-focus="environment">
+ <path d="M154 189Q153 166 180 156L211 144Q228 137 251 140L350 155Q378 159 388 190L402 227 358 249Z" fill="#9daacc"/>
+ <path d="M353 209 402 227V406Q402 429 374 441L349 450Z" fill="#4c6189"/>
+ <path d="M154 191Q154 172 177 176L331 197Q360 201 360 230V413Q360 440 333 437L177 414Q154 411 154 388Z" fill="url(#med-shell)"/>
+ <path d="M166 414 334 438 388 419 404 437 350 462 159 436Z" fill="#384e74"/>
+ <ellipse cx="300" cy="302" rx="66" ry="93" fill="url(#med-rim)"/>
+ <ellipse cx="309" cy="302" rx="51" ry="76" fill="#12213a"/>
+ <path d="M280 242C254 268 256 328 278 353" fill="none" stroke="#c7c6ee" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="317" cy="304" rx="22" ry="28" transform="rotate(-11 317 304)" fill="#c7b2a7"/>
+ <path d="M296 297Q296 273 315 273Q331 273 338 288Q324 278 309 286L303 301Z" fill="#615f71"/>
+ <path d="M332 300 339 306 333 310M329 321Q321 324 316 321" fill="none" stroke="#8b7777" stroke-width="2" stroke-linecap="round"/>
+ <path d="M305 332 326 324 360 338 350 349 315 345Z" fill="#b8c2ce"/>
+ <path d="M179 216V314" stroke="#5e7298" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="179" cy="232" r="5" fill="#b9f0e7"/>
+ <g fill="#13223a" stroke="#8c9eb9" stroke-width="5"><circle cx="187" cy="448" r="13"/><circle cx="335" cy="469" r="13"/><circle cx="381" cy="451" r="10"/></g>
+</g>
+<!-- The gate belongs to the data story, above the physical bedside scene. -->
+<path class="signal-acquisition motion-frame" d="M367 202C402 151 418 132 511 132" fill="none" stroke="#84dbe4" stroke-width="3" stroke-dasharray="10 10" data-story-focus="signal"/>
+<g data-inspectable="identity-gate" data-story-focus="signal">
+ <rect x="522" y="101" width="60" height="63" rx="19" fill="#1c3049" stroke="#b6b2ed" stroke-width="3"/>
+ <path d="M537 118H567M537 147H567" fill="none" stroke="#66759b" stroke-width="2" stroke-linecap="round"/>
+ <text x="552" y="192" text-anchor="middle" fill="#a8b4d2" font-family="system-ui,sans-serif" font-size="19">Identity</text>
+</g>
+<g data-inspectable="review-console" data-story-focus="environment">
+ <path d="M744 191 767 175 953 191V326L933 343Z" fill="#536789"/>
+ <path d="M744 191 933 209V343L744 325Z" fill="#304762" stroke="#8b9dbc" stroke-width="2"/>
+ <path d="M758 206 919 222V324L758 308Z" fill="#0b192b"/>
+ <path d="M826 334V397L850 399V336" fill="#526c8c"/>
+ <path d="M838 396V425M838 425 782 440M838 425 899 439" fill="none" stroke="#6c87a7" stroke-width="9" stroke-linecap="round"/>
+ <g fill="#102139" stroke="#8099b7" stroke-width="4"><circle cx="781" cy="444" r="10"/><circle cx="900" cy="443" r="10"/></g>
+</g>
+<!-- Physical protection has its own return path; it never passes through the image gate. -->
+<g data-inspectable="exposure-controller" data-story-focus="response">
+ <path class="signal-exposure" d="M161 535H112Q94 535 94 515V399Q94 382 110 382H154" fill="none" stroke="#77c9b7" stroke-width="3"/>
+ <path d="M163 509 203 493 243 509V541Q237 568 203 581Q168 567 163 541Z" fill="#183a42" stroke="#89d8c5" stroke-width="2.5"/>
+ <path d="M192 522V546M204 522V546M216 522V546" fill="none" stroke="#b9eadb" stroke-width="4" stroke-linecap="round"/>
+ <text x="265" y="545" fill="#9fc7c5" font-family="system-ui,sans-serif" font-size="20">Separate protection</text>
+</g>
+<g data-phase="normal" data-story-focus="signal">
+ <use href="#med-sheet" transform="translate(450 132) rotate(-7)"/>
+ <circle cx="461" cy="101" r="8" fill="#8ee4d3"/>
+ <circle class="signal-gate" cx="552" cy="132" r="9" fill="#9ee6d9"/>
+ <path class="signal-display motion-frame" d="M585 132H691Q719 132 719 159V229L749 232" fill="none" stroke="#84dbe4" stroke-width="3" stroke-dasharray="10 10"/>
+ <use href="#med-image-shape" transform="translate(839 264) scale(.82)"/>
+ <circle cx="898" cy="238" r="6" fill="#9ee6d9"/>
+</g>
+<g data-phase="anomaly" data-story-focus="fault" style="display:none">
+ <use href="#med-sheet" transform="translate(450 132) rotate(-7)"/>
+ <path d="M460 89 474 102 460 116 446 102Z" fill="#f5b980" stroke="#ffdab3" stroke-width="2"/>
+ <circle cx="552" cy="132" r="9" fill="none" stroke="#a2bdcd" stroke-width="2"/>
+ <path d="M594 112V153" fill="none" stroke="#ffc38e" stroke-width="5" stroke-linecap="round"/>
+ <path d="M590 132H624" fill="none" stroke="#ffc38e" stroke-width="2" stroke-dasharray="3 6" opacity=".5"/>
+ <use href="#med-image-shape" transform="translate(839 264) scale(.82)"/>
+ <path d="M899 230 907 238 899 246 891 238Z" fill="#f5b980"/>
+</g>
+<g data-phase="mitigation" data-story-focus="response" style="display:none">
+ <use href="#med-sheet" transform="translate(450 132) rotate(-7)" opacity=".45"/>
+ <path d="M460 89 474 102 460 116 446 102Z" fill="#c2b3e7"/>
+ <path class="signal-gate" d="M544 124 560 140M560 124 544 140" fill="none" stroke="#ded3ff" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M594 112V153" fill="none" stroke="#c9bcff" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="839" cy="260" r="22" fill="#24334e" stroke="#b2a8da" stroke-width="2"/>
+ <path d="M828 260H850" stroke="#d2c7f6" stroke-width="4" stroke-linecap="round"/>
+ <text x="839" y="303" text-anchor="middle" fill="#d8d1ec" font-family="system-ui,sans-serif" font-size="18">Unavailable</text>
+</g>
+<!-- Five quiet embellishments unfold without turning the figure into a control dashboard. -->
+<g data-book-act="0" data-story-focus="environment"><path d="M385 269 414 272 411 304 383 300Z" fill="#1c3147" stroke="#8ad0d3" stroke-width="2"/><circle cx="398" cy="283" r="5" fill="#9ee6d9"/><path d="M391 294 403 295" stroke="#7398b2" stroke-width="2"/></g>
+<g data-book-act="1" data-story-focus="fault" style="display:none"><path d="M408 76 425 60 442 76 425 93Z" fill="none" stroke="#f5b980" stroke-opacity=".4" stroke-width="2"/><path d="M434 83 446 92" stroke="#f5b980" stroke-width="2" stroke-dasharray="2 5"/><path d="M486 76Q505 77 511 95" fill="none" stroke="#ffd2a5" stroke-width="2" stroke-linecap="round"/></g>
+<g data-book-act="2" data-story-focus="fault" style="display:none"><path d="M514 87H591M514 87V80M591 87V80" stroke="#c4b6f5" stroke-width="2" fill="none"/><path d="M155 591H253M155 591V584M253 591V584" stroke="#84d1c0" stroke-width="2" fill="none"/></g>
+<g data-book-act="3" data-story-focus="response" style="display:none"><path d="M772 172H910M772 172V162M910 172V162" fill="none" stroke="#b7a9e8" stroke-width="2" stroke-linecap="round"/></g>
+<g data-book-act="4" data-story-focus="evidence" style="display:none"><path d="M689 505Q714 492 743 505V562Q715 548 689 560Z" fill="#28324b" stroke="#a9a8cd" stroke-width="2"/><path d="M743 505Q770 492 797 505V560Q769 548 743 562Z" fill="#202b43" stroke="#a9a8cd" stroke-width="2"/><path d="M701 518H729M701 529H722" stroke="#818baa" stroke-width="2" stroke-linecap="round"/><path d="M757 519Q764 510 772 517Q779 525 767 532V536M767 543V544" stroke="#d5c9ec" stroke-width="2.8" stroke-linecap="round" fill="none"/></g>
+<g data-risk-layer="hazard" style="display:none" aria-hidden="true"><path d="M475 100Q675 30 838 206" fill="none" stroke="#f5b980" stroke-width="3" stroke-dasharray="7 9"/><path d="M823 193 838 207 836 185" fill="none" stroke="#f5b980" stroke-width="3" stroke-linecap="round"/><ellipse cx="839" cy="264" rx="53" ry="46" fill="#efb47e" fill-opacity=".05" stroke="#f5b980" stroke-width="2"/></g>
+<g data-risk-layer="mitigation" style="display:none" aria-hidden="true"><rect x="511" y="90" width="83" height="86" rx="27" fill="none" stroke="#b4a9e7" stroke-width="3"/><path d="M747 196 930 215V336L747 319Z" fill="none" stroke="#b4a9e7" stroke-width="3"/><path d="M155 506 203 485 251 506V542Q244 576 203 590Q162 576 155 542Z" fill="none" stroke="#84d1c0" stroke-width="2" stroke-dasharray="5 7"/></g>
+<g data-risk-layer="gap" style="display:none" aria-hidden="true"><path d="M113 471H901" fill="none" stroke="#c0b2ec" stroke-width="2" stroke-dasharray="3 12"/><circle cx="521" cy="471" r="18" fill="#17273d" stroke="#c0b2ec" stroke-width="2"/><path d="M516 466Q521 459 526 465Q531 470 521 475M521 481V482" fill="none" stroke="#d6c9f2" stroke-width="2" stroke-linecap="round"/></g>
+<g data-annotation="redundant"><text x="58" y="65" fill="#8594af" font-family="system-ui,sans-serif" font-size="20">Portable MRI</text></g>
+</svg>

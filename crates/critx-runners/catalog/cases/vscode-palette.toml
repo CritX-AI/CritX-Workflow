@@ -1,0 +1,4 @@
+id = "vscode-palette"
+unit = "themes/vscode"
+host = "vscode"
+operation = "load-palette"

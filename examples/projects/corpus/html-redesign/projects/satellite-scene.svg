@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="sat-title sat-desc">
+<title id="sat-title">A spacecraft receives a new envelope containing an old sky</title>
+<desc id="sat-desc">A quiet Earth and a gold spacecraft form a spacious illustrated scene. Two optical heads observe stars. Three states distinguish new observations from repeated observations inside arriving packets, then a proposed acceptance boundary. Five story moments add a small visual clue at a time. The orbit, angles and distances are compressed. This picture does not move the spacecraft, simulate control, or authorize flight.</desc>
+<defs>
+ <radialGradient id="sat-space" cx=".65" cy=".3" r=".9"><stop stop-color="#142b3b"/><stop offset="1" stop-color="#06101d"/></radialGradient>
+ <radialGradient id="sat-ocean" cx=".3" cy=".2" r=".9"><stop stop-color="#2e8198"/><stop offset=".65" stop-color="#17506b"/><stop offset="1" stop-color="#09243d"/></radialGradient>
+ <linearGradient id="sat-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d6a0"/><stop offset="1" stop-color="#b9884d"/></linearGradient>
+ <linearGradient id="sat-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#305a83"/><stop offset="1" stop-color="#17354f"/></linearGradient>
+ <linearGradient id="sat-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfebed"/><stop offset="1" stop-color="#7a9ba9"/></linearGradient>
+ <clipPath id="sat-globe"><circle cx="190" cy="417" r="177"/></clipPath>
+ <g id="sat-star"><path d="M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z" fill="currentColor"/></g>
+ <g id="sat-sky"><rect x="-25" y="-20" width="50" height="40" rx="7" fill="#153444" stroke="#89c5d2" stroke-width="1.5"/><use href="#sat-star" transform="translate(-9 -5) scale(.6)" color="#e9f7ef"/><circle cx="12" cy="8" r="2" fill="#e9f7ef"/><circle cx="9" cy="-11" r="1.5" fill="#e9f7ef"/></g>
+ <g id="sat-envelope"><rect x="-29" y="-21" width="58" height="42" rx="7" fill="#183542" stroke="#a8d8da" stroke-width="1.7"/><path d="M-27-17L0 3L27-17" fill="none" stroke="#a8d8da" stroke-width="1.7"/></g>
+</defs>
+<rect width="1000" height="600" rx="28" fill="url(#sat-space)"/>
+<!-- Quiet space: one world, one spacecraft, no ornamental telemetry. -->
+<g fill="#9bb8c7" opacity=".65" data-story-focus="environment"><circle cx="74" cy="98" r="1.5"/><circle cx="221" cy="71" r="2"/><circle cx="353" cy="139" r="1.2"/><circle cx="462" cy="62" r="1.5"/><circle cx="846" cy="69" r="1.8"/><circle cx="945" cy="354" r="1.5"/><circle cx="833" cy="467" r="1.2"/></g>
+<use href="#sat-star" transform="translate(531 132) scale(.8)" color="#e8f4ef"/>
+<use href="#sat-star" transform="translate(748 111) scale(1.2)" color="#e8f4ef"/>
+<use href="#sat-star" transform="translate(816 166) scale(.6)" color="#e8f4ef"/>
+<g data-story-focus="environment">
+ <circle cx="190" cy="417" r="183" fill="none" stroke="#75d8d1" stroke-width="2" opacity=".2"/>
+ <circle cx="190" cy="417" r="177" fill="url(#sat-ocean)"/>
+ <g clip-path="url(#sat-globe)" fill="#75b5a9" opacity=".7">
+  <path d="M95 252L136 258L149 282L179 293L184 320L166 342L133 333L126 356L98 346L85 317L61 305Z"/>
+  <path d="M135 368L165 361L188 382L199 417L184 448L176 489L150 526L133 495L136 465L118 424Z"/>
+  <path d="M230 274L260 283L276 304L309 314L327 343L310 365L275 348L258 359L237 336L211 330L214 304Z"/>
+  <path d="M245 366L280 373L299 401L286 433L274 469L252 478L239 444L223 419Z"/>
+  <path d="M52 311Q116 286 169 315M56 438Q95 416 135 436M237 305Q285 289 324 326" fill="none" stroke="#d3e5df" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+ </g>
+ <path d="M294 274A177 177 0 0 1 288 564Q216 461 237 371Q246 316 294 274Z" fill="#061421" opacity=".6"/>
+</g>
+<!-- Ground antenna sits on the illustrated limb. -->
+<g data-inspectable="ground-link" data-story-focus="environment">
+ <path d="M351 335L334 365H368Z" fill="#6e96a8"/><path d="M325 366H377" stroke="#b5d1d7" stroke-width="4" stroke-linecap="round"/>
+ <path d="M323 317Q346 352 377 318L367 314Q346 334 333 312Z" fill="url(#sat-metal)"/>
+ <path d="M348 330L374 300M334 319L374 300" fill="none" stroke="#d8e9e9" stroke-width="2"/><circle cx="374" cy="300" r="3" fill="#9ae7d5"/>
+</g>
+<!-- Solar wings and bus use a single fixed three-quarter perspective. -->
+<g data-story-focus="environment">
+ <path d="M434 218L613 255L610 327L432 288Z" fill="url(#sat-wing)" stroke="#7395ac" stroke-width="2"/>
+ <path d="M737 249L922 194L925 271L740 329Z" fill="url(#sat-wing)" stroke="#7395ac" stroke-width="2"/>
+ <path d="M477 228L476 297M520 237L520 306M564 246L564 316M782 236L784 315M827 222L829 300M873 208L876 285" stroke="#6e91a9" stroke-width="1.4" opacity=".65"/>
+ <path d="M433 251L611 290M739 287L923 232" stroke="#83a4b6" stroke-width="1.4" opacity=".55"/>
+ <path d="M614 240L683 219L741 253L671 278Z" fill="#f5dfb5"/>
+ <path d="M614 240L671 278V367L614 330Z" fill="#9c7448"/>
+ <path d="M671 278L741 253V344L671 367Z" fill="url(#sat-gold)"/>
+ <path d="M634 265L651 276V318L634 308Z" fill="#586a71"/><path d="M688 294L723 281V320L688 333Z" fill="#b6c2be" stroke="#e8dfc5" stroke-width="1.5"/>
+ <path d="M696 297L717 289M696 306L717 298M696 315L717 307" stroke="#586b72" stroke-width="2"/>
+</g>
+<!-- Two separate optical heads: stable physical anchors for optional inspection. -->
+<g data-inspectable="tracker-a" data-story-focus="signal">
+ <path d="M636 224L641 202L663 208L666 231Z" fill="#7f9aa4"/>
+ <ellipse cx="651" cy="215" rx="13" ry="9" transform="rotate(18 651 215)" fill="#122836" stroke="#c8dbd8" stroke-width="3"/>
+ <ellipse cx="651" cy="215" rx="6" ry="4" transform="rotate(18 651 215)" fill="#8bdbd7" class="signal-acquisition"/>
+ <text x="627" y="197" fill="#d8e9e7" font-family="system-ui,sans-serif" font-size="17">A</text>
+</g>
+<g data-inspectable="tracker-b" data-story-focus="signal">
+ <path d="M689 222L696 197L717 203L721 228Z" fill="#7f9aa4"/>
+ <ellipse cx="705" cy="211" rx="13" ry="9" transform="rotate(18 705 211)" fill="#122836" stroke="#c8dbd8" stroke-width="3"/>
+ <ellipse cx="705" cy="211" rx="6" ry="4" transform="rotate(18 705 211)" fill="#9ee4b7" class="signal-backup"/>
+ <text x="718" y="191" fill="#d8e9e7" font-family="system-ui,sans-serif" font-size="17">B</text>
+</g>
+<g data-inspectable="recovery-gate" data-story-focus="response">
+ <path d="M624 327L585 360" stroke="#a7bfc4" stroke-width="5"/>
+ <ellipse cx="575" cy="368" rx="38" ry="16" transform="rotate(-35 575 368)" fill="url(#sat-metal)" stroke="#d6e5e3" stroke-width="2"/>
+ <path d="M552 380L549 340L590 355" fill="none" stroke="#b8d4d9" stroke-width="2"/><circle cx="549" cy="340" r="4" fill="#a8e7d6"/>
+</g>
+<!-- States illustrate information eligibility, not flight control execution. -->
+<g data-phase="normal">
+ <path d="M640 201L580 149M713 194L745 124" fill="none" stroke="#90d4cc" stroke-width="1.5" stroke-dasharray="5 7" opacity=".65" class="signal-acquisition"/>
+ <path d="M548 366Q462 400 379 336" fill="none" stroke="#99dacc" stroke-width="2" stroke-dasharray="6 8" class="signal-transport"/>
+ <use href="#sat-envelope" transform="translate(463 377) rotate(8) scale(.9)"/>
+</g>
+<g data-phase="anomaly" style="display:none" aria-hidden="true">
+ <path d="M640 201L580 149" fill="none" stroke="#efb97b" stroke-width="2" stroke-dasharray="5 7" class="signal-acquisition"/>
+ <path d="M713 194L745 124" fill="none" stroke="#90d4cc" stroke-width="1.5" stroke-dasharray="5 7" class="signal-backup"/>
+ <path d="M548 385Q454 454 373 352" fill="none" stroke="#a8e5d2" stroke-width="2" stroke-dasharray="6 8" class="signal-transport"/>
+ <g transform="translate(433 416) rotate(10)"><use href="#sat-envelope"/><use href="#sat-sky" transform="translate(0 -10) scale(.65)"/></g>
+ <g transform="translate(482 430) rotate(-3)"><use href="#sat-envelope"/><use href="#sat-sky" transform="translate(0 -10) scale(.65)"/></g>
+ <g transform="translate(530 414) rotate(-15)"><use href="#sat-envelope"/><use href="#sat-sky" transform="translate(0 -10) scale(.65)"/></g>
+ <circle cx="651" cy="215" r="21" fill="none" stroke="#efb97b" stroke-width="2"/>
+</g>
+<g data-phase="mitigation" style="display:none" aria-hidden="true">
+ <path d="M713 194L745 124" fill="none" stroke="#90d4cc" stroke-width="2" stroke-dasharray="5 7" class="signal-backup"/>
+ <path d="M548 366Q462 400 379 336" fill="none" stroke="#99dacc" stroke-width="2" stroke-dasharray="6 8" class="signal-transport"/>
+ <path d="M641 197L660 230M661 198L641 230" stroke="#efb97b" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M688 195Q705 185 723 197V218Q721 236 705 244Q689 237 688 219Z" fill="none" stroke="#90d4cc" stroke-width="2.5" class="signal-recovery"/>
+</g>
+<!-- A single additional clue accompanies each turning page. -->
+<g data-book-act="0" data-story-focus="environment">
+ <path d="M387 286Q408 300 397 321M400 274Q430 297 413 327" fill="none" stroke="#89ddcb" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</g>
+<g data-book-act="1" style="display:none" aria-hidden="true" data-story-focus="signal">
+ <path d="M464 467Q485 479 510 463" fill="none" stroke="#f2bf83" stroke-width="2"/><path d="M503 459L511 462L507 470" fill="none" stroke="#f2bf83" stroke-width="2"/>
+</g>
+<g data-book-act="2" style="display:none" aria-hidden="true" data-story-focus="fault">
+ <g transform="translate(563 120)"><use href="#sat-sky"/><path d="M-8 33H8M-8 39H8" stroke="#efb97b" stroke-width="2"/></g>
+ <g transform="translate(783 112)"><rect x="-25" y="-20" width="50" height="40" rx="7" fill="#153444" stroke="#89c5d2" stroke-width="1.5"/><use href="#sat-star" transform="translate(6 -7) scale(.6)" color="#e9f7ef"/><circle cx="-11" cy="9" r="2" fill="#e9f7ef"/><circle cx="17" cy="10" r="1.5" fill="#e9f7ef"/><path d="M-7 33L1 40L13 26" fill="none" stroke="#94ddc5" stroke-width="2"/></g>
+ <path d="M592 112H752" stroke="#6b8796" stroke-width="1.5" stroke-dasharray="3 7"/>
+</g>
+<g data-book-act="3" style="display:none" aria-hidden="true" data-story-focus="response">
+ <path d="M690 387L712 377L734 387V408Q732 429 712 441Q692 429 690 408Z" fill="#14383c" stroke="#95dfc8" stroke-width="2"/>
+ <path d="M702 406L710 414L723 397" fill="none" stroke="#95dfc8" stroke-width="3" stroke-linecap="round"/>
+ <path d="M706 349V374" stroke="#95dfc8" stroke-width="1.5" stroke-dasharray="3 5"/>
+</g>
+<g data-book-act="4" style="display:none" aria-hidden="true" data-story-focus="evidence">
+ <rect x="733" y="427" width="168" height="106" rx="18" fill="#102432" stroke="#496a7a" stroke-width="1.5"/>
+ <path d="M756 451H792M756 465H792M756 479H777" stroke="#7c9eaa" stroke-width="3" stroke-linecap="round"/>
+ <rect x="826" y="468" width="40" height="32" rx="6" fill="#ac7d48" stroke="#edc78c" stroke-width="2"/><path d="M835 468V456A11 11 0 0 1 857 456V468" fill="none" stroke="#edc78c" stroke-width="3"/>
+ <circle cx="846" cy="482" r="3" fill="#132532"/><path d="M846 482V490" stroke="#132532" stroke-width="2"/>
+</g>
+<g data-risk-layer="hazard" style="display:none" aria-hidden="true">
+ <path d="M651 239Q621 297 583 315" fill="none" stroke="#efb97b" stroke-width="4" stroke-dasharray="7 7"/>
+ <path d="M562 300L585 337L539 337Z" fill="#422b2e" stroke="#efb97b" stroke-width="2"/><path d="M562 311V323M562 328V329" stroke="#efb97b" stroke-width="3"/>
+</g>
+<g data-risk-layer="mitigation" style="display:none" aria-hidden="true">
+ <path d="M677 185Q706 169 734 186V220Q731 251 705 264Q678 251 677 220Z" fill="#7cdec7" fill-opacity=".06" stroke="#8cdec6" stroke-width="3"/>
+ <path d="M686 370Q613 421 549 389" fill="none" stroke="#8cdec6" stroke-width="2" stroke-dasharray="5 7"/>
+</g>
+<g data-risk-layer="gap" style="display:none" aria-hidden="true">
+ <rect x="782" y="427" width="112" height="89" rx="16" fill="#18263d" stroke="#b8b4ed" stroke-width="2" stroke-dasharray="6 7"/>
+ <path d="M810 454H867M810 468H852M810 482H837" stroke="#b8b4ed" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="886" cy="506" r="15" fill="#18263d" stroke="#b8b4ed" stroke-width="2"/><path d="M880 506H892" stroke="#b8b4ed" stroke-width="2"/>
+</g>
+</svg>

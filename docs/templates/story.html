@@ -1,0 +1,98 @@
+{% set story = page.data.docs_project %}
+{% set system = page.data.flagship %}
+<section class="story" id="start" data-story="{{ system }}" aria-label="Incident reconstruction">
+<p class="story-intro">{{ page.description }}</p>
+{% if story.trail is defined %}
+<p class="story-context">This fictional incident uses a host model. Each act pairs the scene with its ADD ledger entry. <a href="#{{ story.trail.anchor }}">Trace {{ story.trail.requirement }} in the sources</a>.</p>
+{% endif %}
+<div class="story-bar story-live" role="group" aria-label="Reading mode">
+<button type="button" data-mode="story" aria-pressed="true">Story</button>
+<button type="button" data-mode="text" aria-pressed="false">Full text</button>
+</div>
+<div class="story-spread">
+<div class="story-art">
+<div class="story-window">
+<img src="plates.svg" width="1000" height="600" alt="{{ page.data.figure }}">
+<svg viewBox="0 0 1000 600" aria-hidden="true" class="story-live story-sight">
+<g fill="none" stroke="currentColor" stroke-width="3"><circle r="52" stroke-dasharray="65 17"/><path d="M-67 0h25M42 0h25M0 -67v25M0 42v25"/></g>
+</svg>
+<div class="story-live story-phase"><span data-subsystem></span><span data-phase-name></span></div>
+</div>
+<div class="story-live story-objects" role="group" aria-label="Inspect a part of the scene">
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 6v8M6 10h8"/></svg>
+{% for object in story.objects %}
+<button type="button" aria-pressed="false" data-point="{{ object.point | join(sep=',') }}" data-view="{{ object.viewbox | join(sep=',') }}" title="Inspect {{ object.label }}">{{ object.short }}</button>
+{% endfor %}
+</div>
+</div>
+<div class="story-reading">
+<div class="story-live story-position">
+<button type="button" data-back>Back</button>
+<div class="story-progress"><span data-progress></span><span class="story-pips" aria-hidden="true">{% for act in story.acts %}<i></i>{% endfor %}</span></div>
+<button type="button" data-replay>Replay</button>
+</div>
+{% for act in story.acts %}
+<section data-act="{{ loop.index0 }}" data-frame data-phase="{{ act.phase }}" data-object="{{ act.object }}" data-plate="{{ act.focus }}">
+<div class="story-frame__body">
+<h2 tabindex="-1">{{ act.title }}</h2>
+<p>{{ act.narration }}</p>
+<p class="story-clue">{{ act.clue }}</p>
+</div>
+<div class="story-frame__dock">
+{% if loop.last %}
+<a href="#host-tests" data-evidence>{{ act.next }}</a>
+{% else %}
+<button type="button" class="story-live story-forward" data-next>{{ act.next }} <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+{% endif %}
+</div>
+</section>
+{% endfor %}
+<div class="story-notes">
+<h2 class="story-static">Scene notes</h2>
+{% for object in story.objects %}
+{% set index = loop.index0 %}
+{% for phase, note in object.states %}
+<section data-frame data-inspect="{{ index }}" data-phase="{{ phase }}">
+<div class="story-frame__body">
+<h2 tabindex="-1">{{ note.title }}</h2>
+<p><strong>{{ object.label }}</strong> ({{ phase }}). {{ note.body }}</p>
+<p class="story-clue">{{ note.observation }} {{ note.uncertainty }}</p>
+</div>
+<div class="story-frame__dock">
+<button type="button" data-return class="story-live">Return to scene</button>
+</div>
+</section>
+{% endfor %}
+{% endfor %}
+</div>
+</div>
+{% include "instrument.html" %}
+{% if story.workflow is defined %}
+<div class="story-workflow story-live" data-story-workflow role="region" aria-label="CritX Workflow lifecycle">
+<div class="story-workflow__title"><h3>CritX Workflow ADD live ledger</h3><span>{{ story.workflow.lens }}</span></div>
+<p>These are separate exercises. {% if story.workflow.lens == "Offline examination" %}Supply the inventory, policy and original records for the examination you choose.{% else %}Supply your own files and replace <code>WORK</code> with the frozen work ID. Run checks only after any required plan approval.{% endif %}</p>
+<div class="story-workflow__track" role="group" aria-label="Read the act for an ADD stage">
+{% for label in story.workflow.labels %}
+<button type="button" data-stage="{{ loop.index0 }}" title="Show act {{ loop.index }} and its records"><span>0{{ loop.index }}</span> {{ label }}</button>
+{% endfor %}
+</div>
+<div class="story-workflow__readout" aria-live="polite" aria-atomic="true">
+{% for stage in story.workflow.stages %}
+<div data-stage-panel="{{ loop.index0 }}">
+<h4 class="story-static">{{ story.workflow.labels[loop.index0] }}</h4>
+<div class="story-workflow__bindings"><span>Rule <code data-rule>{{ stage.rule }}</code></span><span>Record to inspect <code>{{ stage.record }}</code></span></div>
+<p>{{ stage.action }}</p>
+<div class="story-workflow__commands">{% for command in stage.commands %}<p><code>{{ command }}</code></p>{% endfor %}</div>
+</div>
+{% endfor %}
+</div>
+<div class="story-workflow__links">
+<a href="#host-tests">Inspect host trace</a>
+<a href="#chain">Inspect ReGen chain</a>
+<a href="../records/safety-workflows/evidence/manifest.json.txt">Execution manifest</a>
+</div>
+</div>
+{% endif %}
+</div>
+<p class="story-source">Read the <a href="../records/html-redesign/projects/{{ system }}.json.txt">original story and handoffs</a> and <a href="../records/html-redesign/explorers/{{ system }}.json.txt">scene notes</a>.</p>
+</section>

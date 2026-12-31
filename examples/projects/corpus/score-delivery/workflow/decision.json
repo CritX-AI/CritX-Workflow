@@ -1,0 +1,13 @@
+{
+  "kind": "Illustrative review decision",
+  "project": "score-delivery",
+  "decision": "hold",
+  "reason": "Hold the integration baseline until the receiver confirms that its opening policy loads defaults and establishes the sender separately.",
+  "receipt": "ea295cb4f4be039d43236808f6674087aac33eeea9969d369e223c807ae052ea",
+  "authority": "Teaching example only. No person accepted this delivery.",
+  "cert": {
+    "key": "examination.json",
+    "sha256": "6b5bba627afad472555c8b3d3418851d8e1bdbaa19e3c31804e489014fe80cc9",
+    "byte_len": 31653
+  }
+}

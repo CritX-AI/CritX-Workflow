@@ -1,0 +1,12 @@
+id = "critx-state-files-receiver-state"
+revision = "1"
+profile = "linux-native"
+workspace = "critx-workflow"
+packages = ["critx-state"]
+default_features = false
+features = ["files-receiver-state"]
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

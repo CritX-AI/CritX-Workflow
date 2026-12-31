@@ -1,0 +1,38 @@
+{
+  "format": "regen.diagram/1",
+  "id": "workflow-loop",
+  "title": "CritX Workflow 0.2.0",
+  "description": "Trace a change through assurance-driven development, from repository impact to offline examination.",
+  "root": "lifecycle",
+  "views": [{
+    "id": "lifecycle",
+    "title": "From change to evidence",
+    "description": "A change to the source or its evidence starts a new impact analysis. CERT examines the supplied originals offline.",
+    "size": "fit",
+    "layout": {"kind": "architecture", "direction": "down"},
+    "nodes": [
+      {"id": "graph", "label": "Map source and overlay", "technical": "repo-graph brief", "description": "Use the critx.repo-brief/1 summary to locate the critx.repo-graph/2 index, architectural overlay and assurance bindings.", "data": {"kind": "component", "role": "input"}},
+      {"id": "verify", "label": "Select checks", "technical": "verify --incremental", "description": "Inspect the affected checks and any reasons to widen the campaign.", "data": {"kind": "component", "role": "input"}},
+      {"id": "delegate", "label": "Assign worktrees", "technical": "delegate run --fence", "description": "Use repo-graph partition to assign writes and merge-plan to identify joint checks before integration.", "data": {"kind": "component", "role": "optional"}},
+      {"id": "work", "label": "Check planned work", "technical": "work / critx-runners", "description": "Freeze the plan and match each attempt to its selected inputs.", "focal": true},
+      {"id": "agent", "label": "Cross-family critique", "technical": "ACP or single-turn pi", "description": "Ask an agent from another model family to challenge the selected checks or a premise in the case. A response carries no judgment.", "data": {"kind": "component", "role": "optional"}},
+      {"id": "review", "label": "Review passages and GSN", "technical": "review --studio", "description": "Inspect quoted passages and edit a Dialectical GSN case (critx.assurance-case/2) in Review Studio with mutate.", "focal": true},
+      {"id": "bundle", "label": "Seal the ADD bundle", "technical": "add bundle", "description": "Bind the case, graph, review and originals in critx.add-bundle/2.", "data": {"kind": "component", "role": "store"}},
+      {"id": "recipe", "label": "Stage a recipe", "technical": "project recipe", "description": "Bind the tool steps, inputs and reports separately in critx.verification-recipe/1.", "data": {"kind": "component", "role": "store"}},
+      {"id": "cert", "label": "Examine offline", "technical": "critx-cert", "description": "Compare the supplied files with the inventory and the recipient’s expectations.", "data": {"kind": "component", "role": "external"}}
+    ],
+    "edges": [
+      {"id": "graph-delegate", "from": "graph", "to": "delegate", "label": "partition"},
+      {"id": "graph-work", "from": "graph", "to": "work"},
+      {"id": "verify-agent", "from": "verify", "to": "agent", "label": "Plan"},
+      {"id": "verify-work", "from": "verify", "to": "work"},
+      {"id": "delegate-review", "from": "delegate", "to": "review", "label": "merge-plan"},
+      {"id": "work-review", "from": "work", "to": "review"},
+      {"id": "agent-review", "from": "agent", "to": "review", "label": "Ask agent"},
+      {"id": "review-bundle", "from": "review", "to": "bundle"},
+      {"id": "review-recipe", "from": "review", "to": "recipe"},
+      {"id": "bundle-cert", "from": "bundle", "to": "cert"},
+      {"id": "recipe-cert", "from": "recipe", "to": "cert"}
+    ]
+  }]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title">
+<title id="title">One chamber reading feeds Monitor and Regulate. Only Monitor decides the alarm.</title>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#102433"/><stop offset="1" stop-color="#151925"/></linearGradient>
+  <linearGradient id="steel" x2="0.25" y2="1"><stop stop-color="#c6e0e9"/><stop offset="1" stop-color="#51708a"/></linearGradient>
+  <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b2ebed" stroke-width="2" opacity=".26"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#93e3d3"/></marker>
+</defs>
+<style>text{fill:#fff4e8;font:600 27px 'Exo 2',sans-serif} .note{fill:#ffc397;font-size:24px}.wire{stroke:#93e3d3;stroke-width:3;marker-end:url(#arrow)}.tag{fill:#203744;stroke:#6f949e;stroke-width:2}</style>
+<rect width="760" height="340" fill="url(#sky)"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(32 54)" stroke="#a9cad5" stroke-width="3">
+ <path d="M8 152V70L50 12H196L240 70V152Z" fill="#2a515d"/><path d="M8 70H240M50 12L8 70H240L196 12" fill="url(#mesh)"/>
+ <path d="M57 28H167M43 48H101M28 82V126" stroke="#e8fafa"/>
+ <path d="M24 144Q112 119 224 144V156H24Z" fill="#fad0ab"/><g fill="#102433"><circle cx="78" cy="111" r="22"/><circle cx="168" cy="111" r="22"/></g>
+ <path d="M0 156H248V184H0Z" fill="url(#steel)"/><path d="M32 185V208M213 185V208M28 207H216"/>
+ <circle cx="222" cy="87" r="6" fill="#ffb36b" stroke="#ffb36b"/><path d="M222 81V43H267" stroke="#ffb36b"/>
+</g><text x="38" y="308">Chamber</text>
+<path class="wire" d="M299 97H373"/><path class="wire" d="M325 97V235H373"/>
+<g class="tag"><rect x="380" y="62" width="160" height="70" rx="8"/><rect x="380" y="200" width="160" height="70" rx="8"/></g>
+<text x="460" y="106" text-anchor="middle">Monitor</text><text x="460" y="244" text-anchor="middle">Regulate</text>
+<path class="wire" d="M540 97H610"/><path class="wire" d="M540 235H610"/>
+<g stroke="#ffb074" stroke-width="4"><path d="M635 99H697L691 88V73A25 25 0 0 0 641 73V88ZM658 110Q666 124 674 110M624 52L614 44M708 52L718 44M666 34V22"/><path d="M632 218H648V250H664V218H680V250H696V218H712"/></g>
+<text x="666" y="153" text-anchor="middle" class="note">Alarm</text><text x="666" y="293" text-anchor="middle" class="note">Heater</text>
+</g></svg>

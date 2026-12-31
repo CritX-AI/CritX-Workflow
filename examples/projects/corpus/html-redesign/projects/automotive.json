@@ -1,0 +1,318 @@
+{
+  "slug": "automotive",
+  "title": "The Minority Retort",
+  "kicker": "A motorway chauffeur with a surviving path",
+  "plain_intro": "During a security-update rehearsal, one planning channel insists the motorway still looks as it did a moment ago. The other disagrees. Both can speak fluently; only a properly qualified account deserves control authority. Evan Pell has to explain why authenticated traffic can still carry an expired view of traffic—and why the driver cannot be treated as an emergency spare processor.",
+  "engineer_bridge": "The synthetic system operates below 60 km/h on a divided motorway within a defined weather, visibility, marking and curvature envelope. A C supervisor checks the original capture time, sequence, boot epoch, schema and health of two planning paths. A valid authentication result does not establish the freshness or physical validity of a trajectory. The illustrated manoeuvre is a concept, not a vehicle dynamics simulation.",
+  "nav_labels": [
+    "Road scene",
+    "Inside the vehicle",
+    "People & suppliers",
+    "Release checkpoint",
+    "Engineering dossier"
+  ],
+  "phases": [
+    {
+      "id": "normal",
+      "label": "Fresh road model",
+      "caption": "The plan changes as the road changes.",
+      "plain": "The main planning computer proposes motion using a recent view of the road. A separate fallback computer remains ready. A third computer checks the incoming plans before passing a bounded request to steering and braking.",
+      "engineering": "Both channel contracts hold. Capture age at supervisor ingress is at most 30 ms under the assumed common monotonic clock. These are synthetic allocations; end-to-end measurement, clock uncertainty and target scheduling evidence are still required."
+    },
+    {
+      "id": "anomaly",
+      "label": "Fresh packet, old plan",
+      "caption": "A green communication link conceals a stale scene.",
+      "plain": "Packets arrive on time and pass authentication, yet they repeat an old plan. At the same time, the updated security service queues work that the fallback path also needs. The car cannot solve this by assuming the driver will instantly take over.",
+      "engineering": "The synthetic incident combines a recycled trajectory with transport timestamp refresh and interference in authentication processing. A 90 ms source age violates the 30 ms ingress contract. The 100 ms assumed fault-tolerant time interval requires the complete reaction chain to be justified, not just the ECU's unit tests."
+    },
+    {
+      "id": "mitigation",
+      "label": "Surviving-path manoeuvre",
+      "caption": "Reject the stale plan; use the healthy path to reduce risk.",
+      "plain": "The supervisor stops accepting the stale primary plan. The independent fallback guides controlled slowing within its validated capabilities. If the fallback alone fails, the healthy primary must support that manoeuvre instead. A brief recovery does not automatically switch automated driving back on.",
+      "engineering": "MRM is latched on either surviving channel. Loss of the remaining path requests a separately justified emergency function. The model allocates 30 ms source age, 10 ms polling, 10 ms arbitration and 30 ms actuator response: 80 ms total against a 100 ms assumed FTTI. Real authentication timing, hardware independence and vehicle controllability remain open evidence gates."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "VelaRoad Mobility",
+      "role": "Vehicle manufacturer and system integrator",
+      "owns": "Vehicle-level hazards, operating domain, MRM behaviour, compatible ECU configuration and fleet release authority.",
+      "decision": "Suspends the proposed fleet update and narrows the test campaign until the surviving path is demonstrated throughout the manoeuvre's operating conditions.",
+      "conflict": "The planned release date cannot override an unresolved braking-power or timing assumption. VelaRoad retains the system-level responsibility even when suppliers provide component certificates."
+    },
+    {
+      "name": "StrataMotion Platforms",
+      "role": "Planning ECU, RTOS and middleware supplier",
+      "owns": "Versioned SEooC safety manuals, original capture metadata, restart semantics, watchdog integration and CPU/DMA interference budgets.",
+      "decision": "Changes the interface to retain acquisition time and supplies reset/replay fixtures. It identifies the shared interrupt path that prevents a claim of fallback independence.",
+      "conflict": "Its earlier bench report covers a single ECU under nominal load. The integrator rejects that report as closure of a whole-vehicle common-cause assumption."
+    },
+    {
+      "name": "CipherHarbor Devices",
+      "role": "Security processor and authentication supplier",
+      "owns": "HSM queue contract, key and boot-epoch handling, bounded verification service and vulnerability response.",
+      "decision": "Proposes a reserved safety-traffic queue and overload rejection, then supplies a target measurement plan for the assumed 3 ms authentication bound.",
+      "conflict": "Adding stronger checking is unacceptable if it silently consumes the vehicle's reaction budget. A claimed 3 ms bound remains unaccepted until measured on the integrated hardware under worst credible load."
+    },
+    {
+      "name": "CedarSpan Assessment",
+      "role": "Independent safety and cybersecurity assessor acting as a technical-service partner",
+      "owns": "Assessment findings, evidence sampling and challenges to the integrator's argument; it does not manufacture or operate the vehicle.",
+      "decision": "Rejects the first release dossier because a valid MAC was treated as proof of scene freshness and supplier assumptions lacked target closure.",
+      "conflict": "The assessor requires power, clock, network and software evidence to agree. Its review does not replace the competent authority's eventual type-approval decision."
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "VelaRoad Mobility",
+      "to": "StrataMotion Platforms",
+      "artifact": "Vehicle MRM and 100 ms FTTI allocation with ODD limits and timing ownership.",
+      "gate": "Both organizations accept the same end-to-end definitions of capture time, detection and completed actuator response.",
+      "scenario_impact": "Transport receipt time can no longer be substituted for scene acquisition time, so the stale trajectory becomes a detectable interface violation."
+    },
+    {
+      "from": "StrataMotion Platforms",
+      "to": "VelaRoad Mobility",
+      "artifact": "Versioned MCU-SM-01 and RTOS-SM-03 assumptions, interface schema and interference evidence request.",
+      "gate": "Assign hardware power/clock separation, software watchdog service and interrupt/DMA budgets to named integration owners.",
+      "scenario_impact": "The supposed redundant planner is not accepted as independent until the common resource path is removed or its failure effects are justified."
+    },
+    {
+      "from": "CipherHarbor Devices",
+      "to": "StrataMotion Platforms",
+      "artifact": "HSM-SM-02 queue contract, authenticated boot-epoch rules and a worst-load timing test configuration.",
+      "gate": "The integrated target must meet the proposed 3 ms bound while update-management traffic is stressed; rate-limit behaviour must be safe.",
+      "scenario_impact": "The cybersecurity change becomes a jointly owned timing change instead of an isolated library upgrade."
+    },
+    {
+      "from": "VelaRoad Mobility",
+      "to": "CedarSpan Assessment",
+      "artifact": "Cross-layer closure dossier: source hashes, SEooC dispositions, BRAKE-SM-04 power evidence, fault tests and compatible OTA tuple.",
+      "gate": "Host results cannot close absent HIL, hardware, vehicle, security or deployment evidence. Open safety findings prevent release acceptance.",
+      "scenario_impact": "The eight passing host groups remain useful partial evidence while the vehicle release stays blocked. No certificate or approval is fabricated."
+    }
+  ],
+  "takeaways": [
+    "Receiving a message is different from receiving a recent, usable understanding of the road.",
+    "Redundancy works only if the surviving path still has the power, timing, sensing and actuation it needs.",
+    "A supplier's safety assumptions become the vehicle integrator's explicit evidence obligations."
+  ],
+  "glossary": [
+    {
+      "term": "L3",
+      "meaning": "Conditional driving automation within a defined operating domain. A requested human transition does not remove the need for a justified response to fast faults."
+    },
+    {
+      "term": "ECU",
+      "meaning": "An electronic control unit: one of the vehicle's specialized computers."
+    },
+    {
+      "term": "MRM",
+      "meaning": "Minimum risk manoeuvre: a controlled response intended to reach a lower-risk condition, such as an appropriately managed standstill."
+    },
+    {
+      "term": "FTTI",
+      "meaning": "Fault-tolerant time interval: the analysis-derived time available to prevent a fault from leading to a hazardous event."
+    },
+    {
+      "term": "SEooC",
+      "meaning": "Safety Element out of Context: a reusable element developed against assumptions that must be satisfied by the real system using it."
+    },
+    {
+      "term": "HSM",
+      "meaning": "Hardware security module: a processor or protected subsystem that performs security functions such as key handling and message verification."
+    },
+    {
+      "term": "HIL",
+      "meaning": "Hardware in the loop: representative control hardware is exercised against simulated surroundings and injected faults."
+    }
+  ],
+  "original_title": "L3 Continuity",
+  "homage": {
+    "work": "The Minority Report",
+    "note": "A nod to Philip K. Dick’s The Minority Report, recast as an evidence-backed objection between planning paths. There is no predictive-policing analogy and no majority-vote safety claim."
+  },
+  "narrative_aside": "The road has no release branch on which yesterday’s assumptions remain indefinitely supported.",
+  "people": [
+    {
+      "name": "Rina Sorel",
+      "role": "Vehicle change authority",
+      "organization": "VelaRoad Mobility",
+      "responsibility": "Owns the vehicle-level acceptance decision for the update, its operating-domain restrictions and the affected configuration set.",
+      "authority": "Withholds vehicle release and requires additional integration evidence; accepts a defined residual risk only within the manufacturer’s formal delegation.",
+      "limits": "Cannot waive required approval, rely on an instant driver takeover, or substitute component acceptance for the vehicle safety case.",
+      "evidence": "Vehicle safety and security arguments, configuration compatibility, fallback controllability, integration findings and authorization records.",
+      "escalation": "Escalates unresolved safety goals or approval conditions to the manufacturer’s safety governance; release remains blocked."
+    },
+    {
+      "name": "Evan Pell",
+      "role": "Cross-ECU integration engineer",
+      "organization": "VelaRoad Mobility",
+      "responsibility": "Maintains the end-to-end timing budget, resource dependency map and supplier-assumption closure across both planning paths and the motion supervisor.",
+      "authority": "Proposes interface changes, rejects incompatible builds and requests HIL campaigns.",
+      "limits": "Cannot declare independence from separate ECU names or self-approve the vehicle change.",
+      "evidence": "Boot-epoch contracts, capture-age rules, communication schedules, resource contention tests and compatibility matrices.",
+      "escalation": "Reports unknown shared resources or violated latency assumptions to Rina Sorel before candidate release."
+    },
+    {
+      "name": "Lea Brann",
+      "role": "Planning-platform safety owner",
+      "organization": "StrataMotion Platforms",
+      "responsibility": "Defines the ECU, RTOS and middleware guarantees and carries the platform safety-manual assumptions into integration.",
+      "authority": "Publishes versioned supplier evidence and identifies unsupported configurations.",
+      "limits": "Cannot infer vehicle controllability from platform timing tests or allocate the manufacturer’s residual risk.",
+      "evidence": "Scheduling and isolation constraints, fault behavior, supported build combinations and integration assumptions.",
+      "escalation": "Withdraws applicability claims when a consumer violates the declared configuration or resource envelope."
+    },
+    {
+      "name": "Omar Tessin",
+      "role": "Security-service integration owner",
+      "organization": "CipherHarbor Devices",
+      "responsibility": "Explains authentication semantics, service latency, queueing and failure behavior, including the effects on both planning paths.",
+      "authority": "Provides the security-processor contract and discloses changes that invalidate timing assumptions.",
+      "limits": "A passing authentication check proves neither acquisition freshness nor available fallback capacity; the synthetic 3 ms target is not a measured guarantee.",
+      "evidence": "Service version, call pattern, queue limits, target measurements when available, threat analysis and key-management boundaries.",
+      "escalation": "Raises shared-service contention and missing target measurements as explicit acceptance gaps."
+    },
+    {
+      "name": "Mina Orrell",
+      "role": "Independent safety and cybersecurity assessor",
+      "organization": "CedarSpan Assessment",
+      "responsibility": "Challenges cross-layer closure and the consistency of the safety and security arguments.",
+      "authority": "Issues findings and an assessment recommendation under the agreed engagement.",
+      "limits": "Does not grant regulatory approval or replace the manufacturer’s vehicle-release authority.",
+      "evidence": "Trace samples from hazards and threats to supplier assumptions, implementation, target tests and unresolved findings.",
+      "escalation": "Reports any unsupported independence or timing claim as a finding to the vehicle change authority."
+    }
+  ],
+  "decision_example": {
+    "id": "ILLUSTRATIVE-AUTO-DEC-01",
+    "question": "May the security-service update enter the released vehicle configuration?",
+    "proposer": "Evan Pell — cross-ECU integration engineer",
+    "accountable": "Rina Sorel — vehicle change authority",
+    "challenger": "Mina Orrell — independent safety and cybersecurity assessor",
+    "evidence": [
+      "Eight host test groups passed, including the supplied bounded-history exploration.",
+      "Original capture age and boot epoch are explicit integration obligations.",
+      "The 100 ms fault-tolerant time interval is an assumed allocation, and the security-service target needs target measurement.",
+      "Resource independence, network/ECU HIL and vehicle controllability remain open."
+    ],
+    "options": [
+      "Release after successful message authentication and host tests.",
+      "Hold vehicle release and run the missing target and integration campaigns.",
+      "Redesign shared-service access or isolate the surviving path if the timing and independence contracts cannot be met."
+    ],
+    "decision": "Keep vehicle release blocked. Retain the update in the controlled integration baseline until vehicle-level obligations are closed.",
+    "rationale": "An authentic stale plan and shared security-service congestion can undermine both channels; component success does not establish fail-operational vehicle behavior.",
+    "revisit": "Reopen for a pinned ECU, middleware, security-service and vehicle configuration with accepted timing, independence and controllability evidence.",
+    "record": "Record accountable and reviewing identities, authority scope, supported configurations, evidence versions, rejected options, dissent, outstanding findings and the migration/rollback conditions. This is a fictional decision example, not a vehicle approval."
+  },
+  "story": {
+    "logline": "Two planning paths disagree. The right answer is not a popularity contest.",
+    "hook": "When a genuine message describes an expired road, who is allowed to object?",
+    "stakes": "Retain enough independent capability for a controlled risk-reducing response. Authentication, redundancy and a driver’s presence cannot replace freshness or validated timing.",
+    "acts": [
+      {
+        "id": "two-accounts",
+        "label": "Two accounts",
+        "title": "The motorway keeps editing its own requirements.",
+        "narration": "In the synthetic motorway operating domain, two planning paths feed a motion supervisor. Traffic changes, plans change, and the vehicle’s bounded operating assumptions travel with them. Rina Sorel’s team is rehearsing a security-service update. The expected plot is compatibility. The road, never invited to the release meeting, continues supplying new information.",
+        "phase": "normal",
+        "focus": "environment",
+        "clue": "Two planning paths and motion supervision have distinct obligations.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Locate the ECUs and trust boundaries"
+        }
+      },
+      {
+        "id": "authentic-past",
+        "label": "Authentic past",
+        "title": "The signature is genuine. So is the disagreement.",
+        "narration": "A primary-channel message passes authentication but describes an old scene. The fallback path reports something newer. Evan Pell resists the seductive diagnosis that communication success means planning success. This is not a majority vote: there are two planning paths, and dissent is useful only when freshness, health and independence can be established.",
+        "phase": "anomaly",
+        "focus": "signal",
+        "clue": "Authenticated does not mean current, correct or independently supported.",
+        "technical_link": {
+          "panel": "dossier",
+          "label": "Inspect freshness and security together"
+        }
+      },
+      {
+        "id": "shared-door",
+        "label": "A shared doorway",
+        "title": "A backup cannot help if both wait at the same door.",
+        "narration": "Omar Tessin follows the security-service path while Lea Brann follows the planning deadline. A shared resource can delay both channels even when each supplier’s component report looks respectable. They bring timing budgets and assumptions into one conversation. The most expensive word in the room is “independent,” particularly when nobody has yet said independent of what.",
+        "phase": "anomaly",
+        "focus": "fault",
+        "clue": "Shared services, clocks and resources can defeat apparent redundancy.",
+        "technical_link": {
+          "panel": "partners",
+          "label": "See who must close the supplier assumptions"
+        }
+      },
+      {
+        "id": "qualified-retort",
+        "label": "Qualified dissent",
+        "title": "Reject the stale account. Qualify the surviving one.",
+        "narration": "The supervisor’s proposed rule checks original capture age and boot history, then selects the permitted degraded state. The surviving path must meet its own contract before it supports a controlled slowing maneuver. No instant driver takeover is assumed. A latched degradation makes recovery deliberate; a newly cheerful status bit does not erase the reason for the stop.",
+        "phase": "mitigation",
+        "focus": "response",
+        "clue": "The fallback earns authority through its contract, not by being the other channel.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Read the response and recovery boundaries"
+        }
+      },
+      {
+        "id": "separate-gates",
+        "label": "Separate gates",
+        "title": "A green component pipeline cannot drive the car home.",
+        "narration": "Eight host groups pass in the supplied supervisor example. Mina Orrell still requires target timing, shared-resource independence and vehicle-level controllability evidence. Rina holds the released vehicle configuration. The proposed update can remain a controlled integration candidate while each ECU, service and physical response is assessed together. A dissenting channel helped expose the question; it did not answer every part.",
+        "phase": "mitigation",
+        "focus": "evidence",
+        "clue": "Component acceptance, vehicle integration and operational release are separate decisions.",
+        "technical_link": {
+          "panel": "assurance",
+          "label": "Open the integration and release argument"
+        }
+      }
+    ],
+    "closing": "The useful minority report is a challenge with evidence behind it. The release decision still belongs to an accountable vehicle authority.",
+    "homage_note": "A nod to Philip K. Dick’s The Minority Report, recast as an evidence-backed objection between planning paths. There is no predictive-policing analogy and no majority-vote safety claim."
+  },
+  "book": {
+    "opening": "Two planners watch one road. Then a perfectly genuine message arrives from the past.",
+    "preview": "A real signature. An expired road.",
+    "acts": [
+      {
+        "title": "The road keeps changing",
+        "caption": "Two planning computers watch the traffic. A third checks their requests. The road has declined to attend the software meeting.",
+        "next": "Hear the disagreement"
+      },
+      {
+        "title": "An honest envelope, old news",
+        "caption": "One message passes its security check but carries an old plan. The other planner sees a different road.",
+        "next": "Trace both paths"
+      },
+      {
+        "title": "Two queues, one doorway",
+        "caption": "The supposed backup shares a busy service with the main planner. Two paths can still get stuck behind one door.",
+        "next": "Choose a bounded response"
+      },
+      {
+        "title": "Slow down, with a plan",
+        "caption": "The proposed guard rejects the old plan. A qualified surviving path supports controlled slowing. An instant driver rescue is not assumed.",
+        "next": "Check the whole vehicle"
+      },
+      {
+        "title": "Green checks, parked keys",
+        "caption": "Small tests pass. The whole vehicle still needs timing, independence, and controllability checks. The release key stays parked.",
+        "next": "Open the evidence"
+      }
+    ],
+    "ending": "Follow the decisions behind every permitted motion."
+  }
+}

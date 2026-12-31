@@ -1,0 +1,86 @@
+{
+  "command": [
+    "cbmc",
+    "--c11",
+    "--function",
+    "Mon_Proof",
+    "--bounds-check",
+    "--pointer-check",
+    "--signed-overflow-check",
+    "--unsigned-overflow-check",
+    "--unwinding-assertions",
+    "--unwind",
+    "2",
+    "--json-ui",
+    "decision.c",
+    "proof.c"
+  ],
+  "properties": [
+    {
+      "description": "arithmetic overflow on unsigned + in (uint64_t)4294967295u + (unsigned long int)1u + (unsigned long int)now",
+      "property": "Mon_Check.overflow.1",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned - in ((uint64_t)4294967295u + (unsigned long int)1u + (unsigned long int)now) - (unsigned long int)entry.last",
+      "property": "Mon_Check.overflow.2",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned + in (uint32_t)counter + 65536u",
+      "property": "Mon_Check.overflow.3",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned - in ((uint32_t)counter + 65536u) - (unsigned int)entry.counter",
+      "property": "Mon_Check.overflow.4",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "array 'table' upper bound in table[(signed long int)i]",
+      "property": "Mon_Proof.array_bounds.1",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned - in now - e.last",
+      "property": "Mon_Proof.overflow.1",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned - in 4294967295u - e.last",
+      "property": "Mon_Proof.overflow.2",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned + in (4294967295u - e.last) + 1u",
+      "property": "Mon_Proof.overflow.3",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on unsigned + in (4294967295u - e.last) + 1u + now",
+      "property": "Mon_Proof.overflow.4",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on signed - in (int32_t)next - (int32_t)e.counter",
+      "property": "Mon_Proof.overflow.5",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "arithmetic overflow on signed + in d + 65536",
+      "property": "Mon_Proof.overflow.6",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "assertion r.stale == (age > w.age)",
+      "property": "Mon_Proof.assertion.1",
+      "status": "SUCCESS"
+    },
+    {
+      "description": "assertion r.suspect == (e.seen && increment > w.limit)",
+      "property": "Mon_Proof.assertion.2",
+      "status": "SUCCESS"
+    }
+  ],
+  "version": "6.6.0 (cbmc-6.6.0)"
+}

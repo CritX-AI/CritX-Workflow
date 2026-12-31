@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"critx.native.db.reencode-policy/1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["format","comparison","scope"],
+  "properties":{
+    "format":{"const":"critx.native.db.reencode-policy/1"},
+    "comparison":{"const":"ordered_role_media_profile_exact_bytes"},
+    "scope":{"const":"canonical_sealed_package_reencode"}
+  }
+}

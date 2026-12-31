@@ -1,0 +1,12 @@
+id = "cert-combined"
+revision = "1"
+profile = "portable"
+workspace = "critx-cert"
+packages = ["critx-cert"]
+default_features = false
+features = ["cli", "mcp", "archive", "review-graph"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest", "cert-cli-smoke"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

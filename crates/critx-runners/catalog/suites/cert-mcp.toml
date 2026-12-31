@@ -1,0 +1,12 @@
+id = "cert-mcp"
+revision = "1"
+profile = "portable"
+workspace = "critx-cert"
+packages = ["critx-cert"]
+default_features = false
+features = ["mcp"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

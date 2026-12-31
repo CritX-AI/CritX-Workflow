@@ -1,0 +1,12 @@
+id = "critx-engine-files-ledger"
+revision = "2"
+profile = "linux-native"
+workspace = "critx-workflow"
+packages = ["critx-runners"]
+default_features = false
+features = ["files-ledger"]
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

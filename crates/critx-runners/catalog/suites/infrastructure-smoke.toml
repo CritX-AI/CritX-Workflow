@@ -1,0 +1,12 @@
+id = "infrastructure-smoke"
+revision = "1"
+profile = "infrastructure-smoke"
+workspace = "rust-smoke"
+packages = ["critx-test-chain-smoke"]
+default_features = false
+features = []
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = [{ kind = "infrastructure_only", subject = "Dependency-free Rust smoke", source = "src/lib.rs", detail = "Infrastructure evidence only; changing expected.txt creates a distinct failing source snapshot." }]

@@ -1,0 +1,11 @@
+id = "cppcheck"
+tool = "cppcheck@installed"
+executable = "cppcheck"
+argv = ["--xml", "--xml-version=2", "--error-exitcode=1", "--project=build/compile_commands.json"]
+data_only = false
+reader = "cppcheck-xml"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stderr", dialect = "cppcheck-xml" } }
+target = "native"

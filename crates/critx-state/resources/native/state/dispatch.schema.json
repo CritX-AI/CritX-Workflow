@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "critx-native-dispatch/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "plan",
+    "dispatch",
+    "sets",
+    "other_verdicts",
+    "other_plans",
+    "other_decisions"
+  ],
+  "properties": {
+    "format": {
+      "const": "critx-native-dispatch/1"
+    },
+    "plan": {
+      "$ref": "#/$defs/ArtifactBinding"
+    },
+    "dispatch": {
+      "$ref": "#/$defs/Dispatch"
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1024,
+      "items": {
+        "$ref": "#/$defs/Rows"
+      }
+    },
+    "other_verdicts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "other_plans": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "other_decisions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    }
+  },
+  "$defs": {
+    "ArtifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "format",
+        "digest",
+        "bytes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "format": {
+          "$ref": "#/$defs/Id"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 536870912
+        }
+      }
+    },
+    "AuthorityRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mission",
+        "principal",
+        "delegates",
+        "issuer",
+        "scope",
+        "policy",
+        "gates",
+        "expires_at_ms"
+      ],
+      "properties": {
+        "mission": {
+          "$ref": "#/$defs/Id"
+        },
+        "principal": {
+          "$ref": "#/$defs/Id"
+        },
+        "delegates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "issuer": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "expires_at_ms": {
+          "$ref": "#/$defs/Count"
+        }
+      }
+    },
+    "Bytes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "byte_len",
+        "key",
+        "sha256"
+      ],
+      "properties": {
+        "byte_len": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      }
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "Dispatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempt",
+        "request",
+        "operation_id",
+        "ledger",
+        "executor",
+        "profile",
+        "provider",
+        "registry",
+        "authority",
+        "semantic_preferences",
+        "maximum_parallel",
+        "limits",
+        "created_at_ms",
+        "expires_at_ms",
+        "stages"
+      ],
+      "properties": {
+        "attempt": {
+          "$ref": "#/$defs/Id"
+        },
+        "request": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "ledger": {
+          "$ref": "#/$defs/Id"
+        },
+        "executor": {
+          "$ref": "#/$defs/Id"
+        },
+        "profile": {
+          "$ref": "#/$defs/Id"
+        },
+        "provider": {
+          "$ref": "#/$defs/ProviderIdentity"
+        },
+        "registry": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "authority": {
+          "$ref": "#/$defs/AuthorityRequirements"
+        },
+        "semantic_preferences": {
+          "$ref": "#/$defs/Digest"
+        },
+        "maximum_parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "limits": {
+          "$ref": "#/$defs/ExecutionLimits"
+        },
+        "created_at_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "expires_at_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Stage"
+          }
+        }
+      }
+    },
+    "EffectClass": {
+      "type": "string",
+      "enum": [
+        "pure",
+        "owned_workspace",
+        "external",
+        "physical"
+      ]
+    },
+    "ExecutionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_ms",
+        "cpu_ms",
+        "memory_bytes",
+        "processes",
+        "scratch_bytes",
+        "output_bytes",
+        "log_bytes",
+        "cancel_grace_ms"
+      ],
+      "properties": {
+        "wall_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "cpu_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483648
+        },
+        "processes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "scratch_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967296
+        },
+        "output_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 536870912
+        },
+        "log_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "cancel_grace_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      }
+    },
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "ProviderIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation",
+        "version",
+        "namespace",
+        "binding"
+      ],
+      "properties": {
+        "implementation": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "$ref": "#/$defs/Id"
+        },
+        "namespace": {
+          "$ref": "#/$defs/Id"
+        },
+        "binding": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "RetryPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximum_deliveries",
+        "strategy",
+        "reconciliation_capability"
+      ],
+      "properties": {
+        "maximum_deliveries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "strategy": {
+          "$ref": "#/$defs/RetryStrategy"
+        },
+        "reconciliation_capability": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ArtifactBinding"
+            }
+          ]
+        }
+      }
+    },
+    "RetryStrategy": {
+      "type": "string",
+      "enum": [
+        "never",
+        "pure_recompute",
+        "idempotent",
+        "reconcile_first"
+      ]
+    },
+    "Rows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "view",
+        "files"
+      ],
+      "properties": {
+        "view": {
+          "oneOf": [
+            {
+              "const": "Delivery"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Baseline"
+              ],
+              "properties": {
+                "Baseline": {
+                  "$ref": "#/$defs/key"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Attempt"
+              ],
+              "properties": {
+                "Attempt": {
+                  "$ref": "#/$defs/key"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "AttemptInputs"
+              ],
+              "properties": {
+                "AttemptInputs": {
+                  "$ref": "#/$defs/key"
+                }
+              }
+            }
+          ]
+        },
+        "files": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1024,
+          "items": {
+            "$ref": "#/$defs/Bytes"
+          }
+        }
+      }
+    },
+    "Stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activity",
+        "effect",
+        "cell_id",
+        "run_id",
+        "target",
+        "role",
+        "dispatch_basis",
+        "selection",
+        "capability",
+        "dependencies",
+        "effect_class",
+        "limits",
+        "retry",
+        "capability_parallel",
+        "stage_id",
+        "operation",
+        "class",
+        "definition"
+      ],
+      "properties": {
+        "activity": {
+          "$ref": "#/$defs/Id"
+        },
+        "effect": {
+          "$ref": "#/$defs/Id"
+        },
+        "cell_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "role": {
+          "enum": [
+            "build",
+            "verify"
+          ]
+        },
+        "dispatch_basis": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            }
+          ]
+        },
+        "selection": {
+          "additionalProperties": false,
+          "properties": {
+            "catalog_entry": {
+              "$ref": "#/$defs/key"
+            },
+            "expected_members": {
+              "items": {
+                "$ref": "#/$defs/key"
+              },
+              "type": "array"
+            },
+            "features": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "inputs": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/$defs/key"
+                },
+                "type": "array"
+              },
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "mapping": {
+              "$ref": "#/$defs/key"
+            },
+            "parameters": {
+              "additionalProperties": true,
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "policy": {
+              "$ref": "#/$defs/key"
+            },
+            "reader": {
+              "additionalProperties": false,
+              "properties": {
+                "build": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "build"
+              ],
+              "type": "object"
+            },
+            "required_outputs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "scan_subjects": {
+              "items": {
+                "$ref": "#/$defs/key"
+              },
+              "type": "array"
+            },
+            "subjects": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/$defs/key"
+                },
+                "type": "array"
+              },
+              "propertyNames": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          },
+          "required": [
+            "catalog_entry",
+            "policy",
+            "parameters",
+            "reader",
+            "features",
+            "subjects",
+            "inputs",
+            "required_outputs"
+          ],
+          "type": "object"
+        },
+        "capability": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "effect_class": {
+          "$ref": "#/$defs/EffectClass"
+        },
+        "limits": {
+          "$ref": "#/$defs/ExecutionLimits"
+        },
+        "retry": {
+          "$ref": "#/$defs/RetryPolicy"
+        },
+        "capability_parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "stage_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation": {
+          "enum": [
+            "analyze",
+            "validate",
+            "verify",
+            "test"
+          ]
+        },
+        "class": {
+          "enum": [
+            "static_analysis",
+            "tests",
+            "coverage",
+            "model_validation",
+            "formal_proof",
+            "simulation",
+            "physical",
+            "normalization",
+            "comparison",
+            "agent"
+          ]
+        },
+        "definition": {
+          "$ref": "#/$defs/Bytes"
+        }
+      }
+    },
+    "key": {
+      "pattern": "^(?![A-Za-z]:)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/\\\\\\u0000-\\u001f\\u007f-\\u009f]+(?:/[^/\\\\\\u0000-\\u001f\\u007f-\\u009f]+)*$",
+      "type": "string"
+    },
+    "ref": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_len": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "format": {
+          "minLength": 1,
+          "pattern": "^(?!.*[\\s\\u0000-\\u001f\\u007f-\\u009f])(?:critx\\.(?:native-test\\.lab-enrollment/1|[a-z][a-z0-9]*(?:-[a-z0-9]+)*/[1-9][0-9]*)|(?!critx\\.).+)$",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "byte_len",
+        "key",
+        "sha256",
+        "format"
+      ],
+      "type": "object"
+    }
+  }
+}

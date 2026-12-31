@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="doc-title" data-page-kind="{{ page.data.nav }}">
+{% if page.data.nav == "overview" %}<div class="release-hero hf-logo material-sample" data-doc-logo>
+<svg class="mineral-weave chapter-weave ambient-surface" viewBox="0 0 1000 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs>
+<filter id="mineral-weave-feather" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="mineral-weave-glow" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".85"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="doc-weave-f" data-weave-motion="fluorite" d="M-38 298 C197 311 166 99 425 66 C684 34 734 138 1038 96"/>
+<path id="doc-weave-v" data-weave-motion="verdigris" d="M197 -15 C159 102 775 64 844 179 C912 294 656 304 753 415"/>
+<path id="doc-weave-m" data-weave-motion="mineral" d="M1038 290 C722 276 741 371 434 339 C128 306 309 216 -38 184"/>
+<linearGradient id="doc-weave-color" x1="0" y1="0" x2="1" y2="1"><stop class="weave-stop-first"/><stop offset=".5" class="weave-stop-middle"/><stop offset="1" class="weave-stop-last"/></linearGradient>
+<mask id="doc-weave-under-f" maskUnits="userSpaceOnUse"><rect x="-40" y="-20" width="1080" height="440" fill="white"/><use href="#doc-weave-v" fill="none" stroke="black" stroke-width="22"/></mask>
+<mask id="doc-weave-under-v" maskUnits="userSpaceOnUse"><rect x="-40" y="-20" width="1080" height="440" fill="white"/><use href="#doc-weave-m" fill="none" stroke="black" stroke-width="22"/></mask>
+<mask id="doc-weave-under-m" maskUnits="userSpaceOnUse"><rect x="-40" y="-20" width="1080" height="440" fill="white"/><use href="#doc-weave-f" fill="none" stroke="black" stroke-width="22"/></mask>
+</defs>
+<g fill="none" stroke="url(#doc-weave-color)">
+<g class="weave-strands" mask="url(#doc-weave-under-f)"><use class="weave-ridge" href="#doc-weave-f" transform="translate(0 -7.5)"/><use href="#doc-weave-f" transform="translate(0 -4.5)"/><use href="#doc-weave-f" transform="translate(0 -1.5)"/><use class="weave-silver" href="#doc-weave-f" transform="translate(0 1.5)"/><use href="#doc-weave-f" transform="translate(0 4.5)"/><use href="#doc-weave-f" transform="translate(0 7.5)"/></g>
+<g class="weave-strands" mask="url(#doc-weave-under-v)"><use class="weave-ridge" href="#doc-weave-v" transform="translate(-7.5 0)"/><use href="#doc-weave-v" transform="translate(-4.5 0)"/><use href="#doc-weave-v" transform="translate(-1.5 0)"/><use class="weave-silver" href="#doc-weave-v" transform="translate(1.5 0)"/><use href="#doc-weave-v" transform="translate(4.5 0)"/><use href="#doc-weave-v" transform="translate(7.5 0)"/></g>
+<g class="weave-strands" mask="url(#doc-weave-under-m)"><use class="weave-ridge" href="#doc-weave-m" transform="translate(0 -7.5)"/><use href="#doc-weave-m" transform="translate(0 -4.5)"/><use href="#doc-weave-m" transform="translate(0 -1.5)"/><use class="weave-silver" href="#doc-weave-m" transform="translate(0 1.5)"/><use href="#doc-weave-m" transform="translate(0 4.5)"/><use href="#doc-weave-m" transform="translate(0 7.5)"/></g>
+</g>
+</svg>
+<div class="release-hero__lockup">
+<div class="hf-logo__visual" role="img" aria-label="{{ docs_logo_label }}"><span class="hf-logo__motion" aria-hidden="true">{{ docs_animated_svg | safe }}</span><picture class="hf-logo__fallback" aria-hidden="true"><source media="print, (forced-colors: active)" srcset="{{ page.data.docs_mono_url }}"><img src="{{ page.data.docs_static_url }}" width="224" height="224" alt=""></picture></div>
+<div class="doc-title__copy">
+<h1>{% if page.title is starting_with("CritX ") %}<span class="doc-title__family">CritX</span> {{ page.data.title_html | trim_start_matches(pat="CritX ") | safe }}{% else %}{{ page.data.title_html | safe }}{% endif %}</h1>
+<p class="release-name type-wordmark">{{ docs_release_stem }}{% if docs_release_exponent %}<sup>{{ docs_release_exponent }}</sup>{% endif %}</p>
+<p class="doc-slogan">{{ docs_slogan }}</p>
+</div>
+</div>
+</div>
+<div class="doc-etch" data-etch="intricate" aria-hidden="true"></div>{% else %}<h1>{{ page.data.title_html | safe }}</h1>{% if page.data.docs_page_pictogram %}<svg class="cx-pictogram-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false" data-art-paint="gradient"><defs><linearGradient id="doc-kind-paint" x2="1" y2="1"><stop class="cx-art-stop-start"/><stop offset="1" class="cx-art-stop-end"/></linearGradient><mask id="doc-kind-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32" style="mask-type:alpha"><use href="#{{ page.data.docs_page_pictogram }}"/></mask></defs><rect width="32" height="32" fill="url(#doc-kind-paint)" mask="url(#doc-kind-mask)"/></svg>{% endif %}{% endif %}
+</header>
+{% if page.data.flagship is defined %}
+{% if page.data.docs_project.acts is defined %}
+{% include "story.html" %}
+{% else %}
+<figure class="project-opening" id="start">
+<figcaption><p>{{ page.description }}</p>
+{% if page.data.docs_project.trail is defined %}<a class="trail-jump" href="#{{ page.data.docs_project.trail.anchor }}">Trace {{ page.data.docs_project.trail.requirement }} in the sources</a>{% endif %}</figcaption>
+<img src="{{ docs_assets }}showcase/project-{{ page.data.flagship }}.svg" width="760" height="340" alt="{{ page.data.figure | default(value=page.title) }}">
+</figure>
+{% if page.data.docs_project.trial is defined %}
+{% set trial = page.data.docs_project.trial %}
+{% include "trial.html" %}
+{% endif %}
+{% if page.data.docs_project.workflow_stages is defined %}
+<section class="project-workflow" aria-label="CritX Workflow handoff pipeline">
+<h2>CritX Workflow ADD handoff</h2>
+<ol>
+{% for stage in page.data.docs_project.workflow_stages %}
+<li><strong>{{ stage.label }}</strong><a href="{{ stage.href }}">{{ stage.action }}</a></li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+{% endif %}
+{% if page.data.docs_project.trail is defined %}
+{% set trail = page.data.docs_project.trail %}
+<section class="source-trail" id="{{ trail.anchor }}" data-source-trail aria-labelledby="{{ trail.anchor }}-title" tabindex="-1">
+<h2 id="{{ trail.anchor }}-title">{{ trail.question }}</h2>
+<div class="source-trail__bar">
+<p>Follow <code>{{ trail.requirement }}</code> through the original files. Choose a step to compare the explanation with the quoted lines.</p>
+<button type="button" hidden data-trail-compare aria-pressed="false">Show all sources</button>
+</div>
+<div class="source-trail__body">
+<nav class="source-trail__index" aria-label="Sources for {{ trail.requirement }}">
+{% for step in trail.steps %}
+<a href="#{{ trail.anchor }}-{{ loop.index }}"><span>{{ loop.index }}</span>{{ step.role }}</a>
+{% endfor %}
+</nav>
+<div class="source-trail__pages">
+{% for step in trail.steps %}
+<section id="{{ trail.anchor }}-{{ loop.index }}" data-trail-step tabindex="-1">
+<h3>{{ step.role }}</h3>
+<p>{{ step.interpretation }}</p>
+<figure>
+<figcaption><a href="../records/{{ step.source }}.txt">{{ step.source }}</a>
+<span>{% if step.first_line == step.last_line %}Line {{ step.first_line }}{% else %}Lines {{ step.first_line }}–{{ step.last_line }}{% endif %}</span></figcaption>
+<code data-verbatim>{{ step.quote }}</code>
+</figure>
+{% if page.data.flagship == "fprime-health" %}
+{% if step.source == "fprime-health/figure-data.json" %}<p>Upstream C++: <a href="https://github.com/nasa/fprime/blob/f22ce8f2f2943e641d454e9daa7f129e6c878d32/Svc/Health/HealthComponentImpl.cpp#L109-L125">compare the two thresholds</a>.</p>
+{% elif step.source == "fprime-health/records/trace.tsv" %}<p>Compare the <a href="../records/fprime-health/mapping.json.txt">authored correspondence</a> with the <a href="../records/fprime-health/records/findings.json.txt">mapped result</a>.</p>
+{% elif step.source == "fprime-health/records/markers.json" %}<p>Upstream C++: <a href="https://github.com/nasa/fprime/blob/f22ce8f2f2943e641d454e9daa7f129e6c878d32/Svc/Health/test/ut/HealthTestMain.cpp#L12-L15">wrapper call</a> and <a href="https://github.com/nasa/fprime/blob/f22ce8f2f2943e641d454e9daa7f129e6c878d32/Svc/Health/test/ut/HealthTester.cpp#L175-L204">return before the assertions</a>. Compare the <a href="../records/fprime-health/provenance.json.txt">source pins</a>.</p>
+{% elif step.source == "fprime-health/records/native/health.xml" %}<p>Compare the XML digest with <code>xml_sha256</code> in the <a href="../records/fprime-health/records/native/run.json.txt">native run</a>.</p>
+{% endif %}
+{% endif %}
+<div class="source-trail__turn">
+<a href="#{{ trail.anchor }}-{{ loop.index }}">Link to this step</a>
+{% if not loop.last %}<a href="#{{ trail.anchor }}-{{ loop.index + 1 }}">Next: {{ trail.steps[loop.index].role }}</a>{% else %}<a href="#{{ trail.anchor }}-gap">Unobserved scope</a>{% endif %}
+</div>
+</section>
+{% endfor %}
+</div>
+</div>
+<p class="source-trail__gap" id="{{ trail.anchor }}-gap" tabindex="-1"><strong>Not observed.</strong> {{ trail.unobserved }}</p>
+<div class="source-trail__links">
+<a href="source-trace.json" download>Download the source trace (JSON)</a>
+<a href="../records/SHA256SUMS.json.txt">Original file digests</a>
+{% if page.data.docs_project.acts is defined %}<a href="../records/safety-workflows/evidence/manifest.json.txt">Host run manifest</a>{% elif page.data.flagship != "fprime-health" %}<a href="../records/{{ page.data.flagship }}/provenance.json.txt">Upstream sources</a>{% endif %}
+</div>
+</section>
+{% endif %}
+{% if page.data.docs_trace_html is defined %}
+{% set trace = page.data.docs_project.trace %}
+<section class="project-evidence" aria-label="Requirement trace">
+{% if trace.requirements is defined %}
+<details id="host-tests">
+<summary>Trace {{ trace.requirements }} requirements: {{ trace.passed }} host tests passed</summary>
+{% else %}
+<details {% if page.data.flagship == "isolette" %}id="trace"{% else %}id="test-links"{% endif %}>
+<summary>Trace {{ trace.links }} requirement links{% if page.data.flagship == "isolette" %}; {{ trace.missing }} hazard rows outside the local controls{% elif page.data.flagship == "cfs-monitor" %}; {{ trace.missing }} untested service behaviors{% else %}; {{ trace.missing }} tests without a requirement link{% endif %}</summary>
+{% if page.data.flagship == "fprime-health" %}<p><strong>WarningTlm passed without checking the warning.</strong> It returns before the assertions. <a href="#trace">Inspect the marker and test.</a></p>
+{% elif page.data.flagship == "cfs-monitor" %}<p>These tests and properties check the local monitor. <a href="#trace">Compare the counter results before and after the patch.</a></p>
+{% else %}<p>The test and harness results cover local decisions. The shared reading and mode selection remain outside those controls.</p>{% endif %}
+{% endif %}
+<p>Choose a group from the diagram index or view menu. Follow an arrow from a requirement to its check. The <a href="#chain">conversion map</a> answers a different question: what did the files retain?</p>
+<div class="trace-figure">{{ page.data.docs_trace_html | safe }}</div>
+<p>{% if trace.requirements is defined %}<a href="../records/safety-workflows/{{ page.data.flagship }}/requirements.json.txt">Original requirements</a>, <a href="../records/{{ trace.source }}.txt">execution manifest</a> and <a href="../records/safety-workflows/evidence/{{ page.data.flagship }}.stdout.txt.txt">host output</a>{% else %}<a href="../records/{{ trace.statement_source }}.txt">Original requirements</a> and <a href="../records/{{ trace.source }}.txt">trace (TSV)</a>{% endif %}</p>
+<details data-project-filter><summary>Search all {{ trace.rows | length }} trace rows</summary>
+<div hidden><label>Requirement, test or result<input type="search" maxlength="200"></label><button type="button">Clear</button><output></output></div>
+<div class="project-rows" tabindex="0" role="region" aria-label="Recorded test trace">
+<table><thead><tr>{% for heading in trace.headings %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in trace.rows %}<tr>{% for value in row.cells %}<td data-field="{{ trace.headings[loop.index0] }}">{% if loop.index0 == trace.check_column and row.view is defined %}<a href="#test-trace-view-{{ row.view }}">{{ value }}</a>{% else %}{{ value }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</div></details>
+</details>
+</section>
+{% endif %}
+{% if page.data.docs_project.services is defined %}
+<details data-project-filter><summary>Browse the cFE service requirements</summary>
+<div hidden><label>Service, ID or text<input type="search" maxlength="200"></label><button type="button">Clear</button><output></output></div>
+<div class="project-rows" tabindex="0" role="region" aria-label="cFE source rows" data-verbatim>
+{% for row in page.data.docs_project.services %}
+<details><summary>{{ loop.index }}. {% if row["Requirement ID"] %}{{ row["Requirement ID"] }}: {{ row.Summary }}{% else %}EVS continuation{% endif %}</summary>
+<p>{{ row.Description }}</p>{% if row["Requirement Rationale"] %}<p>Rationale: {{ row["Requirement Rationale"] }}</p>{% endif %}</details>
+{% endfor %}
+</div></details>
+{% endif %}
+{% endif %}
+{{ page.data.body_html | safe }}
+{% if page.data.docs_after_guide_map_html is defined %}
+{% include "guide-map.html" %}
+{{ page.data.docs_after_guide_map_html | safe }}
+{% endif %}
+{% endblock %}

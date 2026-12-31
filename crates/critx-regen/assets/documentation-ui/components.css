@@ -1,0 +1,189 @@
+/* Component recipes for the CritX documentation shell.
+   Adapter roles, vertical flow, captions, buttons, Carbon artwork, disclosures,
+   tables, alerts, badges and resource links. Selectors also name the shell's reading
+   markup — authored notes, actions, tables and disclosures — and stop at
+   native components, which own their internals. Layout declarations that the
+   theme takes from Basecoat's structure are written out here; no Basecoat,
+   Tailwind or other compiled output is included. Boundary: body.cx-ui. */
+.cx-ui {
+  --cx-target: 44px;
+  --cx-ui-duration: 120ms;
+  --font-sans: var(--cx-content, "Exo 2", Arial, sans-serif);
+  --font-heading: var(--cx-heading, "Space Grotesk", Arial, sans-serif);
+  accent-color: var(--context-bright);
+  caret-color: var(--context-ink);
+  scrollbar-color: var(--dim) var(--void);
+}
+.cx-ui ::selection { color: var(--on-bright); background: var(--context-bright); }
+
+/* On light surfaces the default 5% tint nearly matches the page background. */
+:root.cx-brand[data-theme="light"] {
+  --cx-selection-mix: 14%;
+  --context-plane: color-mix(in srgb, var(--context-ink) var(--cx-selection-mix), var(--surface));
+}
+
+/* Flow supplies missing rhythm, not layout; nested flows reset their scale. */
+.cx-ui :where(.cx-flow) { --cx-flow-space: 1.5rem; }
+.cx-ui :where(.cx-flow > * + *) { margin-block-start: var(--cx-flow-space); }
+.cx-ui :where(.cx-flow > p + p) { margin-block-start: 1rem; }
+.cx-ui :where(.cx-flow > * + :is(h2, h3, h4, h5, h6)) { margin-block-start: 2rem; }
+.cx-ui :where(.cx-flow > :is(h2, h3, h4, h5, h6) + *) { margin-block-start: .5rem; }
+
+/* Plain metadata shares the table-caption treatment, including its inset. */
+.cx-ui :is(.caption, .table caption, .table-scroll > table > caption) {
+  color: var(--cx-muted-ink); font-family: var(--font-sans); font-size: .875rem;
+  font-weight: 400; font-variation-settings: "wght" 400; line-height: 1.6;
+  font-variant-numeric: lining-nums tabular-nums;
+  padding: 1rem 1.25rem; text-align: start;
+}
+.cx-ui :where(.btn, .resource-link, summary, .badge) {
+  overflow-wrap: anywhere;
+  font-synthesis: none;
+}
+.cx-ui :where(.btn, .resource-link, .badge, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Buttons are spacious standalone actions; wrapping is intentional at 200% text. */
+.cx-ui .btn, .cx-ui .doc-actions .button, .cx-ui [data-journey-transcript] {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .625rem;
+  min-block-size: var(--cx-target);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: .75rem 1.25rem;
+  border: 1px solid var(--action);
+  border-radius: var(--radius-control);
+  background: var(--action);
+  color: var(--action-ink);
+  font: 600 .9375rem/1.4 var(--font-sans);
+  font-variation-settings: "wght" 600;
+  font-feature-settings: "case" 1;
+  text-decoration: none;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+}
+.cx-ui .btn-secondary, .cx-ui [data-journey-transcript] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  font-weight: 500;
+  font-variation-settings: "wght" 500;
+}
+.cx-ui .btn-ghost { color: var(--cx-muted-ink); background: transparent; border-color: transparent; }
+@media (hover: hover) {
+  .cx-ui .btn:hover:not(:disabled, [aria-disabled=true]), .cx-ui .doc-actions .button:hover { color: var(--action-ink); background: var(--action-hover); border-color: var(--action-hover); }
+  .cx-ui :is(.btn-secondary, .btn-ghost):hover:not(:disabled, [aria-disabled=true]), .cx-ui [data-journey-transcript]:hover:not(:disabled) {
+    color: var(--context-ink); background: var(--context-hover); border-color: var(--context-rule);
+  }
+}
+.cx-ui .btn:active:not(:disabled, [aria-disabled=true]), .cx-ui .doc-actions .button:active { background: var(--action-hover); }
+.cx-ui :is(.btn-secondary, .btn-ghost):active:not(:disabled, [aria-disabled=true]), .cx-ui [data-journey-transcript]:active:not(:disabled) { color: var(--context-ink); background: var(--context-plane); }
+.cx-ui .btn:is(:disabled, [aria-disabled=true]) {
+  color: var(--dim); background: var(--surface); border-color: var(--line); border-style: dashed; cursor: not-allowed;
+}
+.cx-ui :is(.btn, .resource-link, .badge) svg {
+  inline-size: 1.125rem; block-size: 1.125rem; flex: none; fill: currentColor;
+}
+
+/* Shared Carbon paint API. SVG geometry and symbol children stay intact.
+   Symbols declare currentColor: gradient artwork therefore paints a rect
+   through an SVG-local alpha mask containing the original <use>. */
+.cx-ui :is(.cx-art, .cx-pictogram-art) {
+  display: block;
+  flex: none;
+  max-inline-size: 100%;
+  overflow: visible;
+  color: var(--cx-art-color, var(--context-ink));
+  fill: currentColor;
+  stroke: none;
+  filter: none;
+}
+.cx-ui .cx-art { inline-size: var(--cx-art-size, 1.5rem); block-size: var(--cx-art-size, 1.5rem); }
+.cx-ui .cx-pictogram-art { inline-size: 112px; block-size: 112px; }
+.cx-ui :is(.cx-art, .cx-pictogram-art)[data-art-paint=solid] > rect { fill: currentColor; }
+.cx-ui .cx-art-stop-start { stop-color: var(--cx-art-start, var(--fluorite-ink)); }
+.cx-ui .cx-art-stop-end { stop-color: var(--cx-art-end, var(--verdigris-ink)); }
+
+/* Native disclosure semantics survive without enhancement. */
+.cx-ui .accordion { display: flex; flex-direction: column; inline-size: 100%; gap: 0; border-block: 1px solid var(--line); }
+.cx-ui .accordion > details + details { border-block-start: 1px solid var(--line); }
+.cx-ui :is(.accordion > details, .workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, :where(.doc-assurance-menu, .doc-reading))) > summary {
+  min-block-size: 56px; padding: 1.125rem 1.25rem; border-radius: var(--radius-control);
+  color: var(--ink); background: transparent; font-weight: 550; line-height: 1.5;
+  font-feature-settings: "case" 1; cursor: pointer;
+}
+.cx-ui :is(.accordion > details, .workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, :where(.doc-assurance-menu, .doc-reading))) > summary:not(:has(> svg:last-child)) { list-style-position: inside; }
+.cx-ui :is(.accordion > details, .workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, :where(.doc-assurance-menu, .doc-reading)))[open] > summary { color: var(--context-ink); font-weight: 650; font-variation-settings: "wght" 650; }
+.cx-ui .accordion > details > :not(summary) { padding: .25rem 1.25rem 1.5rem; color: var(--cx-muted-ink); overflow: visible; }
+
+/* Tables wrap real content. A container may scroll for genuinely wide data. */
+.cx-ui :is(.table-container, .table-scroll) { position: relative; inline-size: 100%; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--line); border-radius: var(--radius-panel); }
+.cx-ui :is(.table, .table-scroll > table) { inline-size: 100%; caption-side: bottom; border-collapse: collapse; border-spacing: 0; font-size: .9375rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.cx-ui :is(.table, .table-scroll > table) :is(th, td) { padding: 1.125rem 1.25rem; border-block-end: 1px solid var(--line); text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.cx-ui :is(.table, .table-scroll > table) th { color: var(--ink); background: transparent; font-weight: 600; vertical-align: top; }
+.cx-ui :is(.table, .table-scroll > table) td { color: var(--cx-muted-ink); vertical-align: top; }
+.cx-ui :is(.table, .table-scroll > table) :is(tbody, tfoot) > tr:last-child > :is(td, th) { border-block-end: 0; }
+
+/* Feedback is independent from Contract/Artifact/Review protocol subjects. */
+.cx-ui :is(.alert, .badge, .doc-note) { --cx-tone-ink: var(--context-ink); --cx-tone-plane: var(--context-plane); --cx-tone-line: var(--context-rule); }
+.cx-ui :is(.alert, .badge)[data-tone=success] { --cx-tone-ink: var(--success-ink); --cx-tone-plane: var(--success-plane); --cx-tone-line: var(--success-line); }
+.cx-ui :is(.alert, .badge)[data-tone=warning] { --cx-tone-ink: var(--warning-ink); --cx-tone-plane: var(--warning-plane); --cx-tone-line: var(--warning-line); }
+.cx-ui :is(.alert, .badge)[data-tone=info] { --cx-tone-ink: var(--info-ink); --cx-tone-plane: var(--info-plane); --cx-tone-line: var(--info-line); }
+.cx-ui :is(.alert, .badge)[data-tone=error] { --cx-tone-ink: var(--error-ink); --cx-tone-plane: var(--error-plane); --cx-tone-line: var(--error-line); }
+.cx-ui :is(.alert, .doc-note) {
+  position: relative; padding: 1.5rem; border: 1px solid var(--cx-tone-line); border-radius: var(--radius-panel);
+  color: var(--cx-tone-ink); background: var(--cx-tone-plane); line-height: 1.65;
+}
+.cx-ui .alert > :is(h2, h3, h4, h5, h6, strong, [data-title]) { display: block; margin: 0 0 .5rem; font-size: 1rem; font-weight: 650; }
+.cx-ui :is(.alert, .doc-note) > svg { inline-size: 1.25rem; block-size: 1.25rem; fill: currentColor; }
+.cx-ui .alert.alert-compact { padding: 1rem 1.25rem; font-size: .875rem; line-height: 1.6; }
+.cx-ui .badge {
+  display: inline-flex; align-items: center; justify-content: center; inline-size: fit-content;
+  gap: .375rem; max-inline-size: 100%; padding: .375rem .625rem; border: 1px solid var(--cx-tone-line);
+  border-radius: var(--radius-control); color: var(--cx-tone-ink); background: var(--cx-tone-plane);
+  font-size: .8125rem; line-height: 1.5; font-weight: 550; white-space: normal; overflow: visible; box-shadow: none;
+}
+.cx-ui .resource-link {
+  display: inline-flex; align-items: center; gap: .75rem; min-block-size: var(--cx-target);
+  max-inline-size: 100%; padding: 1rem 1.25rem; border-radius: var(--radius-control);
+  color: var(--context-ink); font-weight: 550; line-height: 1.5; text-decoration: none;
+}
+.cx-ui .resource-link:hover { color: var(--context-ink); background: var(--context-hover); }
+
+/* Low-amplitude interaction motion only, never a moving component background. */
+@media (prefers-reduced-motion: no-preference) {
+  .cx-ui :is(.btn, .doc-actions .button, .resource-link, .accordion > details > summary, .workflow-content details > summary) {
+    transition: color var(--cx-ui-duration) var(--ease-out), background-color var(--cx-ui-duration) var(--ease-out), border-color var(--cx-ui-duration) var(--ease-out);
+  }
+}
+@media (forced-colors: active) {
+  .cx-ui { color: CanvasText; background: Canvas; accent-color: auto; caret-color: auto; }
+  .cx-ui :is(.btn, .doc-actions .button, .resource-link, .badge, .alert, .doc-note, .accordion > details > summary) {
+    forced-color-adjust: auto; background-image: none; text-shadow: none; box-shadow: none; filter: none;
+    transition: none; animation: none; font-variation-settings: normal;
+  }
+  .cx-ui :is(.btn, .doc-actions .button, .badge, .alert, .doc-note, .table-container, .table-scroll) { border-color: ButtonText; }
+  .cx-ui :where(.btn, .resource-link, .badge, summary, [tabindex]):focus-visible { outline: 3px solid Highlight; outline-offset: 4px; }
+  .cx-ui :is(.cx-art, .cx-pictogram-art) { forced-color-adjust: auto; color: inherit; filter: none !important; transform: none !important; }
+  .cx-ui :is(.cx-art, .cx-pictogram-art)[data-art-paint=gradient] > rect { fill: currentColor; }
+}
+@media print {
+  .cx-ui {
+    --void: #fff; --surface: #fff; --raised: #fff;
+    --ink: #000; --cx-muted-ink: #222; --dim: #444;
+    --line: #777; --line-strong: #777; --focus: #000;
+    --context-ink: #000; --context-plane: #fff; --context-rule: #777;
+    --action: #fff; --action-hover: #fff; --action-ink: #000;
+    color: #000; background: #fff;
+  }
+  .cx-ui :is(.accordion > details, .workflow-content details)::details-content { content-visibility: visible; display: block; }
+  .cx-ui :is(.btn, .doc-actions .button, .resource-link, .badge, .alert, .doc-note, .accordion > details > summary) { transition: none; animation: none; box-shadow: none; color: #000; background: #fff; border-color: #777; }
+  .cx-ui :is(.table-container, .table-scroll) { overflow: visible; }
+  .cx-ui :is(.table, .table-scroll > table) :is(th, td) { color: #000; background: #fff; }
+  .cx-ui :is(.alert, .doc-note) { break-inside: avoid; }
+  .cx-ui :is(.cx-art, .cx-pictogram-art) { color: #000; filter: none !important; }
+  .cx-ui :is(.cx-art, .cx-pictogram-art)[data-art-paint=gradient] > rect { fill: currentColor; }
+}

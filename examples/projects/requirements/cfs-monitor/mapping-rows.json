@@ -1,0 +1,21 @@
+{
+  "format": "regen.records-mapping/1",
+  "sets": [
+    {
+      "records": "",
+      "type": "row",
+      "id": "id",
+      "title": "title",
+      "attributes": {
+        "summary": "string",
+        "source_id": "string",
+        "description": "string",
+        "rationale": "string"
+      },
+      "document": {
+        "id": "CFE",
+        "title": "cFE service rows"
+      }
+    }
+  ]
+}

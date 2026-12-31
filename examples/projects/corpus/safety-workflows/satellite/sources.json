@@ -1,0 +1,30 @@
+[
+  {
+    "id": "SAT-S1",
+    "title": "ECSS-E-ST-40C Rev.1 Software 30 April 2025",
+    "url": "https://ecss.nl/standard/ecss-e-st-40c-rev-1-software-30-april-2025/",
+    "claim": "Current published software lifecycle baseline; mission applicability is tailored.",
+    "status": "Official active-standard page checked 2026-11-06; scope/edition confirmed, not clause-level compliance assessment."
+  },
+  {
+    "id": "SAT-S2",
+    "title": "ECSS-Q-ST-80C Rev.2 Software product assurance 30 April 2025",
+    "url": "https://ecss.nl/standard/ecss-q-st-80c-rev-2-software-product-assurance-30-april-2025/",
+    "claim": "Software product assurance includes development and maintenance and can cover non-deliverable tools affecting product quality.",
+    "status": "Official active-standard page checked 2026-11-06; scope/edition confirmed, not clause-level compliance assessment."
+  },
+  {
+    "id": "SAT-S3",
+    "title": "ECSS-Q-ST-30C Rev.1 Dependability 15 February 2017",
+    "url": "https://ecss.nl/standard/ecss-q-st-30c-rev-1-space-product-assurance-dependability-15-february-2017/",
+    "claim": "Dependability is a lifecycle concern including hardware/software interaction; tailoring and criticality analysis remain project-specific.",
+    "status": "Official active-standard page checked 2026-11-06; scope/edition confirmed, not clause-level compliance assessment."
+  },
+  {
+    "id": "SAT-S4",
+    "title": "ECSS-M-ST-40C Rev.1 Configuration and information management 6 March 2009",
+    "url": "https://ecss.nl/standard/ecss-m-st-40c-rev-1-configuration-and-information-management/",
+    "claim": "Configuration and information management applies across supplier/customer levels and can be tailored.",
+    "status": "Official active-standard page checked 2026-11-06; scope/edition confirmed, not clause-level compliance assessment."
+  }
+]

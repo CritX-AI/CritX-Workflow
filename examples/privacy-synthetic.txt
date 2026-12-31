@@ -1,0 +1,4 @@
+Synthetic example only; these are invented identifiers, not a real approval.
+Example Person reviewed CASE-2048. Contact example.person@example.test.
+The local evidence directory was /Users/example-person/project/evidence.
+The restricted source and accountability map retain responsibility; this teaching copy does not grant approval.

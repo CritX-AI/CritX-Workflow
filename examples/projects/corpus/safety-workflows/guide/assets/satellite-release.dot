@@ -1,0 +1,16 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ stage [label="Inactive image bank"];
+ verify [label="Digest • authenticity • compatibility"];
+ arm [label="Evidence accepted • safe window
+Two authorizers • recovery ready"];
+ trial [label="Reset-safe trial activation"];
+ commit [label="Health confirmed
+Commit approved image",fillcolor="#d5e9e5"];
+ rollback [label="Health fault or identity mismatch
+Recover known-good image",fillcolor="#f6e7d9"];
+ stage -> verify; verify -> arm; arm -> trial;
+ trial -> commit [label="accepted observation"];
+ trial -> rollback [label="fault or timeout"];
+}

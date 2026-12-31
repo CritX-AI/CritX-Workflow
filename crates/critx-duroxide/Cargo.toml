@@ -1,0 +1,44 @@
+[package]
+name = "critx-duroxide"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Durable engineering missions and release rounds for CritX Workflow on PostgreSQL and SQLite"
+readme = "README.md"
+keywords = ["critx", "workflow", "duroxide", "postgresql", "sqlite"]
+categories = ["development-tools", "asynchronous"]
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/evidence-budget.md",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = []
+local-exec = ["critx-runners/local-exec"]
+durable-sqlite = ["critx-state/durable-sqlite", "tokio/sync", "tokio/signal", "tokio/process"]
+
+[dependencies]
+critx-runners = { path = "../critx-runners", version = "=0.2.0", default-features = false, features = ["engine"] }
+critx-state = { path = "../critx-state", version = "=0.2.0", default-features = false, features = ["execution-ledger"] }
+critx-protocol = { version = "=0.4.0", default-features = false }
+critx-wire.workspace = true
+duroxide = { version = "=0.1.30", default-features = false }
+duroxide-pg = { package = "critx-vendor-duroxide-pg", path = "../../vendor/duroxide-pg-0.1.35", version = "=0.1.35-critx.1", default-features = false }
+sqlx = { version = "=0.8.6", default-features = false, features = ["postgres", "runtime-tokio-native-tls"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

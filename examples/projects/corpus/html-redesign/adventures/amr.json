@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "slug": "amr",
+  "title": "Take the factory change desk",
+  "intro": "A scripted site investigation, not an instruction to operate a robot. Follow changed floor and maintenance assumptions through the decisions, with physical qualification and site authority kept explicit.",
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "title": "The route is familiar. The floor has a revision.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Mira Dane receives a report after a cleaning change: the route is slippery, and the brake inspection is overdue. The map still points neatly from one cell to the other. Elin Marr wants to know whether the service can resume. The reference model cannot inspect the floor for you. Choose how the team should distinguish a nuisance stop from a failed stopping assumption.",
+      "consequence": "Motion permission depends on physical conditions that are no longer established.",
+      "gap": "A valid route and a passing host model do not qualify the actual floor or brakes.",
+      "mitigation": "Keep the route suspended and investigate the changed conditions.",
+      "risk": {
+        "hazard": "Stopping envelope no longer established",
+        "exposure": "Workers and moving load share the operating area",
+        "barrier": "Qualified floor, brakes and protective functions",
+        "evidence": "Physical readiness unproved"
+      },
+      "options": [
+        {
+          "id": "label",
+          "label": "Rename the wet patch “low-friction innovation”",
+          "next": "flourish",
+          "kind": "shortcut"
+        },
+        {
+          "id": "slow",
+          "label": "Reduce speed and reuse the old stopping evidence",
+          "next": "near",
+          "kind": "near_miss"
+        },
+        {
+          "id": "qualify",
+          "label": "Hold the route and examine floor, load, tires and brakes",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "system",
+        "label": "Inspect the operating envelope"
+      }
+    },
+    {
+      "id": "flourish",
+      "title": "The patch has been promoted to a feature.",
+      "kind": "consequence",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "The fictional site dashboard now describes the slippery area as an experimental efficiency surface. The robot’s route name remains correct, and the floor remains indifferent to branding. Elin asks which inspection or trial the new phrase refers to. None. The change record contains a better adjective where it needed a physical observation. The route remains suspended despite the communications department’s excellent work.",
+      "consequence": "The changed stopping condition has been relabeled rather than resolved.",
+      "gap": "A descriptive change has supplied no evidence about available deceleration.",
+      "mitigation": "Record the changed condition plainly and establish physical qualification.",
+      "risk": {
+        "hazard": "Unqualified stopping behavior",
+        "exposure": "The surface condition remains changed",
+        "barrier": "Physical inspection and accepted qualification",
+        "evidence": "No new physical evidence"
+      },
+      "options": [
+        {
+          "id": "inspect",
+          "label": "Inspect the evidence behind the new label",
+          "next": "flourish_gap",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "flourish_gap",
+      "title": "Friction does not read the change log.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Owen Kestrel traces the new status to an edited description, not to a measured or accepted condition. The public dashboard should show the route hold and its reason, including the overdue inspection. Honest wording makes the next decision inspectable. It does not stop the robot by itself; the independent safety function and physical brakes still have to meet their own obligations.",
+      "consequence": "The cosmetic closure is rejected, and the unresolved conditions return to the public record.",
+      "gap": "A documentation edit was treated as evidence of a restored physical assumption.",
+      "mitigation": "Preserve the hold while authorized physical qualification and maintenance evidence are obtained.",
+      "risk": {
+        "hazard": "Physical condition hidden by status",
+        "exposure": "Integrators may rely on a misleading readiness claim",
+        "barrier": "Accurate status plus actual safety functions",
+        "evidence": "Floor and inspection remain open"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Restore the visible hold and inspect the conditions",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Follow site, maintenance and product responsibilities"
+      }
+    },
+    {
+      "id": "near",
+      "title": "A slower drawing has a shorter stopping arrow.",
+      "kind": "consequence",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "In this branch, the model shows a more comfortable envelope after a lower speed is proposed. Reducing speed may be part of a valid solution, but the calculation still depends on deceleration, reaction, load and sensing assumptions. Elin’s overdue brake inspection has not become less overdue. Ravi Toren asks which revised parameter is qualified for this floor and this configured safety function.",
+      "consequence": "A candidate operating change alters the model without establishing its physical inputs.",
+      "gap": "A smaller calculated envelope can still be wrong when deceleration or response is unqualified.",
+      "mitigation": "Requalify the revised envelope and close maintenance obligations before acceptance.",
+      "risk": {
+        "hazard": "Unqualified reduced-speed envelope",
+        "exposure": "A model may understate the real stopping distance",
+        "barrier": "Physical qualification of revised conditions",
+        "evidence": "Old evidence does not automatically apply"
+      },
+      "options": [
+        {
+          "id": "continue",
+          "label": "Take the slower proposal to its acceptance check",
+          "next": "near_decision",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_decision",
+      "title": "What did the speed change actually prove?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Mira can compare operating alternatives, including a reduced envelope or a changed installation. She cannot infer that one is accepted merely because its reference-model output is smaller. Owen asks for the configured reaction chain, loaded braking evidence and the status of the overdue inspection. The proposed speed is a design input. Decide whether to use it as a hypothesis or treat it as the missing proof.",
+      "consequence": "The apparently improved model has reached the boundary of its assumptions.",
+      "gap": "Lower speed does not independently establish qualified braking, sensing or maintenance.",
+      "mitigation": "Test and accept the revised conditions under the authorized site process.",
+      "risk": {
+        "hazard": "Model optimism after an operating change",
+        "exposure": "Physical inputs may remain outside the qualified domain",
+        "barrier": "Revised envelope with physical evidence",
+        "evidence": "Site acceptance missing"
+      },
+      "options": [
+        {
+          "id": "reuse",
+          "label": "Accept the shorter model result and retain the old evidence",
+          "next": "near_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "verify",
+          "label": "Keep it as a candidate and requalify the full envelope",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_gap",
+      "title": "The arithmetic is correct about the wrong premises.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Owen does not dispute the reference calculation. He disputes the unsupported inputs and the claim that the old acceptance still applies. The same objection would defeat filtering away inconvenient protective stops: fewer stops do not mean the stopping function improved. The team must establish the revised physical conditions, including what happens under the configured load and response assumptions, before restoring permission.",
+      "consequence": "The reduced-speed or filtered-stop shortcut has not established a safe operating condition.",
+      "gap": "Model output or reduced nuisance symptoms replaced qualification of the physical assumptions.",
+      "mitigation": "Restore or revise the envelope through controlled physical evidence and site acceptance.",
+      "risk": {
+        "hazard": "Stopping demand exceeds established capability",
+        "exposure": "Unsupported premises survive a reassuring calculation",
+        "barrier": "Qualification of actual conditions",
+        "evidence": "Reference-model output is insufficient"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Return to the physical conditions and their owners",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Read the assumptions and stopping argument"
+      }
+    },
+    {
+      "id": "investigate",
+      "title": "Make the argument reach the floor.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Elin gathers maintenance history and the cleaning change; Mira identifies the affected route and operating conditions; Ravi supplies the safety-function assumptions. The investigation separates sensor interference from reduced friction instead of assuming either. The fictional scenario includes a failed stopping-envelope observation, but the supplied Python model did not perform a physical brake trial. The next work must preserve that distinction.",
+      "consequence": "Changed site and maintenance assumptions can now become explicit integration obligations.",
+      "gap": "Scripted scenario observations are not physical tests executed by the supplied software.",
+      "mitigation": "Plan controlled physical qualification and review the lifecycle gate’s actual host behavior.",
+      "risk": {
+        "hazard": "Unqualified floor or brake capability",
+        "exposure": "Site and maintenance changes invalidate prior assumptions",
+        "barrier": "Owned qualification and lifecycle gates",
+        "evidence": "Real physical trial still required"
+      },
+      "options": [
+        {
+          "id": "gate-tests",
+          "label": "Review lifecycle tests alongside the physical qualification plan",
+          "next": "host",
+          "kind": "defensible"
+        },
+        {
+          "id": "filter",
+          "label": "Filter the protective stops while investigating the floor",
+          "next": "near_gap",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Inspect the maintenance and site handoffs"
+      }
+    },
+    {
+      "id": "host",
+      "title": "Eighteen checks pass. The floor has not been tested.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The supplied reference model passes eighteen checks for its envelope and lifecycle logic. It can withhold permission for unqualified floor or maintenance state and require deliberate reset. Those are useful model behaviors. It cannot establish the real brake condition, protective-field implementation or persistent retirement control. Jules Fen keeps the product argument separate from Mira’s site operating decision.",
+      "consequence": "The reference gate has host evidence without a claim about the assembled AMR’s stopping performance.",
+      "gap": "Physical braking, target response and site acceptance remain outside the host checks.",
+      "mitigation": "Combine accepted physical qualification with the configured safety functions and lifecycle evidence.",
+      "risk": {
+        "hazard": "Correct model, unproved stopping system",
+        "exposure": "The actual floor, load and brake determine behavior",
+        "barrier": "Physical and target verification plus site acceptance",
+        "evidence": "Eighteen host checks observed"
+      },
+      "options": [
+        {
+          "id": "release",
+          "label": "Bring the maintenance and model records to the restart decision",
+          "next": "release",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "release",
+      "title": "Does “maintenance complete” restore permission?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Elin can record work performed and evidence for inspection. Mira must decide whether the specific route’s operating conditions are accepted. Owen asks which physical qualification and critical-finding closures support restart, and who will perform the prescribed manual reset at standstill. Jules retains the separate product-release responsibility. A completed task entry is useful, but it is not every one of these decisions.",
+      "consequence": "The restart proposal needs site acceptance as well as maintenance completion.",
+      "gap": "An authenticated task entry does not prove restored stopping performance or close every finding.",
+      "mitigation": "Keep the route held until accepted conditions, findings and reset requirements are satisfied.",
+      "risk": {
+        "hazard": "Premature return to service",
+        "exposure": "Task completion is mistaken for operating readiness",
+        "barrier": "Scoped site acceptance and deliberate reset",
+        "evidence": "Restart evidence incomplete"
+      },
+      "options": [
+        {
+          "id": "checkbox",
+          "label": "Restart when the maintenance checkbox is signed",
+          "next": "early_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "hold",
+          "label": "Hold until physical qualification and site acceptance are complete",
+          "next": "mitigation",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Inspect who can authorize route restart"
+      }
+    },
+    {
+      "id": "early_gap",
+      "title": "The checkbox has no traction.",
+      "kind": "gap",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Mira traces the proposed restart to a maintenance record. It may truthfully show that a task was performed, but it does not establish the accepted floor, load and brake configuration or close the critical findings. The public dashboard retains the hold with its reason. This branch makes no robot move; it exposes the moment when one person’s completed work was incorrectly promoted into another person’s operating authorization.",
+      "consequence": "The restart proposal is rejected while legitimate maintenance evidence is retained.",
+      "gap": "Maintenance completion was substituted for physical qualification and site authority.",
+      "mitigation": "Obtain accepted configuration-specific evidence and an authorized reset at standstill.",
+      "risk": {
+        "hazard": "Operating authority inferred from a record",
+        "exposure": "Physical conditions may still violate the envelope",
+        "barrier": "Distinct maintenance, site and product decisions",
+        "evidence": "No restart authorization"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Complete the site argument before reopening the route",
+          "next": "mitigation",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "mitigation",
+      "title": "Restore the conditions, then reconsider permission.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The proposed route remains held while the floor is restored or the operating envelope is revised, the brakes and tires are inspected, and the configured response is physically qualified. Mira records the site acceptance conditions; Jules keeps product release separate. Owen’s public projection includes the unresolved items and denominators. The demonstration can explain that path, but it supplies no actual physical acceptance or restart authorization.",
+      "consequence": "The mitigation addresses the changed conditions and preserves accountable restart gates.",
+      "gap": "Physical performance, site acceptance and persistent lifecycle controls remain unproved here.",
+      "mitigation": "Complete the authorized qualification and review before the scoped manual reset.",
+      "risk": {
+        "hazard": "Residual site and lifecycle uncertainty",
+        "exposure": "Physical conditions remain outside the executable model",
+        "barrier": "Restored envelope plus explicit authorization",
+        "evidence": "Route restart remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "debrief",
+          "label": "Review what earns a restart—and what does not",
+          "next": "debrief",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "A familiar route still has to earn tomorrow.",
+      "kind": "debrief",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The sound route reaches beyond the map to qualified physical conditions, independent safety functions, maintenance and operating authority. The shortcuts offered better labels, smaller calculations and tidy task records. Each could be useful in its own scope; none supplied the missing physical acceptance. Your choices are local teaching state, not a maintenance record, site decision or instruction to move a robot.",
+      "consequence": "The operating argument is clearer and the unresolved evidence remains publicly explainable.",
+      "gap": "Physical braking, site acceptance and persistent retirement controls remain open.",
+      "mitigation": "Continue through the lifecycle, public indicators and accountable acceptance records.",
+      "risk": {
+        "hazard": "Unresolved site operating risk",
+        "exposure": "No actual robot or factory was changed",
+        "barrier": "Transparent, scoped lifecycle decisions",
+        "evidence": "Production and restart remain BLOCKED"
+      },
+      "options": [
+        {
+          "id": "restart",
+          "label": "Return to the factory desk and test another argument",
+          "next": "start",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect lifecycle evidence and public accountability"
+      }
+    }
+  ]
+}

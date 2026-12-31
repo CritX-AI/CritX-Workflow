@@ -1,0 +1,7 @@
+NASA core Flight Executive, commit 0c0f521ddf63cbc8177142c624e7b18b38590777
+https://github.com/nasa/cFE
+
+Selected unchanged file: docs/cFE_FunctionalRequirements.csv (entire file).
+The accompanying LICENSE is from the same commit. That repository contains
+no separate NOTICE file at this revision. This note identifies the excerpt;
+it is not an upstream notice or an endorsement.

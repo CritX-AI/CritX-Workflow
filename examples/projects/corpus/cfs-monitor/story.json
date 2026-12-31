@@ -1,0 +1,77 @@
+{
+  "title": "Monitor readiness",
+  "description": "A housekeeping counter falls from 65,534 to 2. Follow the Software Bus input to see why the C monitor accepts the wrap in a host test, not a flight qualification.",
+  "data": {
+    "domain": "Space | C",
+    "caption": "Service calls in the host harness, with cFE replaced by a stub.",
+    "steps": [
+      {
+        "id": "try",
+        "short": "Freshness",
+        "tool": "ReGen model",
+        "title": "When is a stream stale?",
+        "text": "For this exercise the maximum age is five seconds. Compare the age at a report request with that limit. The monitor reports stale and suspect counts separately.",
+        "report_text": "At a report request, samples aged four or five seconds are fresh. A six-second sample exceeds the five-second limit and counts as stale. The monitor counts suspect samples separately."
+      },
+      {
+        "id": "catalog",
+        "short": "Browse",
+        "tool": "ReGen conversion",
+        "title": "Read the source rows",
+        "text": "The cFE table has 414 rows with a requirement ID and 182 continuations of Event Services entries. Select a service and open a row to read the original text and rationale.",
+        "measure": "All 2,384 fields from 596 rows matched after reading back each of the Sphinx-Needs and ReqIF deliveries. The four fields use quoted JSON strings so empty fields and line breaks survive. ROW identifiers count rows, not requirements."
+      },
+      {
+        "id": "trace",
+        "short": "Trace",
+        "tool": "ReGen mapping",
+        "title": "What did the host test?",
+        "text": "Start with REQ-MON-4. The trace separates ten local obligations from 17 selected service behaviors. The stub supplies the latter; none was tested against cFE.",
+        "measure": "The corrected function passed all 13 CBMC properties. GCC exercised all 80 application branches, excluding the stub, harness and tests. Branch coverage does not measure MC/DC."
+      },
+      {
+        "id": "review",
+        "short": "Review",
+        "tool": "CritX Workflow",
+        "title": "Distinguish a reset from a wrap",
+        "text": "The fix computes a 16-bit increment modulo 65,536. It cannot tell whether the sender restarted. The six cppcheck locations remain: five for rule 19.2 in the host buffer and one for 8.7 at the entry point.",
+        "code": "65,534  →  65,535  →  0  →  1  →  2\nFour increments across one wrap.",
+        "measure": "The wrap test failed on the original code. After the change, all 15 CTest cases passed under GCC and again with Clang address and undefined behavior sanitizers.",
+        "decision": "Determine whether the sender can reset or complete a full counter cycle between samples. These host checks do not decide flight readiness."
+      }
+    ],
+    "trial": {
+      "label": "Sample age (seconds)",
+      "min": 0,
+      "max": 60,
+      "value": 6,
+      "threshold": 5,
+      "delta": 1,
+      "reference": "Seconds past the age limit",
+      "below": "Within the limit: fresh.",
+      "equal": "At the limit: still fresh.",
+      "above": "Past the limit: stale."
+    },
+    "start": "REQ-MON-4",
+    "trace_title": "Corrected monitor and service assumptions",
+    "columns": [
+      "cFE source",
+      "Local ID",
+      "Test or property",
+      "Result"
+    ],
+    "files": [
+      "excerpt/docs/cFE_FunctionalRequirements.csv",
+      "delivery/read-back.json",
+      "delivery/needs-metrics.json",
+      "delivery/reqif-metrics.json",
+      "records/selection/set.json",
+      "records/after/trace.tsv",
+      "records/after/findings.json",
+      "records/after/clang-sanitized/tests.xml",
+      "records/after/cbmc.json",
+      "records/after/coverage.json",
+      "records/after/cppcheck.json"
+    ]
+  }
+}

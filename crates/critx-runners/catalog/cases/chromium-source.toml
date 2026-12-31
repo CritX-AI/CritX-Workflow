@@ -1,0 +1,4 @@
+id = "chromium-source"
+unit = "dev-inspector"
+host = "chromium"
+operation = "select-source"

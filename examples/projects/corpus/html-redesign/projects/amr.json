@@ -1,0 +1,335 @@
+{
+  "slug": "amr",
+  "title": "A Maze of Shifting Floors",
+  "kicker": "A robot's safety case follows it onto the factory floor",
+  "plain_intro": "The factory route is short enough to learn by heart. Its stopping conditions are less sentimental. After a cleaning change, a parts-carrying robot finds that the familiar floor no longer supports the familiar braking argument. An overdue inspection complicates the restart. Mira Dane must keep production moving around a service that, for the moment, has a well-founded reason to stay still.",
+  "engineer_bridge": "The executable slice is a Python model of permission to move: operating conditions, measured speed, clearance, maintenance status, release compatibility and a latched manual reset. An independent scanner, safety controller and brake must enforce the physical stop. The illustrated 1.0 m/s speed, 150 kg payload and 2.79 m clearance are synthetic design assumptions, not validated machine limits.",
+  "nav_labels": [
+    "Factory floor",
+    "Stopping envelope",
+    "People & site partners",
+    "Service to retirement",
+    "Evidence dossier"
+  ],
+  "phases": [
+    {
+      "id": "normal",
+      "label": "Qualified route",
+      "caption": "The route is available only while the stopping assumptions remain true.",
+      "plain": "The robot moves totes along a marked lane. A separate safety system watches the space ahead and can stop the wheels even if the navigation computer asks to keep moving. Workers must also be protected from side approaches and loading-station pinch points.",
+      "engineering": "The assumed domain is indoors on a level, qualified floor, with trained adult workers, no ramps and no passenger carrying. A 150 ms sensing-to-braking budget, 1.0 m/s² minimum deceleration, 1.6 m/s person approach and 0.30 m allowance yield an illustrative 2.79 m clearance at 1.0 m/s. The drawing is not a scaled protective-field design."
+    },
+    {
+      "id": "anomaly",
+      "label": "Floor assumption breaks",
+      "caption": "A cleaning change and missed inspection turn familiar conditions into an unverified operating domain.",
+      "plain": "Protective stops become frequent after a new cleaning process. The assistant connects the reports with maintenance records, but it cannot decide that the stops are just noise. The affected route is suspended while the team checks the floor, tires and brakes.",
+      "engineering": "Two hypotheses compete: sensor interference and reduced friction. In the scripted scenario, a controlled loaded brake trial finds stopping distance outside the approved envelope. This is synthetic scenario evidence, not a test performed by the supplied Python model. Filtering the stops would hide the failed assumption instead of restoring it."
+    },
+    {
+      "id": "mitigation",
+      "label": "Hold, restore, reaccept",
+      "caption": "Motion stays inhibited until physical conditions, maintenance and site acceptance are restored.",
+      "plain": "The floor process is restored, the brakes and tires are checked, and the robot's permission record is updated. A person must deliberately reset it at standstill after the area is safe. A green software test result alone cannot send it back to work.",
+      "engineering": "The model adds explicit floor-qualification, maintenance and release-compatibility inputs. It latches rejection, requires a safe manual reset and makes retirement irreversible within an instance. Persistent retirement, authenticated maintenance records and target stopping behavior remain production obligations. The delivered host suite has 18 checks; it does not certify the assembled AMR."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Ternpath Robotics",
+      "role": "Fictional AMR manufacturer and legal product owner",
+      "owns": "Product requirements, control architecture, software baseline, risk file and supported configurations.",
+      "decision": "Refuses to remove the floor lockout from a rollback package, even when the earlier route planner passes its unit tests.",
+      "conflict": "The customer's production target favors a quick restart; the manufacturer's stopping assumptions no longer describe the changed site."
+    },
+    {
+      "name": "Copperline Assembly",
+      "role": "Fictional factory operator and site integrator",
+      "owns": "Aisle geometry, traffic rules, floor qualification, operator training and local acceptance.",
+      "decision": "Suspends the affected route and signs a new site acceptance record only after the physical trial and worker interaction checks are accepted.",
+      "conflict": "The factory owns the cleaning contract, while the robot manufacturer owns the product limits; neither can assume the other has approved a changed surface."
+    },
+    {
+      "name": "Clearspan Safety Devices",
+      "role": "Fictional scanner and safety-controller supplier",
+      "owns": "Exact component revisions, diagnostic assumptions, field configuration rules and response-time evidence.",
+      "decision": "Makes its component evidence conditional on mounting, wiring, field coverage and the system's braking performance.",
+      "conflict": "A scanner certificate is offered as a shortcut to machine acceptance, but the supplier's scope does not establish the AMR's complete stopping envelope."
+    },
+    {
+      "name": "Morrow Industrial Service",
+      "role": "Fictional maintenance and end-of-service contractor",
+      "owns": "Brake and tire inspections, maintenance records, service credentials, physical isolation and disposal records.",
+      "decision": "Keeps the overdue unit inhibited until inspection evidence is accepted; at retirement, revokes service access and records energy isolation.",
+      "conflict": "A completed work order is not automatically proof that a measured braking requirement passed or that credentials have been revoked."
+    },
+    {
+      "name": "Northglass Assurance",
+      "role": "Fictional independent assessor and public-report reviewer",
+      "owns": "Independent scrutiny of the evidence chain, findings, exceptions and published metric definitions.",
+      "decision": "Rejects a public report that omits blocked releases or turns missing operating hours into zero exposure.",
+      "conflict": "Transparent reporting must keep failures and unknowns visible while protecting worker identities and exploitable security details."
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "Copperline Assembly",
+      "to": "Ternpath Robotics",
+      "artifact": "Changed-floor notification, route identifier and cleaning-process revision",
+      "gate": "The operator cannot silently redefine a qualified floor; the manufacturer opens a risk and operating-domain change.",
+      "scenario_impact": "The route is suspended before a software filtering change can be accepted."
+    },
+    {
+      "from": "Clearspan Safety Devices",
+      "to": "Ternpath Robotics",
+      "artifact": "Scanner safety manual, controller timing bounds and field-configuration constraints",
+      "gate": "Each supplier assumption receives an owner and system-level verification evidence.",
+      "scenario_impact": "The integrator checks swept volume and braking behavior instead of treating component certification as machine certification."
+    },
+    {
+      "from": "Morrow Industrial Service",
+      "to": "Copperline Assembly",
+      "artifact": "Signed inspection disposition and measured brake/tire condition record",
+      "gate": "Overdue or failed inspection blocks motion; the software flag represents a verified record, not a maintenance measurement.",
+      "scenario_impact": "Restart waits for accepted physical evidence and a deliberate standstill reset."
+    },
+    {
+      "from": "Ternpath Robotics",
+      "to": "Northglass Assurance",
+      "artifact": "Version-bound software, safety configuration, route assumptions and unresolved findings",
+      "gate": "The assessor challenges omitted cases and keeps critical findings open until evidence supports closure.",
+      "scenario_impact": "A rollback that removes the new floor control is rejected for the changed site."
+    },
+    {
+      "from": "Copperline Assembly",
+      "to": "Northglass Assurance",
+      "artifact": "Public metric ledger with operating-hour denominators, blocked releases, overdue maintenance and retirement closure",
+      "gate": "Publish definitions, missing data and accountability roles; redact identities and sensitive defenses with an explicit reason.",
+      "scenario_impact": "The public record shows why service was withheld and whether corrective actions were completed."
+    },
+    {
+      "from": "Morrow Industrial Service",
+      "to": "Ternpath Robotics",
+      "artifact": "Retirement package covering asset identity, credential revocation, motion disablement and disposal chain",
+      "gate": "Retirement must survive reboot and attempted component replacement; required engineering records remain retrievable.",
+      "scenario_impact": "The lifecycle ends with a verifiable safe physical state, not merely an entry removed from a fleet screen."
+    }
+  ],
+  "takeaways": [
+    "The factory floor, payload and maintenance state are part of the engineering contract, not background scenery.",
+    "AI helps connect observations and records; an independent physical safety path and accountable people control motion and release.",
+    "Public accountability keeps denominators, failed attempts and unresolved findings visible from deployment through retirement."
+  ],
+  "glossary": [
+    {
+      "term": "AMR",
+      "meaning": "Autonomous mobile robot: a machine that moves itself through a working area to perform tasks such as carrying totes."
+    },
+    {
+      "term": "Operating domain",
+      "meaning": "The conditions under which the robot is allowed to work, including floor, speed, payload, people and route constraints."
+    },
+    {
+      "term": "Protective field",
+      "meaning": "A monitored region used to trigger a safety response when something enters it; its real shape and size need validated detection and stopping evidence."
+    },
+    {
+      "term": "Latched stop",
+      "meaning": "A stop condition that stays active after the immediate problem disappears, until a deliberate and permitted reset."
+    },
+    {
+      "term": "PL d and category 3",
+      "meaning": "A provisional safety-control performance target and architecture approach in this design study; component selection alone does not demonstrate that the assembled machine meets them."
+    },
+    {
+      "term": "Exposure denominator",
+      "meaning": "The amount of operation, such as operating hours, against which events are counted. Missing exposure is unknown, not zero."
+    }
+  ],
+  "original_title": "Factory Courier",
+  "homage": {
+    "work": "A Maze of Death",
+    "note": "A structural nod to Philip K. Dick’s A Maze of Death: the familiar environment becomes unreliable. This original factory story uses shifting assumptions, without making injury the joke."
+  },
+  "narrative_aside": "The route file is unchanged. The floor did not consider that a binding agreement.",
+  "people": [
+    {
+      "name": "Jules Fen",
+      "role": "AMR product change authority",
+      "organization": "Ternpath Robotics",
+      "responsibility": "Owns the product configuration, manufacturer-level risk controls, supported operating limits and product-release decision.",
+      "authority": "Blocks a product change, withdraws an unsupported operating claim and requires corrective action.",
+      "limits": "Cannot authorize use at a particular factory without the site acceptance obligations being met.",
+      "evidence": "Requirements, component contracts, safety-function verification, production configuration and lifecycle support plan.",
+      "escalation": "Coordinates product-level corrective action and reports affected configurations to site owners through the agreed process."
+    },
+    {
+      "name": "Mira Dane",
+      "role": "Site operating authority",
+      "organization": "Copperline Assembly",
+      "responsibility": "Owns route availability, local operating conditions, work-area controls and the decision to permit service at this site.",
+      "authority": "Suspends the route and withholds restart until the defined site acceptance conditions are met.",
+      "limits": "Cannot override failed braking or protective-function evidence, or expand the manufacturer’s declared envelope without a change assessment.",
+      "evidence": "Floor and load conditions, physical acceptance results, worker interactions, maintenance state and the site configuration record.",
+      "escalation": "Keeps the route suspended and escalates unresolved product limitations to Jules Fen."
+    },
+    {
+      "name": "Ravi Toren",
+      "role": "Safety-function supplier owner",
+      "organization": "Clearspan Safety Devices",
+      "responsibility": "Defines scanner, controller and safe-speed integration assumptions, including diagnostics and response bounds.",
+      "authority": "Publishes the supplier contract and identifies unsupported configurations or unmet integration conditions.",
+      "limits": "Does not determine a safe factory clearance from component ratings alone or own the complete stopping system.",
+      "evidence": "Safety manual, field configuration, response assumptions, diagnostic obligations and interface behavior.",
+      "escalation": "Flags incompatible fields, missing feedback or unverified diagnostic assumptions to manufacturer and site integrator."
+    },
+    {
+      "name": "Elin Marr",
+      "role": "Maintenance and retirement lead",
+      "organization": "Morrow Industrial Service",
+      "responsibility": "Performs authorized inspection and repair, records replaced parts and carries out the accepted retirement procedure.",
+      "authority": "Declares a maintenance task complete only for its recorded scope; may withhold a serviceability recommendation.",
+      "limits": "Cannot self-authorize restart after a failed site condition or erase retirement evidence to restore service.",
+      "evidence": "Inspection method, measured results, instrument identity, parts/configuration changes, retirement disposition and access-revocation record.",
+      "escalation": "Reports overdue or failed inspections to Mira Dane; retirement anomalies go to both product and site authorities."
+    },
+    {
+      "name": "Owen Kestrel",
+      "role": "Independent assessment and public-report reviewer",
+      "organization": "Northglass Assurance",
+      "responsibility": "Challenges evidence sufficiency and checks whether the public KPI projection represents its denominator, omissions and uncertainty fairly.",
+      "authority": "Issues findings and recommends corrections to assessment conclusions or public reporting.",
+      "limits": "Cannot restart the robot, certify a site from the reference model, or expose personal or security-sensitive details to make a dashboard appear transparent.",
+      "evidence": "Trace samples, physical acceptance records when available, maintenance dispositions, KPI definitions and the mapping from protected records to public summaries.",
+      "escalation": "Keeps unresolved critical findings visible and escalates misleading status or omitted incidents to the accountable owners."
+    }
+  ],
+  "decision_example": {
+    "id": "ILLUSTRATIVE-AMR-DEC-01",
+    "question": "May this factory route return to service after the cleaning change?",
+    "proposer": "Elin Marr — maintenance lead, proposing readiness for reassessment rather than authorizing movement",
+    "accountable": "Mira Dane — site operating authority for this route; Jules Fen retains the separate product-release decision",
+    "challenger": "Owen Kestrel — independent assessment and public-report reviewer",
+    "evidence": [
+      "Eighteen host checks passed for the supplied reference model and lifecycle gates.",
+      "The wet-floor scene is scripted; no physical braking or factory acceptance test is supplied.",
+      "The example contains an overdue brake inspection and unresolved floor qualification.",
+      "Target safety response, site acceptance and persistent retirement controls remain unproved."
+    ],
+    "options": [
+      "Restart because the host test report is green.",
+      "Keep the route suspended pending completed inspection and physical site acceptance.",
+      "Revise the operating envelope or installation if the required stopping performance cannot be demonstrated."
+    ],
+    "decision": "Keep route restart blocked. A maintenance update alone is insufficient to restore motion permission.",
+    "rationale": "The stopping assumptions depend on real floor, load, tires and brake conditions; the reference model cannot establish those facts.",
+    "revisit": "Reopen only after accepted inspection and physical tests establish the configured operating envelope, critical findings are closed and an authorized person performs the prescribed reset at standstill.",
+    "record": "Record site and product configuration, inspection/test evidence revisions, named decision authority, independent findings, conditions for reset and the public status update with its stated limitations. This is a fictional decision record, not a site acceptance or restart authorization."
+  },
+  "story": {
+    "logline": "The map stays still. The stopping assumptions move.",
+    "hook": "How do you notice that a familiar route has become a different engineering problem?",
+    "stakes": "Suspend motion when stopping assumptions are unqualified, establish physical readiness before restart, and explain the decision publicly without exposing sensitive details.",
+    "acts": [
+      {
+        "id": "familiar-route",
+        "label": "A familiar route",
+        "title": "Two cells. One well-understood journey.",
+        "narration": "The small AMR carries sealed parts between assembly cells while workers use the surrounding floor. Its route looks pleasantly repetitive. Behind that repetition sits a set of conditions: load, speed, floor, tires, brakes, sensing and response time. Mira Dane owns the site’s operating permission. The robot does not get to renew that permission merely by remembering the route.",
+        "phase": "normal",
+        "focus": "environment",
+        "clue": "A route is available only while its physical assumptions remain established.",
+        "technical_link": {
+          "panel": "system",
+          "label": "See the stopping envelope and its inputs"
+        }
+      },
+      {
+        "id": "floor-edit",
+        "label": "An unmerged edit",
+        "title": "The cleaning process changes the friction budget.",
+        "narration": "A cleaning change leaves the surface slippery, and the brake inspection is overdue. Neither fact appears as a new waypoint. Elin Marr and Mira suspend the route rather than treating yesterday’s stopping model as a standing invitation to move. The scripted scene is a warning about changed conditions, not a claim that the example senses floor friction or performs a physical brake trial.",
+        "phase": "anomaly",
+        "focus": "signal",
+        "clue": "The model needs qualified inputs; it cannot measure the floor into compliance.",
+        "technical_link": {
+          "panel": "dossier",
+          "label": "Inspect the changed operating assumptions"
+        }
+      },
+      {
+        "id": "maintenance-trail",
+        "label": "The paper trail",
+        "title": "Maintenance history is part of the architecture.",
+        "narration": "Ravi Toren asks which sensing and braking guarantees the safety function actually supplies. Elin brings maintenance records; Mira brings the site change. Together they separate a completed task entry from evidence that the physical condition has been restored. A checkbox may be perfectly legible while the tires remain unsuitable. The integration argument has to reach all the way down to the floor.",
+        "phase": "anomaly",
+        "focus": "fault",
+        "clue": "Supplier guarantees, maintenance and site conditions must meet in one configuration.",
+        "technical_link": {
+          "panel": "partners",
+          "label": "Follow the site and supplier responsibilities"
+        }
+      },
+      {
+        "id": "earned-restart",
+        "label": "An earned restart",
+        "title": "Restore the conditions before restoring permission.",
+        "narration": "The proposed lifecycle gate withholds motion permission until required inspection, physical qualification and site acceptance are resolved. Reset remains a deliberate action at standstill. If the old envelope cannot be demonstrated, the team revises the envelope or installation instead of editing the result. The animation can lift a drawn barrier; only accepted evidence can justify lifting an operational one.",
+        "phase": "mitigation",
+        "focus": "response",
+        "clue": "A maintenance update alone cannot authorize restart.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Examine the interlocks and restart requirements"
+        }
+      },
+      {
+        "id": "public-ending",
+        "label": "A public ending",
+        "title": "The dashboard owes an explanation, not optimism.",
+        "narration": "Eighteen host checks pass for the reference model and lifecycle gates. Owen Kestrel keeps physical braking, site acceptance and persistent retirement evidence visible as unresolved. Mira leaves the route suspended; Jules Fen retains the separate product-release decision. The public record can show that restraint, its owner and its reopening conditions. “Not ready” is a useful state when everyone can understand what would change it.",
+        "phase": "mitigation",
+        "focus": "evidence",
+        "clue": "Transparency includes denominators, unresolved findings and the authority behind each decision.",
+        "technical_link": {
+          "panel": "assurance",
+          "label": "Inspect evidence, public indicators and lifecycle gates"
+        }
+      }
+    ],
+    "closing": "The journey eventually includes maintenance and retirement, not just restart. Every change to the conditions earns another look at the argument.",
+    "homage_note": "A structural nod to Philip K. Dick’s A Maze of Death: the familiar environment becomes unreliable. This original factory story uses shifting assumptions, without making injury the joke."
+  },
+  "book": {
+    "opening": "The robot remembers the route. The floor has quietly changed the rules.",
+    "preview": "Same route. A very different floor.",
+    "acts": [
+      {
+        "title": "A small, familiar journey",
+        "caption": "Sealed parts travel between two factory cells. The little robot knows the route. The floor has other responsibilities.",
+        "next": "Notice what changed"
+      },
+      {
+        "title": "Yesterday’s grip has gone",
+        "caption": "A cleaning change leaves a slippery patch. A brake inspection is overdue. The route pauses before optimism becomes a stopping distance.",
+        "next": "Read past the checkbox"
+      },
+      {
+        "title": "Read past the checkbox",
+        "caption": "The team checks tires, brakes, maintenance records, and the changed floor. A tidy checkbox cannot improve grip.",
+        "next": "Earn the restart"
+      },
+      {
+        "title": "Permission waits at the gate",
+        "caption": "Inspection, physical trials, and site acceptance must earn a restart. If the old limits no longer fit, the limits change.",
+        "next": "Show the public record"
+      },
+      {
+        "title": "Tell everyone why it waits",
+        "caption": "The small tests pass. Physical checks remain open. The public record names who paused the route, and what would permit another look.",
+        "next": "Open the evidence"
+      }
+    ],
+    "ending": "See the public record, from first requirement to final retirement."
+  }
+}

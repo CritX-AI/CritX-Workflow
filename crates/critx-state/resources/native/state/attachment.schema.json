@@ -1,0 +1,16 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"critx-knowledge-attachment/1",
+ "type":"object","additionalProperties":false,"required":["store","owner","mode","required","allowed_entries","read","write","disclose"],
+ "properties":{
+  "store":{"$ref":"#/$defs/id"},"owner":{"$ref":"#/$defs/id"},"required":{"type":"boolean"},"read":{"type":"boolean"},"write":{"type":"boolean"},"disclose":{"type":"boolean"},
+  "allowed_entries":{"type":"array","maxItems":4096,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+  "mode":{"oneOf":[
+   {"type":"object","additionalProperties":false,"required":["mode","snapshot"],"properties":{"mode":{"const":"pinned"},"snapshot":{"$ref":"#/$defs/digest"}}},
+   {"type":"object","additionalProperties":false,"required":["mode"],"properties":{"mode":{"const":"live"}}}
+  ]}
+ },
+ "$defs":{
+  "id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9_.-]+$","not":{"enum":[".",".."]}},
+  "digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}
+ }
+}

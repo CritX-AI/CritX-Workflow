@@ -1,0 +1,10 @@
+[
+  {"id":"AUTO-SW-001","text":"Accept healthy authenticated primary and fallback packets from the approved schema and boot epochs.","verification":"nominal","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-002","text":"Accept age 30 ms and reject age 31 ms without advancing replay state.","verification":"freshness_boundary","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-003","text":"Reject duplicate, backward and forward sequence jumps above 16 while accepting a forward jump of 16.","verification":"replay_and_sequence_window","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-004","text":"Reject failed authentication, unhealthy paths, unexpected schemas and unapproved epochs without initializing replay state.","verification":"contract_rejection","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-005","text":"Handle bounded modular time and sequence wrap and reject future capture time.","verification":"modular_counters","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-006","text":"Latch MRM on a primary contract failure and latch emergency request on subsequent fallback failure.","verification":"failover_and_latch","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-007","text":"Latch primary-channel MRM on fallback loss; request emergency only if the selected survivor, both paths or supervisor state are unavailable.","verification":"fallback_loss_with_good_primary","scope":"host-component","status":"implemented"},
+  {"id":"AUTO-SW-008","text":"Reject unauthenticated fresh-sequence input without advancing primary replay state across 1024 independent histories.","verification":"repeated_fault_injection","scope":"host-component","status":"implemented"}
+]

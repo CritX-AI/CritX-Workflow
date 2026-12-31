@@ -1,0 +1,12 @@
+id = "python-guards"
+tool = "python3@installed"
+executable = "python3"
+argv = ["-I", "-B", "{tool:python-guards.py}"]
+cwd = "scripts"
+data_only = false
+reader = "json"
+policy = "python-population"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "json" } }
+target = "native"

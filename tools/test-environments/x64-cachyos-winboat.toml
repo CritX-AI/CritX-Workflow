@@ -1,0 +1,65 @@
+controller = ""
+repositories = ["ReGen", "critx-cert", "critx-foundation", "critx-guidelines", "critx-integrations", "critx-workflow"]
+gates = [
+  "rustfmt", "clippy", "cargo-deny", "linux-nextest", "miri",
+  "kani-wire", "kani-protocol", "kani-regen-route", "lean-build", "lean-rust-agreement",
+  "trace", "gsn-completeness", "add-bundle",
+  "fuzz", "native-portable", "native-extended", "vscodium", "chromium", "firefox",
+]
+memory_mib = 8192
+seconds = 3600
+nightly = "nightly-2026-11-15"
+miri_allowlist = ["critx-wire", "critx-protocol"]
+lean_project = "critx-foundation/crates/critx-wire/proofs/lean"
+inspector_version = "2.2.0"
+fuzz_rehearsal_seconds = 10
+fuzz_release_seconds = 3600
+
+[targets.linux-x64]
+triple = "x86_64-unknown-linux-gnu"
+guard = "tools/scripts/guarded-validation.py"
+
+[targets.container-x64]
+triple = "x86_64-unknown-linux-gnu"
+image = "localhost/critx-test:debian13-amd64"
+
+[targets.winboat-win11-x64]
+triple = "x86_64-pc-windows-msvc"
+host = "127.0.0.1"
+port = 2222
+user = "runner"
+container = "winboat"
+storage = "~/.winboat"
+lab = '%LOCALAPPDATA%\CritX\lab'
+
+[targets.macos-arm64]
+triple = "aarch64-apple-darwin"
+optional = true
+port = 22
+
+[targets.linux-arm64]
+triple = "aarch64-unknown-linux-gnu"
+optional = true
+guest = "linux"
+
+[targets.windows-arm64]
+triple = "aarch64-pc-windows-msvc"
+optional = true
+guest = "windows"
+
+[targets.container-arm64]
+triple = "aarch64-unknown-linux-gnu"
+optional = true
+guest = "linux"
+image = "localhost/critx-test:debian13-arm64"
+
+[suites]
+rehearsal = ["foundation", "workflow-combined", "cert-combined", "regen-minimal"]
+portable = [
+  "cert-cli", "cert-combined", "cert-library", "cert-mcp", "foundation",
+  "mapping-library", "mapping-render", "regen-default", "regen-minimal", "regen-node",
+  "regen-python", "review-base", "review-render", "review-store", "review-studio",
+  "workflow-cli", "workflow-combined", "workflow-default-build", "workflow-durable",
+  "workflow-library", "workflow-mcp", "workflow-node", "workflow-runner", "workflow-shared",
+]
+extended = ["regen-requirements", "regen-requirements-cli"]

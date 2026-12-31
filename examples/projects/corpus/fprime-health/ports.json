@@ -1,0 +1,31 @@
+{
+  "format": "regen.diagram/1",
+  "id": "health-ports",
+  "title": "F Prime Health ports",
+  "description": "To diagnose a missing reply, locate the outgoing key and the asynchronous port that brings it back.",
+  "root": "ports",
+  "views": [
+    {
+      "id": "ports",
+      "title": "Ping and watchdog ports",
+      "description": "Run dispatches queued replies before checking each enabled entry.",
+      "size": "fit",
+      "layout": {
+        "kind": "architecture",
+        "direction": "right"
+      },
+      "nodes": [
+        {"id": "scheduler", "label": "Scheduler"},
+        {"id": "health", "label": "Health", "focal": true},
+        {"id": "client", "label": "Monitored task"},
+        {"id": "watchdog", "label": "Watchdog"}
+      ],
+      "edges": [
+        {"id": "scheduler-health", "from": "scheduler", "to": "health", "label": "Run"},
+        {"id": "health-client", "from": "health", "to": "client", "label": "PingSend"},
+        {"id": "client-health", "from": "client", "to": "health", "label": "PingReturn"},
+        {"id": "health-watchdog", "from": "health", "to": "watchdog", "label": "WdogStroke"}
+      ]
+    }
+  ]
+}

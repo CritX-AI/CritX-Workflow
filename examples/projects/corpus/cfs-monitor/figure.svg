@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title">
+<title id="title">cFE Software Bus housekeeping feeds a monitor that checks age and counter increment.</title>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#102433"/><stop offset="1" stop-color="#151925"/></linearGradient>
+  <linearGradient id="steel" x2="0.25" y2="1"><stop stop-color="#c6e0e9"/><stop offset="1" stop-color="#51708a"/></linearGradient>
+  <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b2ebed" stroke-width="2" opacity=".26"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#93e3d3"/></marker>
+</defs>
+<style>text{fill:#fff4e8;font:600 27px 'Exo 2',sans-serif} .note{fill:#ffc397;font-size:24px}.wire{stroke:#93e3d3;stroke-width:3;marker-end:url(#arrow)}.tag{fill:#203744;stroke:#6f949e;stroke-width:2}</style>
+<rect width="760" height="340" fill="url(#sky)"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-30 295Q166 117 383 366H-30" fill="#23475b" stroke="#74b6cc" stroke-width="4"/><path d="M-40 315Q166 137 373 382" stroke="#467689" stroke-width="7"/>
+<g transform="translate(155 118) rotate(-23)" stroke="#cce5f2" stroke-width="3">
+ <path d="M-118 0H120M0 -46V-84"/><path d="M-32 -36L-49 -60Q-7 -74 22 -95L35 -74Q10 -42 -32 -36" fill="url(#steel)"/>
+ <path d="M-137 -22H-53V24H-137ZM53 -22H137V24H53Z" fill="#31658b"/><path d="M-116 -22V24M-95 -22V24M-74 -22V24M74 -22V24M95 -22V24M116 -22V24M-137 1H-53M53 1H137" stroke-width="1.5"/>
+ <rect x="-38" y="-41" width="76" height="82" rx="6" fill="url(#steel)"/><rect x="-28" y="-30" width="56" height="60" rx="4" fill="url(#mesh)"/>
+ <circle r="15" fill="#102433"/><circle r="6" fill="#ffbe90" stroke="none"/>
+</g><text x="34" y="291">Housekeeping</text>
+<path d="M234 167Q270 147 257 118M256 186Q300 163 285 116" stroke="#93e3d3" stroke-width="3"/>
+<g class="tag"><rect x="323" y="54" width="223" height="62" rx="8"/><rect x="323" y="196" width="223" height="62" rx="8"/></g>
+<text x="435" y="94" text-anchor="middle">Software Bus</text><text x="435" y="236" text-anchor="middle">Monitor</text>
+<path class="wire" d="M435 116V189"/><path class="wire" d="M546 226H582V89H607"/><path class="wire" d="M582 226H607"/>
+<circle cx="667" cy="89" r="31" stroke="#ffc397" stroke-width="4"/><path d="M667 69V89L685 99M619 242H640V212H660V242H684V212H710" stroke="#ffc397" stroke-width="4"/>
+<text x="667" y="162" text-anchor="middle" class="note">Age</text><text x="667" y="286" text-anchor="middle" class="note">Counter</text>
+</g></svg>

@@ -1,0 +1,219 @@
+{
+  "slug": "medical",
+  "title": "Follow a frame. Keep the patient in view.",
+  "layout": "clinical",
+  "overview": {
+    "label": "Bedside + data boundary",
+    "viewbox": [
+      0,
+      0,
+      1000,
+      600
+    ],
+    "hint": "Trace the information path from scanner to review. Inspect physical exposure control separately."
+  },
+  "motion_note": "Moving dashes illustrate incoming frame transport. They cross the gate only in the identified-acquisition state; this is neither scan timing nor exposure simulation.",
+  "targets": [
+    {
+      "id": "acquisition",
+      "label": "Acquire & identify",
+      "short": "Acquisition",
+      "point": [
+        271,
+        250
+      ],
+      "viewbox": [
+        80,
+        150,
+        650,
+        390
+      ],
+      "panel": "system",
+      "states": {
+        "normal": {
+          "title": "The frame needs a name and a time.",
+          "body": "The scanner produces fragments of an image. Each must retain the study ID, hardware-origin acquisition epoch, sequence and capture time. The patient-shaped illustration is context, not clinical evidence.",
+          "observation": "One uninterrupted acquisition has one explicit identity.",
+          "uncertainty": "Upstream identity correctness still needs system verification.",
+          "next_target": "identity-gate",
+          "next_label": "Follow a frame to its identity check",
+          "dive_label": "Inspect acquisition requirements"
+        },
+        "anomaly": {
+          "title": "A new frame arrives wearing an old name.",
+          "body": "After middleware restart, old epoch metadata can accompany new acquisition data. A busy transport proves delivery, not meaning. Trace the identity to its origin before discussing whether the pixels look convincing.",
+          "observation": "The injected restart breaks acquisition context.",
+          "uncertainty": "The illustration does not diagnose a real scanner.",
+          "next_target": "identity-gate",
+          "next_label": "Inspect what the boundary must reject",
+          "dive_label": "Trace the restart boundary"
+        },
+        "mitigation": {
+          "title": "An interrupted scan stays interrupted.",
+          "body": "New data cannot silently repair the rejected acquisition. Recovery requires a new authorized, identified scan after the cause is addressed. The reset contract must cover producer, middleware and consumers.",
+          "observation": "Current-scan abort remains latched.",
+          "uncertainty": "Reset and epoch preservation need target integration evidence.",
+          "next_target": "review-console",
+          "next_label": "Check what the operator can still see",
+          "dive_label": "Read recovery requirements"
+        }
+      }
+    },
+    {
+      "id": "identity-gate",
+      "label": "Check identity & age",
+      "short": "Rust / FFI gate",
+      "point": [
+        552,
+        132
+      ],
+      "viewbox": [
+        350,
+        70,
+        650,
+        390
+      ],
+      "panel": "dossier",
+      "states": {
+        "normal": {
+          "title": "A narrow gate with explicit obligations.",
+          "body": "The Rust component checks identity, epoch, order, shape and the assumed 2 ms age bound. The C/POSIX adapter must preserve clock and memory contracts. This logical gate is drawn above the bedside scene; it is not another physical scanner box.",
+          "observation": "Only valid metadata may advance accepted state.",
+          "uncertainty": "Host rules do not establish target timing or image quality.",
+          "next_target": "review-console",
+          "next_label": "Follow accepted data toward review",
+          "dive_label": "Open the component and FFI design"
+        },
+        "anomaly": {
+          "title": "Delivery succeeds. Acceptance must fail.",
+          "body": "The gate must reject stale or mismatched metadata without advancing accepted state. Rust memory safety helps, but it cannot grant a frame the right patient history. Incoming dashes stop at this boundary in the illustration.",
+          "observation": "The mismatch is the trigger for rejection.",
+          "uncertainty": "Integrated Rust/C execution and RTOS timing remain unproved.",
+          "next_target": "review-console",
+          "next_label": "Look for the image that could survive rejection",
+          "dive_label": "Inspect rejection and latch behavior"
+        },
+        "mitigation": {
+          "title": "A correct return code is only the first stop.",
+          "body": "Rejection latches the abort. Reconstruction, cached previews and export must honor it through a complete-volume transaction. All four C checks and nine Rust tests passed on the host. Display suppression still requires an integration test.",
+          "observation": "Component evidence is bounded and incomplete.",
+          "uncertainty": "Separate C tests do not prove a linked Rust/C device.",
+          "next_target": "review-console",
+          "next_label": "Check suppression across the consumer boundary",
+          "dive_label": "Review tests and open integration work"
+        }
+      }
+    },
+    {
+      "id": "review-console",
+      "label": "Review or withhold",
+      "short": "Clinical review",
+      "point": [
+        847,
+        248
+      ],
+      "viewbox": [
+        350,
+        130,
+        650,
+        390
+      ],
+      "panel": "assurance",
+      "states": {
+        "normal": {
+          "title": "A preview is not a release decision.",
+          "body": "The console represents the intended review workflow. Image completeness, clinical quality and patient association require their own acceptance evidence. Nora Linden examines whether the operator can tell which result is available and why.",
+          "observation": "Illustrative shapes stand in for scan output.",
+          "uncertainty": "No diagnostic image or clinical validation is supplied.",
+          "next_target": "exposure-controller",
+          "next_label": "Inspect the separate physical control boundary",
+          "dive_label": "Read clinical and usability obligations"
+        },
+        "anomaly": {
+          "title": "Plausible pixels can hide a broken introduction.",
+          "body": "The old-looking preview may remain persuasive even though acquisition identity is wrong. This is the hazard path: a clinician could interpret data whose history cannot be trusted. A subtle warning does not establish safe use.",
+          "observation": "The console illustrates misleading availability.",
+          "uncertainty": "Its appearance says nothing about clinical correctness.",
+          "next_target": "identity-gate",
+          "next_label": "Return to the failed identity boundary",
+          "dive_label": "Read the risk-control argument"
+        },
+        "mitigation": {
+          "title": "Unavailable must mean unavailable everywhere.",
+          "body": "The intended response withholds the image and makes the incomplete scan explicit. Cached previews, reopening and export must preserve that state. The picture shows a requirement to verify, not an implemented whole-device result.",
+          "observation": "Clinical interpretation is intentionally blocked.",
+          "uncertainty": "Complete-volume suppression and representative-user acceptance remain open.",
+          "next_target": "exposure-controller",
+          "next_label": "Check the protection software cannot replace",
+          "dive_label": "Review the blocked release decision"
+        }
+      }
+    },
+    {
+      "id": "exposure-controller",
+      "label": "Keep exposure independent",
+      "short": "Physical protection",
+      "point": [
+        203,
+        537
+      ],
+      "viewbox": [
+        0,
+        210,
+        650,
+        390
+      ],
+      "panel": "system",
+      "states": {
+        "normal": {
+          "title": "A separate lane for physical limits.",
+          "body": "The independent exposure controller and watchdog enforce allocated physical limits outside application authority. The green connection returns to the scanner, not to the image pipeline. Software integrity and exposure protection meet in system requirements without becoming interchangeable.",
+          "observation": "Exposure control has a separate enforcement path.",
+          "uncertainty": "Physical limits and fault tolerance need hardware/system verification.",
+          "next_target": "acquisition",
+          "next_label": "Return to the acquisition context",
+          "dive_label": "Explore hardware and system allocations"
+        },
+        "anomaly": {
+          "title": "The wrong image and unsafe exposure are different hazards.",
+          "body": "A metadata mismatch calls for image-integrity containment. It does not prove that exposure protection failed, or that exposure stayed safe. The independent controller must meet its own verified requirements while the application investigates.",
+          "observation": "The control lane stays separate during the restart fault.",
+          "uncertainty": "Independence is an architecture obligation, not a visual guarantee.",
+          "next_target": "identity-gate",
+          "next_label": "Trace the software containment boundary",
+          "dive_label": "Read independence and interference requirements"
+        },
+        "mitigation": {
+          "title": "Withholding pixels cannot replace an inhibit.",
+          "body": "The latched software abort and image suppression complement independent physical protection. Ada Meren keeps release blocked until integration, exposure, usability and clinical obligations support the declared device configuration. Neither a green line nor a supplier certificate closes that work.",
+          "observation": "Separate evidence obligations remain visible.",
+          "uncertainty": "No assembled-device conformity or clinical release is claimed.",
+          "next_target": "review-console",
+          "next_label": "Recheck the operator-visible outcome",
+          "dive_label": "Trace system acceptance obligations"
+        }
+      }
+    }
+  ],
+  "story_targets": [
+    "acquisition",
+    "review-console",
+    "identity-gate",
+    "review-console",
+    "exposure-controller"
+  ],
+  "adventure_targets": {
+    "start": "review-console",
+    "flourish": "review-console",
+    "flourish_gap": "review-console",
+    "near": "identity-gate",
+    "near_decision": "review-console",
+    "near_gap": "review-console",
+    "investigate": "acquisition",
+    "host": "identity-gate",
+    "release": "review-console",
+    "early_gap": "review-console",
+    "mitigation": "exposure-controller",
+    "debrief": "exposure-controller"
+  }
+}

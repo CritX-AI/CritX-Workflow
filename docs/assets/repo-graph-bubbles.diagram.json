@@ -1,0 +1,33 @@
+{
+  "format": "regen.diagram/1",
+  "id": "repo-graph-bubbles",
+  "title": "CritX Workflow 0.2.0 workspace",
+  "description": "Rust source sizes and the direct dependencies of critx-workflow within the workspace.",
+  "root": "crates",
+  "views": [{
+    "id": "crates",
+    "title": "Workspace dependencies",
+    "description": "Bubble weights count Rust source bytes under each crate’s src/ directory. Arrows show direct workspace dependencies of critx-workflow, including optional and Unix dependencies.",
+    "size": "fit",
+    "layout": {"kind": "bubble_graph", "metric": "bytes"},
+    "nodes": [
+      {"id": "context", "label": "critx-context", "weight": 198927, "description": "Capture, search and summary expansion", "data": {"kind": "component", "role": "optional"}},
+      {"id": "dash", "label": "critx-dash", "weight": 179350, "description": "Read-only dashboard", "data": {"kind": "component", "role": "optional"}},
+      {"id": "duroxide", "label": "critx-duroxide", "weight": 396862, "description": "Durable missions and release history", "data": {"kind": "component", "role": "optional"}},
+      {"id": "regen", "label": "critx-regen", "weight": 721307, "description": "Requirements import and manual rendering"},
+      {"id": "review", "label": "critx-review", "weight": 398965, "description": "Review records and local Studio"},
+      {"id": "runners", "label": "critx-runners", "weight": 604730, "description": "Verification plans and check execution"},
+      {"id": "state", "label": "critx-state", "weight": 730933, "description": "Local stores and execution ledger"},
+      {"id": "workflow", "label": "critx-workflow", "weight": 5429985, "description": "Lifecycle commands and MCP tools", "data": {"kind": "component", "role": "input"}}
+    ],
+    "edges": [
+      {"id": "workflow-context", "from": "workflow", "to": "context"},
+      {"id": "workflow-dash", "from": "workflow", "to": "dash"},
+      {"id": "workflow-regen", "from": "workflow", "to": "regen"},
+      {"id": "workflow-review", "from": "workflow", "to": "review"},
+      {"id": "workflow-runners", "from": "workflow", "to": "runners"},
+      {"id": "workflow-state", "from": "workflow", "to": "state"},
+      {"id": "workflow-duroxide", "from": "workflow", "to": "duroxide"}
+    ]
+  }]
+}

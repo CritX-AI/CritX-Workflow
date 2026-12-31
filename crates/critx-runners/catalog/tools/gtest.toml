@@ -1,0 +1,11 @@
+id = "gtest"
+tool = "gtest@installed"
+executable = "gtest"
+argv = ["--gtest_output=xml:report.xml"]
+data_only = false
+reader = "junit"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "report.xml", dialect = "junit" } }
+target = "native"

@@ -1,0 +1,70 @@
+{
+  "work_id": "heading",
+  "id": "plan",
+  "objective": "Change the heading without breaking the JSON document.",
+  "domain_owner": "editor",
+  "scope": {
+    "subjects": [
+      {
+        "key": "subject.json",
+        "sha256": "e376c61b57265d1e25a16c3877c15ab03afc5607e448b34935ddf54a6b3fb4ad",
+        "byte_len": 21
+      }
+    ],
+    "outputs": [
+      "subject.json"
+    ],
+    "in": [
+      "Change the JSON heading."
+    ],
+    "out": [],
+    "constraints": [],
+    "effects": [],
+    "reversibility": "Restore subject.json from the base commit."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "subject": "subject.json",
+      "condition": "The edited document parses.",
+      "basis": "evidence",
+      "claim": {
+        "property": "syntax",
+        "domain": "document",
+        "strength": "V2",
+        "targets": [
+          "x86_64-unknown-linux-gnu"
+        ]
+      },
+      "checks": [
+        {
+          "id": "syntax",
+          "definition": {
+            "key": "tools/json-syntax.toml",
+            "sha256": "2ad0874bda935a0b9bf3b3b0b9a483164d4007cb0c3f911d926692d9c1124f54",
+            "byte_len": 444
+          },
+          "policy": {
+            "key": "tools/no-error-findings.policy.json",
+            "sha256": "f458d08b9cb60b30d1447894161e8953d57f8f52c8c373f93fb44dc51227070c",
+            "byte_len": 184,
+            "format": "critx-cert-policy/1"
+          },
+          "predicate": "no-error-findings"
+        }
+      ]
+    }
+  ],
+  "routes": [],
+  "cells": [
+    {
+      "id": "json-syntax-1-x86_64-unknown-linux-gnu-1b711c794e69",
+      "suite": "json-syntax",
+      "target": "x86_64-unknown-linux-gnu",
+      "units": [
+        "document"
+      ],
+      "features": []
+    }
+  ]
+}

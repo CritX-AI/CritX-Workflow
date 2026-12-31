@@ -1,0 +1,56 @@
+{
+  "format": "critx.release-description/1",
+  "id": "atlas",
+  "version": "1.4.0",
+  "sources": ["atlas"],
+  "units": {
+    "atlas-cli": {"repo":"atlas","kind":"manifest","path":"Cargo.toml","uses":["tested","delivered","uploaded"]},
+    "guide": {"repo":"atlas","kind":"artifact","path":"docs","uses":["delivered"]}
+  },
+  "checks": {
+    "cli-linux": {"suite":"cli","target":"x86_64-unknown-linux-gnu","features":[],"units":["atlas-cli"],"predicate":"tests-pass","freshness":"commit"}
+  },
+  "correction_evidence": "matching_inputs",
+  "destinations": {
+    "main": {"target":"git","coordinate":"refs/heads/main","audience":"public"},
+    "tag": {"target":"git","coordinate":"refs/tags/v1.4.0","audience":"public"},
+    "release": {"target":"releases","coordinate":"v1.4.0","audience":"public"},
+    "linux.tar": {"target":"assets","coordinate":"v1.4.0/linux.tar","audience":"public"},
+    "windows.zip": {"target":"assets","coordinate":"v1.4.0/windows.zip","audience":"public"},
+    "macos.tar": {"target":"assets","coordinate":"v1.4.0/macos.tar","audience":"public"},
+    "SHA256SUMS": {"target":"assets","coordinate":"v1.4.0/SHA256SUMS","audience":"public"},
+    "packages": {"target":"registry","coordinate":"atlas-cli/1.4.0","audience":"public"},
+    "guide-version": {"target":"worker","coordinate":"atlas-guide/version","audience":"public"},
+    "guide-access": {"target":"worker","coordinate":"atlas-guide/access","audience":"public"}
+  },
+  "authorities": {
+    "publisher": {"role":"release-owner"}
+  },
+  "steps": [
+    {"id":"project","kind":"history.project","needs":[],"inputs":[],"outputs":["out/tree"],"params":{"source":"atlas"}},
+    {"id":"scan","kind":"history.scan","needs":[],"inputs":["out/tree"],"outputs":["out/scanned"],"params":{"source":"atlas"}},
+    {"id":"build","kind":"build","needs":["locks"],"inputs":["atlas-cli"],"outputs":["out/atlas.crate","out/linux.tar","out/windows.zip","out/macos.tar","out/SHA256SUMS"],"params":{"unit":"atlas-cli"}},
+    {"id":"build-guide","kind":"build","needs":[],"inputs":["guide"],"outputs":["out/site"],"params":{"unit":"guide"}},
+    {"id":"push","kind":"git.push","needs":[],"inputs":["out/scanned"],"outputs":[],"params":{"source":"atlas"},"destination":"main","authority":"publisher"},
+    {"id":"jobs","kind":"ci.observe","needs":["push"],"inputs":[],"outputs":[],"params":{"source":"atlas"}},
+    {"id":"tag","kind":"git.tag","needs":["jobs"],"inputs":[],"outputs":[],"params":{"source":"atlas"},"destination":"tag","authority":"publisher"},
+    {"id":"release","kind":"github.release","needs":[],"inputs":[],"outputs":[],"params":{"source":"atlas"},"destination":"release","authority":"publisher"},
+    {"id":"send-linux.tar","kind":"asset.upload","needs":[],"inputs":["out/linux.tar"],"outputs":[],"params":{"unit":"atlas-cli"},"destination":"linux.tar","authority":"publisher"},
+    {"id":"send-windows.zip","kind":"asset.upload","needs":[],"inputs":["out/windows.zip"],"outputs":[],"params":{"unit":"atlas-cli"},"destination":"windows.zip","authority":"publisher"},
+    {"id":"send-macos.tar","kind":"asset.upload","needs":[],"inputs":["out/macos.tar"],"outputs":[],"params":{"unit":"atlas-cli"},"destination":"macos.tar","authority":"publisher"},
+    {"id":"send-SHA256SUMS","kind":"asset.upload","needs":[],"inputs":["out/SHA256SUMS"],"outputs":[],"params":{"unit":"atlas-cli"},"destination":"SHA256SUMS","authority":"publisher"},
+    {"id":"send-cli","kind":"crate.upload","needs":[],"inputs":["out/atlas.crate"],"outputs":[],"params":{"unit":"atlas-cli"},"destination":"packages","authority":"publisher"},
+    {"id":"deploy","kind":"worker.deploy","needs":["tag"],"inputs":["out/site"],"outputs":[],"params":{"unit":"guide"},"destination":"guide-version","authority":"publisher"},
+    {"id":"open-guide","kind":"access.set","needs":[],"inputs":[],"outputs":[],"params":{"unit":"guide"},"destination":"guide-access","authority":"publisher"},
+    {"id":"locks","kind":"lock.resolve","needs":[],"inputs":[],"outputs":[],"params":{"unit":"atlas-cli"}}
+  ],
+  "batches": {
+    "source": {"steps":["push"],"corrections":[{"step":"push","change":"reviewed_forward_fix"}]},
+    "packages": {"steps":["tag","release","send-linux.tar","send-windows.zip","send-macos.tar","send-SHA256SUMS","send-cli"],"corrections":[{"step":"tag","change":"tag_corrected_revision"},{"step":"send-cli","change":"rebuild_unpublished"}]},
+    "manual": {"steps":["deploy","open-guide"]}
+  },
+  "validation": {
+    "clean-install": {"needs":["send-cli"],"destination":"packages","reader":"public","predicate":"version-installs"},
+    "guide-readable": {"needs":["open-guide"],"destination":"guide-access","reader":"public","predicate":"guide-links"}
+  }
+}

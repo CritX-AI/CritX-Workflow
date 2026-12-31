@@ -1,0 +1,44 @@
+[
+  {
+    "id": "HTH-001",
+    "title": "Ping the configured ports",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:13"
+  },
+  {
+    "id": "HTH-002",
+    "title": "Count outstanding cycles",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:14"
+  },
+  {
+    "id": "HTH-003",
+    "title": "Report the fatal threshold",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:15"
+  },
+  {
+    "id": "HTH-004",
+    "title": "Switch monitoring globally",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:16"
+  },
+  {
+    "id": "HTH-005",
+    "title": "Switch one entry",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:17"
+  },
+  {
+    "id": "HTH-006",
+    "title": "Change an entry's thresholds",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:18"
+  },
+  {
+    "id": "HTH-007",
+    "title": "Service the watchdog",
+    "verification": "Unit Test",
+    "source": "excerpt/Svc/Health/docs/sdd.md:19"
+  }
+]

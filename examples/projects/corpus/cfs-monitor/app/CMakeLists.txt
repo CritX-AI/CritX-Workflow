@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.20)
+project(cfs_monitor C)
+enable_testing()
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+add_executable(monitor_tests monitor.c decision.c tests.c host/stub.c)
+target_include_directories(monitor_tests PRIVATE . host)
+target_compile_options(monitor_tests PRIVATE -Wall -Wextra -Werror -Wconversion -Wshadow -Wstrict-prototypes -UNDEBUG)
+foreach(id IN ITEMS 1 2 3 3-refresh 4 5 5-invalid 6 7-init 7-receive 8 9 10-event 10-info 10-packet)
+  add_test(NAME REQ-MON-${id} COMMAND monitor_tests REQ-MON-${id})
+endforeach()

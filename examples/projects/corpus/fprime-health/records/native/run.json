@@ -1,0 +1,33 @@
+{
+  "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+  "googletest_commit": "58d77fa8070e8cec2dc1ed015d66b454c8d78850",
+  "started_utc": "2026-12-08T14:31:55.602092+00:00",
+  "system": "Linux 7.3.8-1-cachyos x86_64",
+  "compiler": "clang version 23.1.5",
+  "cmake": "cmake version 4.5.1",
+  "ninja": "1.13.2",
+  "python": "Python 3.14.10",
+  "fprime_tools": "4.4.0",
+  "fprime_fpp": "3.4.0",
+  "googletest": "1.12.1",
+  "target": "Svc_Health_ut_exe",
+  "executable_sha256": "553ff7f5b5e341d8bb2b81f2e774b6c8663436890cf4a8b1222e95e6e28de3ed",
+  "sanitizer_flags": {
+    "Svc/Health/HealthComponentImpl.cpp": [
+      "-fsanitize=address,undefined,leak"
+    ],
+    "Svc/Health/test/ut/HealthTester.cpp": [
+      "-fsanitize=address,undefined,leak"
+    ],
+    "Svc/Health/test/ut/HealthTestMain.cpp": [
+      "-fsanitize=address,undefined,leak"
+    ]
+  },
+  "runtime": {
+    "ASAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 0,
+  "xml_sha256": "f93c0d64e1eda1d31a02fb10ace5679fa0a0a0c74d351b532447e5398c0b8a0b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

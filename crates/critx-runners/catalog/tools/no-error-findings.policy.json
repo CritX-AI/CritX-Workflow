@@ -1,0 +1,1 @@
+{"format":"critx-cert-policy/1","release":"Hephaestus","criteria":[{"id":"syntax","check":"binding_field_equals","path":"diagnostics.json","pointer":"/runs/0/results","expected":[]}]}

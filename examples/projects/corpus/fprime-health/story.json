@@ -1,0 +1,87 @@
+{
+  "title": "F Prime Health",
+  "description": "A task stops returning pings. Start at PingSend, then compare the C++ test markers with the design; the recorded run does not establish flight readiness.",
+  "data": {
+    "domain": "Space | C++",
+    "caption": "PingReturn delivers replies asynchronously. Run dispatches them.",
+    "steps": [
+      {
+        "id": "try",
+        "short": "Timeout",
+        "tool": "ReGen model",
+        "title": "Count calls, not seconds",
+        "text": "Try the count just before a fatal check. In this example the fatal threshold is three calls. The implementation compares for equality before incrementing. It checks fatal before warning.",
+        "report_text": "At two outstanding calls, a warning may be due. At three, the fatal event takes priority. At four, the fatal equality check no longer matches. The check precedes the increment.",
+        "code": "Run with an outstanding ping\n  count == fatal    Issue the late event\n  else if warning   Report the warning\n  If control returns, advance the count."
+      },
+      {
+        "id": "diagram",
+        "short": "Behavior",
+        "tool": "ReGen diagram",
+        "title": "What if a reply is late?",
+        "text": "A matching key clears the outstanding count. A warning does not end the wait. The design describes a decreasing counter; the implementation counts up."
+      },
+      {
+        "id": "trace",
+        "short": "Trace",
+        "tool": "ReGen mapping",
+        "title": "Two names for one link",
+        "text": "Find HTH-001. The design uses that ID, but the tester says ISF-HTH-001. The pairing comes from mapping.json, not a prefix rule. The last four tests have no marker.",
+        "measure": "All 11 GoogleTest cases completed without failure in the recorded Clang run. Seven have explicit design links. The four unmarked cases remain in the table."
+      },
+      {
+        "id": "compare",
+        "short": "Read the test",
+        "tool": "ReGen report",
+        "title": "What does a pass cover?",
+        "text": "The seven design rows all call for unit tests. Compare the named checks with the code they actually reach.",
+        "decision": "Decide whether the executed assertions cover the requirement. In particular, a pass in WarningTlm does not show that the warning was checked."
+      }
+    ],
+    "trial": {
+      "label": "Outstanding count",
+      "min": 1,
+      "max": 12,
+      "value": 2,
+      "threshold": 3,
+      "delta": -1,
+      "reference": "Count minus fatal threshold",
+      "below": "Below the fatal threshold. A warning can still be due.",
+      "equal": "Equal: emit the fatal event first.",
+      "above": "Past the equality check. This is not a prediction of recovery."
+    },
+    "start": "HTH-001",
+    "trace_title": "Authored pairings and recorded results",
+    "columns": [
+      "Design",
+      "Tester marker",
+      "GoogleTest",
+      "Outcome"
+    ],
+    "files": [
+      "excerpt/Svc/Health/docs/sdd.md",
+      "figure-data.json",
+      "mapping.json",
+      "requirements.rst",
+      "records/markers.json",
+      "records/native/health.xml",
+      "records/findings.json",
+      "records/trace.tsv"
+    ],
+    "detail": "One enabled entry, ending at a matching return or fatal event.",
+    "changes": [
+      {
+        "label": "HTH-001 / NominalTlm",
+        "text": "The test checks for quiet event and telemetry histories. It does not assert how many pings left the component."
+      },
+      {
+        "label": "HTH-002 / WarningTlm",
+        "text": "HealthTester.cpp:181 returns before the warning assertions. The marker is at line 175."
+      },
+      {
+        "label": "HTH-003 / FaultTlm",
+        "text": "Lines 216 to 221 check the rising cycle counts. The case also checks late events."
+      }
+    ]
+  }
+}

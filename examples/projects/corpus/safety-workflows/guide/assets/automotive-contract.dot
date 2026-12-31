@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ manual [label="SEooC safety manual
+Assumption and revision"];
+ system [label="Vehicle obligation
+Owner and operating condition"];
+ sw [label="Software interface
+Protocol and timing"];
+ hw [label="Hardware assumption
+Power and independence"];
+ tests [label="Integration and fault-injection evidence"];
+ closed [label="Integrator disposition
+Accepted / open / rejected",fillcolor="#dce9f7"];
+ manual -> system; system -> sw; system -> hw;
+ sw -> tests; hw -> tests; tests -> closed;
+ manual -> closed [label="revision change invalidates",style=dashed];
+}

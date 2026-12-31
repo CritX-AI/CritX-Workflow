@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cppcheck",
+    "--std=c11",
+    "--check-level=exhaustive",
+    "--enable=warning,style,performance,portability",
+    "--addon=misra",
+    "--output-format=sarif",
+    "--quiet",
+    "-Ihost",
+    "decision.c",
+    "monitor.c"
+  ],
+  "version": "Cppcheck 2.18.0"
+}

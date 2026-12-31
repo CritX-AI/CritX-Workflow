@@ -1,0 +1,63 @@
+/* Shared artifact foundation: Mineral planes with the Hephaestus material
+   (the default ArtifactStyle theme; Ares replaces the material through the
+   closed style directive). Values are recorded in
+   documentation-ui/identity-tokens.json. Identity and source information
+   never imply a successful assessment. */
+@media screen and (forced-colors: none) {
+  :root, .workflow-doc {
+    --artifact-deep: #101216;
+    --artifact-plane: #191d20;
+    --artifact-surface: #26262f;
+    --artifact-raised: #26262f;
+    --artifact-accent: #ff914d;
+    --artifact-hot: #ffbd7d;
+    --artifact-link: #e39a62;
+    --artifact-link-hot: #edb58f;
+    --artifact-silver: #bdb9c9;
+    --ink: var(--artifact-deep);
+    --plane: var(--artifact-plane);
+    --plane-2: var(--artifact-surface);
+    --plane-3: var(--artifact-raised);
+    --orange: var(--artifact-accent);
+    --orange-hot: var(--artifact-hot);
+    --access: var(--artifact-link);
+    --access-hot: var(--artifact-link-hot);
+    --silver-cool: var(--artifact-silver);
+    --silver-dim: var(--artifact-silver);
+    --doc-void: var(--artifact-deep);
+    --doc-deep: var(--artifact-deep);
+    --doc-plane: var(--artifact-plane);
+    --doc-surface: var(--artifact-surface);
+    --doc-surface-raised: var(--artifact-raised);
+    --doc-accent: var(--artifact-accent);
+    --doc-accent-hot: var(--artifact-hot);
+    --doc-access: var(--artifact-link);
+    --doc-access-hot: var(--artifact-link-hot);
+    --doc-silver: var(--artifact-silver);
+    --doc-muted: var(--artifact-silver);
+    --doc-measure: 72ch;
+  }
+  /* A change diagram inside a packet reads on the packet's planes and material. */
+  body {
+    --rgd-paper: var(--artifact-deep);
+    --rgd-paper-2: var(--artifact-plane);
+    --rgd-surface: var(--artifact-plane);
+    --rgd-ink: var(--silver);
+    --rgd-muted: var(--artifact-silver);
+    --rgd-soft: var(--silver-faint);
+    --rgd-rule: var(--line);
+    --rgd-rule-solid: var(--line-strong);
+    --rgd-accent: var(--artifact-link-hot);
+    --rgd-accent-tint: color-mix(in srgb, var(--artifact-link-hot) 9%, var(--artifact-plane));
+    --rgd-link: var(--artifact-link-hot);
+    --rgd-on-accent: var(--artifact-deep);
+  }
+  .surface-network, .workflow-doc .surface-network { opacity: .28; }
+  .surface-network__flow, .workflow-doc .surface-network__flow {
+    stroke-width: 1;
+    stroke-dasharray: none;
+    opacity: .22;
+  }
+}
+.workflow-content h2 { padding-top: 0; border-top: 0; }
+.workflow-content :is(p, ul, ol, dl) { max-width: var(--doc-measure, 72ch); }

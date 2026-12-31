@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "host_c_tests": "4 passed",
+  "rust_tests": "9 passed",
+  "rust_release_build": "passed",
+  "target_rt_tests": "not performed",
+  "clinical_validation": "not performed",
+  "release_decision": "blocked"
+}

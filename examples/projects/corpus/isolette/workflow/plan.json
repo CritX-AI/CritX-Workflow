@@ -1,0 +1,98 @@
+{
+  "work_id": "isolette",
+  "id": "plan",
+  "objective": "Keep the previous alarm at either whole-degree limit.",
+  "domain_owner": "Integration reviewer",
+  "scope": {
+    "subjects": [
+      {
+        "key": "crate/src/lib.rs",
+        "sha256": "7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808",
+        "byte_len": 2139
+      },
+      {
+        "key": "crate/src/tests.rs",
+        "sha256": "a9e7ea6c3ae5aa7b5e848d6a13692012b3a6804d92d77945a1beb73a66524aae",
+        "byte_len": 1429
+      }
+    ],
+    "outputs": [
+      "subject.json",
+      "crate/src/lib.rs",
+      "crate/src/tests.rs"
+    ],
+    "in": [
+      "Keep the previous alarm at either whole-degree limit.",
+      "Check the syntax of the delivered record index."
+    ],
+    "out": [
+      "Deployment and qualification."
+    ],
+    "constraints": [
+      "No hardware run or system acceptance."
+    ],
+    "effects": [],
+    "reversibility": "Restore the baseline from Git."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "subject": "subject.json",
+      "condition": "The record index parses as JSON.",
+      "basis": "evidence",
+      "claim": {
+        "property": "syntax",
+        "domain": "document",
+        "strength": "V2",
+        "targets": [
+          "x86_64-unknown-linux-gnu"
+        ]
+      },
+      "checks": [
+        {
+          "id": "syntax",
+          "definition": {
+            "key": "tools/json-syntax.toml",
+            "sha256": "2ad0874bda935a0b9bf3b3b0b9a483164d4007cb0c3f911d926692d9c1124f54",
+            "byte_len": 444
+          },
+          "policy": {
+            "key": "tools/no-error-findings.policy.json",
+            "sha256": "f458d08b9cb60b30d1447894161e8953d57f8f52c8c373f93fb44dc51227070c",
+            "byte_len": 184,
+            "format": "critx-cert-policy/1"
+          },
+          "predicate": "no-error-findings"
+        }
+      ]
+    },
+    {
+      "id": "AC-2",
+      "subject": "crate/src/lib.rs",
+      "basis": "owner",
+      "claim": "Keep the previous alarm at either whole-degree limit.",
+      "condition": "Keep the previous alarm at either whole-degree limit.",
+      "checks": []
+    },
+    {
+      "id": "AC-3",
+      "subject": "crate/src/tests.rs",
+      "basis": "owner",
+      "claim": "Keep the previous alarm at either whole-degree limit.",
+      "condition": "Keep the previous alarm at either whole-degree limit.",
+      "checks": []
+    }
+  ],
+  "routes": [],
+  "cells": [
+    {
+      "id": "json-syntax-1-x86_64-unknown-linux-gnu-1b711c794e69",
+      "suite": "json-syntax",
+      "target": "x86_64-unknown-linux-gnu",
+      "units": [
+        "document"
+      ],
+      "features": []
+    }
+  ]
+}

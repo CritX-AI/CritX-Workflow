@@ -1,0 +1,46 @@
+{
+  "platform": "x86_64-unknown-linux-gnu",
+  "verifier": "Kani Rust Verifier 0.68.0 (cargo plugin)",
+  "directory": "crates/critx-workflow/proofs/kani",
+  "command": "CARGO_BUILD_BUILD_DIR=\"${CARGO_TARGET_DIR:-$PWD/target}/kani\" cargo kani --output-format=terse -j 2",
+  "inputs": {
+    "src/assertion_admission.rs": "9fc14c03b123f4581c774067add59e5918ed29bba54b7244c5f24b2549e68fc9",
+    "proofs/kani/lib.rs": "a8cc4d1b2546a4fc16bdfb0eedf9e027d3be07a54b91160c2a46f987117032a7",
+    "proofs/kani/Cargo.toml": "2c55918114904a9c7d81701267194fac7b1124dbdce90c53f53375978b4b4fbf",
+    "proofs/kani/Cargo.lock": "1466a2490e5fa050f4a5e71f1fc5b48a28a83d38a14320bde232d0ddd71031dd",
+    "src/decisions.rs": "11a020f7b4617648bc49a7db1d6bc6dfa8675288b839a5308a23b08eddf3345d"
+  },
+  "harnesses": [
+    {
+      "harness": "assertion_admission::assertion_admission_boundary",
+      "result": "verified",
+      "seconds": 0.053555287,
+      "bound": "4 claim kinds \u00d7 6 evidence kinds \u00d7 3 Boolean inputs (support present, matching subject, unresolved counterevidence); no loop",
+      "source": "src/assertion_admission.rs"
+    },
+    {
+      "harness": "decisions::proofs::ordered_tiers_and_convergence",
+      "result": "verified",
+      "seconds": 0.20072508,
+      "bound": "All pair predicates and a per-vertex mask for up to four worktrees",
+      "source": "src/decisions.rs"
+    },
+    {
+      "harness": "decisions::proofs::incremental_receipts_preserve_authority",
+      "result": "verified",
+      "seconds": 0.07286139,
+      "bound": "All Boolean settlement predicates, ignored and failed outcomes, fallback and incremental flags",
+      "source": "src/decisions.rs"
+    },
+    {
+      "harness": "decisions::proofs::mutations_check_both_endpoints",
+      "result": "verified",
+      "seconds": 0.07803398,
+      "bound": "Create, delete and rename over all allowlist and finalizer matches",
+      "source": "src/decisions.rs"
+    }
+  ],
+  "verification_scope": "Per-harness verifier seconds; null for a harness without a completed result.",
+  "run_result": "completed",
+  "wall_limit_seconds": 1800
+}

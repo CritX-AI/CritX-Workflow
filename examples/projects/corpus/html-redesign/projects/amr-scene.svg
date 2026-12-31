@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="amr-title amr-desc">
+<title id="amr-title">A small factory journey pauses when the floor changes</title>
+<desc id="amr-desc">A quiet isometric factory is illustrated with a tote robot, a marked route, a separate service dock and a transfer cell. The normal scene shows a qualified route. The anomaly reveals a wet floor patch and a stationary hold. Mitigation keeps the route closed while inspection and site acceptance remain open. Five visual story beats reveal the route, changed surface, service evidence, closed gate and retained records. All distances, protective shapes and motion are illustrative. This is not a physical simulation or permission to operate.</desc>
+<defs>
+ <radialGradient id="amr-night" cx=".54" cy=".4" r=".7"><stop stop-color="#293a45"/><stop offset="1" stop-color="#101a23"/></radialGradient>
+ <linearGradient id="amr-floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3c4d56"/><stop offset="1" stop-color="#25343e"/></linearGradient>
+ <linearGradient id="amr-shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c58b"/><stop offset="1" stop-color="#d89254"/></linearGradient>
+ <linearGradient id="amr-wet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3d6dc" stop-opacity=".6"/><stop offset="1" stop-color="#5d8c9b" stop-opacity=".15"/></linearGradient>
+ <marker id="amr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ade3cf"/></marker>
+</defs>
+<rect width="1000" height="600" rx="24" fill="url(#amr-night)"/>
+<!-- A few large, stable surfaces establish the world. -->
+<g data-story-focus="environment">
+ <path d="M83 285L510 126L941 361L514 550Z" fill="#0b141b" opacity=".55" transform="translate(0 18)"/>
+ <path d="M83 285L514 531L941 361V378L514 550L83 303Z" fill="#15242e"/>
+ <path d="M83 285L510 126L941 361L514 531Z" fill="url(#amr-floor)" stroke="#64777d" stroke-opacity=".5" stroke-width="1.5"/>
+ <path d="M285 210L715 453M505 130L935 363M228 367L654 208M370 449L800 289" fill="none" stroke="#7f969a" stroke-opacity=".12" stroke-width="1.5"/>
+ <!-- The destination has a blind corner; the person is separated from the route. -->
+ <path d="M677 178L768 145L885 210L793 247Z" fill="#73848b"/>
+ <path d="M677 178L793 247V327L677 262Z" fill="#425963"/>
+ <path d="M793 247L885 210V290L793 327Z" fill="#293f4b"/>
+ <path d="M700 196L773 237V279L700 239Z" fill="#223741"/>
+ <path d="M709 210L738 227V248L709 231ZM746 231L765 242V262L746 251Z" fill="#ac9b7b"/>
+ <path d="M831 369L901 407M838 354V390M892 385V422" stroke="#829596" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="877" cy="425" rx="21" ry="8" fill="#0e1e28" opacity=".6"/>
+ <path d="M868 384L864 416M882 384L890 423" fill="none" stroke="#152a37" stroke-width="10" stroke-linecap="round"/>
+ <path d="M863 353Q875 344 887 357L886 389L864 382Z" fill="#ddbe84"/>
+ <path d="M864 361L853 380M887 361L899 377" stroke="#c9ac88" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="875" cy="339" r="12" fill="#c9a184"/>
+ <path d="M864 336Q865 321 878 325Q887 326 889 338" fill="#233342"/>
+</g>
+<!-- The floor and the service dock are part of the argument, not decoration. -->
+<g data-inspectable="changed-floor" data-story-focus="environment">
+ <path d="M242 264L770 420M222 293L744 451" stroke="#bda879" stroke-width="3" stroke-dasharray="18 14" fill="none" opacity=".55"/>
+ <path d="M232 279L758 435L819 377L715 316" stroke="#152730" stroke-width="20" stroke-linejoin="round" fill="none" opacity=".5"/>
+</g>
+<g data-inspectable="service-bay" data-story-focus="evidence">
+ <path d="M89 374L182 426L250 398L157 347Z" fill="#22343f" stroke="#91a7a6" stroke-width="1.8" stroke-dasharray="8 8"/>
+ <path d="M111 329L147 315L181 334L145 350Z" fill="#8a9b9d"/>
+ <path d="M111 329L145 350V409L111 389Z" fill="#5d757d"/>
+ <path d="M145 350L181 334V393L145 409Z" fill="#354e5a"/>
+ <path d="M155 357L172 350V363L155 370Z" fill="#9ac9ba" class="signal-service"/>
+ <path d="M173 385Q201 383 210 407" fill="none" stroke="#0d1c26" stroke-width="7" stroke-linecap="round"/>
+ <path d="M209 403L220 411L214 421L203 413Z" fill="#c9b993"/>
+</g>
+<g data-inspectable="site-release" data-story-focus="response">
+ <path d="M665 278L714 260L765 288L715 307Z" fill="#9ca9a2"/>
+ <path d="M665 278L715 307V337L665 307Z" fill="#5d7274"/>
+ <path d="M715 307L765 288V318L715 337Z" fill="#3c535d"/>
+ <path d="M687 277L714 267L743 284L716 294Z" fill="#e5bc84"/>
+ <path d="M693 280L715 288L738 280" stroke="#ad8659" stroke-width="2" fill="none"/>
+</g>
+<!-- The robot has no facial display; its visible arc belongs to the scanner. -->
+<g data-inspectable="route-envelope" data-story-focus="signal">
+ <ellipse cx="462" cy="375" rx="91" ry="29" fill="#101e27" opacity=".6"/>
+ <path d="M392 327L474 299L539 338L457 370Z" fill="url(#amr-shell)" stroke="#f7cd99" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M392 327L457 370V395L392 353Z" fill="#bf824d"/>
+ <path d="M457 370L539 338V364L457 395Z" fill="#e5a76b"/>
+ <path d="M407 348L429 362V379L407 365Z" fill="#112430"/>
+ <path d="M482 378L505 369V385L482 394Z" fill="#10222d"/>
+ <path d="M408 299L471 277L521 307L458 331Z" fill="#708b95"/>
+ <path d="M408 299L458 331V352L408 321Z" fill="#496774"/>
+ <path d="M458 331L521 307V328L458 352Z" fill="#304c5d"/>
+ <path d="M418 291L468 274L509 299L458 317Z" fill="#a5b6b6"/>
+ <path d="M418 291L458 317V329L418 305Z" fill="#7b9298"/>
+ <path d="M458 317L509 299V312L458 329Z" fill="#617e8a"/>
+ <path d="M493 366L528 352V359L493 373Z" fill="#152b36"/>
+ <path d="M497 366L523 356" stroke="#afe2cc" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g data-phase="normal" data-story-focus="signal">
+ <path d="M539 358L654 322L757 404L637 453Z" fill="#a7dfc7" fill-opacity=".06" stroke="#a7dfc7" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 9" class="signal-scanner"/>
+ <path d="M544 370L758 435L819 377L772 348" stroke="#ade3cf" stroke-width="4" stroke-dasharray="14 13" fill="none" marker-end="url(#amr-arrow)" class="signal-route motion-route"/>
+</g>
+<g data-phase="anomaly" data-story-focus="fault" style="display:none">
+ <path d="M539 358L654 322L757 404L637 453Z" fill="#f8bd81" fill-opacity=".05" stroke="#efb37a" stroke-width="2" stroke-dasharray="5 9" class="signal-stop"/>
+ <g data-inspectable="changed-floor">
+  <path d="M574 378Q586 357 620 367Q657 348 681 374Q715 370 734 391Q755 415 714 424Q681 442 651 422Q620 437 597 414Q566 409 574 378Z" fill="url(#amr-wet)" stroke="#a7cbd0" stroke-width="1.8"/>
+  <path d="M597 383Q653 375 713 403M608 402Q666 402 703 416" stroke="#d7eeeb" stroke-width="3" stroke-linecap="round" opacity=".65" fill="none"/>
+ </g>
+ <path d="M565 367L584 378M566 383L585 394" stroke="#ffca92" stroke-width="6" stroke-linecap="round" class="signal-stop"/>
+</g>
+<g data-phase="mitigation" data-story-focus="response" style="display:none">
+ <path d="M539 358L654 322L757 404L637 453Z" fill="#a7dfc7" fill-opacity=".035" stroke="#c9b28b" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 9" class="signal-stop"/>
+ <path d="M562 369L587 384M562 385L587 400" stroke="#ffca92" stroke-width="6" stroke-linecap="round" class="signal-stop"/>
+ <path d="M602 356L732 426M608 341V374M726 409V443" stroke="#c9aa7b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M613 362L629 371M640 377L656 386M667 392L683 401M694 407L710 416" stroke="#233945" stroke-width="7"/>
+</g>
+<!-- Each page adds one pictorial clue. No icon asserts accepted evidence. -->
+<g data-book-act="0" data-story-focus="environment">
+ <path d="M295 193L328 181L348 193L315 205Z" fill="#d9b27f" opacity=".8"/>
+ <path d="M295 193L315 205V223L295 211Z" fill="#8c7357"/>
+ <path d="M315 205L348 193V211L315 223Z" fill="#b2926b"/>
+</g>
+<g data-book-act="1" style="display:none" data-story-focus="fault">
+ <path d="M639 325Q645 312 650 325Q657 337 645 341Q634 337 639 325Z" fill="#b4d8dd"/>
+ <path d="M672 334Q677 325 681 334Q686 343 677 346Q669 343 672 334Z" fill="#84b6c5"/>
+</g>
+<g data-book-act="2" style="display:none" data-story-focus="evidence">
+ <circle cx="189" cy="291" r="34" fill="#213943" stroke="#9eb8b6" stroke-opacity=".5"/>
+ <path d="M174 277Q184 270 192 278L185 285L192 292L200 285Q206 295 196 301L183 297L172 308L164 300L177 287Z" fill="#d1b892"/>
+ <path d="M222 290L244 278L266 290L244 304Z" fill="#eff1d7"/>
+ <path d="M222 290L244 304V338L222 325Z" fill="#acbba9"/>
+ <path d="M228 303L238 309M228 313L238 319" stroke="#566f72" stroke-width="2"/>
+</g>
+<g data-book-act="3" style="display:none" data-story-focus="response">
+ <path d="M653 237L724 277M653 222V253M724 262V293" stroke="#f2c38b" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="690" cy="253" r="17" fill="#263a46" stroke="#f2c38b" stroke-width="2"/>
+ <path d="M684 250V244A6 6 0 0 1 696 244V250M682 250H698V263H682Z" fill="none" stroke="#f2c38b" stroke-width="2.5"/>
+</g>
+<g data-book-act="4" style="display:none" data-story-focus="evidence">
+ <path d="M583 97L646 122V184L583 159Z" fill="#4b6571" stroke="#a7bdbc" stroke-width="1.5"/>
+ <path d="M598 88L661 113V175L598 150Z" fill="#6c8287" stroke="#afc1bd" stroke-width="1.5"/>
+ <path d="M613 80L676 105V167L613 142Z" fill="#b5c2b8" stroke="#d5dbcb" stroke-width="1.5"/>
+ <path d="M627 106L660 119M627 120L654 131M627 134L646 142" stroke="#526d75" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="677" cy="166" r="13" fill="#213744" stroke="#eac491" stroke-width="2"/>
+ <path d="M677 160V167M677 171V172" stroke="#eac491" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g data-risk-layer="hazard" style="display:none" aria-hidden="true">
+ <path d="M550 371Q679 373 822 405" fill="none" stroke="#f5a782" stroke-width="4" stroke-dasharray="7 10"/>
+ <path d="M799 382L824 399L799 414" fill="none" stroke="#f5a782" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g data-risk-layer="mitigation" style="display:none" aria-hidden="true">
+ <path d="M552 353L591 377L591 410L552 387Z" fill="#96cdbf" fill-opacity=".09" stroke="#96cdbf" stroke-width="2.5"/>
+ <path d="M563 367L580 377M563 379L580 389" stroke="#96cdbf" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g data-risk-layer="gap" style="display:none" aria-hidden="true">
+ <circle cx="646" cy="391" r="42" fill="none" stroke="#c9b6ed" stroke-width="2.5" stroke-dasharray="5 10"/>
+ <path d="M638 378Q640 368 650 371Q663 375 653 386L646 392V398M646 407V409" fill="none" stroke="#d5c2f4" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>

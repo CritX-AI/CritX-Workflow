@@ -1,0 +1,630 @@
+/* Read surfaces: one shell for every release identity. The CritX.AI 2026
+   tokens own colour, the captured type set owns text and the component recipes
+   in doc-brand.css own controls. This file composes them into the manual:
+   masthead, guide list, section list, article and page end. */
+html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar-color: var(--dim) var(--void); }
+.workflow-doc {
+  --doc-void: var(--void); --doc-deep: var(--void); --doc-plane: var(--surface);
+  --doc-surface: var(--surface); --doc-surface-raised: var(--raised);
+  --doc-signal: var(--ink); --doc-silver: var(--silver); --doc-muted: var(--cx-muted-ink);
+  --doc-dim: var(--dim); --doc-line: var(--line); --doc-line-strong: var(--line-strong);
+  --doc-accent: var(--action); --doc-accent-hot: var(--action-hover);
+  --doc-access: var(--context-ink); --doc-access-hot: var(--ink);
+  --doc-red: var(--error-ink); --doc-green: var(--success-ink); --doc-ink: var(--action-ink);
+  --doc-heading: "Space Grotesk", sans-serif; --doc-body: "Exo 2", sans-serif;
+  /* Machine text is Terminess, loaded once by regen-fonts.css (regen_render::fonts). */
+  --doc-mono: "Terminess Nerd Font Mono", "Terminus", "Terminus (TTF)", ui-monospace, "DejaVu Sans Mono", monospace;
+  /* Use the same Mineral reading roles as Studio for ReGen tokens. */
+  --tk-structure: var(--material-ink, var(--context-ink));
+  --tk-structure-ink: var(--context-secondary);
+  --tk-value: var(--weave-last, var(--ink));
+  --tk-value-ink: color-mix(in srgb, var(--weave-last, var(--ink)) 65%, var(--ink));
+  --tk-glue: var(--dim); --tk-plain: var(--ink); --tk-quiet: var(--cx-muted-ink);
+  --doc-nav-width: 15.75rem; --doc-toc-width: 13rem;
+  min-width: 0; min-height: 100vh; margin: 0; color: var(--ink); background: var(--void);
+  font: 400 1rem/1.7 var(--doc-body); font-synthesis: none;
+}
+
+:root[data-theme="light"] .workflow-doc { --tk-value: var(--tk-value-ink); }
+
+/* Section colors mark location. Release artwork, actions and outcomes keep
+   their own roles. A new group defaults to the manual's material ink. */
+:root, :root[data-theme="dark"] {
+  --guide-amber: #ffb86c; --guide-cyan: #6fd8ff; --guide-jade: #5cd6b3;
+  --guide-copper: #f29a80; --guide-iris: #c7acff; --guide-cobalt: #90b4fa;
+}
+:root[data-theme="light"] {
+  --guide-amber: #8a4b10; --guide-cyan: #0a5a73; --guide-jade: #0f6a56;
+  --guide-copper: #9c432b; --guide-iris: #5b3d9c; --guide-cobalt: #2f5499;
+}
+[data-nav-group] {
+  --section-ink: var(--context-ink);
+  --section-plane: color-mix(in srgb, var(--section-ink) var(--cx-selection-mix, 5%), var(--surface));
+  --section-line: color-mix(in srgb, var(--section-ink) 30%, var(--line));
+}
+[data-nav-group="start"], [data-nav-group="understand"] { --section-ink: var(--guide-amber); }
+[data-nav-group="host"], [data-nav-group="tools"] { --section-ink: var(--guide-cyan); }
+[data-nav-group="finish"], [data-nav-group="run"] { --section-ink: var(--guide-jade); }
+[data-nav-group="worked"], [data-nav-group="features"] { --section-ink: var(--guide-copper); }
+[data-nav-group="system"], [data-nav-group="contribute"] { --section-ink: var(--guide-iris); }
+[data-nav-group="read"], [data-nav-group="lookup"] { --section-ink: var(--guide-cobalt); }
+:root[data-context="ares"] [data-nav-group="understand"] { --section-ink: var(--guide-cyan); }
+.workflow-doc .cx-pictogram-art {
+  --cx-art-start: var(--section-ink);
+  --cx-art-end: color-mix(in srgb, var(--section-ink) 55%, var(--ink));
+}
+.workflow-doc *, .workflow-doc *::before, .workflow-doc *::after { box-sizing: border-box; }
+.workflow-doc [hidden] { display: none !important; }
+.workflow-doc .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.workflow-doc .cx-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.workflow-doc :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.workflow-doc :where(button, input, select, textarea, a, summary, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.workflow-doc :where(button, select, summary) { cursor: pointer; }
+.workflow-doc :where(button, select, input, textarea) { border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--void); }
+.workflow-doc :where(button, select) { min-height: 44px; padding: .6rem .85rem; }
+.workflow-doc :where(button, select):hover:not(:disabled) { background: var(--context-hover); }
+.workflow-doc button:disabled { cursor: default; color: var(--dim); border-color: var(--line); }
+.workflow-doc :where(input, textarea) { width: 100%; min-width: 0; min-height: 48px; padding: .75rem 1rem; }
+.workflow-doc :where(input, textarea)::placeholder { color: var(--cx-muted-ink); opacity: 1; }
+.workflow-doc textarea { min-height: 7rem; resize: vertical; }
+.workflow-doc :where(a) { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: .2em; }
+.workflow-doc :where(a):hover { color: var(--context-ink); text-decoration-color: currentColor; }
+.workflow-doc :where(code, pre, kbd, samp, tt) { font-family: var(--doc-mono); font-variant-ligatures: none; font-synthesis: none; }
+.workflow-doc code:not([data-whole]) { overflow-wrap: anywhere; }
+.workflow-doc :is(.cx-nobr, .nobr, [data-nobr]) { white-space: nowrap; }
+.workflow-content p img { display: block; max-width: 100%; height: auto; }
+.workflow-doc .workflow-content table td:has(> img[src*="ranks/v"]) { white-space: nowrap; }
+.workflow-content :is(td, p, li, .cx-nobr) > img[src*="ranks/v"] {
+  display: inline-block; width: 1.5rem; height: .875rem; vertical-align: middle; margin-inline-end: .3rem;
+}
+.workflow-content :is(td, p, li, .cx-nobr) > img[src*="ranks/v"] + code { vertical-align: middle; font-weight: 600; }
+.workflow-doc strong { font-weight: 600; }
+.workflow-doc a.skip-link { position: fixed; z-index: 30; left: 1rem; top: -5rem; padding: .7rem .85rem; color: var(--action-ink); background: var(--action); }
+.workflow-doc a.skip-link:focus { top: .75rem; }
+
+/* The masthead seam spans the window. Controls share the reading grid's edges. */
+.doc-masthead { position: relative; z-index: 5; background: var(--surface); }
+.doc-masthead__inner, .workflow-shell {
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  max-width: 1520px; margin-inline: auto; padding-inline: var(--gutter);
+}
+.doc-masthead__inner {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap;
+  gap: .5rem .75rem; padding-block: .6rem;
+}
+.doc-masthead__seam { position: absolute; inset: auto 0 0; }
+.doc-masthead__identity { display: flex; align-items: center; gap: .5rem .75rem; min-width: 0; margin-inline-end: auto; }
+.doc-brand { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 44px; min-height: 44px; }
+.doc-brand img { width: 36px; height: 36px; }
+.doc-brand__paper { display: none; }
+@media screen and (forced-colors: none) {
+  :root[data-theme="light"] .doc-brand__silver { display: none; }
+  :root[data-theme="light"] .doc-brand__paper { display: block; }
+}
+@media print, (forced-colors: active) and (prefers-color-scheme: light) {
+  .doc-brand__silver { display: none; }
+  .doc-brand__paper { display: block; }
+}
+.release-lockup { display: inline-flex; align-items: center; gap: .75rem; min-width: 0; min-height: 48px; padding-inline-start: .75rem; border-inline-start: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; }
+.release-lockup:hover { color: var(--ink); }
+.release-lockup:hover .release-lockup__product { color: var(--context-ink); }
+.release-lockup__art { display: block; flex: none; width: 44px; height: 44px; }
+.release-lockup__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.release-lockup__copy { display: grid; gap: .1875rem; min-width: 0; }
+.release-lockup__product { color: var(--cx-muted-ink); font-size: .8125rem; font-weight: 500; line-height: 1.35; }
+/* Release name: the system's wordmark role in the identity's material ink, the
+   same in the masthead and on the overview. An exponent is a real superscript
+   from the heading face, set in the identity's bright point. */
+.workflow-doc .release-name { margin: 0; color: var(--context-ink); font-size: 1.3125rem; line-height: 1.1; text-wrap: nowrap; }
+.release-name sup { position: relative; inset-block-start: -.74em; margin-inline-start: .03em; color: var(--context-bright); font-size: .5em; font-weight: 500; font-variation-settings: "wght" 500; line-height: 0; letter-spacing: .01em; vertical-align: baseline; }
+.doc-repo-link { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-control); }
+.doc-repo-link .cx-art { inline-size: 1.375rem; block-size: 1.375rem; color: currentColor; }
+.doc-repo-link:hover { background: var(--context-hover); }
+/* Load the guide index only for a query. Keep results within the same gutters on phones. */
+.guide-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; flex: 1 1 12rem; min-width: 0; max-width: 22rem; }
+.guide-search input { grid-area: 1 / 1 / 2 / -1; min-height: 44px; padding: .5rem .75rem .5rem 2.5rem; font-size: 1rem; caret-color: var(--context-ink); }
+.guide-search > .cx-art { grid-area: 1 / 1; margin-inline-start: .875rem; inline-size: 1.125rem; block-size: 1.125rem; color: var(--cx-muted-ink); pointer-events: none; z-index: 1; }
+.guide-search kbd { grid-area: 1 / 2; margin-inline-end: .75rem; min-width: 1.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); color: var(--cx-muted-ink); font: .875rem/1.5 var(--doc-mono); text-align: center; pointer-events: none; }
+.guide-search input:not(:placeholder-shown) ~ kbd, .guide-search input:focus ~ kbd { display: none; }
+#search-results, .doc-reading-options {
+  position: absolute; inset: 100% var(--gutter) auto auto; z-index: 6;
+  max-width: calc(100% - 2 * var(--gutter)); max-height: min(72dvh, 40rem); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-panel); background: var(--surface);
+}
+#search-results { display: flex; flex-direction: column; width: 40rem; padding: .625rem; line-height: 1.4; font-size: .9375rem; }
+.guide-search__tools { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; padding-inline: .25rem; }
+.guide-search__tools [role=status] { flex: 1 1 10rem; color: var(--cx-muted-ink); font-variant-numeric: tabular-nums; }
+.guide-search__tools button { padding: .375rem .625rem; }
+.guide-search ol { margin: .5rem 0 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.guide-search ol:empty { display: none; }
+.guide-search li + li { border-top: 1px solid var(--line); }
+.guide-search li a { display: grid; gap: .25rem; padding: .75rem; overflow-wrap: anywhere; text-decoration: none; }
+.guide-search li a:is(:hover, :focus-visible) { outline-offset: -2px; background: var(--context-hover); }
+.guide-search li strong { color: var(--context-ink); font-family: var(--doc-heading); text-decoration: underline; text-underline-offset: .2em; }
+.guide-search li :is(code, span) { color: var(--ink); }
+.guide-search mark { color: var(--action-ink); background: var(--action); }
+::highlight(guide-match) { color: var(--action-ink); background-color: var(--action); }
+/* Supplied artwork keeps its bytes; a dark plate carries it in light appearance. */
+@media screen and (forced-colors: none) {
+  :root[data-theme="light"] .release-lockup__art { padding: 3px; border-radius: var(--radius-panel); background: var(--anthracite); }
+}
+.doc-reading { flex: none; font-size: .9375rem; }
+.doc-reading > summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; border-radius: var(--radius-control); color: var(--cx-muted-ink); font-weight: 500; font-variation-settings: "wght" 500; list-style: none; }
+.doc-reading > summary::-webkit-details-marker { display: none; }
+.doc-reading > summary .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: currentColor; }
+.doc-reading > summary:hover { color: var(--context-ink); background: var(--context-hover); }
+.doc-reading[open] > summary { color: var(--context-ink); background: var(--context-plane); }
+.doc-reading-options { display: grid; width: 22rem; gap: 1rem; padding: 1.25rem; }
+.doc-reading-options label { display: grid; gap: .5rem; font-size: .9375rem; font-weight: 500; }
+.doc-reading-options select { min-height: 48px; font-weight: 400; }
+.doc-reading-options .caption { margin: 0; padding: 0; }
+.doc-reading-options .caption:empty { display: none; }
+.doc-reading-options .doc-check { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.doc-check input[type="checkbox"] { width: 1.25rem; height: 1.25rem; min-height: 0; flex: 0 0 auto; }
+.doc-check:has(input:checked) { color: var(--context-ink); }
+
+/* Shell: guide navigation, the article and its section list. */
+.workflow-shell { display: grid; grid-template-columns: var(--doc-nav-width) minmax(0, 1fr); grid-template-areas: "nav toc" "nav main"; grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3.5vw, 3.5rem); padding-block: 2rem 5rem; }
+.workflow-nav { grid-area: nav; align-self: start; min-width: 0; font-size: .9375rem; }
+.workflow-nav > summary { color: var(--ink); font: 600 1rem/1.4 var(--doc-heading); min-height: 44px; padding-block: .65rem; }
+.workflow-nav nav { display: grid; margin-top: .5rem; }
+.doc-nav-group + .doc-nav-group { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.doc-nav-group-label { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .75rem .25rem; color: var(--cx-muted-ink); font: 600 .8125rem/1.4 var(--doc-heading); letter-spacing: .05em; text-transform: uppercase; }
+.doc-nav-group-label .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: currentColor; }
+.doc-nav-group[data-nav-group] .doc-nav-group-label { color: var(--section-ink); }
+.doc-nav-group ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.doc-nav-group-label + ul { margin-block-start: .35rem; }
+/* Keep label widths stable as the current page or section changes. */
+.workflow-nav a, .doc-toc__list a, .cx-guide-map__link, .doc-pager__title {
+  overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: pretty;
+}
+/* Keep the words and inline spans of each label in a single line layout. */
+.workflow-nav a[data-guide-link], .doc-toc__list a { display: block; align-content: center; }
+.workflow-nav a { min-height: 44px; padding: .5rem .75rem; border-radius: var(--radius-control); color: var(--cx-muted-ink); font-weight: 500; font-variation-settings: "wght" 500; text-decoration: none; }
+.workflow-nav a:hover { color: var(--ink); text-decoration: underline; }
+.workflow-nav a:is([aria-current="page"], [data-nav-section]) { color: var(--section-ink); }
+.workflow-nav a[aria-current="page"] {
+  background: var(--section-plane); box-shadow: inset 0 0 0 1px var(--section-ink);
+}
+.workflow-nav .doc-api { margin-top: .75rem; padding-inline: .75rem; }
+.doc-toc { grid-area: toc; min-width: 0; margin-bottom: 1.5rem; border-block: 1px solid var(--line); background: var(--void); font-size: .875rem; }
+.doc-toc > summary { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding-block: .65rem; color: var(--ink); font: 600 .9375rem/1.4 var(--doc-heading); }
+.doc-toc > summary .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: var(--cx-muted-ink); }
+.doc-toc[open] > summary { color: var(--context-ink); }
+.doc-toc__list { display: grid; max-height: min(60dvh, 26rem); margin-bottom: .75rem; overflow-y: auto; overscroll-behavior: contain; border-inline-start: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+.doc-toc__list a { min-height: 44px; padding: .35rem .75rem; color: var(--cx-muted-ink); font-weight: 500; font-variation-settings: "wght" 500; line-height: 1.35; text-decoration: none; }
+.doc-toc__list a.doc-section-child { padding-inline-start: 1.6rem; }
+.doc-toc__list a:hover { color: var(--context-ink); }
+.doc-toc__list :is(a[aria-current="location"], li[aria-current="location"] > a) {
+  color: var(--section-ink); background: var(--section-plane); box-shadow: inset 2px 0 0 var(--section-ink);
+}
+:root[data-doc-js] .doc-toc { position: sticky; top: 0; z-index: 4; }
+:root[data-doc-js]:has(.doc-toc) { scroll-padding-top: 4rem; }
+:root[data-context="hephaestus"] .rgd-case-key button[data-rgd-paint],
+:root[data-context="ares"] .rgd-case-key button[data-rgd-paint] { --rgd-paint-stroke: var(--context-ink); }
+.workflow-content .rgd-book[data-rgd-mounted]:not([data-rg-full]) { overflow: hidden; overscroll-behavior-y: auto; }
+.workflow-content .rgv-viewport:not([data-rg-engaged]):not([data-rg-full]):not([data-rg-full] *) { overflow: hidden !important; overscroll-behavior-y: auto !important; }
+.workflow-content { grid-area: main; min-width: 0; max-width: 65ch; overflow-wrap: break-word; word-break: normal; hyphens: none; }
+.workflow-content :where(p, li, summary):not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { overflow-wrap: inherit; }
+.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) { max-width: 100%; }
+.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) > :is(p, ul, ol, dl, details, .doc-note, .doc-lead, .doc-page-end, .table-scroll) { max-width: 72ch; }
+.workflow-content :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 1.5rem; }
+.workflow-content :target { outline: 1px solid var(--line-strong); outline-offset: .5rem; }
+@media (min-width: 761px) {
+  .workflow-nav { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; margin: -6px 0 0 -6px; padding: 6px .5rem .5rem 6px; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+  /* The guide list stays readable without JavaScript where the browser exposes disclosure content. */
+  @supports selector(::details-content) {
+    .workflow-nav::details-content { display: block; content-visibility: visible; }
+    .workflow-nav > summary { display: none; }
+  }
+}
+@media (min-width: 1180px) {
+  .workflow-shell { grid-template-columns: var(--doc-nav-width) minmax(0, 1fr) var(--doc-toc-width); grid-template-areas: "nav main toc"; grid-template-rows: auto; }
+  .workflow-shell:not(:has(.doc-toc)) > .workflow-content:has(.cx-guide-map) { grid-column-end: -1; width: 100%; }
+  .doc-toc, :root[data-doc-js] .doc-toc { position: sticky; top: 1rem; z-index: auto; align-self: start; max-height: calc(100dvh - 2rem); margin: -6px -6px 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; border: 0; background: none; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+  .doc-toc__list { max-height: none; margin: 0; overflow: visible; }
+  :root[data-doc-js]:has(.doc-toc) { scroll-padding-top: 0; }
+  @supports selector(::details-content) {
+    .doc-toc::details-content { display: block; content-visibility: visible; }
+    .doc-toc > summary, .doc-toc[open] > summary { color: var(--ink); list-style: none; pointer-events: none; }
+    .doc-toc > summary::-webkit-details-marker { display: none; }
+  }
+}
+
+/* Keep the release mark and its text together, clear of the weave. */
+.doc-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+.doc-title > .cx-pictogram-art { inline-size: 4rem; block-size: 4rem; }
+.doc-title[data-page-kind="overview"] { display: block; }
+.doc-title[data-page-kind="overview"] h1 { margin: 0; font-size: clamp(2rem, 7cqi, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+.doc-title__family { font-weight: 400; font-variation-settings: "wght" 380; letter-spacing: -.012em; }
+.release-hero { position: relative; isolation: isolate; container-type: inline-size; display: grid; justify-items: start; padding-block: 1rem 1.5rem; overflow: clip; }
+.release-hero > .mineral-weave { z-index: -1; mask-image: linear-gradient(to right, transparent 40%, #000 78%, transparent); }
+.release-hero__lockup { display: flex; align-items: center; gap: clamp(.875rem, 3cqi, 1.75rem); max-inline-size: 100%; padding-inline-end: 3rem; background: linear-gradient(to right, var(--void) calc(100% - 3rem), transparent); }
+.release-hero .hf-logo__visual { width: clamp(4rem, 15cqi, 8rem); }
+.release-hero .doc-title__copy { min-inline-size: 0; }
+.release-hero .doc-title__copy .doc-slogan { margin-block: .625rem 0; max-inline-size: 36ch; color: var(--cx-muted-ink); font-size: clamp(1rem, 2.5cqi, 1.25rem); text-wrap: balance; }
+.release-hero .release-name { margin-block-start: .5rem; font-size: clamp(1.25rem, 3.5cqi, 1.75rem); letter-spacing: -.015em; }
+@media screen and (forced-colors: none) {
+  :root[data-theme="light"] .release-hero .hf-logo__visual { padding: .625rem; border-radius: var(--radius-panel); background: var(--anthracite); }
+}
+.hf-logo__visual { display: grid; place-items: center; flex: none; aspect-ratio: 1; }
+.hf-logo__motion, .hf-logo__fallback { grid-area: 1 / 1; display: block; width: 100%; height: 100%; }
+.hf-logo__motion { display: none; }
+.hf-logo__motion svg, .hf-logo__fallback img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hf-logo[data-doc-enhanced] .hf-logo__motion { display: block; }
+.hf-logo[data-doc-enhanced] .hf-logo__fallback { display: none; }
+.workflow-doc [data-motion-paused] :is(.hf-logo__motion, .hf-logo__motion *) { animation-play-state: paused !important; }
+/* Etched cuts mark the overview header. The plain rule stays
+   until the generated incisions arrive, and in the Mineral context. */
+.doc-etch { block-size: 12px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; mask-image: linear-gradient(to right, #000 calc(100% - min(24%, 8rem)), transparent); }
+.doc-etch[data-etched] { background: none; }
+.doc-etch svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.doc-context-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .375rem 1rem; margin-bottom: 1rem; }
+.workflow-content .breadcrumbs { flex: 1 1 14rem; min-width: 0; display: flex; flex-wrap: wrap; gap: .25rem .6rem; color: var(--cx-muted-ink); font-size: .875rem; }
+.workflow-content .breadcrumbs > * + *::before { content: "/"; margin-inline-end: .6rem; color: var(--dim); }
+.workflow-content .breadcrumbs a { display: inline-block; }
+.doc-assurance-menu { margin-inline-start: auto; font-size: .875rem; }
+.workflow-content .doc-context-bar .doc-assurance-menu > summary {
+  display: flex; align-items: center; gap: .5rem; list-style: none; min-block-size: 44px;
+  padding: .375rem .625rem; border-radius: var(--radius-control); color: var(--context-ink);
+  font-weight: 500; font-variation-settings: "wght" 500;
+}
+.doc-assurance-menu > summary::-webkit-details-marker { display: none; }
+.doc-assurance-menu > summary::after {
+  content: ""; inline-size: .5rem; block-size: .5rem; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: translateY(-.1rem) rotate(45deg);
+}
+.doc-assurance-menu[open] > summary::after { transform: translateY(.1rem) rotate(225deg); }
+.workflow-content .doc-context-bar .doc-assurance-menu > summary:hover { background: var(--context-hover); }
+.workflow-content .doc-context-bar .doc-assurance-menu[open] > summary { background: var(--context-plane); }
+.doc-assurance-menu__count { min-width: 1.5rem; padding-inline: .25rem; text-align: center; font-variant-numeric: tabular-nums; background: var(--context-plane); border-radius: var(--radius-control); }
+.doc-assurance-menu__panel {
+  position: absolute; inset: 100% 0 auto auto; z-index: 3; width: max-content; max-width: 100%;
+  max-height: min(60dvh, 28rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: .5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-panel); background: var(--surface);
+}
+.doc-assurance-chip {
+  display: flex; align-items: center; min-height: 44px; padding: .375rem .75rem; overflow-wrap: anywhere;
+  font: .9375rem/1.4 var(--doc-mono); text-decoration-color: var(--section-ink);
+}
+.doc-assurance-chip:is(:hover, :focus-visible) { color: var(--context-ink); background: var(--context-hover); outline-offset: -2px; }
+.workflow-content :is(h1, h2, h3, h4):not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { color: var(--ink); font-family: var(--doc-heading); font-weight: 600; text-wrap: balance; }
+.workflow-content h1 { margin: 0; font-size: clamp(2rem, 3.5vw, 3.125rem); line-height: 1.12; letter-spacing: -.025em; }
+/* A section opens on the dissolving seam: the system's ordinary divider. */
+.workflow-content h2:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer, .cx-guide-map) *) { position: relative; margin: 2.5rem 0 1rem; padding-top: 1.25rem; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; }
+.workflow-content > :is(ul, ol) > li + li { margin-block-start: .625rem; }
+.workflow-content h2:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer, .cx-guide-map) *)::before { content: ""; position: absolute; inset: 0 0 auto; block-size: 1px; background: linear-gradient(110deg, var(--section-ink), var(--section-line) 48%, var(--line)); mask-image: linear-gradient(to right, #000 calc(100% - min(24%, 8rem)), transparent); }
+.workflow-content h3:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { margin: 2rem 0 .75rem; font-size: 1.375rem; line-height: 1.3; }
+.workflow-content .doc-lead { color: var(--ink); font-size: 1.25rem; line-height: 1.5; }
+.workflow-content .doc-slogan { margin: 0; color: var(--context-ink); font: 500 clamp(1.0625rem, 1.5vw, 1.3125rem)/1.45 var(--doc-heading); }
+
+/* The guide map follows the sidebar's reading order in both layouts. */
+.cx-guide-map {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem;
+  align-items: start; margin-block: 1.5rem;
+}
+.cx-guide-map__group {
+  min-width: 0; padding: 1.25rem 1.35rem; border: 1px solid var(--section-line);
+  border-radius: var(--radius-panel); background: linear-gradient(145deg, var(--section-plane), var(--surface));
+}
+.workflow-content .cx-guide-map__heading {
+  display: flex; align-items: center; gap: .625rem; margin: 0 0 1.125rem;
+  color: var(--section-ink); font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em;
+}
+.cx-guide-map__heading .cx-art { color: currentColor; }
+.cx-guide-map ul { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.cx-guide-map li { line-height: 1.4; }
+.cx-guide-map .cx-guide-map__link {
+  color: var(--section-ink); font-weight: 600;
+  text-decoration-color: color-mix(in srgb, var(--section-ink) 55%, transparent);
+}
+.cx-guide-map .cx-guide-map__link:is(:hover, :focus-visible) { color: var(--ink); text-decoration-color: currentColor; }
+.cx-guide-map p { margin: .25rem 0 0; color: var(--cx-muted-ink); font-size: .9375rem; line-height: 1.45; }
+@media (max-width: 959px) {
+  .cx-guide-map { grid-template-columns: 1fr; }
+}
+
+.rgd-static { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
+.rgd-static > svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.rgd-static figcaption { max-width: 72ch; margin-top: 1rem; color: var(--cx-muted-ink); font-size: .9375rem; line-height: 1.5; }
+.rgd-static figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
+.rgd-static figcaption p { margin: .375rem 0 0; }
+
+/* Article elements. Component recipes style notes, actions, tables and
+   disclosures; these rules add reading layout and stop at native components. */
+.workflow-content :where(p, li, dd, dt, summary, figcaption) > code[data-whole] { white-space: nowrap; }
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { position: relative; isolation: isolate; max-width: 100%; margin: 1.5rem 0; overflow: visible; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-panel); color: var(--ink); background: var(--surface); font: .875rem/1.65 var(--doc-mono); tab-size: 2; white-space: pre; scrollbar-color: var(--dim) var(--surface); }
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *),
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) code { white-space: pre-wrap; min-inline-size: 0; }
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) code { font: inherit; }
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) > code[data-syntax]::after,
+.workflow-content .code-tools {
+  position: absolute; inset-block-start: 0; inset-inline-end: .75rem; translate: 0 -50%; display: inline-flex; align-items: center; gap: .625rem;
+  block-size: 1.5rem; padding-inline: .5rem; background: var(--void); color: var(--cx-muted-ink);
+  font: 400 .75rem/1.5rem var(--doc-mono); letter-spacing: 0; white-space: nowrap; -webkit-user-select: none; user-select: none;
+}
+.workflow-content pre:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) > code[data-syntax]::after { content: attr(data-syntax); }
+.workflow-content pre[data-code-tools] > code[data-syntax]::after { content: none; }
+.workflow-content .code-tools > button {
+  position: relative; min-height: 0; min-block-size: 0; block-size: 1.5rem; min-inline-size: 9em; padding: 0 .5rem;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--void); color: var(--ink);
+  font: 600 .8125rem/1 var(--doc-body); letter-spacing: .012em; cursor: pointer;
+}
+.workflow-content .code-tools > button:focus-visible { outline-offset: 2px; }
+.workflow-content .code-tools > button::after { content: ""; position: absolute; inset: -.625rem -.25rem; }
+.workflow-content .code-tools > button:hover:not(:disabled) { color: var(--context-ink); border-color: var(--context-ink); background: var(--surface); }
+.workflow-content .code-tools > [role="status"] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.workflow-content .code-tools > [role="status"][data-error] { position: static; inline-size: auto; block-size: auto; clip-path: none; color: var(--ink); }
+.workflow-content pre[data-code-mark]::before {
+  content: ""; position: absolute; z-index: -1; inset-inline: 0; inset-block-start: var(--mark-top, 0); block-size: var(--mark-size, 100%); pointer-events: none;
+  background: var(--raised); box-shadow: inset 2px 0 0 var(--wr-identity, var(--context-ink, var(--action)));
+}
+.workflow-content pre[data-code-mark] { border-color: var(--line-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-content pre[data-code-mark]::before { transition: inset-block-start 180ms ease-out, block-size 180ms ease-out; }
+}
+/* A note carries Carbon's information symbol as a mask: the same geometry as the
+   kit's carbon-information, painted with the note's own ink. The page body
+   stays plain, so any template can host it. */
+.workflow-content .doc-note { margin: 1.5rem 0; padding-inline-start: 3.5rem; }
+.workflow-content .doc-note::before { content: ""; position: absolute; inset-inline-start: 1.5rem; inset-block-start: 1.7rem; inline-size: 1.25rem; block-size: 1.25rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z'/%3E%3Cpath d='M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z'/%3E%3Cpath d='M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.workflow-content .doc-note :is(a, code) { color: inherit; }
+.workflow-content .doc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; margin: 1.5rem 0 2rem; }
+.workflow-content .doc-actions :is(a, .button) { display: inline-block; align-content: center; min-height: 44px; }
+.workflow-content .doc-actions .button--primary { padding: .625rem 1rem; border-radius: var(--radius-control); color: var(--action-ink); background: var(--action); font-weight: 600; text-decoration-color: currentColor; }
+.workflow-content .doc-actions .button--primary:hover { background: var(--action-hover); }
+.workflow-content .table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; margin: 1.5rem 0; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.workflow-content .table-scroll > table :is(th, td) { overflow-wrap: break-word; hyphens: manual; }
+.workflow-doc .workflow-content table :is(th, td) code { overflow-wrap: break-word; }
+.workflow-content .table-scroll > table :is(th, td):is([align="right"], [style*="text-align: right"], [style*="text-align:right"], [data-numeric]) { text-align: end; font-feature-settings: "zero" 1; white-space: nowrap; }
+.workflow-content .table-scroll > table[data-key-column] :is(th, td):first-child { white-space: nowrap; }
+@media (min-width: 64rem) {
+  .workflow-doc .workflow-content table:has(tr > :nth-child(3)) :is(th, td) code { font-size: .85em; }
+  .workflow-doc .workflow-content table:has(tr > :nth-child(3)) td:last-child code:only-child { white-space: nowrap; }
+}
+.workflow-content .table-scroll > table[data-layout="rows"] { display: block; }
+.workflow-content .table-scroll > table[data-layout="rows"] thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.workflow-content .table-scroll > table[data-layout="rows"] :is(tbody, tr) { display: block; }
+.workflow-content .table-scroll > table[data-layout="rows"] tr { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.workflow-content .table-scroll > table[data-layout="rows"] tr:last-child { border-bottom: 0; }
+.workflow-content .table-scroll > table[data-layout="rows"] :is(th, td) { --row-label: 6.75rem; display: flow-root; min-width: 0; padding: .3125rem .875rem .3125rem calc(var(--row-label) + 1.625rem); border: 0; text-align: start; white-space: normal; background: none; }
+.workflow-content .table-scroll > table[data-layout="rows"] :is(th, td)::before { content: attr(data-label); float: left; float: inline-start; inline-size: var(--row-label); margin-inline-start: calc(-.75rem - var(--row-label)); color: var(--cx-muted-ink); font-size: .8125rem; font-weight: 600; line-height: 1.7; letter-spacing: .012em; overflow-wrap: break-word; }
+.workflow-content .table-scroll > table[data-layout="rows"] :is(th, td):first-child { padding-block-start: .5rem; font-weight: 600; }
+.workflow-content :is(dd, .doc-index p, .doc-flow li > strong + span) { color: var(--cx-muted-ink); }
+.workflow-content dl:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { margin: 1.5rem 0; }
+.workflow-content dl:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) > dt { margin-top: 1.5rem; color: var(--ink); font-weight: 600; }
+.workflow-content dl:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) > dd { margin: .35rem 0 0; }
+.workflow-content .doc-flow { display: grid; grid-template-columns: 1fr; gap: 0; margin: 2rem 0; padding-inline-start: 2rem; list-style: decimal; }
+.workflow-content .doc-flow li { padding: 1rem .5rem; border-top: 1px solid var(--line); }
+.workflow-content .doc-flow li::marker { color: var(--context-ink); font-variant-numeric: tabular-nums; }
+.workflow-content .doc-flow li > strong { display: block; margin-bottom: .4rem; }
+.workflow-content .doc-flow li > strong + span { display: block; }
+/* Points: what the product does, each a Carbon pictogram beside a titled
+   statement. The pictogram is a decorative mask in the material's gradient;
+   the title and text carry the meaning. */
+.workflow-doc .workflow-content > .doc-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem); max-width: none; margin: 2rem 0 2.5rem; padding: 0; list-style: none; }
+.doc-points > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; align-content: start; gap: 1.125rem; margin: 0; }
+.workflow-doc .doc-points [data-pictogram] { inline-size: 4rem; block-size: 4rem; background: linear-gradient(135deg, var(--cx-art-start), var(--cx-art-end)); mask: var(--cx-pictogram) center / contain no-repeat; }
+.workflow-content .doc-points p { max-width: 38ch; margin: 0; color: var(--cx-muted-ink); font-size: .9375rem; line-height: 1.6; }
+.workflow-content .doc-points strong { display: block; margin-bottom: .25rem; color: var(--ink); font: 600 1.25rem/1.3 var(--doc-heading); letter-spacing: -.01em; }
+.workflow-doc .workflow-content > .doc-points--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-block: 1.5rem 2rem; }
+.doc-points--compact > li { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.workflow-doc .doc-points--compact [data-pictogram] { inline-size: 3rem; block-size: 3rem; }
+.workflow-content .doc-points--compact strong { font-size: 1.0625rem; }
+/* Beside the guide list alone the article is narrow: one point per row. */
+@media (min-width: 761px) and (max-width: 959px) {
+  .workflow-doc .workflow-content > :is(.doc-points, .doc-points--compact) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .doc-points--compact > li { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .workflow-content .doc-points p { max-width: 60ch; }
+}
+/* Example projects. The project's own illustration leads; its situation and
+   the computed facts follow on the page plane, without a card around them.
+   Two projects share a row where the article is wide enough for both. */
+.workflow-doc .workflow-content > .doc-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem 1.5rem; max-width: none; margin: 1.5rem 0 2rem; padding: 0; list-style: none; }
+.workflow-content .doc-projects > .doc-project { position: relative; display: grid; align-content: start; gap: 1rem; min-width: 0; margin: 0; }
+.doc-project__image { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-panel); background: var(--anthracite); object-fit: contain; }
+.doc-project__copy { display: grid; align-content: start; gap: .5rem; min-width: 0; }
+.workflow-content .doc-project__copy .doc-project__title { margin: 0; font-size: 1.4375rem; line-height: 1.2; letter-spacing: -.015em; }
+.doc-project__title a::after { content: ""; position: absolute; inset: 0; }
+.doc-project:has(a:focus-visible) .doc-project__image { outline: 2px solid var(--focus); outline-offset: 4px; }
+.workflow-content .doc-project__copy p { max-width: 60ch; margin: 0; }
+.doc-project__header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.doc-project__header h3 { min-width: 0; }
+.doc-project__languages { display: inline-flex; gap: .375rem; flex: none; }
+.workflow-content :is(.doc-project__kind, .doc-project__language) { display: inline-block; justify-self: start; padding: .2rem .55rem; background: var(--context-plane); border-radius: .35rem; color: var(--context-ink); font: 600 .875rem/1.45 var(--doc-heading); }
+.doc-project__languages [data-language="C"] { color: var(--anthracite); background: var(--silver); }
+.doc-project__languages [data-language="C++"] { color: var(--void); background: var(--cx-muted-ink); }
+.doc-project__languages [data-language="Rust"] { color: var(--on-bright); background: var(--context-bright); }
+.workflow-content .doc-project__situation { color: var(--ink); font-size: 1.0625rem; line-height: 1.55; }
+.workflow-content .doc-project__facts { display: grid; gap: 0; max-width: 60ch; margin: .375rem 0 0; }
+.doc-project__facts > div { padding-block: .625rem; border-block-start: 1px solid var(--line); }
+.workflow-content .doc-project__facts dt { margin: 0 0 .125rem; color: var(--ink); font: 600 .875rem/1.4 var(--doc-heading); }
+.workflow-content .doc-project__facts dd { margin: 0; color: var(--cx-muted-ink); font-size: .9375rem; line-height: 1.55; }
+.workflow-content .doc-project__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; max-width: 60ch; padding-block-start: .25rem; border-block-start: 1px solid var(--line); font: 500 .9375rem/1.4 var(--doc-heading); }
+.doc-project__links a { display: inline-block; padding-block: .75rem; }
+/* An audited project: the illustration beside its facts, then the lineage. */
+.doc-audits { container-type: inline-size; }
+.doc-audit + .doc-audit { margin-block-start: 3.5rem; }
+.doc-audit__lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 1.5rem clamp(1.5rem, 3vw, 2.25rem); margin-block: 1.25rem 2rem; }
+@container (max-width: 44rem) { .doc-audit__lead { grid-template-columns: minmax(0, 1fr); } }
+.workflow-content .doc-index { margin: 1.5rem 0; padding: 0; list-style: none; }
+.workflow-content .doc-index li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.workflow-content .doc-index a { font: 600 1.25rem/1.4 var(--doc-heading); }
+/* Authored disclosures read as one-row accordions; neighbours share a rule. */
+.workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, .doc-page-end *, .doc-assurance-menu) { margin-block: 1rem; border-block: 1px solid var(--line); }
+.workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, .doc-page-end *, .doc-assurance-menu) + details { margin-block-start: -1rem; border-block-start: 0; }
+/* An authored body holds full reading content, so it keeps reading ink and is inset as a whole. */
+.workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, .doc-page-end *, .doc-assurance-menu) > :not(summary) { margin-inline: 1.25rem; }
+.workflow-content details:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *, .doc-page-end *, .doc-assurance-menu) > :last-child:not(summary) { margin-block-end: 1.5rem; }
+.doc-journey { margin-block: 2rem; }
+.doc-journey-detail { margin-block: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-panel); overflow-wrap: anywhere; }
+.doc-journey-detail > section > h4 { margin-top: 0; }
+.doc-journey [hidden] { display: none !important; }
+.workflow-content .domain-picker { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.workflow-content .domain-picker legend { width: 100%; padding: 0; margin-block-end: 1rem; font-weight: 600; }
+.workflow-content .domain-option { position: relative; }
+.workflow-content .domain-option input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.workflow-content .domain-option label {
+  display: flex; align-items: center; min-height: 44px; padding: .5rem .625rem;
+  color: var(--cx-muted-ink); background: transparent; border-radius: var(--radius-control);
+  font-weight: 500; font-variation-settings: "wght" 500; cursor: pointer;
+}
+.workflow-content .domain-option input:hover + label { color: var(--context-ink); }
+.workflow-content .domain-option input:checked + label {
+  color: var(--context-ink); background: var(--context-plane); box-shadow: inset 0 0 0 1px var(--context-ink);
+}
+.workflow-content .domain-option input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 4px; }
+.workflow-content .domain-panel { padding-top: .5rem; }
+@supports selector(:has(*)) {
+  .domain-compare:has(#domain-linux:checked) .domain-panel:not(#linux-plan),
+  .domain-compare:has(#domain-macos:checked) .domain-panel:not(#macos-plan),
+  .domain-compare:has(#domain-rtos:checked) .domain-panel:not(#rtos-plan),
+  .domain-compare:has(#domain-posix:checked) .domain-panel:not(#posix-plan) { display: none; }
+}
+.workflow-content .engineering-chain { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; padding-inline-start: 1.5rem; }
+.workflow-content .engineering-chain li { flex: 1 1 12rem; padding: .5rem; border-top: 1px solid var(--line); }
+.workflow-content .engineering-chain strong { display: block; margin: .5rem 0; }
+/* The glossary page is ReGen's (regen-terms.css); a targeted entry is marked by its
+   term's underline in the manual's identity tone, not by an outline around it. */
+.workflow-content .regen-glossary { --signal: var(--context-ink); }
+.workflow-content .regen-glossary-entry { scroll-margin-top: 2rem; }
+.workflow-content .regen-glossary-entry:target { outline: 0; }
+/* An entry's own choice appears with term help; it stays within the term's line. */
+.workflow-content .regen-terms-choice { min-height: 0; }
+.workflow-content .doc-glossary-index ul { columns: 15rem; column-gap: 2rem; padding-inline-start: 1.25rem; }
+.workflow-content .doc-glossary-index li { break-inside: avoid; }
+/* Term help in Reading options: one column of the panel's own controls. */
+.doc-reading-options .regen-terms-settings { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.doc-reading-options .regen-terms-settings .choice { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.doc-reading-options .regen-terms-settings .choice input { width: 1.25rem; height: 1.25rem; min-height: 0; flex: 0 0 auto; }
+.doc-reading-options .regen-terms-settings .choice:has(input:checked) { color: var(--context-ink); }
+.doc-reading-options .regen-terms-domains { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.doc-reading-options .regen-terms-domains > legend { font-size: .9375rem; font-weight: 600; }
+.doc-reading-options .cx-native-select { display: grid; }
+
+/* Page end: an interlaced pause, where to read next, then the exact source. */
+.workflow-content .doc-page-end { margin-top: 3.5rem; }
+.doc-page-end > .cx-rule { margin-block-end: 1.5rem; }
+.doc-page-end .doc-interlace-counter { stroke: var(--weave-last, var(--verdigris-ink)); }
+.doc-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: 2rem; }
+.doc-pager a { display: grid; align-content: center; gap: .15rem; min-height: 4.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--radius-panel); color: var(--ink); background: var(--surface); text-decoration: none; }
+.doc-pager a:hover { border-color: var(--context-rule); color: var(--context-ink); background: var(--context-hover); }
+.doc-pager__next { grid-column: 2; justify-items: end; text-align: end; }
+.doc-pager__label { display: inline-flex; align-items: center; gap: .4rem; color: var(--cx-muted-ink); font-size: .8125rem; }
+.doc-pager__label .cx-art { inline-size: 1rem; block-size: 1rem; color: currentColor; }
+.doc-pager__title { font: 600 1.0625rem/1.35 var(--doc-heading); }
+.doc-page-end .accordion { font-size: .9375rem; }
+.doc-page-end summary:has(> .cx-art) { display: flex; align-items: center; gap: .625rem; list-style: none; }
+.doc-page-end summary:has(> .cx-art)::-webkit-details-marker { display: none; }
+.doc-page-end summary > .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: currentColor; }
+.doc-page-end .resource-link { margin-inline-start: -1.25rem; }
+.doc-page-end .caption { margin: 0; padding-inline: 0; }
+.doc-source-details code { display: block; overflow-wrap: anywhere; font-size: .8125rem; }
+/* Reading options. */
+:root[data-reading-focus] .workflow-nav { display: none; }
+:root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toc" "main"; }
+:root[data-reading-focus] .workflow-content { margin-inline: auto; }
+:root[data-reading-spacing="relaxed"] .workflow-content { line-height: 1.95; word-spacing: .05em; }
+:root[data-reading-spacing="relaxed"] .workflow-content :is(p, li):not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer, .release-hero, .doc-project__copy) *) { margin-block: 1.25em; }
+@media (min-width: 1180px) {
+  :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr) var(--doc-toc-width); grid-template-areas: "main toc"; }
+}
+@media (max-width: 760px) {
+  .workflow-shell, :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "toc" "main"; grid-template-rows: auto; padding-top: 1rem; }
+  :root[data-reading-focus] .workflow-shell { grid-template-areas: "toc" "main"; }
+  .workflow-nav { margin-bottom: .75rem; border-block: 1px solid var(--line); }
+  .workflow-nav nav { margin-bottom: 1rem; }
+  .workflow-nav + .doc-toc { margin-top: -.75rem; border-top: 0; }
+  .doc-masthead__inner { padding-block: .5rem; column-gap: .375rem; }
+  .rgd-static { padding-inline: .5rem; }
+  .doc-masthead__identity { flex: 1 1 100%; }
+  .guide-search { flex: 1 1 0; max-width: none; }
+  .doc-reading > summary { padding-inline: .5rem; min-width: 44px; justify-content: center; }
+  .release-lockup__art { width: 40px; height: 40px; }
+  .release-lockup__product { font-size: 1rem; }
+  /* The lockup keeps its static artwork on small screens, without the weave. */
+  .doc-title { gap: 1rem; }
+  .doc-title > .cx-pictogram-art { display: none; }
+  .release-hero { padding-block: .5rem 1rem; }
+  .release-hero__lockup { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding: 0; background: none; }
+  .release-hero .hf-logo__visual { grid-row: 1 / 3; width: 3.5rem; }
+  .release-hero .doc-title__copy { display: contents; }
+  .release-hero .doc-slogan { grid-column: 1 / -1; }
+  .release-hero .mineral-weave, .hf-logo[data-doc-enhanced] .hf-logo__motion { display: none; }
+  .hf-logo[data-doc-enhanced] .hf-logo__fallback { display: block; }
+  .doc-pager { grid-template-columns: minmax(0, 1fr); }
+  .doc-pager__next { grid-column: 1; }
+  .workflow-doc .workflow-content > :is(.doc-points, .doc-points--compact) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .doc-points--compact > li { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .workflow-doc .doc-points [data-pictogram] { inline-size: 3rem; block-size: 3rem; }
+  .workflow-content .doc-points p { max-width: 60ch; }
+}
+@media (max-width: 32rem), (min-width: 761px) and (max-width: 920px) {
+  .doc-reading > summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 32rem) {
+  .guide-search kbd { display: none; }
+  .release-lockup__product { font-size: .875rem; }
+  .workflow-content .doc-lead { font-size: 1.125rem; }
+  /* Keep a machine token together unless it is wider than its line. */
+  .workflow-content :where(p, li, dd, dt, summary, figcaption) > code[data-whole] {
+    display: inline-block; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-doc *, .workflow-doc *::before, .workflow-doc *::after { scroll-behavior: auto; transition: none !important; animation: none !important; }
+  .hf-logo[data-doc-enhanced] .hf-logo__motion { display: none; }
+  .hf-logo[data-doc-enhanced] .hf-logo__fallback { display: block; }
+}
+@media (forced-colors: active) {
+  .workflow-doc { color: CanvasText; background: Canvas; }
+  .workflow-content :is(.doc-project__kind, .doc-project__language) { border: 1px solid CanvasText; }
+  .workflow-doc :where(button, input, select, textarea, a, summary):focus-visible { outline-color: Highlight; }
+  .workflow-doc :where(button, select, input, textarea), .workflow-content pre, .doc-pager a { border-color: CanvasText; }
+  .workflow-nav a[aria-current="page"], .doc-toc__list :is(a[aria-current="location"], li[aria-current="location"] > a), .workflow-content .domain-option input:checked + label { text-decoration: underline; text-underline-offset: .3em; }
+  .workflow-content pre[data-code-mark]::before { forced-color-adjust: none; background: Canvas; box-shadow: inset 4px 0 0 Highlight; }
+  .workflow-content pre[data-code-mark] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .doc-etch, .workflow-content h2::before { mask-image: none; background: CanvasText; }
+  .doc-etch { block-size: 1px; }
+  .doc-etch svg { display: none; }
+  .workflow-content .doc-note::before, .workflow-doc .doc-points [data-pictogram] { forced-color-adjust: none; background: CanvasText; }
+  .hf-logo[data-doc-enhanced] .hf-logo__motion { display: none; }
+  .hf-logo[data-doc-enhanced] .hf-logo__fallback { display: block; }
+  .release-name sup { color: inherit; }
+  .release-hero .release-name, .doc-title[data-page-kind="overview"] h1 { color: CanvasText; }
+}
+/* The mono artwork is black ink; on a dark forced palette it is shown reversed. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .release-lockup__art img, .hf-logo__fallback img { filter: invert(1); }
+}
+@media print {
+  .workflow-doc { --silver: #333; --verdigris-ink: #222; color-scheme: light; }
+  .cx-guide-map { display: block; }
+  .cx-guide-map__group, .rgd-static { break-inside: avoid; margin-block-end: 1rem; border-color: #777; background: none; }
+  .workflow-content .cx-guide-map__heading, .cx-guide-map .cx-guide-map__link, .cx-guide-map p, .rgd-static figcaption, .rgd-static figcaption strong { color: #000; }
+  .workflow-content :is(.doc-project__kind, .doc-project__language) { color: #000; background: #fff; border: 1px solid #777; }
+  .workflow-doc .skip-link, .cx-symbols, .guide-search, .doc-repo-link, .doc-reading, .doc-masthead__seam, .workflow-nav, .doc-toc, .doc-pager, .doc-page-end > .cx-rule, .domain-picker, .doc-etch, [data-journey-tools], .workflow-content .code-tools, .workflow-content pre[data-code-mark]::before { display: none !important; }
+  .doc-masthead { padding: 0 0 .5rem; margin-bottom: 1rem; border-bottom: 1px solid #777; background: none; }
+  .release-lockup { padding: 0; border: 0; color: #000; }
+  .release-lockup__art { padding: 0; background: none; }
+  .workflow-shell { display: block; max-width: none; padding: 0; }
+  .workflow-content { max-width: none; }
+  .workflow-content h2::before { mask-image: none; background: #777; }
+  .release-hero { min-block-size: 0; margin-block-end: 1rem; padding: 0; }
+  .release-hero .hf-logo__visual { width: 5.5rem; padding: 0; background: none; }
+  .release-name, .release-name sup, .release-hero .doc-slogan, .doc-title[data-page-kind="overview"] h1 { color: #000 !important; background: none !important; -webkit-text-fill-color: currentColor !important; filter: none !important; }
+  .doc-masthead__inner { padding: 0; }
+  .doc-assurance-menu__panel { position: static; display: flex; flex-wrap: wrap; max-height: none; border: 0; padding: 0; }
+  .doc-assurance-chip { min-height: 0; padding: .25rem .5rem; }
+  .doc-title > .cx-pictogram-art { inline-size: 64px; block-size: 64px; }
+  .workflow-doc .doc-points [data-pictogram] { inline-size: 2.5rem; block-size: 2.5rem; background: #000; print-color-adjust: exact; }
+  .doc-points > li, .doc-project, .doc-audit__lead { break-inside: avoid; }
+  .doc-project__image { max-inline-size: 22rem; print-color-adjust: exact; }
+  .hf-logo[data-doc-enhanced] .hf-logo__motion { display: none; }
+  .hf-logo[data-doc-enhanced] .hf-logo__fallback { display: block; }
+  .workflow-content .domain-panel { display: block !important; }
+  .doc-journey [data-journey-step] { display: block !important; }
+  .doc-journey [data-journey-transcript] { display: none !important; }
+  .workflow-content a:not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { color: #000; text-decoration: underline; }
+}
+

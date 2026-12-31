@@ -1,0 +1,4 @@
+id = "vscodium-source"
+unit = "regen-vscode"
+host = "vscodium"
+operation = "open-source"

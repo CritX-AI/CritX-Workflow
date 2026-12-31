@@ -1,0 +1,19 @@
+    <div class="example-strip"><span><strong class="release-name">Isolette | Medical | Rust</strong> Should the alarm clear at 39 °C? Compare the branch with its test. This scripted review sends nothing and grants no acceptance.</span>
+      <nav id="review-steps" aria-label="Review Studio steps" hidden>
+        <button type="button" data-file="crate/src/lib.rs">1. Alarm</button>
+        <button type="button" data-file="crate/src/tests.rs">2. Test</button>
+        <button type="button" id="judge-step">3. Judge</button>
+      </nav>
+      <button id="guide" type="button" aria-haspopup="dialog">Review guide</button></div>
+    <dialog id="guide-dialog" aria-labelledby="guide-title"><h2 id="guide-title">Review the upper alarm limit</h2>
+      <p>In Normal mode, an excursion above 39 °C turns the alarm on. At either limit, REQ_MA_3 retains the previous command. Only a reading strictly inside the interval clears the warning.</p>
+      <ol><li>Under <strong>Changed passages</strong> in <strong>lib.rs</strong>, compare the deleted condition with the branch that adds <code>sample == high</code>.</li>
+      <li>Select line 60 in <strong>lib.rs</strong> or line 29 in <strong>tests.rs</strong> (switch files with <kbd>[</kbd> and <kbd>]</kbd>). Use <strong>Ask agent</strong> to explain, summarize or list questions. For a refinement, enter <strong>Explain why equality matters in a comment.</strong> The recorded proposal leaves the checked source intact.</li>
+      <li>Under <strong>Finish review</strong>, record no new findings for the removed line. For each current line choose <strong>Reviewed: has findings</strong> and cite the matching remark. Save to see the scripted record.</li></ol>
+      <p>The harness checks a single call, including equal bounds. Neither the review nor the harness tests a sensor or a caregiver response.</p>
+      <button type="button" class="close-example">Back to review</button></dialog>
+    <dialog id="record-dialog" aria-labelledby="record-title"><h2 id="record-title">Example review record</h2><p>Scripted reviewer</p><ul id="record-units"></ul><p id="record-turns"></p><details><summary>Recorded review file</summary><p>The full recording includes the assistant turns for both lines, even those you skipped.</p><pre tabindex="0"></pre></details><button type="button" class="close-example">Back to review</button></dialog>
+<!-- fallback -->
+  <noscript><article class="example-reading"><h1>Review the Isolette patch</h1><p>The old comparison cleared an active alarm at the upper limit. Compare the changed branch with its test; this recorded judgment covers the code, not a medical device.</p>
+    <figure><img src="selection.png" alt="The changed comparison and the explanation of equality in the studio"><figcaption>The warning stays on at 39 °C if it was already on.</figcaption></figure>
+    <figure><img src="judgement.png" alt="Finish review shows three judged units and the finding for the equal-limits test"><figcaption>Two findings ask for the temperature assumption and the equal-limits check.</figcaption></figure></article></noscript>

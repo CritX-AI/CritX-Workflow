@@ -1,0 +1,19 @@
+{
+  "format": "critx.profile/1",
+  "name": "reviewed",
+  "version": "1.0.0",
+  "defaults": {
+    "release_type": "development",
+    "risk_class": "routine",
+    "rigor": "engineered"
+  },
+  "steps": {
+    "plan": true,
+    "run": true,
+    "review": true,
+    "decide": true,
+    "requirements": false,
+    "critic": false,
+    "authorize": false
+  }
+}

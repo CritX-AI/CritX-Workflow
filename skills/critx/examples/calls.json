@@ -1,0 +1,1 @@
+{"calls":[{"tool":"critx_workflow_work","arguments":{"profile":"change","source":"spec.md"}},{"tool":"critx_workflow_review","arguments":{"action":"inspect","work":"draft.md"}}]}

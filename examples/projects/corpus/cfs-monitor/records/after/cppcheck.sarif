@@ -1,0 +1,188 @@
+{
+  "$schema": "https:\/\/docs.oasis-open.org\/sarif\/sarif\/v2.1.0\/errata01\/os\/schemas\/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "host\/types.h"
+                },
+                "region": {
+                  "endColumn": 9,
+                  "endLine": 28,
+                  "startColumn": 9,
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-19.2"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "host\/cfe.h"
+                },
+                "region": {
+                  "endColumn": 35,
+                  "endLine": 9,
+                  "startColumn": 35,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-19.2"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "monitor.c"
+                },
+                "region": {
+                  "endColumn": 79,
+                  "endLine": 99,
+                  "startColumn": 79,
+                  "startLine": 99
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-19.2"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "monitor.c"
+                },
+                "region": {
+                  "endColumn": 54,
+                  "endLine": 133,
+                  "startColumn": 54,
+                  "startLine": 133
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-19.2"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "monitor.c"
+                },
+                "region": {
+                  "endColumn": 9,
+                  "endLine": 164,
+                  "startColumn": 9,
+                  "startLine": 164
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-19.2"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "monitor.c"
+                },
+                "region": {
+                  "endColumn": 6,
+                  "endLine": 152,
+                  "startColumn": 6,
+                  "startLine": 152
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "misra violation (use --rule-texts=<file> to get proper output)"
+          },
+          "ruleId": "misra-c2012-8.7"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https:\/\/cppcheck.sourceforge.io",
+          "name": "Cppcheck",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              },
+              "help": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              },
+              "id": "misra-c2012-19.2",
+              "properties": {
+                "precision": "high"
+              },
+              "shortDescription": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              },
+              "help": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              },
+              "id": "misra-c2012-8.7",
+              "properties": {
+                "precision": "high"
+              },
+              "shortDescription": {
+                "text": "misra violation (use --rule-texts=<file> to get proper output)"
+              }
+            }
+          ],
+          "semanticVersion": "2.18.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+

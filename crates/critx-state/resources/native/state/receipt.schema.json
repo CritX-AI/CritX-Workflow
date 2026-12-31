@@ -1,0 +1,14 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"critx-state-receipt/1",
+ "type":"object","additionalProperties":false,
+ "required":["format","store","request","binding","previous","head"],
+ "properties":{
+  "format":{"const":"critx-state-receipt/1"},"store":{"$ref":"#/$defs/id"},"request":{"$ref":"#/$defs/id"},"binding":{"$ref":"#/$defs/digest"},
+  "previous":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/head"}]},"head":{"$ref":"#/$defs/head"}
+ },
+ "$defs":{
+  "id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9_.-]+$","not":{"enum":[".",".."]}},
+  "digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+  "head":{"type":"object","additionalProperties":false,"required":["revision","digest"],"properties":{"revision":{"type":"integer","minimum":1,"maximum":18446744073709551615},"digest":{"$ref":"#/$defs/digest"}}}
+ }
+}

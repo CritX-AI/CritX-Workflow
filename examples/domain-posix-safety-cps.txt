@@ -1,0 +1,12 @@
+Synthetic fixture only; no POSIX controller or safety-related CPS was executed.
+case=posix-nominal
+controller_id=posix-cps-01
+criterion=control-cycle-ms value=18.4 status=complete
+criterion=interlock-proven value=true status=complete
+criterion=fault-response value=safe-stop status=complete
+criterion=hazard-note value="synthetic nominal path; owner must confirm hazard boundary" status=complete
+case=posix-sensor-fault
+criterion=control-cycle-ms value=55.0 status=failed note="fault-path timing exceeded the precommitted observation procedure"
+criterion=interlock-proven status=missing note="interlock observation was not captured"
+criterion=fault-response value=unknown status=complete
+criterion=hazard-note status=absent note="hazard narrative is excluded pending domain-owner review"

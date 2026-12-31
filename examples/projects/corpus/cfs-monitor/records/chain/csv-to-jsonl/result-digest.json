@@ -1,0 +1,17 @@
+{
+  "command": [
+    "regen",
+    "measure",
+    "--from",
+    "csv",
+    "--to",
+    "jsonl",
+    "--input",
+    "cFE_FunctionalRequirements.csv",
+    "--output",
+    "csv-to-jsonl",
+    "--json"
+  ],
+  "file": "result.jsonl",
+  "sha256": "f6b548e6425d0c40d320b68b221d3dc0d59c17b50a87019cc2700743fde52b81"
+}

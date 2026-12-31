@@ -1,0 +1,9 @@
+{
+  "format": "critx-privacy/hephaestus",
+  "purpose": "Synthetic unredacted internal archival and assessment copy",
+  "builtins": [],
+  "rules": [],
+  "files": [
+    {"source":"examples/privacy-common-synthetic.txt","destination":"internal-record.txt"}
+  ]
+}

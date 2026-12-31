@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 600" role="img" aria-labelledby="auto-title auto-desc">
+<title id="auto-title">Two accounts of one changing road</title>
+<desc id="auto-desc">A quiet motorway unfolds beside two equal planning paths. A stale primary plan repeats an old position even while its messages arrive intact. The other path must be qualified before a supervisor can support controlled slowing. The five visual moments reveal the changing road, the old plan, a shared-service bottleneck, rejection and qualification, then unfinished integration evidence. This is a compressed explanatory picture, not a vehicle dynamics model or a demonstrated stopping response. No immediate driver takeover or majority vote is assumed.</desc>
+<defs>
+ <linearGradient id="auto-night" x2="0" y2="1"><stop stop-color="#101e2c"/><stop offset="1" stop-color="#1b343a"/></linearGradient>
+ <linearGradient id="auto-road" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#506263"/><stop offset="1" stop-color="#263e43"/></linearGradient>
+ <linearGradient id="auto-window" x2="0" y2="1"><stop stop-color="#3d636c"/><stop offset="1" stop-color="#15333e"/></linearGradient>
+ <linearGradient id="auto-beam" x2="0" y2="1"><stop stop-color="#d8f2b0" stop-opacity="0"/><stop offset="1" stop-color="#d8f2b0" stop-opacity=".14"/></linearGradient>
+ <radialGradient id="auto-halo"><stop stop-color="#accf97" stop-opacity=".16"/><stop offset="1" stop-color="#accf97" stop-opacity="0"/></radialGradient>
+ <marker id="auto-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#a0c5bd" stroke-width="2" stroke-linecap="round"/></marker>
+ <g id="auto-car">
+  <ellipse cx="0" cy="42" rx="48" ry="63" fill="#071b24" opacity=".4"/>
+  <path d="M-37 1V22M37 1V22M-37 52V74M37 52V74" stroke="#061920" stroke-width="11" stroke-linecap="round"/>
+  <path d="M-22 -29Q0 -39 23 -28L34 -10L36 75Q30 93 0 94Q-30 93-35 75L-34-10Z" fill="currentColor" stroke="#cfe5bd" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M-23 -7Q0-15 23-7L27 20H-27Z" fill="url(#auto-window)"/>
+  <path d="M-26 60H26L21 79Q0 85-21 79Z" fill="url(#auto-window)"/>
+  <path d="M-27-20L-13-24M13-24L27-20" stroke="#f4f0ca" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-27 82L-17 85M17 85L27 82" stroke="#e9a38a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-26 29V51M26 29V51" stroke="#163b3d" stroke-opacity=".35" stroke-width="2"/>
+ </g>
+ <g id="auto-plan">
+  <rect x="-55" y="-68" width="110" height="136" rx="15" fill="#203c43" stroke="currentColor" stroke-width="2"/>
+  <path d="M-33 40L-15-35H15L33 40" stroke="currentColor" opacity=".55" stroke-width="2" fill="none"/>
+  <path d="M0-31V-17M0-5V10M0 22V39" stroke="currentColor" opacity=".55" stroke-width="2"/>
+  <rect x="-8" y="8" width="16" height="24" rx="5" fill="currentColor"/>
+  <rect x="-6" y="-26" width="12" height="17" rx="4" fill="#8caab4"/>
+ </g>
+ <g id="auto-clock"><circle r="18" fill="#172d35" stroke="currentColor" stroke-width="2.5"/><path d="M0-10V0L8 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+<rect width="1000" height="600" rx="24" fill="url(#auto-night)"/>
+<!-- One quiet world, held steady while the accounts of it change. -->
+<g data-story-focus="environment" data-inspectable="road">
+ <circle cx="155" cy="99" r="31" fill="#d9e2c4" opacity=".85"/>
+ <path d="M40 158Q120 107 197 147T367 131Q435 107 560 162V600H0V170Z" fill="#29474a"/>
+ <path d="M0 235Q116 144 221 194T447 181Q514 165 628 236V600H0Z" fill="#203d40"/>
+ <path d="M285 157H382L620 600H42Z" fill="url(#auto-road)"/>
+ <path d="M288 159L60 600M380 159L603 600" fill="none" stroke="#a8beb6" stroke-width="3" opacity=".7"/>
+ <path d="M335 164L334 191M334 214L333 250M332 281L331 328M330 368L328 428M327 478L325 555" stroke="#c6d6bf" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+ <path d="M274 178L29 600M393 178L633 600" stroke="#66837f" stroke-width="5" fill="none"/>
+ <path d="M266 196V212M238 249V270M201 318V345M153 409V443M92 522V563M402 197V212M429 249V270M466 318V345M515 409V443M576 522V563" stroke="#66837f" stroke-width="3"/>
+ <ellipse cx="417" cy="447" rx="145" ry="145" fill="url(#auto-halo)"/>
+ <path d="M383 398L356 205H420L451 398Z" fill="url(#auto-beam)" class="signal-source"/>
+ <g transform="translate(416 419) scale(1.04)" color="#b9d997"><use xlink:href="#auto-car"/></g>
+</g>
+<!-- Equal peer cards: a visual account is not a proof of independent resources. -->
+<g data-inspectable="primary-path" data-story-focus="signal" transform="translate(733 194)">
+ <use xlink:href="#auto-plan" color="#bddc9b"/>
+ <text x="0" y="-86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#d6e5c7">A</text>
+</g>
+<g data-inspectable="fallback-path" data-story-focus="signal" transform="translate(890 194)">
+ <use xlink:href="#auto-plan" color="#9cd0d0"/>
+ <text x="0" y="-86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#c5e3df">B</text>
+</g>
+<path d="M733 263V315Q733 336 757 336H785V361" fill="none" stroke="#bddc9b" stroke-width="3" stroke-dasharray="6 7" class="signal-primary"/>
+<path d="M890 263V315Q890 336 866 336H840V361" fill="none" stroke="#9cd0d0" stroke-width="3" stroke-dasharray="6 7" class="signal-backup"/>
+<g data-inspectable="motion-gate" data-story-focus="response">
+ <path d="M813 354L867 375V416Q855 450 813 470Q771 450 759 416V375Z" fill="#25454b" stroke="#a6c8c4" stroke-width="2.5"/>
+ <path d="M785 413H841M799 394V432M826 394V432" stroke="#b4d2cb" stroke-width="3" stroke-linecap="round"/>
+ <text x="813" y="500" font-family="system-ui,sans-serif" font-size="18" fill="#b4cdc6" text-anchor="middle">Motion gate</text>
+</g>
+<path d="M759 412H692Q661 412 642 434L549 498" stroke="#729e9a" stroke-width="2.5" stroke-dasharray="7 8" marker-end="url(#auto-tip)" fill="none" class="signal-supervisor"/>
+<g data-phase="normal">
+ <g transform="translate(389 259) scale(.55)" color="#89a9b2"><use xlink:href="#auto-car"/></g>
+ <path d="M415 378L402 333" fill="none" stroke="#bedb9d" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 9" class="signal-source"/>
+</g>
+<g data-phase="anomaly" style="display:none">
+ <g data-inspectable="fallback-path"><rect x="881" y="165" width="18" height="29" fill="#203c43"/><rect x="884" y="181" width="12" height="15" rx="4" fill="#a4bec5"/></g>
+ <g transform="translate(402 307) scale(.63)" color="#9eb9c0"><use xlink:href="#auto-car"/></g>
+ <path d="M375 220Q390 211 405 220L414 231V283Q390 299 368 283V232Z" fill="none" stroke="#e8b47b" stroke-width="2.5" stroke-dasharray="6 7"/>
+ <path d="M409 378L398 295" stroke="#e4ad76" stroke-width="3" stroke-dasharray="5 8" fill="none"/>
+ <g data-inspectable="primary-path">
+  <rect x="675" y="124" width="114" height="140" rx="16" fill="#b97c42" fill-opacity=".08" stroke="#edbd87" stroke-width="2"/>
+  <g transform="translate(774 251)" color="#efbf88"><use xlink:href="#auto-clock"/></g>
+  <path d="M694 213L708 221L722 213V231Q709 245 695 231Z" fill="#9cceab" stroke="#d2e3c4" stroke-width="1.2"/>
+  <path d="M700 228L706 233L716 223" stroke="#23483c" fill="none" stroke-width="2.5"/>
+ </g>
+</g>
+<g data-phase="mitigation" style="display:none">
+ <g data-inspectable="fallback-path"><rect x="881" y="165" width="18" height="29" fill="#203c43"/><rect x="884" y="181" width="12" height="15" rx="4" fill="#a4bec5"/></g>
+ <g transform="translate(402 307) scale(.63)" color="#9eb9c0"><use xlink:href="#auto-car"/></g>
+ <path d="M391 374L437 374M393 355L435 355M397 338L430 338" stroke="#bcdba0" stroke-width="4" stroke-linecap="round"/>
+ <g data-inspectable="primary-path"><path d="M716 304L751 329M751 304L716 329" stroke="#e6ad77" stroke-width="5" stroke-linecap="round"/></g>
+ <g data-inspectable="fallback-path"><path d="M890 265V316Q890 336 866 336H840V360" fill="none" stroke="#a6d8d1" stroke-width="5" class="signal-backup"/></g>
+ <g data-inspectable="motion-gate"><path d="M785 413H841" stroke="#d9e3b7" stroke-width="5"/><circle cx="813" cy="413" r="7" fill="#d9e3b7"/></g>
+</g>
+<!-- Each page adds one small clue, never another control panel. -->
+<g data-book-act="0"><path d="M181 101Q196 91 211 101M213 86Q225 78 237 86" fill="none" stroke="#99b6ac" stroke-width="2" stroke-linecap="round" opacity=".55"/></g>
+<g data-book-act="1" style="display:none" data-story-focus="signal">
+ <path d="M625 83H681V124H625Z" fill="#233e44" stroke="#e4b887" stroke-width="2" transform="rotate(-10 653 103)"/>
+ <path d="M630 90L653 106L677 90" fill="none" stroke="#e4b887" stroke-width="2"/>
+ <path d="M638 69H694V110H638Z" fill="#233e44" stroke="#e4b887" stroke-width="2" transform="rotate(5 666 89)"/>
+ <path d="M643 76L666 93L690 76" fill="none" stroke="#e4b887" stroke-width="2"/>
+</g>
+<g data-book-act="2" style="display:none" data-story-focus="fault">
+ <path d="M733 125V76H890V125" stroke="#c6addc" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+ <rect x="793" y="57" width="40" height="38" rx="9" fill="#382e48" stroke="#c6addc" stroke-width="2"/>
+ <path d="M805 68H821M805 76H821M805 84H821" stroke="#d7c1e5" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g data-book-act="3" style="display:none" data-story-focus="response"><path d="M893 360Q914 389 896 424" stroke="#a5d2c5" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M889 413L896 425L908 418" fill="none" stroke="#a5d2c5" stroke-width="2" stroke-linecap="round"/></g>
+<g data-book-act="4" style="display:none" data-story-focus="evidence">
+ <path d="M911 437H952L967 453V516H911Z M952 437V454H967" fill="#223942" stroke="#c7b4db" stroke-width="2" stroke-linejoin="round"/>
+ <circle cx="925" cy="471" r="4" fill="none" stroke="#c7b4db" stroke-width="1.6"/><path d="M936 471H955" stroke="#c7b4db" stroke-width="1.6"/>
+ <circle cx="925" cy="488" r="4" fill="none" stroke="#c7b4db" stroke-width="1.6"/><path d="M936 488H955" stroke="#c7b4db" stroke-width="1.6"/>
+ <path d="M918 529H960" stroke="#c7b4db" stroke-width="1.6" stroke-dasharray="3 5"/>
+</g>
+<g data-risk-layer="hazard" style="display:none" data-story-focus="fault"><path d="M381 374L375 289H426L443 374Z" fill="#d6a76b" fill-opacity=".10" stroke="#e8b47b" stroke-width="2" stroke-dasharray="6 6"/><path d="M407 293V331" stroke="#edbc87" stroke-width="3"/><circle cx="407" cy="343" r="3" fill="#edbc87"/></g>
+<g data-risk-layer="mitigation" style="display:none" data-story-focus="response"><path d="M389 375H439M393 356H435M398 338H431" stroke="#cae3ac" stroke-width="3" stroke-linecap="round"/><path d="M876 277V318Q876 324 868 324H851" stroke="#a9d9d0" stroke-width="2" fill="none"/></g>
+<g data-risk-layer="gap" style="display:none" data-story-focus="evidence"><path d="M661 114V94H951V114M747 466V484H880V466" fill="none" stroke="#c9b4dd" stroke-width="2" stroke-dasharray="6 7"/><circle cx="813" cy="76" r="25" fill="#342e45" stroke="#c9b4dd" stroke-width="2" stroke-dasharray="4 5"/></g>
+</svg>

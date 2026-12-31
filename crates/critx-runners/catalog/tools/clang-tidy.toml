@@ -1,0 +1,11 @@
+id = "clang-tidy"
+tool = "clang-tidy@installed"
+executable = "clang-tidy"
+argv = ["-p", "build", "--warnings-as-errors=*", "{source}"]
+data_only = false
+reader = "clang-tidy"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "clang-tidy" } }
+target = "native"

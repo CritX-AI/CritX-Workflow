@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "name": "azure_core",
+      "version": "0.35.0",
+      "vcs_commit": "cc39343dfb376597d2fa5658d2903f82e572e1ce",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/cc39343dfb376597d2fa5658d2903f82e572e1ce/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/cc39343dfb376597d2fa5658d2903f82e572e1ce/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "azure_core_macros",
+      "version": "0.8.0",
+      "vcs_commit": "51e929faed0434b155bd91d7c3888d67766a0ab9",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "azure_identity",
+      "version": "0.35.0",
+      "vcs_commit": "10e9b3b472c8667e98200bb7861c8bf25e5bbbd8",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/10e9b3b472c8667e98200bb7861c8bf25e5bbbd8/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/10e9b3b472c8667e98200bb7861c8bf25e5bbbd8/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "crc-catalog",
+      "version": "2.5.0",
+      "vcs_commit": "ed4ad631f22b05055c21a3a4127eb7cf6d75bb62",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/crc-catalog/LICENSES/Apache-2.0.txt",
+          "sha256": "d3cdb764b98283ee7c3a3cea8d374e2a2957322374378d1f3263f4d512741fc3",
+          "source_url": "https://raw.githubusercontent.com/akhilles/crc-catalog/ed4ad631f22b05055c21a3a4127eb7cf6d75bb62/LICENSES/Apache-2.0.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/crc-catalog/LICENSES/MIT.txt",
+          "sha256": "5ef8fcfb6cccec8fcae043c834099a60c8b7406408db576e026d2b7e67dc5cf5",
+          "source_url": "https://raw.githubusercontent.com/akhilles/crc-catalog/ed4ad631f22b05055c21a3a4127eb7cf6d75bb62/LICENSES/MIT.txt",
+          "kind": "license-text"
+        }
+      ]
+    },
+    {
+      "name": "include_dir",
+      "version": "0.7.4",
+      "vcs_commit": "d742c6fffce99ee89da91b934e7ce6fb2a82680c",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/include-dir/LICENSE",
+          "sha256": "9369f62987b3a116111f2edfdc4cc72633e44ddc94d5d0c68659cf537b76a31f",
+          "source_url": "https://raw.githubusercontent.com/Michael-F-Bryan/include_dir/d742c6fffce99ee89da91b934e7ce6fb2a82680c/LICENSE",
+          "kind": "license-text"
+        }
+      ]
+    },
+    {
+      "name": "include_dir_macros",
+      "version": "0.7.4",
+      "vcs_commit": "d742c6fffce99ee89da91b934e7ce6fb2a82680c",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/include-dir/LICENSE",
+          "sha256": "9369f62987b3a116111f2edfdc4cc72633e44ddc94d5d0c68659cf537b76a31f",
+          "source_url": "https://raw.githubusercontent.com/Michael-F-Bryan/include_dir/d742c6fffce99ee89da91b934e7ce6fb2a82680c/LICENSE",
+          "kind": "license-text"
+        }
+      ]
+    },
+    {
+      "name": "jsonschema-regex",
+      "version": "0.55.1",
+      "vcs_commit": "dcbe2c21f3d99061352683dba4080fecf531b314",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/jsonschema/LICENSE",
+          "sha256": "117829c3ca21efb132d81a44b55363d395ab8eea18526873bc828da4c0e5f038",
+          "source_url": "https://raw.githubusercontent.com/Stranger6667/jsonschema/dcbe2c21f3d99061352683dba4080fecf531b314/LICENSE",
+          "kind": "license-text",
+          "git_blob_sha1": "20c070f6401feda6f47be1b158f4f5a4a9d14062"
+        }
+      ]
+    },
+    {
+      "name": "jsonschema-value",
+      "version": "0.55.1",
+      "vcs_commit": "dcbe2c21f3d99061352683dba4080fecf531b314",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/jsonschema/LICENSE",
+          "sha256": "117829c3ca21efb132d81a44b55363d395ab8eea18526873bc828da4c0e5f038",
+          "source_url": "https://raw.githubusercontent.com/Stranger6667/jsonschema/dcbe2c21f3d99061352683dba4080fecf531b314/LICENSE",
+          "kind": "license-text",
+          "git_blob_sha1": "20c070f6401feda6f47be1b158f4f5a4a9d14062"
+        }
+      ]
+    },
+    {
+      "name": "typespec",
+      "version": "0.14.0",
+      "vcs_commit": "51e929faed0434b155bd91d7c3888d67766a0ab9",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "typespec_client_core",
+      "version": "0.14.0",
+      "vcs_commit": "cc39343dfb376597d2fa5658d2903f82e572e1ce",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/cc39343dfb376597d2fa5658d2903f82e572e1ce/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/cc39343dfb376597d2fa5658d2903f82e572e1ce/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "typespec_macros",
+      "version": "0.13.0",
+      "vcs_commit": "51e929faed0434b155bd91d7c3888d67766a0ab9",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/azure-sdk/LICENSE.txt",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/LICENSE.txt",
+          "kind": "license-text"
+        },
+        {
+          "path": "licenses/supplemental/azure-sdk/NOTICE.txt",
+          "sha256": "14130e519a07120e9e5f81d0ef9d3ce8728f7a9cf9ee64d1a608dc306de03a63",
+          "source_url": "https://github.com/azure/azure-sdk-for-rust/blob/51e929faed0434b155bd91d7c3888d67766a0ab9/NOTICE.txt",
+          "kind": "source-attribution"
+        }
+      ]
+    },
+    {
+      "name": "uuid-simd",
+      "version": "0.8.0",
+      "vcs_commit": "d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+      "license_basis": "original-upstream-text",
+      "files": [
+        {
+          "path": "licenses/supplemental/nugine-simd/LICENSE",
+          "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d",
+          "source_url": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+          "kind": "license-text"
+        }
+      ]
+    }
+  ]
+}

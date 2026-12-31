@@ -1,0 +1,12 @@
+Synthetic fixture only; no macOS workstation was executed.
+case=macos-baseline
+workstation_id=ws-profile-01
+criterion=launch-latency-ms value=1260 status=complete
+criterion=filevault-enabled value=true status=complete
+criterion=power-state value=ac status=complete
+criterion=user-impact-note status=failed note="interactive impact note was not collected"
+case=macos-offline
+criterion=launch-latency-ms status=missing note="offline launch sample was unavailable"
+criterion=filevault-enabled value=false status=complete
+criterion=power-state status=absent note="power state is excluded from the offline fixture"
+criterion=user-impact-note value="owner must confirm managed-device policy" status=complete

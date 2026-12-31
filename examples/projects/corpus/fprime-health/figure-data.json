@@ -1,0 +1,40 @@
+{
+  "component": "Svc.Health",
+  "sources": {
+    "design": "Svc/Health/docs/sdd.md",
+    "model": "Svc/Health/Health.fpp",
+    "impl": "Svc/Health/HealthComponentImpl.cpp",
+    "generated": "F-Prime/Svc/Health/HealthComponentAc.hpp (relative to CMake build directory)"
+  },
+  "ports": [
+    {"name":"PingSend", "direction":"out", "type":"Svc.Ping", "count":"HealthPingPorts", "source":["model:11", "design:37"]},
+    {"name":"PingReturn", "direction":"in", "dispatch":"async", "type":"Svc.Ping", "count":"HealthPingPorts", "source":["model:14", "design:38"]},
+    {"name":"Run", "direction":"in", "dispatch":"sync", "type":"Svc.Sched", "source":["model:17", "design:39"]},
+    {"name":"WdogStroke", "design_name":"Wdog", "direction":"out", "type":"Svc.WatchDog", "source":["model:20", "design:40"]},
+    {"name":"CmdDisp", "direction":"in", "type":"Fw.Cmd", "source":["model:33", "generated:946"]},
+    {"name":"CmdReg", "direction":"out", "type":"Fw.CmdReg", "source":["model:36", "generated:975"]},
+    {"name":"CmdStatus", "direction":"out", "type":"Fw.CmdResponse", "source":["model:39", "generated:978"]},
+    {"name":"Log", "direction":"out", "type":"Fw.Log", "source":["model:42", "generated:981"]},
+    {"name":"LogText", "direction":"out", "type":"Fw.LogText", "source":["model:45", "generated:986"]},
+    {"name":"Time", "direction":"out", "type":"Fw.Time", "source":["model:48", "generated:991"]},
+    {"name":"Tlm", "direction":"out", "type":"Fw.Tlm", "source":["model:51", "generated:994"]}
+  ],
+  "pairing": {"ports":["PingSend", "PingReturn"], "source":"model:26"},
+  "tracking": {
+    "scope": "Reader's abstraction for one configured entry, not an upstream state machine (design:58). Thresholds use scheduler calls, not elapsed time (design:46).",
+    "states": [
+      {"name":"ready", "condition":"cycleCount == 0", "source":"impl:99-110"},
+      {"name":"outstanding", "condition":"cycleCount != 0", "source":"impl:102-125"}
+    ],
+    "initial": {"state":"ready", "event":"configure entry", "source":"impl:54-63"},
+    "transitions": [
+      {"from":"ready", "event":"Run with both enables set", "to":"outstanding", "action":"Save key, send ping, advance key and count", "source":"impl:94-111"},
+      {"from":"outstanding", "event":"Run with both enables set", "to":"outstanding", "action":"Compare current count to fatal first, then warning. Emit the corresponding event on equality; warning also updates telemetry. Increment count if control returns.", "source":"impl:112-125"},
+      {"from":"outstanding", "event":"dispatch matching reply", "to":"ready", "action":"Clear count and key", "source":"impl:72-81"},
+      {"from":"either", "event":"dispatch nonmatching reply", "to":"unchanged if control returns", "action":"Emit wrong-key fatal event", "source":"impl:72-81"},
+      {"from":"either", "event":"Run with monitoring or entry disabled", "to":"unchanged by ping loop", "action":"Skip this entry; queued messages are still dispatched before the loop", "source":"impl:84-102"}
+    ],
+    "watchdog": {"event":"Run reaches end of handler", "guard":"WdogStroke is connected", "action":"Output configured code; outside the ping loop", "source":"impl:129-134"},
+    "distinction": "The design describes decrementing a counter (design:46,90); the implementation increments it (impl:109-125). Do not combine the two accounts into one algorithm."
+  }
+}

@@ -1,0 +1,11 @@
+mission_day,offset_ms,eclipse,tracker_acquisition_seq,transport_seq,crc_ok,tracker_angle_mdeg,gyro_delta_mdeg,independent_tracker_angle_mdeg,bus_temp_c,fixture_label,residual_mdeg,replayed_acquisition
+129,0,0,4100,8100,1,0,0,0,18,synthetic,0,0
+129,50,0,4101,8101,1,1,1,1,18,synthetic,0,0
+129,100,0,4102,8102,1,2,1,2,18,synthetic,0,0
+129,150,1,4102,8103,1,2,3,5,17,synthetic,3,1
+129,200,1,4102,8104,1,2,3,8,17,synthetic,6,1
+129,250,1,4102,8105,1,2,3,11,17,synthetic,9,1
+129,300,1,4102,8106,1,2,3,14,17,synthetic,12,1
+129,350,1,4103,8107,1,17,3,17,17,synthetic,0,0
+129,400,1,4104,8108,1,20,3,20,17,synthetic,0,0
+129,450,1,4105,8109,1,23,3,23,17,synthetic,0,0

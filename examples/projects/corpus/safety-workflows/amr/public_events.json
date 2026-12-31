@@ -1,0 +1,246 @@
+{
+  "synthetic": true,
+  "period": "2026-10",
+  "events": [
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E001",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E002",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E003",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E004",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E005",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E006",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E007",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E008",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E009",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": true,
+      "event_id": "AMR-E010",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": false,
+      "event_id": "AMR-E011",
+      "period": "2026-10"
+    },
+    {
+      "kind": "requirement",
+      "linked": true,
+      "passed": false,
+      "event_id": "AMR-E012",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": true,
+      "event_id": "AMR-E013",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": true,
+      "event_id": "AMR-E014",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": true,
+      "event_id": "AMR-E015",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": true,
+      "event_id": "AMR-E016",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": true,
+      "event_id": "AMR-E017",
+      "period": "2026-10"
+    },
+    {
+      "kind": "change",
+      "reviewed": false,
+      "event_id": "AMR-E018",
+      "period": "2026-10"
+    },
+    {
+      "kind": "release",
+      "authorized": true,
+      "event_id": "AMR-E019",
+      "period": "2026-10"
+    },
+    {
+      "kind": "release",
+      "authorized": true,
+      "event_id": "AMR-E020",
+      "period": "2026-10"
+    },
+    {
+      "kind": "release",
+      "authorized": false,
+      "event_id": "AMR-E021",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E022",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E023",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E024",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E025",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E026",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E027",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E028",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E029",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": true,
+      "event_id": "AMR-E030",
+      "period": "2026-10"
+    },
+    {
+      "kind": "maintenance",
+      "completed": false,
+      "event_id": "AMR-E031",
+      "period": "2026-10"
+    },
+    {
+      "kind": "retirement",
+      "revoked": true,
+      "event_id": "AMR-E032",
+      "period": "2026-10"
+    },
+    {
+      "kind": "exposure",
+      "hours": 1000,
+      "event_id": "AMR-E033",
+      "period": "2026-10"
+    },
+    {
+      "kind": "protective_stop",
+      "count": 23,
+      "event_id": "AMR-E034",
+      "period": "2026-10"
+    },
+    {
+      "kind": "injury",
+      "count": 0,
+      "event_id": "AMR-E035",
+      "period": "2026-10"
+    },
+    {
+      "kind": "critical_finding",
+      "open": true,
+      "event_id": "AMR-E036",
+      "period": "2026-10"
+    },
+    {
+      "kind": "critical_finding",
+      "open": true,
+      "event_id": "AMR-E037",
+      "period": "2026-10"
+    },
+    {
+      "kind": "critical_finding",
+      "open": false,
+      "event_id": "AMR-E038",
+      "period": "2026-10"
+    }
+  ]
+}

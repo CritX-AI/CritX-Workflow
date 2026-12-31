@@ -1,0 +1,12 @@
+Synthetic fixture only; no RTOS, MCU, board, or toolchain was executed.
+case=rtos-nominal
+mcu_id=mcu-loop-01
+criterion=control-loop-jitter-us value=42.0 status=complete
+criterion=watchdog-configured value=true status=complete
+criterion=fault-reaction value=safe-state status=complete
+criterion=trace-note value="synthetic trace shape only; no hardware timing claim" status=complete
+case=rtos-watchdog-fault
+criterion=control-loop-jitter-us status=missing note="fault-injection timing was not captured"
+criterion=watchdog-configured value=false status=complete
+criterion=fault-reaction status=failed note="fault-reaction trace was not available for this fixture"
+criterion=trace-note status=absent note="hardware trace is excluded until the owner selects a target board"

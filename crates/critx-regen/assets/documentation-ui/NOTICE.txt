@@ -1,0 +1,38 @@
+CritX.AI documentation resources
+
+The original Space Grotesk and Exo 2 WOFF2 masters are distributed without
+modification. Complete SIL Open Font License texts accompany this notice as
+space-grotesk-OFL.txt and exo-2-OFL.txt.
+
+The generated manual ships Terminess Nerd Font Mono. Its SIL Open Font License and the Nerd Fonts glyph licences are in fonts/<sha256>/terminess-OFL.txt and companion-fonts-NOTICES.txt beside the font.
+
+The type stylesheet, Mineral tokens, weave, decorative rules, etching generator
+and component recipes are in crates/critx-regen/assets/documentation-ui/.
+The documentation-manifest.json inventory records their sizes and SHA-256
+digests. The component recipes contain no compiled Basecoat or Tailwind CSS.
+
+The sprite combines local guide artwork with curated Carbon Design System
+vectors, Copyright IBM Corp. 2016, 2023, licensed under Apache-2.0.
+The Carbon license, local attribution with the modification statement, and
+exact source digests accompany this notice as carbon-LICENSE.txt,
+carbon-NOTICE.txt and carbon-provenance.json. The names Carbon and IBM
+describe origin only and imply no endorsement.
+
+The built-in CERT project illustrations come from CritX Workflow's
+examples/projects/corpus. Copyright © 2026 Jan Toennemann <jt@critx.ai>.
+When included, they ship under the Sustainable Use License 1.0 in
+project-illustrations.txt beside this notice.
+
+Jan Toennemann holds the rights to the CritX R1 artwork (r1.svg, r1-paper.svg
+and r1-tile.svg). The files come unchanged from ReGen's
+examples/documentation/newbrand/; documentation-manifest.json lists their
+SHA-256 digests. The SUL-1.0, MIT and Apache-2.0 licenses do not cover the
+artwork or grant trademark rights. Modified distributions must remove or
+replace all forms of the CritX symbol and must not imply affiliation with
+or endorsement by the rights holder. Reusing or modifying the marks outside
+their authorized use requires the rights holder's written permission.
+
+Hephaestus and Ares are owner-supplied release artwork. See
+identity-manifest.json for the original capture. Neither capture nor
+generation grants artwork or trademark rights, release acceptance or
+publication authority.

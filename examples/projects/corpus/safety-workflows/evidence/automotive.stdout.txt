@@ -1,0 +1,9 @@
+PASS nominal
+PASS freshness_boundary
+PASS replay_and_sequence_window
+PASS contract_rejection
+PASS modular_counters
+PASS failover_and_latch
+PASS fallback_loss_with_good_primary
+PASS repeated_fault_injection
+8 test groups passed; fault sweep includes 1024 histories

@@ -1,0 +1,162 @@
+{
+  "schema": "regen.local-build-progress/1",
+  "stream_id": "example-product-progress",
+  "sequence": 2,
+  "predecessor": "554a9bbfa301be9f92de4bd6806bce8e65988feb49f28c2716b78089299d7e69",
+  "target_release": "2.0.0",
+  "observed_at": "2025-01-02T00:00:00Z",
+  "phase": "implementation",
+  "interfaces": {
+    "state": "frozen",
+    "frozen_bindings": [
+      {
+        "id": "example.limits/1",
+        "kind": "profile",
+        "source": {
+          "bytes": 101,
+          "path": "contracts/limits.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.profiles/1",
+        "kind": "profile",
+        "source": {
+          "bytes": 102,
+          "path": "contracts/profiles.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.contracts/1",
+        "kind": "rust_signature",
+        "source": {
+          "bytes": 103,
+          "path": "contracts/contracts.rs",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.facade/1",
+        "kind": "rust_signature",
+        "source": {
+          "bytes": 104,
+          "path": "contracts/facade.rs",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.artifact/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 105,
+          "path": "contracts/artifact.schema.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.db/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 106,
+          "path": "contracts/db.schema.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000006"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.operations/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 107,
+          "path": "contracts/operations.schema.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000007"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.population/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 108,
+          "path": "contracts/population.schema.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000008"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.state/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 109,
+          "path": "contracts/state.schema.json",
+          "repository": "example-product",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000009"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "id": "example.transport/1",
+        "kind": "schema",
+        "source": {
+          "bytes": 110,
+          "path": "contracts/transport.schema.json",
+          "repository": "example-product",
+          "sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "finalized_build": null,
+  "latest_attempt": {
+    "build_id": "example-build-1",
+    "source": {
+      "repository": "example-product",
+      "path": "build/source.json",
+      "sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+      "bytes": 111
+    },
+    "disposition": "in_progress",
+    "evidence": [
+      {
+        "repository": "example-product",
+        "path": "build/evidence/interface-check.json",
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000c",
+        "bytes": 112
+      },
+      {
+        "repository": "example-product",
+        "path": "build/evidence/admission.json",
+        "sha256": "000000000000000000000000000000000000000000000000000000000000000d",
+        "bytes": 113
+      }
+    ],
+    "retained_offer_build_id": null
+  },
+  "authority": {
+    "implementation_acceptance": "not_recorded",
+    "domain_acceptance": "not_recorded",
+    "publication": "not_authorized"
+  },
+  "notes": [
+    "Synthetic progress record with frozen interface bindings.",
+    "Each interface source binding names a synthetic repository-relative path.",
+    "The latest attempt is in progress and carries two evidence references.",
+    "Neither this record nor its predecessor contains a finalized build.",
+    "The fixture grants no acceptance or publication authority."
+  ]
+}

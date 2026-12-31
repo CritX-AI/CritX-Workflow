@@ -1,0 +1,58 @@
+[
+  {
+    "id": "AMR-S1",
+    "title": "ISO 3691-4:2023",
+    "url": "https://www.iso.org/standard/83545.html",
+    "claim": "Published edition 2; safety and verification for driverless industrial trucks, including AMRs.",
+    "status": "Published; catalog checked 2026-11-06; full clauses require licensed standard"
+  },
+  {
+    "id": "AMR-S2",
+    "title": "ISO/DIS 3691-4",
+    "url": "https://www.iso.org/standard/88615.html",
+    "claim": "Successor is under development; catalog records DIS ballot closure 2026-09-10.",
+    "status": "Draft, not a binding baseline"
+  },
+  {
+    "id": "AMR-S3",
+    "title": "ISO 13849-1:2023",
+    "url": "https://www.iso.org/standard/73481.html",
+    "claim": "Design and integration methodology for safety-related parts of control systems.",
+    "status": "Published edition 4; harmonisation listing must be separately checked"
+  },
+  {
+    "id": "AMR-S4",
+    "title": "European Commission machinery sector",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en",
+    "claim": "Machinery Directive applies to machinery placed on EU market before 20 January 2027; Regulation2023/1230 applies from that date.",
+    "status": "Current regulatory transition as of 2026-11-06"
+  },
+  {
+    "id": "AMR-S5",
+    "title": "Cyber Resilience Act implementation",
+    "url": "https://digital-strategy.ec.europa.eu/en/factpages/cyber-resilience-act-implementation",
+    "claim": "CRA reporting began 11 September 2026; full application 11 December 2027.",
+    "status": "Adopted with staged application"
+  },
+  {
+    "id": "AMR-S6",
+    "title": "Cyber Resilience Act summary",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+    "claim": "Reporting applies also to products already on the EU market; product scope and transition must be assessed.",
+    "status": "Commission explanation; legal text controls"
+  },
+  {
+    "id": "AMR-S7",
+    "title": "Regulation EU 2026/1744",
+    "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+    "claim": "Amends AI Act timeline and sectoral treatment, including machinery; applicability is product-specific.",
+    "status": "Current adopted amendment; root verified legal text"
+  },
+  {
+    "id": "AMR-S8",
+    "title": "AI Act current consolidated text",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+    "claim": "AnnexI product and sectoral treatment require checking Article2(2), Article6 and sector legislation.",
+    "status": "Consolidated 27 July2026; no blanket high-risk AMR claim"
+  }
+]

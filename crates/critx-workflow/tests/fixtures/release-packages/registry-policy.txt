@@ -1,0 +1,4 @@
+Version rule of the registry stand-in (registry.py), as the registry states it.
+
+An upload never replaces an existing version. A second upload of a name and
+version that the registry already holds is refused and changes nothing.

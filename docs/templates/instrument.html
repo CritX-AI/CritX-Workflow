@@ -1,0 +1,68 @@
+<div class="story-instrument">
+{% if system == 'satellite' %}
+<h3>Replay the tracker log</h3>
+<div class="story-live">
+<svg class="story-plot" viewBox="0 0 306 72" aria-hidden="true" fill="none" stroke="currentColor">
+<rect x="89" width="128" height="69" fill="currentColor" stroke="none" opacity=".08"/>
+<path d="M9 10H297M9 35H297M9 60H297" opacity=".26"/>
+<g stroke="none" fill="currentColor" font-size="12" font-weight="600"><text x="102" y="18">4102 repeats</text></g>
+<polyline data-secondary stroke-width="3"/><polyline data-primary stroke-width="3" stroke-dasharray="5 3"/>
+<g data-cursor><path d="M0 22v48"/><circle r="4" data-secondary/><circle r="4" data-primary/></g>
+</svg>
+<label>Packet <span data-packet></span><input type="range" min="0" max="9" value="3" data-samples="{{ story.samples }}"></label>
+<output></output>
+</div>
+<p class="story-static">Packets 8103 through 8106 repeat acquisition 4102. A holds at 2 millidegrees while B advances from 5 to 14.</p>
+<a href="../records/safety-workflows/satellite/telemetry.csv.txt">Ten telemetry samples</a>
+{% elif system == 'automotive' %}
+<h3>Break the planner pair</h3>
+<div class="story-live">
+<div class="story-paths"><button type="button" data-path="A">Age A to 90 ms</button><button type="button" data-path="B">Lose B</button></div>
+<svg viewBox="0 0 300 78" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<g data-track="A"><path d="M72 0v17q0 11 11 11h34q10 0 10 10v8"/><circle cx="72" cy="14" r="4"/></g>
+<g data-track="B"><path d="M228 0v17q0 11-11 11h-34q-10 0-10 10v8"/><circle cx="228" cy="14" r="4"/></g>
+<rect x="78" y="45" width="144" height="26" rx="4"/>
+<text data-route x="150" y="63" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="600"></text>
+</svg>
+<output></output><button type="button" data-clear>Start a new run</button>
+</div>
+<p class="story-static">A at 90 ms fails the 30 ms age limit. Losing B first starts a minimum-risk maneuver on A. Losing that survivor requires an emergency request, even if B returns.</p>
+<a href="../records/safety-workflows/automotive/supervisor.c.txt">Supervisor transitions</a>
+{% elif system == 'medical' %}
+<h3>Check the frame label</h3>
+<div class="story-live">
+<p>Expected: scan 42, epoch 7. Send a frame.</p>
+<div class="story-frames">
+{% for epoch in [7, 8] %}
+<button type="button" data-epoch="{{ epoch }}">
+<svg viewBox="0 0 44 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M6 1h25l11 11v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4ZM31 1v11h11"/>
+<path d="M8 28h5l3-7 4 15 4-21 4 16 3-6 2 3h4M8 42h19"/><path stroke-width="3" d="M8 9h12"/>
+</svg><span>Scan 42<br>Epoch {{ epoch }}</span></button>
+{% endfor %}
+</div>
+<svg viewBox="0 0 300 28" class="story-gate" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M72 0v14h156V0" stroke-dasharray="4 4"/><rect x="106" y="1" width="88" height="26" rx="4"/>
+<text data-latch x="150" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="600"></text>
+</svg>
+<output></output><button type="button" data-clear>New acquisition</button>
+</div>
+<p class="story-static">Scan 42 expects epoch 7. Epoch 8 causes a latched abort. A later matching frame cannot clear it.</p>
+<a href="../records/safety-workflows/medical/src/lib.rs.txt">Gate rules and nine Rust tests</a>
+{% else %}
+<h3>Measure the stopping envelope</h3>
+<div class="story-live">
+<label>Requested <span></span><input type="range" min="0" max="1000" step="50" value="300"></label>
+<label>Measured <span></span><input type="range" min="0" max="1000" step="50" value="1000"></label>
+<svg viewBox="0 0 300 36" aria-hidden="true">
+<defs><pattern id="ruler" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="currentColor"/></pattern></defs>
+<rect y="10" width="300" height="10" fill="url(#ruler)"/>
+<rect data-distance y="20" height="10"/><rect data-shortfall x="120" y="20" height="10"/>
+<path stroke="currentColor" stroke-width="2" d="M120 4v30M116 5h8"/>
+</svg>
+<output></output>
+</div>
+<p class="story-static">At 1,000 mm/s measured and 300 mm/s requested, the model needs 2,790 mm of clearance. The test allows only 1,200 mm.</p>
+<a href="../records/safety-workflows/amr/test_envelope.py.txt">Host model boundary tests</a>
+{% endif %}
+</div>

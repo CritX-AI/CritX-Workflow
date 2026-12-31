@@ -1,0 +1,308 @@
+{
+  "format": "critx.identity-tokens/1",
+  "purpose": "Palette roles for the Workflow and CERT manuals.",
+  "foundation": {
+    "source": "brand-tokens.css supplies the shared Mineral planes, reading ink and rules. docs/assets/workflow.css supplies the guide section colors.",
+    "dark": {
+      "void": "#101216",
+      "surface": "#191d20",
+      "raised": "#26262f",
+      "anthracite": "#171b20",
+      "silver": "#ccdbe7",
+      "ink": "#f5f7fa",
+      "cx-muted-ink": "#bdb9c9",
+      "dim": "#a29aaf",
+      "line": "#42414c",
+      "line-strong": "#817889",
+      "on-bright": "#101216",
+      "guide-amber": "#ffb86c",
+      "guide-cyan": "#6fd8ff",
+      "guide-jade": "#5cd6b3",
+      "guide-copper": "#f29a80",
+      "guide-iris": "#c7acff",
+      "guide-cobalt": "#90b4fa"
+    },
+    "light": {
+      "void": "#ecebf0",
+      "surface": "#f5f3f7",
+      "raised": "#e4e1ea",
+      "anthracite": "#171b20",
+      "silver": "#ccdbe7",
+      "ink": "#21222b",
+      "cx-muted-ink": "#575364",
+      "dim": "#60576f",
+      "line": "#c1bcc9",
+      "line-strong": "#7f748b",
+      "on-bright": "#ffffff",
+      "guide-amber": "#8a4b10",
+      "guide-cyan": "#0a5a73",
+      "guide-jade": "#0f6a56",
+      "guide-copper": "#9c432b",
+      "guide-iris": "#5b3d9c",
+      "guide-cobalt": "#2f5499"
+    },
+    "derived": {
+      "source": "brand-tokens.css sets the default tint. components.css sets --cx-selection-mix to 14% in light mode for context and section selections.",
+      "context-plane": "color-mix(in srgb, {material-ink} 5%, {surface})",
+      "light": {
+        "cx-selection-mix": "14%",
+        "context-plane": "color-mix(in srgb, {material-ink} 14%, {surface})",
+        "section-plane": "color-mix(in srgb, {section-ink} 14%, {surface})"
+      },
+      "context-hover": "color-mix(in srgb, {material-ink} 9%, {surface})",
+      "context-rule": "color-mix(in srgb, {material-ink} 30%, {surface})",
+      "context-secondary": "color-mix(in srgb, {material-ink} 22%, {ink})"
+    }
+  },
+  "themes": {
+    "hephaestus": {
+      "manual": "critx.ai/workflow",
+      "release": "Hephaestus",
+      "source": "release-identities.css, :root.cx-brand[data-context=\"hephaestus\"] and its light block",
+      "dark": {
+        "material-ink": "#edb58f",
+        "material-bright": "#ff914d",
+        "weave-first": "#e39a62",
+        "weave-middle": "#b99e80",
+        "weave-last": "#ffbd7d"
+      },
+      "light": {
+        "material-ink": "#744422",
+        "material-bright": "#8b481e",
+        "weave-first": "#8b481e",
+        "weave-middle": "#8a6b4e",
+        "weave-last": "#a3632d"
+      },
+      "outcomes": {
+        "source": "release-identities.css outcome blocks for .regen-showcase and .rgd-book; reserved for outcomes",
+        "dark": {
+          "rgs-held": "#018d87",
+          "rgs-refused": "#8460d2",
+          "rgs-failed": "#db2b33"
+        },
+        "light": {
+          "rgs-held": "#018d87",
+          "rgs-refused": "#5658ab",
+          "rgs-failed": "#e53975"
+        }
+      },
+      "diagram_palette": {
+        "source": "documentation.rs DocumentationTheme::diagram_palette, \"Hephaestus forge steel and ember\"",
+        "colors": [
+          "#B5622F",
+          "#5B6B7A",
+          "#3D8286",
+          "#9C7A3C"
+        ]
+      },
+      "artwork": [
+        "hephaestus-animated.svg",
+        "hephaestus-static.svg",
+        "hephaestus-mono.svg"
+      ]
+    },
+    "ares": {
+      "manual": "critx.ai/cert",
+      "release": "Ares⁻¹",
+      "source": "release-identities.css, :root.cx-brand[data-context=\"ares\"] and its light block",
+      "dark": {
+        "material-ink": "#c4dbe9",
+        "material-bright": "#74b9f4",
+        "weave-first": "#91b9d4",
+        "weave-middle": "#91a7b8",
+        "weave-last": "#c3e5f4"
+      },
+      "light": {
+        "material-ink": "#31526d",
+        "material-bright": "#316180",
+        "weave-first": "#316180",
+        "weave-middle": "#52738b",
+        "weave-last": "#226f9b"
+      },
+      "outcomes": {
+        "source": "release-identities.css outcome blocks for .regen-showcase and .rgd-book; reserved for outcomes",
+        "dark": {
+          "rgs-held": "#3fac4a",
+          "rgs-refused": "#a86bfd",
+          "rgs-failed": "#cd2e8b"
+        },
+        "light": {
+          "rgs-held": "#008622",
+          "rgs-refused": "#9c5eef",
+          "rgs-failed": "#c8626d"
+        }
+      },
+      "diagram_palette": {
+        "source": "documentation.rs DocumentationTheme::diagram_palette, \"Ares⁻¹ net blue, green and silver\"",
+        "colors": [
+          "#3F7DB6",
+          "#2F8B67",
+          "#5F7688",
+          "#4A8A9A"
+        ]
+      },
+      "artwork": [
+        "ares-inverse-animated.svg",
+        "ares-inverse-static.svg",
+        "ares-inverse-mono.svg"
+      ]
+    }
+  },
+  "roles": {
+    "source": "How the shell binds interactive roles to the tokens above (release-identities.css); the same names in both themes.",
+    "dark": {
+      "action": "material-bright",
+      "action-hover": "weave-last",
+      "action-ink": "on-bright",
+      "focus": "material-ink",
+      "context-ink": "material-ink",
+      "context-bright": "material-bright"
+    },
+    "light": {
+      "action": "material-bright",
+      "action-hover": "material-ink",
+      "action-ink": "on-bright",
+      "focus": "material-ink",
+      "context-ink": "material-ink",
+      "context-bright": "material-bright"
+    },
+    "packet": {
+      "source": "critx-regen artifact_style.rs and artifact-theme.css: the review packet's closed palette (dark appearance only)",
+      "artifact-deep": "void",
+      "artifact-plane": "surface",
+      "artifact-surface": "raised",
+      "artifact-raised": "raised",
+      "artifact-accent": "material-bright",
+      "artifact-hot": "weave-last",
+      "artifact-link": "weave-first",
+      "artifact-link-hot": "material-ink",
+      "artifact-silver": "cx-muted-ink",
+      "danger-action": "error-bright",
+      "danger-action-hover": "error-ink"
+    }
+  },
+  "reserved": {
+    "source": "brand-tokens.css feedback roles: used only by toned badges, alerts and notes, and by outcome marks",
+    "dark": {
+      "success-ink": "#90ddbb",
+      "success-bright": "#67cfa7",
+      "success-line": "#4f977b",
+      "warning-ink": "#ffb49a",
+      "warning-bright": "#f28a66",
+      "warning-line": "#b1745c",
+      "info-ink": "#aac4ff",
+      "info-bright": "#739ff5",
+      "info-line": "#5f82c8",
+      "error-ink": "#f5a1b6",
+      "error-bright": "#e57389",
+      "error-line": "#b3667b"
+    },
+    "light": {
+      "success-ink": "#216346",
+      "success-bright": "#2b7553",
+      "success-line": "#55846a",
+      "warning-ink": "#8b4124",
+      "warning-bright": "#a34c2b",
+      "warning-line": "#ab7159",
+      "info-ink": "#2b519b",
+      "info-bright": "#365fba",
+      "info-line": "#6b82b4",
+      "error-ink": "#8f3150",
+      "error-bright": "#aa3c60",
+      "error-line": "#b36c83"
+    }
+  },
+  "generic": {
+    "source": "brand-tokens.css corporate Mineral materials and interaction values. Neither product's theme: a control that resolves to one of these deviates.",
+    "dark": {
+      "focus": "#e3beff",
+      "action-hover": "#9eddd3",
+      "fluorite-ink": "#d2a7ef",
+      "fluorite-bright": "#c18ae7",
+      "fluorite-plane": "#2d2537",
+      "verdigris-ink": "#92d8cf",
+      "verdigris-bright": "#70c6be",
+      "verdigris-plane": "#203431",
+      "mineral-ink": "#ceb7f3",
+      "mineral-bright": "#b997f2",
+      "mineral-plane": "#292630"
+    },
+    "light": {
+      "focus": "#6c3689",
+      "action-hover": "#1d5a53",
+      "fluorite-ink": "#6b3585",
+      "fluorite-bright": "#7b3f98",
+      "fluorite-plane": "#e8dfed",
+      "verdigris-ink": "#225f59",
+      "verdigris-bright": "#286e65",
+      "verdigris-plane": "#dceae5",
+      "mineral-ink": "#5e447f",
+      "mineral-bright": "#704f94",
+      "mineral-plane": "#e6e0ec"
+    }
+  },
+  "exhibits": [
+    {
+      "kind": "lenses",
+      "path": "critx.ai/workflow/examples/",
+      "extent": "every page under the path whose html declares data-lens-default, and no other page",
+      "lenses": {
+        "engineer": "hephaestus",
+        "assessor": "ares"
+      },
+      "default": "engineer",
+      "reason": "The example projects are one shared set of pages that both manuals link to, read through a lens: the project engineer's lens in Hephaestus material, the assessor's lens in Ares material. Each lens is checked against its own theme."
+    },
+    {
+      "kind": "theme",
+      "path": "critx.ai/cert/showcase/review.html",
+      "theme": "hephaestus",
+      "reason": "The Workflow's own review packet (format critx-review-packet/hephaestus, masthead \"CritX Workflow · Hephaestus\"), shown in the CERT manual as the artifact CERT examines; it keeps its producer's identity and is checked against the Hephaestus record. Its literal colours are checked like any other page."
+    },
+    {
+      "kind": "exempt",
+      "path": "critx.ai/workflow/review-example/",
+      "reason": "The Workflow review studio is replayed from a recording and shown in its own appearance, not in the manual's."
+    }
+  ],
+  "roles_status": {
+    "source": "Action, action-hover and focus have confirmed token bindings for each appearance. The remaining roles are proposed.",
+    "confirmed": {
+      "dark": [
+        "action",
+        "action-hover",
+        "focus"
+      ],
+      "light": [
+        "action",
+        "action-hover",
+        "focus"
+      ]
+    },
+    "proposed": {
+      "dark": [
+        "action-ink",
+        "context-ink",
+        "context-bright"
+      ],
+      "light": [
+        "action-ink",
+        "context-ink",
+        "context-bright"
+      ],
+      "packet": [
+        "artifact-deep",
+        "artifact-plane",
+        "artifact-surface",
+        "artifact-raised",
+        "artifact-accent",
+        "artifact-hot",
+        "artifact-link",
+        "artifact-link-hot",
+        "artifact-silver",
+        "danger-action",
+        "danger-action-hover"
+      ]
+    }
+  }
+}

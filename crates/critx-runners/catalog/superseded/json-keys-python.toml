@@ -1,0 +1,14 @@
+id = "json-keys"
+tool = "json-keys@1"
+executable = "python3"
+argv = ["-I", "-S", "-B", "{tool:json-keys.py}"]
+data_only = true
+reader = "json"
+policy = "json-keys"
+required_outputs = ["diagnostics"]
+inputs = { source = "subject.json" }
+outputs = { diagnostics = { from = "stdout", dialect = "json" } }
+target = "any"
+stdin = "subject.json"
+identity = "tools/json-keys.py"
+policy_input = "diagnostics.json"

@@ -1,0 +1,15 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ mission [label="Mission and route planner"];
+ gate [label="Operating-envelope gate
+Release • load • floor • maintenance",fillcolor="#f6ecd5"];
+ safe [label="Independent safety controller
+Scanner • safe speed • brake"];
+ motion [label="Motion controller and drives"];
+ stop [label="Protective stop and manual reset"];
+ mission -> gate; gate -> motion [label="bounded request"];
+ safe -> motion [label="independent permission"];
+ safe -> stop [label="unsafe or unknown"];
+ stop -> gate [label="latched until safe reset",style=dashed];
+}

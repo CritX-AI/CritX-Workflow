@@ -1,0 +1,181 @@
+{
+  "format": "critx.setup-catalog/1",
+  "versions": {
+    "uv": "0.13.8",
+    "python": "3.14.0",
+    "rustup": "1.29.3",
+    "rust": "1.100.1",
+    "nextest": "0.9.143",
+    "node": "24.22.1"
+  },
+  "provenance": {
+    "uv": "https://github.com/astral-sh/uv/releases/tag/0.13.8",
+    "nextest": "https://github.com/nextest-rs/nextest/releases/tag/cargo-nextest-0.9.143",
+    "node": "https://nodejs.org/dist/v24.22.1/SHASUMS256.txt",
+    "rustup": "https://static.rust-lang.org/rustup/archive/1.29.3/"
+  },
+  "platforms": {
+    "linux-x86_64": {
+      "target": "x86_64-unknown-linux-gnu",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91",
+        "bytes": 16855069,
+        "member": "uv-x86_64-unknown-linux-gnu/uv"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "66786b9abe23920d022a182d1416b1bbc8130dd4872a9553d76985a1708dcd1e",
+        "bytes": 11878481,
+        "member": "cargo-nextest"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.gz",
+        "sha256": "eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c",
+        "bytes": null,
+        "member": "node-v24.22.1-linux-x64/bin/node"
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init",
+        "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+        "bytes": null,
+        "member": null
+      }
+    },
+    "linux-aarch64": {
+      "target": "aarch64-unknown-linux-gnu",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "74f2f5c6024d397481db228db8fc25eed420db192243f88438c118e7e013e585",
+        "bytes": 16065638,
+        "member": "uv-aarch64-unknown-linux-gnu/uv"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "2a64b3566a92508550a7ab29c3e8db25472ca37730ecb4d22100b6aa440c2a68",
+        "bytes": 11243965,
+        "member": "cargo-nextest"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-arm64.tar.gz",
+        "sha256": "33c37be234ba8bee041961047b19160f4d7d0f164e8e246f78bdd10feff148b3",
+        "bytes": null,
+        "member": "node-v24.22.1-linux-arm64/bin/node"
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/aarch64-unknown-linux-gnu/rustup-init",
+        "sha256": "9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282",
+        "bytes": null,
+        "member": null
+      }
+    },
+    "macos-x86_64": {
+      "target": "x86_64-apple-darwin",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-apple-darwin.tar.gz",
+        "sha256": "a04c2ffeac28b2003a2c13caf538ab425fcd7def3e4a41571f4a8fb370a66af3",
+        "bytes": 17208261,
+        "member": "uv-x86_64-apple-darwin/uv"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-universal-apple-darwin.tar.gz",
+        "sha256": "4830d430411148d17602a75cc880bfb4dc8dac153dea59a48a2ef4cc93577f07",
+        "bytes": 16428859,
+        "member": "cargo-nextest"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-darwin-x64.tar.gz",
+        "sha256": "d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035",
+        "bytes": null,
+        "member": "node-v24.22.1-darwin-x64/bin/node"
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-apple-darwin/rustup-init",
+        "sha256": "bc107f1fb0228de7fa32413c89c1b305cea9cd256e94b01150cd054128145429",
+        "bytes": null,
+        "member": null
+      }
+    },
+    "macos-aarch64": {
+      "target": "aarch64-apple-darwin",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-apple-darwin.tar.gz",
+        "sha256": "6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558",
+        "bytes": 14375545,
+        "member": "uv-aarch64-apple-darwin/uv"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-universal-apple-darwin.tar.gz",
+        "sha256": "4830d430411148d17602a75cc880bfb4dc8dac153dea59a48a2ef4cc93577f07",
+        "bytes": 16428859,
+        "member": "cargo-nextest"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-darwin-arm64.tar.gz",
+        "sha256": "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7",
+        "bytes": null,
+        "member": "node-v24.22.1-darwin-arm64/bin/node"
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/aarch64-apple-darwin/rustup-init",
+        "sha256": "63752a1919a3a4793173ec70f8f212621a7ce38ba6a246095984482f4de20f9f",
+        "bytes": null,
+        "member": null
+      }
+    },
+    "windows-x86_64": {
+      "target": "x86_64-pc-windows-msvc",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-pc-windows-msvc.zip",
+        "sha256": "529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8",
+        "bytes": 15529884,
+        "member": "uv.exe"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-x86_64-pc-windows-msvc.zip",
+        "sha256": "c670ba18e8731fd2eff33a47af33a0fa53d1afa6d0678344e82dc6f8fc7344ac",
+        "bytes": 7497296,
+        "member": "cargo-nextest.exe"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/win-x64/node.exe",
+        "sha256": "d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5",
+        "bytes": null,
+        "member": null
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe",
+        "sha256": "38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db",
+        "bytes": null,
+        "member": null
+      }
+    },
+    "windows-aarch64": {
+      "target": "aarch64-pc-windows-msvc",
+      "uv": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-pc-windows-msvc.zip",
+        "sha256": "59e6d919bed1f72035e622a7c930058f08a8931c4c78ceaf9f56e7fb74dd2c48",
+        "bytes": 15590791,
+        "member": "uv.exe"
+      },
+      "nextest": {
+        "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-aarch64-pc-windows-msvc.zip",
+        "sha256": "58c1637ba2396e6c556aa0092f9aa4388695594b8ddda5a4b8b39212574678ce",
+        "bytes": 7183271,
+        "member": "cargo-nextest.exe"
+      },
+      "node": {
+        "url": "https://nodejs.org/dist/v24.22.1/win-arm64/node.exe",
+        "sha256": "8bea91dc437fe01e7d92ef0efc6c9eaf654369aaba9b2d3e9841552ea7b95a00",
+        "bytes": null,
+        "member": null
+      },
+      "rustup": {
+        "url": "https://static.rust-lang.org/rustup/archive/1.29.3/aarch64-pc-windows-msvc/rustup-init.exe",
+        "sha256": "407e0d72f81d26a01f9d032b8317908cbb2917ba22765474b682b41390792ad9",
+        "bytes": null,
+        "member": null
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Illustrative research rationale only.
+This fixture summarizes a design rationale about explicit claim boundaries and review questions; it is not a CritX treatment measurement, proof result, or operational success record.

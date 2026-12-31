@@ -1,0 +1,34 @@
+/* The example adds a disclosure and reading guide to the product frame. */
+.example-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .25rem 1rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.example-strip button { flex: none; }
+#review-steps:not([hidden]) { display: flex; gap: .3rem; }
+#review-steps [aria-current] { color: var(--ink); border-color: currentColor; text-decoration: underline; text-underline-offset: .25em; }
+#guide-dialog code, #guide-dialog kbd { font: inherit; font-weight: 600; }
+@media (max-width: 760px) {
+  .example-strip { flex-wrap: wrap; gap: .35rem; }
+  .example-strip > span { flex-basis: 100%; }
+  .example-strip button { padding-inline: .35rem; font-size: .8125rem; }
+}
+.example-strip .release-name { font-family: var(--heading); font-weight: 700; letter-spacing: -.03em; }
+#guide-dialog, #record-dialog { max-width: min(40rem, 94vw); max-height: 85dvh; overflow: auto; }
+#record-dialog pre { max-height: 48dvh; overflow: auto; }
+.example-reading { overflow: auto; padding: 1rem; }
+.example-reading figure { margin: 1.5rem 0; }
+.example-reading img { display: block; max-width: 100%; height: auto; }
+body:has(.example-reading) { display: block; overflow: auto; }
+body:has(.example-reading) :is(#history-tools, .feedback-stripe, #guide) { display: none; }
+body:has(.example-reading) .mast { position: sticky; top: 0; }
+@media (max-width: 760px) {
+  .mast .feedback-line { block-size: 3.25rem; overflow: auto; }
+  .example-strip { padding-inline: .55rem; font-size: .8rem; }
+}

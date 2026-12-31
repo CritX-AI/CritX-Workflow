@@ -1,0 +1,154 @@
+[package]
+name = "critx-runners"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Run verification suites and examine recorded evidence for CritX Workflow"
+readme = "README.md"
+keywords = ["critx", "workflow", "testing", "validation"]
+categories = ["command-line-utilities", "development-tools"]
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/resources/**",
+    "/examples/**",
+    "/catalog/nextest.toml",
+    "/catalog/suites/**",
+    "/catalog/tools/**",
+    "/catalog/cases/**",
+    "/catalog/presets/**",
+    "/catalog/superseded/**",
+    "/catalog/README.md",
+    "/engine.md",
+    "/local-execution.md",
+    "/package-assets.txt",
+    "/packaged-assets/**",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = []
+engine = ["dep:critx-state", "critx-state/execution-ledger", "dep:petgraph"]
+files-ledger = ["engine", "critx-state/files-execution-ledger"]
+local-exec = ["files-ledger", "dep:tokio"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+thiserror.workspace = true
+toml = "=0.9.12"
+tempfile = "=3.27.0"
+quick-xml = "=0.41.0"
+critx-wire.workspace = true
+critx-protocol = { version = "=0.4.0", default-features = false }
+critx-cert = { version = "=0.3.0", default-features = false }
+critx-state = { path = "../critx-state", version = "=0.2.0", default-features = false, optional = true }
+petgraph = { version = "=0.6.5", default-features = false, optional = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time"], optional = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "=1.1.6", features = ["std", "fs", "process", "net"] }
+
+[target.'cfg(windows)'.dependencies]
+find-msvc-tools = "=0.1.15"
+junction = { version = "=2.0.0", default-features = false }
+windows-sys = { version = "=0.61.2", default-features = false, features = [
+    "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_SystemInformation",
+    "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO",
+    "Win32_System_Pipes", "Win32_System_SystemServices",
+    "Win32_UI_Shell", "Win32_System_Com", "Win32_Globalization",
+    "Wdk_Foundation", "Wdk_Storage_FileSystem",
+] }
+
+[dev-dependencies]
+regen-formats = { workspace = true, features = ["report-map"] }
+regen-core.workspace = true
+
+[[bin]]
+name = "critx-runners"
+path = "src/main.rs"
+
+[[test]]
+name = "admission"
+required-features = ["engine"]
+
+[[test]]
+name = "evidence"
+required-features = ["engine"]
+
+[[test]]
+name = "files_lifecycle"
+required-features = ["files-ledger"]
+
+[[test]]
+name = "local_runner"
+required-features = ["local-exec"]
+
+[[example]]
+name = "native_oci_tool"
+required-features = ["local-exec"]
+
+# Check the same entry points build.rs embeds, without installing extra commands.
+[[example]]
+name = "json-scan"
+path = "catalog/tools/json-scan.rs"
+
+[[example]]
+name = "scope-exec"
+path = "resources/native/scope-exec.rs"
+
+[package.metadata.critx-guidelines.deviations.rust.unsafe_code]
+value = "deny"
+reason = "J-PLATFORM: Windows atomic job launch and root-relative file opens require native bindings."
+authority = "CritX coding guidelines: CX-RUST-UNSAFE, J-PLATFORM"
+revisit = "When stable Rust or maintained safe bindings cover atomic job launch, bounded capture and no-reparse relative opens."
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_qualifications = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+ambiguous_negative_literals = "warn"
+dead_code_pub_in_binary = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "warn"
+indexing_slicing = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+map_err_ignore = "warn"
+unused_result_ok = "warn"
+ignore_without_reason = "warn"
+non_std_lazy_statics = "warn"
+
+[lints.cargo]
+unused_dependencies = "deny"

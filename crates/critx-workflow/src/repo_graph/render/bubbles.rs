@@ -1,0 +1,724 @@
+use super::super::EdgeLabel as _;
+use super::{
+    BTreeMap, BTreeSet, EdgeKind, GraphNode, GraphView, NodeKind, Value, json, truncate_text,
+};
+use std::collections::VecDeque;
+
+// Match ReGen's bubble book limit when rendering with `--capacity large`.
+const MAX_VIEWS: usize = 160;
+const MAX_NODES: usize = 32;
+const MAX_EDGES: usize = 64;
+
+type Files<'a> = Vec<(&'a str, &'a GraphNode)>;
+
+struct Group<'a> {
+    prefix: String,
+    files: Files<'a>,
+    bytes: u64,
+    folded: bool,
+}
+
+impl<'a> Group<'a> {
+    fn new(prefix: String, files: Files<'a>) -> Self {
+        // Tests and GSN nodes often share a file with many other nodes.
+        let mut seen = BTreeSet::new();
+        let bytes = files
+            .iter()
+            .filter(|(path, _)| seen.insert(*path))
+            .map(|(_, node)| node.byte_len.unwrap_or(1024))
+            .fold(0, u64::saturating_add);
+        Self {
+            prefix,
+            files,
+            bytes,
+            folded: false,
+        }
+    }
+
+    fn node(
+        &self,
+        id: &str,
+        parent: &str,
+        label_override: Option<&str>,
+    ) -> serde_json::Map<String, Value> {
+        let count = |kind| self.files.iter().filter(|(_, n)| n.kind == kind).count();
+        let modules = count(NodeKind::Module);
+        let tests = count(NodeKind::Test);
+        let packages = count(NodeKind::Package);
+        let gsn = count(NodeKind::GsnGoal) + count(NodeKind::GsnSolution);
+        let label = label_override.unwrap_or_else(|| {
+            self.prefix
+                .strip_prefix(parent)
+                .unwrap_or(&self.prefix)
+                .trim_start_matches('/')
+        });
+        let description = format!(
+            "{} · {packages} packages · {tests} tests · {gsn} GSN nodes",
+            truncate_text(&self.prefix, 124)
+        );
+        let size = if self.bytes < 1024 {
+            format!("{} B", self.bytes)
+        } else {
+            format!("{} KiB", self.bytes.div_ceil(1024))
+        };
+        // A nonempty layout needs a positive area even for a zero-byte file.
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "The scan bounds 16,384 files to 2 MiB each, below the exact integer limit of f64."
+        )]
+        let weight = self.bytes.max(1) as f64;
+        serde_json::Map::from_iter([
+            ("id".into(), id.into()),
+            ("label".into(), truncate_text(label, 52).into()),
+            ("weight".into(), weight.into()),
+            (
+                "technical".into(),
+                format!("{size} · {modules} modules").into(),
+            ),
+            ("description".into(), description.into()),
+        ])
+    }
+}
+
+fn split<'a>(parent: &str, files: Files<'a>, roots: &[String]) -> Vec<Group<'a>> {
+    let mut groups = BTreeMap::<String, Files<'_>>::new();
+    for root in roots {
+        groups.entry(root.clone()).or_default();
+    }
+    for (path, node) in files {
+        let prefix = if roots.is_empty() {
+            let suffix = path
+                .strip_prefix(parent)
+                .unwrap_or(path)
+                .trim_start_matches('/');
+            let name = suffix.split('/').next().unwrap_or(suffix);
+            if parent.is_empty() {
+                name.into()
+            } else {
+                format!("{parent}/{name}")
+            }
+        } else {
+            let Some(root) = roots
+                .iter()
+                .filter(|r| {
+                    path.strip_prefix(r.as_str())
+                        .is_some_and(|s| s.starts_with('/'))
+                })
+                .max_by_key(|r| r.len())
+            else {
+                continue;
+            };
+            root.clone()
+        };
+        groups.entry(prefix).or_default().push((path, node));
+    }
+    let mut sorted: Vec<_> = groups
+        .into_iter()
+        .map(|(mut prefix, nodes)| {
+            // Collapse directory chains, keeping the final file as a selectable leaf.
+            if roots.is_empty()
+                && let Some((first, _)) = nodes.first()
+            {
+                for (end, _) in first.match_indices('/') {
+                    if end <= prefix.len() {
+                        continue;
+                    }
+                    let Some(candidate) = first.get(..end) else {
+                        break;
+                    };
+                    if !nodes.iter().all(|(path, _)| {
+                        path.strip_prefix(candidate)
+                            .is_some_and(|s| s.starts_with('/'))
+                    }) {
+                        break;
+                    }
+                    candidate.clone_into(&mut prefix);
+                }
+            }
+            Group::new(prefix, nodes)
+        })
+        .collect();
+    sorted.sort_by_key(|group| std::cmp::Reverse(group.bytes));
+    if sorted.len() > MAX_NODES {
+        let tail = sorted.split_off(MAX_NODES - 1);
+        let files = tail.into_iter().flat_map(|group| group.files).collect();
+        let mut other = Group::new(String::new(), files);
+        let count = other
+            .files
+            .iter()
+            .map(|(p, _)| p)
+            .collect::<BTreeSet<_>>()
+            .len();
+        other.prefix = format!("other ({count} files)");
+        other.folded = true;
+        sorted.push(other);
+    }
+    sorted
+}
+
+fn links(graph: &GraphView, owners: &BTreeMap<&str, usize>, repositories: bool) -> Vec<Value> {
+    let mut counts = BTreeMap::new();
+    for edge in &graph.edges {
+        if !(matches!(edge.kind, EdgeKind::DependsOn | EdgeKind::Imports)
+            || repositories
+                && matches!(edge.kind, EdgeKind::DeclaredLink | EdgeKind::EvidencesGoal))
+        {
+            continue;
+        }
+        if let (Some(&from), Some(&to)) =
+            (owners.get(edge.from.as_str()), owners.get(edge.to.as_str()))
+            && from != to
+        {
+            *counts.entry((from, to, edge.kind)).or_insert(0_usize) += 1;
+        }
+    }
+    let mut ranked: Vec<_> = counts.into_iter().collect();
+    ranked.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
+    ranked
+        .into_iter()
+        .take(MAX_EDGES)
+        .enumerate()
+        .map(|(i, ((from, to, kind), n))| {
+            let short = match kind {
+                EdgeKind::DependsOn => "deps",
+                EdgeKind::Imports => "imports",
+                EdgeKind::DeclaredLink => "links",
+                EdgeKind::EvidencesGoal => "gsn",
+                _ => "refs",
+            };
+            let label = truncate_text(&format!("{n} {short}"), 14);
+            let description = format!("{n} {} links", kind.as_str());
+            json!({"id":format!("e{i}"),"from":format!("n{from}"),"to":format!("n{to}"),
+                "label": label, "description": description})
+        })
+        .collect()
+}
+
+fn trailing_segments(path: &str, count: usize) -> &str {
+    let trimmed = path.trim_matches('/');
+    match trimmed.rmatch_indices('/').nth(count.saturating_sub(1)) {
+        Some((idx, _)) => trimmed.get(idx + 1..).unwrap_or(trimmed),
+        None => trimmed,
+    }
+}
+
+fn root_labels(groups: &[Group<'_>]) -> Vec<String> {
+    let mut counts = BTreeMap::<&str, usize>::new();
+    for group in groups {
+        if !group.folded {
+            *counts
+                .entry(trailing_segments(&group.prefix, 1))
+                .or_default() += 1;
+        }
+    }
+    groups
+        .iter()
+        .map(|group| {
+            if group.folded {
+                return group.prefix.clone();
+            }
+            let base = trailing_segments(&group.prefix, 1);
+            if counts.get(base).copied().unwrap_or(0) > 1 {
+                trailing_segments(&group.prefix, 2).to_owned()
+            } else {
+                base.to_owned()
+            }
+        })
+        .collect()
+}
+
+/// Build a breadth-first repository and directory book with byte-weighted bubbles.
+#[must_use]
+pub fn build_regen_bubble_book(graph: &GraphView) -> Value {
+    let mut files: Files<'_> = graph
+        .nodes
+        .iter()
+        .filter_map(|node| node.path.as_deref().map(|path| (path, node)))
+        .collect();
+    files.sort_by_key(|(_, node)| node.kind != NodeKind::Module);
+    let initial = match graph.include_roots.as_slice() {
+        [one] => one.clone(),
+        _ => String::new(),
+    };
+    let mut queue = VecDeque::from([("root".to_owned(), initial, files)]);
+    let mut views = Vec::new();
+    while let Some((id, parent, files)) = queue.pop_front() {
+        let multi = id == "root" && graph.include_roots.len() > 1;
+        let roots = if multi {
+            graph.include_roots.as_slice()
+        } else {
+            &[]
+        };
+        let groups = split(&parent, files, roots);
+        let root_names = parent.is_empty().then(|| root_labels(&groups));
+        let mut owners = BTreeMap::new();
+        let mut nodes = Vec::new();
+        for (i, group) in groups.into_iter().enumerate() {
+            for &(_, node) in &group.files {
+                owners.insert(node.id.as_str(), i);
+            }
+            let label_override = root_names
+                .as_deref()
+                .and_then(|names| names.get(i))
+                .map(String::as_str);
+            let mut node = group.node(&format!("n{i}"), &parent, label_override);
+            let ordinal = views.len() + queue.len() + 1;
+            if !group.folded
+                && ordinal < MAX_VIEWS
+                && group
+                    .files
+                    .iter()
+                    .any(|(path, _)| *path != group.prefix.as_str())
+            {
+                let child = format!("directory-{ordinal}");
+                node.insert("child".into(), json!(child));
+                queue.push_back((child, group.prefix, group.files));
+            }
+            nodes.push(Value::Object(node));
+        }
+        if nodes.is_empty() {
+            nodes.push(
+                json!({"id":"empty","label":"No files","weight":1.0,"technical":"0 B · 0 modules",
+                "description":"No indexed paths in this selection."}),
+            );
+        }
+        let title = if parent.is_empty() {
+            &graph.workspace_name
+        } else {
+            &parent
+        };
+        views.push(json!({"id":id,"title":truncate_text(title,58),"size":"fit",
+            "description":"Area represents indexed file size. Select a directory to open its contents.",
+            "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":nodes,"edges":links(graph,&owners,multi)}));
+    }
+    json!({"format":"regen.diagram/1","id":"repository-sizes","root":"root",
+        "title":"Repository sizes and dependencies","description":"Explore indexed file sizes and links by directory.",
+        "views":views})
+}
+
+/// The semantic book and directory book share the same bounded `ReGen` model.
+pub fn semantic(graph: &GraphView) -> Value {
+    let files = primary_files(graph);
+    let stale: BTreeSet<_> = graph
+        .annotations
+        .iter()
+        .filter(|n| n.status != crate::repo_graph::overlay::AnnotationStatus::Fresh)
+        .map(|n| n.target_id.as_str())
+        .collect();
+    let mut views = vec![];
+    let mut queue = VecDeque::from([(
+        "root".to_owned(),
+        0usize,
+        "Subsystems".to_owned(),
+        (0..files.len()).collect::<Vec<_>>(),
+    )]);
+    while let Some((id, level, title, indices)) = queue.pop_front() {
+        let mut groups = BTreeMap::<String, Vec<usize>>::new();
+        for idx in indices {
+            let Some((key, _, _, owner, pkg, _)) = files.get(idx) else {
+                continue;
+            };
+            groups
+                .entry(
+                    match level {
+                        0 => *owner,
+                        1 => *pkg,
+                        _ => *key,
+                    }
+                    .to_owned(),
+                )
+                .or_default()
+                .push(idx);
+        }
+        let mut nodes = vec![];
+        let mut endpoints = BTreeMap::new();
+        let mut ranked: Vec<_> = groups.into_iter().collect();
+        ranked.sort_by_key(|(name, ids)| (std::cmp::Reverse(ids.len()), name.clone()));
+        let omitted = ranked.len().saturating_sub(MAX_NODES);
+        for (i, (name, ids)) in ranked.into_iter().take(MAX_NODES).enumerate() {
+            let mut weight = 0u64;
+            let mut overlap = 0;
+            let mut flags = 0;
+            let mut package_names = BTreeSet::new();
+            for index in &ids {
+                if let Some((_, n, all, _, pkg, refs)) = files.get(*index) {
+                    package_names.insert(*pkg);
+                    overlap += refs;
+                    weight += n.byte_len.unwrap_or(0);
+                    for row in all {
+                        endpoints.insert(row.id.as_str(), i);
+                        flags += usize::from(stale.contains(row.id.as_str()));
+                    }
+                }
+            }
+            if level == 0 {
+                endpoints.insert(
+                    graph
+                        .subsystems
+                        .iter()
+                        .find(|g| g.id == name)
+                        .map_or("Unassigned", |g| g.id.as_str()),
+                    i,
+                );
+            }
+            let label = graph
+                .subsystems
+                .iter()
+                .find(|s| s.id == name)
+                .map_or(name.as_str(), |s| s.title.as_str());
+            let mut row = json!({"id":format!("n{i}"),"label":truncate_text(label,52),"weight":weight.max(1),
+                "technical":truncate_text(&format!("{weight} B · {} packages · {flags} stale",package_names.len()),58),
+                "description":truncate_text(&format!("{name} · {} files · {overlap} other memberships",ids.len()),164)});
+            let ordinal = views.len() + queue.len() + 1;
+            if ordinal < MAX_VIEWS {
+                let child = format!("level-{}-{ordinal}", level + 1);
+                if level < 2 {
+                    if let Some(obj) = row.as_object_mut() {
+                        obj.insert("child".into(), json!(child));
+                    }
+                    queue.push_back((child, level + 1, name, ids));
+                } else if let Some((key, n, all, _, _, _)) =
+                    ids.first().and_then(|idx| files.get(*idx))
+                {
+                    if let Some(obj) = row.as_object_mut() {
+                        obj.insert("child".into(), json!(child));
+                    }
+                    views.push(symbol_view(graph, &child, key, n, all));
+                }
+            }
+            nodes.push(row);
+        }
+        if nodes.is_empty() {
+            nodes.push(json!({"id":"empty","label":"No files","weight":1}));
+        }
+        let edges = semantic_edges(graph, &endpoints, &stale);
+        views.push(json!({"id":id,"title":truncate_text(&title,58),"size":"fit",
+            "description":format!("Primary owner by file. {omitted} groups omitted. Use repo-graph query for the complete selection."),
+            "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":nodes,"edges":edges}));
+    }
+    json!({"format":"regen.diagram/1","id":"semantic-architecture","root":"root","title":"Subsystems and assurance",
+        "description":"Follow a subsystem through packages and modules to symbols, links and assurance evidence.","views":views})
+}
+
+type PrimaryFile<'a> = (
+    &'a str,
+    &'a GraphNode,
+    Vec<&'a GraphNode>,
+    &'a str,
+    &'a str,
+    usize,
+);
+fn primary_files(graph: &GraphView) -> Vec<PrimaryFile<'_>> {
+    let mut membership = BTreeMap::<&str, BTreeSet<&str>>::new();
+    for group in &graph.subsystems {
+        for member in &group.members {
+            membership.entry(member).or_default().insert(&group.id);
+        }
+    }
+    let packages: BTreeMap<_, _> = graph
+        .nodes
+        .iter()
+        .filter(|n| n.kind == NodeKind::Package)
+        .map(|n| (n.label.as_str(), n.id.as_str()))
+        .collect();
+    let mut keys = BTreeMap::<&str, Vec<&GraphNode>>::new();
+    for n in &graph.nodes {
+        if let Some(path) = &n.path {
+            keys.entry(path).or_default().push(n);
+        }
+    }
+    let mut files = vec![];
+    for (key, mut nodes) in keys {
+        nodes.sort_by_key(|n| (n.kind != NodeKind::Module, n.package.is_none(), &n.id));
+        let Some(n) = nodes.first() else {
+            continue;
+        };
+        let package = nodes
+            .iter()
+            .find_map(|n| {
+                n.package
+                    .as_deref()
+                    .or_else(|| (n.kind == NodeKind::Package).then_some(&n.label))
+            })
+            .unwrap_or("Workspace");
+        let mut owners = BTreeSet::new();
+        for id in nodes
+            .iter()
+            .map(|n| n.id.as_str())
+            .chain(packages.get(package).copied())
+        {
+            owners.extend(membership.get(id).into_iter().flatten().copied());
+        }
+        let owner = owners.first().copied().unwrap_or("Unassigned");
+        files.push((
+            key,
+            *n,
+            nodes,
+            owner,
+            package,
+            owners.len().saturating_sub(1),
+        ));
+    }
+    files
+}
+fn symbol_view(
+    graph: &GraphView,
+    child: &str,
+    key: &str,
+    n: &GraphNode,
+    all: &[&GraphNode],
+) -> Value {
+    let mut details = vec![];
+    for symbol in &n.symbols {
+        details.push((
+            symbol.name.clone(),
+            format!("{} · {key}:{}", symbol.kind, symbol.line),
+        ));
+    }
+    let local: BTreeSet<_> = all.iter().map(|v| v.id.as_str()).collect();
+    for edge in graph
+        .edges
+        .iter()
+        .filter(|e| local.contains(e.from.as_str()) || local.contains(e.to.as_str()))
+    {
+        let target = if local.contains(edge.from.as_str()) {
+            &edge.to
+        } else {
+            &edge.from
+        };
+        details.push((
+            target.clone(),
+            format!("{} · {}", edge.kind.as_str(), edge.id),
+        ));
+    }
+    for note in graph
+        .annotations
+        .iter()
+        .filter(|a| local.contains(a.target_id.as_str()))
+    {
+        details.push((
+            note.id.clone(),
+            format!(
+                "{:?} · {:?} · {} citations",
+                note.author,
+                note.status,
+                note.citations.len()
+            ),
+        ));
+    }
+    if details.is_empty() {
+        details.push((n.label.clone(), n.id.clone()));
+    }
+    let total = details.len();
+    let items:Vec<_>=details.into_iter().take(MAX_NODES).enumerate().map(|(index,(label,desc))|json!({
+                        "id":format!("item-{index}"),"weight":1,"label":truncate_text(&label,52),"description":truncate_text(&desc,160)
+                    })).collect();
+    json!({"id":child,"title":truncate_text(key,58),"size":"fit",
+                        "description":truncate_text(&format!("Symbols and assurance · {} omitted. Query {}",total.saturating_sub(MAX_NODES),n.id),172),
+                        "layout":{"kind":"bubble_graph","metric":"bytes"},"nodes":items,"edges":[]})
+}
+fn semantic_edges(
+    graph: &GraphView,
+    endpoints: &BTreeMap<&str, usize>,
+    stale: &BTreeSet<&str>,
+) -> Vec<Value> {
+    let mut counts = BTreeMap::new();
+    for edge in &graph.edges {
+        if let (Some(a), Some(b)) = (
+            endpoints.get(edge.from.as_str()),
+            endpoints.get(edge.to.as_str()),
+        ) && a != b
+        {
+            let relation = if stale.contains(edge.from.as_str()) || stale.contains(edge.to.as_str())
+            {
+                "association"
+            } else {
+                match edge.kind {
+                    EdgeKind::DeclaredLink => "reference",
+                    EdgeKind::ReadsInput | EdgeKind::Imports | EdgeKind::DependsOn => "dependency",
+                    EdgeKind::ImplementsRequirement
+                    | EdgeKind::VerifiesRequirement
+                    | EdgeKind::EvidencesGoal => "realization",
+                    EdgeKind::Contains => continue,
+                }
+            };
+            *counts.entry((*a, *b, relation)).or_insert(0usize) += 1;
+        }
+    }
+    let edges:Vec<_>=counts.into_iter().take(MAX_EDGES).enumerate().map(|(i,((a,b,relation),count))|
+            json!({"id":format!("e{i}"),"from":format!("n{a}"),"to":format!("n{b}"),"label":count.to_string(),"relation":relation,"description":format!("{count} {relation} links")})).collect();
+    edges
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::repo_graph::{GRAPH_RECORD_FORMAT, GraphStats};
+    use critx_protocol::repo_graph::OverlaySubsystem;
+
+    fn module_node(path: &str, bytes: u64) -> GraphNode {
+        GraphNode {
+            id: format!("module:{path}"),
+            kind: NodeKind::Module,
+            label: path.to_owned(),
+            path: Some(path.to_owned()),
+            line: None,
+            language: Some("rust".to_owned()),
+            package: None,
+            byte_len: Some(bytes),
+            sha256: None,
+            summary: None,
+            symbols: Vec::new(),
+        }
+    }
+
+    fn test_graph(include_roots: &[&str], files: &[(&str, u64)]) -> GraphView {
+        GraphView {
+            observed: crate::repo_graph::RepoGraph {
+                format: GRAPH_RECORD_FORMAT.into(),
+                workspace_id: "test".into(),
+                manifest_sha256: critx_wire::sha256_hex(b""),
+                include_roots: vec![],
+                complete: true,
+                omitted_sources: vec![],
+                nodes: vec![],
+                edges: vec![],
+                targets: vec![],
+                inputs: vec![],
+                unresolved: vec![],
+                authority_boundary: crate::repo_graph::AUTHORITY,
+            },
+            overlay: None,
+            workspace_name: "white-rabbit".to_owned(),
+            include_roots: include_roots.iter().map(|s| (*s).to_owned()).collect(),
+            stats: GraphStats::default(),
+            nodes: files
+                .iter()
+                .map(|(path, bytes)| module_node(path, *bytes))
+                .collect(),
+            edges: Vec::new(),
+            subsystems: Vec::new(),
+            annotations: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn directory_and_semantic_books_stop_at_the_view_limit() {
+        let mut graph = test_graph(&["app", "core", "tools", "web", "cli", "docs"], &[]);
+        for root in &graph.include_roots {
+            let mut members = Vec::new();
+            // Each module can open a directory view and a semantic symbol view.
+            for i in 0..MAX_NODES {
+                let node = module_node(&format!("{root}/dir{i}/lib.rs"), 1024);
+                members.push(node.id.clone());
+                graph.nodes.push(node);
+            }
+            graph.subsystems.push(OverlaySubsystem {
+                id: format!("subsystem:{root}"),
+                title: root.clone(),
+                summary: format!("Modules in {root}"),
+                members,
+                invariants: Vec::new(),
+                closed: false,
+            });
+        }
+
+        for (name, book) in [
+            ("directory", build_regen_bubble_book(&graph)),
+            ("semantic", semantic(&graph)),
+        ] {
+            let count = book.get("views").and_then(Value::as_array).map(Vec::len);
+            assert_eq!(count, Some(MAX_VIEWS), "{name} book");
+        }
+    }
+
+    #[test]
+    fn root_bubbles_use_unique_short_basenames_and_keep_full_provenance() {
+        let roots = [
+            "CritX/CritX-gh/critx-cert",
+            "CritX/CritX-gh/critx-workflow",
+            "CritX/CritX-gh/ReGen",
+            "CritX/CritX-ai/critx.ai",
+        ];
+        let graph = test_graph(
+            &roots,
+            &[
+                ("CritX/CritX-gh/critx-cert/src/lib.rs", 4096),
+                ("CritX/CritX-gh/critx-workflow/src/main.rs", 8192),
+                ("CritX/CritX-gh/ReGen/src/lib.rs", 6144),
+                ("CritX/CritX-ai/critx.ai/site/index.html", 2048),
+            ],
+        );
+        let book = build_regen_bubble_book(&graph);
+        let views = book
+            .get("views")
+            .and_then(Value::as_array)
+            .unwrap_or(&Vec::new())
+            .clone();
+        let root = views.first().and_then(Value::as_object);
+        assert!(root.is_some());
+        let nodes = root
+            .and_then(|v| v.get("nodes"))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let labels: Vec<&str> = nodes
+            .iter()
+            .filter_map(|n| n.get("label").and_then(Value::as_str))
+            .collect();
+        assert_eq!(
+            labels,
+            vec!["critx-workflow", "ReGen", "critx-cert", "critx.ai"]
+        );
+        for (node, expected_prefix) in nodes.iter().zip([
+            "CritX/CritX-gh/critx-workflow",
+            "CritX/CritX-gh/ReGen",
+            "CritX/CritX-gh/critx-cert",
+            "CritX/CritX-ai/critx.ai",
+        ]) {
+            let desc = node
+                .get("description")
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            assert!(
+                desc.starts_with(expected_prefix),
+                "description {desc:?} should start with {expected_prefix:?}"
+            );
+            let child_id = node.get("child").and_then(Value::as_str);
+            let child_title = views
+                .iter()
+                .find(|v| v.get("id").and_then(Value::as_str) == child_id)
+                .and_then(|v| v.get("title"))
+                .and_then(Value::as_str);
+            assert_eq!(child_title, Some(expected_prefix));
+        }
+    }
+
+    #[test]
+    fn root_bubbles_disambiguate_only_colliding_basenames_with_two_segments() {
+        let roots = [
+            "CritX/CritX-gh/docs",
+            "CritX/CritX-ai/docs",
+            "CritX/CritX-gh/critx-cert",
+        ];
+        let graph = test_graph(
+            &roots,
+            &[
+                ("CritX/CritX-gh/docs/guide.md", 5000),
+                ("CritX/CritX-ai/docs/index.md", 3000),
+                ("CritX/CritX-gh/critx-cert/src/lib.rs", 2000),
+            ],
+        );
+        let book = build_regen_bubble_book(&graph);
+        let nodes = book
+            .pointer("/views/0/nodes")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let labels: Vec<&str> = nodes
+            .iter()
+            .filter_map(|n| n.get("label").and_then(Value::as_str))
+            .collect();
+        assert_eq!(labels, vec!["CritX-gh/docs", "CritX-ai/docs", "critx-cert"]);
+    }
+}

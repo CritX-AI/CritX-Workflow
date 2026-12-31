@@ -1,0 +1,4 @@
+id = "codex-plan-binding"
+unit = "codex"
+host = "codex"
+operation = "post-tool-use-plan-binding"

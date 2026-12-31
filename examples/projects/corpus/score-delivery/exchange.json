@@ -1,0 +1,59 @@
+{
+  "format": "regen.diagram/1",
+  "id": "delivery",
+  "title": "S-CORE delivery",
+  "description": "To discover what changed in a supplier delivery, compare the received requirements before deciding whether to integrate them.",
+  "root": "exchange",
+  "views": [
+    {
+      "id": "exchange",
+      "title": "Two editions, two responsibilities",
+      "description": "The receiver compares the transferred text against its own baseline.",
+      "size": "fit",
+      "layout": {
+        "kind": "data_flow",
+        "lanes": [
+          {
+            "id": "supplier",
+            "label": "Supplier",
+            "description": "Writes the delivery."
+          },
+          {
+            "id": "receiver",
+            "label": "Receiver",
+            "description": "Owns the comparison and the decision."
+          }
+        ],
+        "steps": [
+          {
+            "id": "write",
+            "label": "Edit"
+          },
+          {
+            "id": "send",
+            "label": "Send"
+          },
+          {
+            "id": "receive",
+            "label": "Read"
+          },
+          {
+            "id": "compare",
+            "label": "Review"
+          }
+        ]
+      },
+      "nodes": [
+        {"id": "source", "label": "Sphinx-Needs", "group": "supplier", "stage": "write"},
+        {"id": "export", "label": "ReqIF", "group": "supplier", "stage": "send", "focal": true},
+        {"id": "read", "label": "Read ReqIF", "group": "receiver", "stage": "receive"},
+        {"id": "delta", "label": "Compare text", "group": "receiver", "stage": "compare"}
+      ],
+      "edges": [
+        {"id": "source-export", "from": "source", "to": "export", "label": "Export"},
+        {"id": "export-read", "from": "export", "to": "read", "label": "Delivery"},
+        {"id": "read-delta", "from": "read", "to": "delta", "label": "Needs"}
+      ]
+    }
+  ]
+}

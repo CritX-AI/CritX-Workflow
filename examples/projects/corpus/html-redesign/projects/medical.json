@@ -1,0 +1,342 @@
+{
+  "slug": "medical",
+  "title": "A Scanner, Clearly",
+  "kicker": "Portable MRI · acquisition integrity",
+  "plain_intro": "At a stable adult patient’s bedside, a compact brain scanner begins assembling a reassuring picture. Then a restarted software component gives new data an old acquisition identity. The picture can look plausible while its history is wrong. Nora Linden asks the question the image cannot answer for itself: does this belong to the scan we think we are reviewing?",
+  "engineer_bridge": "The bounded example checks scan identity, acquisition epoch, sequence, age and metadata validity before reconstruction. A failed check latches an abort. It does not assess an entire image’s clinical quality or control RF and gradient timing. Those functions need separately verified system controls and independent exposure hardware.",
+  "nav_labels": [
+    "At the bedside",
+    "Acquisition boundary",
+    "People & responsibilities",
+    "Release decision",
+    "Technical dossier"
+  ],
+  "phases": [
+    {
+      "id": "normal",
+      "label": "1 · Identified acquisition",
+      "caption": "Every frame belongs to one patient study and one scan session.",
+      "plain": "The operator confirms the patient and starts a new scan. The scanner collects many small pieces of data; software must keep their identity, order and timing intact before building an image. The screen here is an abstract illustration, not a diagnostic scan.",
+      "engineering": "A hardware-origin epoch and sequence are bound to an immutable study ID. The Rust gate accepts only ordered, correctly shaped frames within the assumed 2 ms age bound. Complete-volume commit, image quality and clinical acceptance remain separate checks. The independent exposure controller is outside the application’s authority."
+    },
+    {
+      "id": "anomaly",
+      "label": "2 · Restart mixes context",
+      "caption": "The image can look convincing while its acquisition labels are wrong.",
+      "plain": "A transport component restarts and recycles old acquisition metadata. A busy-looking screen is not evidence that the data is safe to interpret. The scanner team must investigate the data’s origin rather than assume that changing the programming language solves the problem.",
+      "engineering": "The scenario injects an epoch or capture-time mismatch after middleware restart. Memory safety does not establish semantic identity or bounded timing. The quality gate must reject the frame without advancing its accepted state. The physical exposure controller still enforces its own limits; a data-integrity fault and an exposure hazard are distinct concerns."
+    },
+    {
+      "id": "mitigation",
+      "label": "3 · Abort and suppress",
+      "caption": "A failed acquisition is unmistakably unavailable for clinical interpretation.",
+      "plain": "The workflow stops accepting data and replaces the image preview with an explicit incomplete-scan message. The operator investigates the cause before starting a new identified scan. Restarting the display must not quietly restore the rejected image.",
+      "engineering": "A latched rejection prevents automatic recovery within the current scan. A separately verified reconstruction/display transaction must invalidate partial outputs and prevent export until a complete-volume commit succeeds. Target integration must prove this end-to-end behavior. All four C boundary checks and nine Rust tests passed on the host."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Asterwell Imaging",
+      "role": "Fictional legal manufacturer and system integrator",
+      "owns": "Intended purpose, device risk file, software/hardware allocations and the complete compatibility baseline.",
+      "decision": "Blocks clinical release until the application, RTOS, FPGA sequence package and calibration form an accepted bundle.",
+      "conflict": "Its software team initially treats the Rust rewrite as sufficient. Integration review requires explicit patient identity, restart and complete-image rules as well."
+    },
+    {
+      "name": "Meridian Kernel Systems",
+      "role": "Fictional hard real-time POSIX OS and BSP supplier",
+      "owns": "Scheduler and interrupt behavior, supported Rust target/ABI, memory isolation, driver assumptions and known anomalies.",
+      "decision": "Provides configuration-specific timing and support evidence; does not certify the assembled scanner.",
+      "conflict": "A POSIX compatibility statement is rejected as evidence of the assumed timing bound. The supplier must expose blocking and shared-resource assumptions for target analysis."
+    },
+    {
+      "name": "Clearframe Middleware",
+      "role": "Fictional acquisition transport supplier",
+      "owns": "Bounded queues, frame ownership, epoch propagation and restart semantics at the acquisition interface.",
+      "decision": "Replaces silent queue reuse with a reset handshake and explicit invalidation of the interrupted scan.",
+      "conflict": "Its original reconnect policy prioritizes availability. Asterwell requires an interrupted study to remain unusable until a new authorized acquisition starts."
+    },
+    {
+      "name": "Riverside Clinical Centre",
+      "role": "Fictional hospital, clinical evaluation partner and intended-use representative",
+      "owns": "Representative workflows, operator understanding, patient screening assumptions and clinical evaluation input.",
+      "decision": "Rejects the ambiguous completed-looking preview; requires a persistent incomplete-scan state, clear operator action and phantom acceptance after updates.",
+      "conflict": "A quiet error code satisfies the first software specification but fails the clinical workflow: clinicians need to know that the image must not support a decision."
+    },
+    {
+      "name": "Vela Medical Assessment",
+      "role": "Fictional independent conformity-assessment organization illustrating a notified-body role; no real designation is claimed",
+      "owns": "Independent scrutiny of the applicable assessment evidence and recorded findings, within the hypothetical assessment scope.",
+      "decision": "Keeps the assessment open when target timing, physical exposure protection, clinical evidence or change-control records are missing.",
+      "conflict": "Passing component tests and supplier certificates do not close system-level findings. Asterwell retains responsibility for the device and its release decision."
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "Riverside Clinical Centre",
+      "to": "Asterwell Imaging",
+      "artifact": "Observed restart scenario and human-factors acceptance criteria for incomplete images",
+      "gate": "Clinical and safety owners approve intended-use and display requirements",
+      "scenario_impact": "The mitigation grows from rejecting a frame to suppressing every partial image and export from the failed scan."
+    },
+    {
+      "from": "Clearframe Middleware",
+      "to": "Asterwell Imaging",
+      "artifact": "Versioned queue, ownership and restart contract with defect history",
+      "gate": "Replay, restart and identity-injection tests demonstrate the contract on the selected target",
+      "scenario_impact": "A transport reconnect cannot reuse the previous acquisition epoch or silently resume an interrupted scan."
+    },
+    {
+      "from": "Meridian Kernel Systems",
+      "to": "Asterwell Imaging",
+      "artifact": "Exact SDK/BSP configuration, scheduler assumptions and Rust/C ABI evidence",
+      "gate": "Response-time, interference and FFI analyses close against measured target evidence",
+      "scenario_impact": "Unbounded middleware buffering or driver blocking forces a design change instead of an optimistic timing assumption."
+    },
+    {
+      "from": "Asterwell Imaging",
+      "to": "Vela Medical Assessment",
+      "artifact": "Risk-control trace, device architecture, software records, physical tests and clinical evaluation dossier",
+      "gate": "Independent findings receive accountable dispositions; unresolved essential evidence remains open",
+      "scenario_impact": "The demonstration remains blocked: host tests cannot substitute for a safe integrated scanner or its clinical performance."
+    },
+    {
+      "from": "Asterwell Imaging",
+      "to": "Riverside Clinical Centre",
+      "artifact": "Approved compatible update bundle and idle-only installation/acceptance procedure",
+      "gate": "Exposure inhibited, self-test complete and supervised phantom acceptance before clinical enable",
+      "scenario_impact": "A failed update leaves scanning unavailable or restores an approved compatible bundle; a plausible preview never counts as acceptance."
+    }
+  ],
+  "takeaways": [
+    "Rust can reduce memory errors. It cannot decide whether a frame belongs to the right patient or whether an image is clinically useful.",
+    "The acquisition software, physical exposure controller and clinical workflow have different responsibilities that must meet at explicit interfaces.",
+    "Supplier promises become testable integration obligations; the legal manufacturer remains accountable for the assembled device."
+  ],
+  "glossary": [
+    {
+      "term": "MRI",
+      "meaning": "Magnetic resonance imaging: a scanner uses magnetic fields and radio-frequency signals to acquire data for images. This example uses a synthetic 64 mT permanent-magnet design."
+    },
+    {
+      "term": "Acquisition epoch",
+      "meaning": "An identifier for one uninterrupted data-collection session, used to keep data from different scans apart."
+    },
+    {
+      "term": "POSIX",
+      "meaning": "A family of operating-system interface conventions. Interface compatibility alone does not prove predictable real-time behavior."
+    },
+    {
+      "term": "Hard real time",
+      "meaning": "A design in which meeting an allocated deadline is part of correctness, rather than merely a performance preference."
+    },
+    {
+      "term": "Interlock",
+      "meaning": "A separate control that prevents or inhibits an unsafe physical action even if the main application misbehaves."
+    },
+    {
+      "term": "Phantom",
+      "meaning": "A controlled test object scanned to check image properties without using a patient."
+    },
+    {
+      "term": "FFI",
+      "meaning": "A foreign-function interface: the boundary where Rust calls code such as a C operating-system adapter. Its memory and calling rules need explicit review."
+    }
+  ],
+  "original_title": "NeuroPort",
+  "homage": {
+    "work": "A Scanner Darkly",
+    "note": "A title nod to Philip K. Dick’s A Scanner Darkly. The original story here concerns acquisition integrity and visible uncertainty, not a quotation or an imitation of the novel."
+  },
+  "narrative_aside": "The console is capable of confidence. The team is more interested in provenance.",
+  "people": [
+    {
+      "name": "Ada Meren",
+      "role": "Manufacturer’s device change authority",
+      "organization": "Asterwell Imaging",
+      "responsibility": "Owns the assembled-device change decision, risk-management closure and the evidence needed for the intended use.",
+      "authority": "Withholds product release and allocates the required system, clinical and conformity-assessment work under the manufacturer’s quality system.",
+      "limits": "Cannot treat memory safety as clinical validity or delegate the manufacturer’s responsibility to a software supplier.",
+      "evidence": "Intended-use baseline, risk controls, software/system verification, clinical and usability evidence, conformity assessment and configuration records.",
+      "escalation": "Keeps release blocked for unresolved patient, exposure, diagnostic-integrity or conformity gaps."
+    },
+    {
+      "name": "Jonas Arven",
+      "role": "Software integration and change owner",
+      "organization": "Asterwell Imaging",
+      "responsibility": "Maintains the Rust metadata gate, proposed FFI boundary, identity/epoch contract and the evidence links for the complete scan workflow.",
+      "authority": "Proposes code and interface changes and requests controlled integration tests.",
+      "limits": "Cannot claim an integrated Rust/C path or complete-volume suppression from separate host-unit evidence; cannot independently approve his own change.",
+      "evidence": "Requirements, source baseline, planned wrapper audit, host test records, pending integration tests, middleware contracts and target timing budget.",
+      "escalation": "Reports missing compiler, integration or image-commit evidence as open work rather than inferring success."
+    },
+    {
+      "name": "Kira Voss",
+      "role": "RTOS and BSP assurance owner",
+      "organization": "Meridian Kernel Systems",
+      "responsibility": "Defines platform timing, clock, isolation and driver obligations for a declared hardware/OS configuration.",
+      "authority": "Provides supplier evidence and identifies unsupported uses or changes to the platform assumptions.",
+      "limits": "POSIX API conformance alone does not establish hard real-time behavior or the assembled medical-device safety argument.",
+      "evidence": "Assessed toolchain and OS configuration, clock behavior, scheduling bounds, driver/interrupt constraints and supplier issue history.",
+      "escalation": "Raises unbounded calls, unresolved clock discontinuities or unsupported hardware configurations to the manufacturer."
+    },
+    {
+      "name": "Felix Senn",
+      "role": "Acquisition middleware contract owner",
+      "organization": "Clearframe Middleware",
+      "responsibility": "Defines restart, buffering, ordering and metadata-preservation behavior across the transport boundary.",
+      "authority": "Issues versioned interface obligations and corrects the restart contract.",
+      "limits": "Cannot invent acquisition identity or prove image completeness solely from successful frame transport.",
+      "evidence": "Reset/epoch protocol, buffer bounds, overflow behavior, interface tests and known limitations.",
+      "escalation": "Flags any transition that permits old metadata to be attached to new acquisition data."
+    },
+    {
+      "name": "Nora Linden",
+      "role": "Clinical workflow and usability representative",
+      "organization": "Riverside Clinical Centre",
+      "responsibility": "Defines how intended users recognize incomplete scans and evaluates workflow risks within an authorized study or evaluation plan.",
+      "authority": "Rejects an unusable status message and recommends changes to the intended-use and usability evidence.",
+      "limits": "Does not replace product verification, conformity assessment or an authorized clinical investigation process; is not the software release authority.",
+      "evidence": "Approved evaluation protocol, representative-user observations, interpretation errors and clinically relevant acceptance criteria.",
+      "escalation": "Raises ambiguous image status or unsafe workarounds to the manufacturer’s risk-management process."
+    },
+    {
+      "name": "Lena Corven",
+      "role": "Independent conformity-assessment reviewer",
+      "organization": "Vela Medical Assessment",
+      "responsibility": "Examines the applicable evidence under a hypothetical, explicitly scoped assessment engagement.",
+      "authority": "Issues assessment findings and requests clarification within that assumed scope.",
+      "limits": "This fictional role has no actual notified-body designation, and its illustration grants no certificate or market access.",
+      "evidence": "Applicable assessment scope, technical documentation, objective evidence, independence record and finding dispositions.",
+      "escalation": "Leaves the assessment incomplete when the device evidence does not support the stated claims."
+    }
+  ],
+  "decision_example": {
+    "id": "ILLUSTRATIVE-MED-DEC-01",
+    "question": "Does the metadata-gate change justify releasing the assembled scanner?",
+    "proposer": "Jonas Arven — software integration and change owner",
+    "accountable": "Ada Meren — manufacturer’s device change authority",
+    "challenger": "Lena Corven — fictional independent assessment reviewer; Nora Linden challenges clinical-workflow claims",
+    "evidence": [
+      "Four separate C POSIX-boundary test groups passed.",
+      "All nine Rust gate tests and the release build passed on the host.",
+      "Full Rust/C linking, target RTOS integration and complete-volume commit/suppression remain additional work.",
+      "Physical exposure protection, clinical performance and usability remain separate evidence obligations."
+    ],
+    "options": [
+      "Treat the passing Rust and C host tests as sufficient for device release.",
+      "Keep release blocked and complete software, system and clinical evidence under the applicable plans.",
+      "Revise the intended-use or architecture proposal if the necessary integrity and exposure controls cannot be demonstrated."
+    ],
+    "decision": "Keep assembled-device release blocked. Continue the controlled development and assessment work.",
+    "rationale": "The available component results establish neither the integrated image-integrity control nor the physical and clinical performance of the device.",
+    "revisit": "Reopen only for a defined device configuration after integration, system, usability and clinical obligations are accepted through the manufacturer’s process.",
+    "record": "Record the exact device configuration, intended use, evidence and risk-file revisions, accountable identity and authority, independent findings, clinical objections and remaining acceptance conditions. This is an illustrative record, not medical-device conformity evidence."
+  },
+  "story": {
+    "logline": "A convincing image needs a trustworthy past.",
+    "hook": "Would you trust a clear picture if its acquisition history had become ambiguous?",
+    "stakes": "Prevent an incomplete or misidentified acquisition from entering clinical interpretation while keeping physical exposure protection separately enforced.",
+    "acts": [
+      {
+        "id": "bedside",
+        "label": "At the bedside",
+        "title": "Move the scanner. Keep the meaning attached.",
+        "narration": "The portable scanner arrives beside a stable adult patient. Frames travel from acquisition through middleware toward reconstruction and review, carrying identity and time as carefully as image data. Nora Linden watches the operator’s workflow. The aim is not simply to make a picture appear; it is to make an appropriately identified, complete result available for its intended use.",
+        "phase": "normal",
+        "focus": "environment",
+        "clue": "Image content, scan identity and physical exposure are separate responsibilities.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Explore the software and physical boundaries"
+        }
+      },
+      {
+        "id": "borrowed-name",
+        "label": "A borrowed name",
+        "title": "The new data inherits an old introduction.",
+        "narration": "A middleware restart changes the acquisition’s circumstances, but old session labels persist on new frames. The console can still assemble something visually persuasive. Jonas Arven treats that persuasiveness as part of the hazard, not as reassurance. A result that looks unfinished invites a question; a result that looks finished may prevent the right question from being asked.",
+        "phase": "anomaly",
+        "focus": "signal",
+        "clue": "Plausible pixels do not establish acquisition identity or completeness.",
+        "technical_link": {
+          "panel": "dossier",
+          "label": "Inspect the identity and restart problem"
+        }
+      },
+      {
+        "id": "two-boundaries",
+        "label": "Two boundaries",
+        "title": "Memory safety is helpful. It is not a medical history.",
+        "narration": "Kira Voss and Felix Senn examine clock, restart and transport contracts with Jonas. The Rust gate can enforce a narrow metadata rule; the POSIX boundary and future integration must preserve its meaning. Separately, hardware and system controls govern exposure. No language feature can establish a patient workflow, a physical limit or the correctness of an acquisition identifier supplied upstream.",
+        "phase": "anomaly",
+        "focus": "fault",
+        "clue": "A safe-language component still depends on system contracts and independent controls.",
+        "technical_link": {
+          "panel": "partners",
+          "label": "Meet the people who own those contracts"
+        }
+      },
+      {
+        "id": "clear-absence",
+        "label": "A clear absence",
+        "title": "Sometimes the most honest image is no image.",
+        "narration": "The proposed gate rejects a mismatched frame and keeps the abort latched. The complete workflow must make an incomplete result unmistakably unavailable for interpretation. Nora challenges the status message: can a busy operator understand what happened and what is required next? The illustration shows that intended response. It does not demonstrate the complete-volume suppression or clinical usability implementation.",
+        "phase": "mitigation",
+        "focus": "response",
+        "clue": "A rejection must become an unambiguous system-level outcome.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Trace rejection into the system requirements"
+        }
+      },
+      {
+        "id": "unfinished-proof",
+        "label": "Unfinished proof",
+        "title": "The clarity belongs in the evidence record, too.",
+        "narration": "All 13 host checks passed. Ada Meren asks Lena Corven for the test that keeps a partial volume off the display after a restart. The clock and gate tests end before that point. Device release stays blocked pending integration, physical protection, usability and clinical evidence.",
+        "phase": "mitigation",
+        "focus": "evidence",
+        "clue": "A latched abort must also invalidate the preview.",
+        "technical_link": {
+          "panel": "assurance",
+          "label": "Read the observed results and missing evidence"
+        }
+      }
+    ],
+    "closing": "A Scanner, Clearly keeps its promise when both the operator and the reviewer can see what is known, what is incomplete, and who must decide next.",
+    "homage_note": "A title nod to Philip K. Dick’s A Scanner Darkly. The original story here concerns acquisition integrity and visible uncertainty, not a quotation or an imitation of the novel."
+  },
+  "book": {
+    "opening": "At the bedside, a clear picture arrives with a muddled introduction.",
+    "preview": "A clear image needs a clear identity.",
+    "acts": [
+      {
+        "title": "Bring the scanner closer",
+        "caption": "The scanner comes to the bedside. Every frame needs its own identity and time, all the way to review.",
+        "next": "Check the name tag"
+      },
+      {
+        "title": "A name tag goes astray",
+        "caption": "The software restarts. New frames keep old session labels. The picture looks convincing; its introduction needs checking.",
+        "next": "Follow both threads"
+      },
+      {
+        "title": "Follow two separate threads",
+        "caption": "One thread checks frame identity. Another protects physical exposure. Making memory safe cannot tie these two jobs into one.",
+        "next": "Make the gap visible"
+      },
+      {
+        "title": "Leave the picture blank",
+        "caption": "The proposed gate rejects the mismatch and keeps the stop latched. An incomplete result must stay unavailable for interpretation.",
+        "next": "Read the test record"
+      },
+      {
+        "title": "A gap stays a gap",
+        "caption": "Four C checks and nine Rust tests passed. Restart timing and display suppression still need device evidence.",
+        "next": "Open the evidence"
+      }
+    ],
+    "ending": "Open the host record and identify the remaining device checks."
+  }
+}

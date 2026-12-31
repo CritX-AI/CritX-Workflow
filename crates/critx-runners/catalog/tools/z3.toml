@@ -1,0 +1,11 @@
+id = "z3"
+tool = "z3@installed"
+executable = "z3"
+argv = ["-smt2", "{obligation}"]
+data_only = false
+reader = "critx-proof-receipt/1"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "critx-proof-receipt/1" } }
+target = "native"

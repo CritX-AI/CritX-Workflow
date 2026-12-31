@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "slug": "automotive",
+  "title": "Take the integration chair",
+  "intro": "A scripted integration rehearsal, not driving advice or a vehicle simulator. Follow authentic-but-stale data through the choices, and keep component evidence separate from permission to operate.",
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "title": "The signature passes. The road has moved on.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Evan Pell sees an authenticated primary plan describing an old scene. The fallback path reports something newer. Rina Sorel asks whether the rehearsed security update can preserve a controlled response across the ECUs. Nobody is voting on which account sounds nicer. You need to decide which contract the team should examine before the reassuring cryptography becomes an excuse to ignore time.",
+      "consequence": "An authentic message is being asked to establish a current and usable plan.",
+      "gap": "Authentication alone establishes neither freshness nor planning correctness.",
+      "mitigation": "Inspect original capture age, boot history and the full reaction chain.",
+      "risk": {
+        "hazard": "Stale trajectory accepted",
+        "exposure": "Vehicle planning lags the changing scene",
+        "barrier": "Freshness and origin contract",
+        "evidence": "Authenticity is insufficient"
+      },
+      "options": [
+        {
+          "id": "badge",
+          "label": "Add a larger “cryptographically excellent” badge",
+          "next": "flourish",
+          "kind": "shortcut"
+        },
+        {
+          "id": "backup",
+          "label": "Use the other planning channel and keep the update moving",
+          "next": "near",
+          "kind": "near_miss"
+        },
+        {
+          "id": "contract",
+          "label": "Trace capture age and security-service timing together",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "system",
+        "label": "Inspect the planning and trust boundaries"
+      }
+    },
+    {
+      "id": "flourish",
+      "title": "The certificate is now visible from orbit.",
+      "kind": "consequence",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "The fictional display gives the authenticated plan an imposing seal. Its origin is easier to recognize, and its age is still wrong. Omar Tessin points out that the security service has not promised that the road stayed still after capture. A valid signature on yesterday’s weather report does not arrange today’s weather. The problem has survived a considerable improvement in graphic design.",
+      "consequence": "The old plan remains authentic and stale.",
+      "gap": "A security property has been promoted into a timing and safety property.",
+      "mitigation": "Keep authentication evidence and source-age evidence separately visible.",
+      "risk": {
+        "hazard": "Authentic stale data",
+        "exposure": "A genuine producer can repeat an obsolete plan",
+        "barrier": "Original capture-time validation",
+        "evidence": "Timing claim not established"
+      },
+      "options": [
+        {
+          "id": "inspect",
+          "label": "Read the security service’s actual guarantee",
+          "next": "flourish_gap",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "flourish_gap",
+      "title": "A valid seal does not reserve the road.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Lea Brann identifies the missing obligation: the supervisor must evaluate the original observation age and boot context, rather than a refreshed transport timestamp. The signature may remain valuable evidence about an authenticated association. It cannot fill in a missing capture time or make a recycled trajectory current. The team keeps the security control and repairs the interface argument.",
+      "consequence": "The claim is narrowed to what authentication actually establishes.",
+      "gap": "Original capture time and reset semantics were absent from the acceptance decision.",
+      "mitigation": "Bind the accepted planning input to a declared freshness and epoch contract.",
+      "risk": {
+        "hazard": "Freshness inferred from delivery",
+        "exposure": "Repeated observations enter a new envelope",
+        "barrier": "Capture-age and epoch checks",
+        "evidence": "Contract closure required"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Follow the original observation through the ECUs",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Read the freshness obligations"
+      }
+    },
+    {
+      "id": "near",
+      "title": "The fallback path has a newer plan.",
+      "kind": "consequence",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "In this branch, the alternate planning path supplies a current-looking trajectory, and the supervisor’s degraded-state display becomes orderly. The attractive conclusion is that redundancy has done its job. Omar asks which authentication service, scheduler, clock and power assumptions the two paths share. Lea has a component report for each path, but those reports do not yet answer the combined question.",
+      "consequence": "A surviving path appears available, but its independence and timing remain unproved.",
+      "gap": "Different ECUs can still depend on the same constrained service or resource.",
+      "mitigation": "Qualify the surviving path and examine interference across its complete chain.",
+      "risk": {
+        "hazard": "Fallback delayed by common dependency",
+        "exposure": "Both paths can wait for the same resource",
+        "barrier": "Shared-resource and timing assessment",
+        "evidence": "Per-component reports are incomplete"
+      },
+      "options": [
+        {
+          "id": "continue",
+          "label": "Inspect the fallback’s next deadline",
+          "next": "near_decision",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_decision",
+      "title": "Two boxes. How many independent paths?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The next review reveals that both planning paths may queue at the security-service boundary during the update. A prompt alternate result in one rehearsal does not bound the worst permitted interference. Mina Orrell asks for the complete reaction budget and evidence for the configured hardware and software. You can keep the successful observation without treating it as a general independence result.",
+      "consequence": "The reassuring fallback observation has reached its scope limit.",
+      "gap": "A single orderly rehearsal does not establish resource independence or worst-case response.",
+      "mitigation": "Test interference and timing on the declared target configuration.",
+      "risk": {
+        "hazard": "Common-service interference",
+        "exposure": "Available planning may miss the required response",
+        "barrier": "Complete reaction-budget verification",
+        "evidence": "Target measurements still open"
+      },
+      "options": [
+        {
+          "id": "count",
+          "label": "Accept two ECU reports as proof of two independent paths",
+          "next": "near_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "trace",
+          "label": "Trace shared dependencies and target timing before acceptance",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_gap",
+      "title": "The redundancy was drawn in the wrong units.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Mina refuses to count enclosure boundaries as independence evidence. The failure path can pass through a shared service, clock, power source or scheduling assumption even when two processors have separate labels. The supplier reports remain useful inputs, but their assumptions must be discharged in the assembled configuration. The correction is an integration analysis, not a third reassuring rectangle on the diagram.",
+      "consequence": "The claimed independent fallback is withdrawn pending cross-layer evidence.",
+      "gap": "Supplier-level success was treated as vehicle-level independence.",
+      "mitigation": "Assign each shared assumption an owner and verify the resulting target chain.",
+      "risk": {
+        "hazard": "Correlated loss of capability",
+        "exposure": "Shared resources defeat apparent redundancy",
+        "barrier": "Owned integration assumptions",
+        "evidence": "Independence not established"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Bring the supplier assumptions into one integration record",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Follow the supplier obligations"
+      }
+    },
+    {
+      "id": "investigate",
+      "title": "Make time a property of the whole chain.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Evan keeps original capture age, boot epoch and transport age separate. Lea states the planning contract; Omar states the authentication and interference assumptions. The reaction budget includes polling, arbitration and actuator response under the synthetic allocations. Mina asks for negative cases as well as nominal ones: stale-but-authentic input, replayed epochs, loss of the surviving path and the conditions for deliberate recovery.",
+      "consequence": "The candidate supervisor can reject invalid input against explicit integration obligations.",
+      "gap": "The allocated budget is an assumption until target evidence substantiates it.",
+      "mitigation": "Verify metadata decisions and separately measure the configured end-to-end response.",
+      "risk": {
+        "hazard": "Old or invalid planning input",
+        "exposure": "Timing and reset ambiguity cross ECU boundaries",
+        "barrier": "Explicit contract with latched degradation",
+        "evidence": "Target budget remains unproved"
+      },
+      "options": [
+        {
+          "id": "tests",
+          "label": "Review the supervisor and the negative-test expectations",
+          "next": "host",
+          "kind": "defensible"
+        },
+        {
+          "id": "allocation",
+          "label": "Reuse supplier acceptance without closing shared assumptions",
+          "next": "near_gap",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Inspect the timing and fault cases"
+      }
+    },
+    {
+      "id": "host",
+      "title": "Eight host groups answer the component question.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The supplied supervisor example passes eight host groups, including its bounded-history exploration. It selects the permitted degraded state and keeps degradation latched. The result is useful precisely because its scope is explicit: it does not authenticate messages, drive actuators or prove the vehicle’s controllability. Evan brings the component evidence to the next gate with those exclusions attached.",
+      "consequence": "The isolated decision logic has recorded host evidence.",
+      "gap": "Target security-service timing, independence and physical response are still open.",
+      "mitigation": "Qualify the surviving path, controlled maneuver and emergency-function assumptions separately.",
+      "risk": {
+        "hazard": "Correct logic with unproved physical response",
+        "exposure": "Vehicle and shared-service effects remain outside the unit",
+        "barrier": "Target/HIL and controllability campaigns",
+        "evidence": "Eight host groups observed"
+      },
+      "options": [
+        {
+          "id": "gate",
+          "label": "Present the candidate at the vehicle release gate",
+          "next": "release",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "release",
+      "title": "Can the driver be the missing proof?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Rina receives a release proposal that depends on the surviving path while the missing vehicle-level evidence is completed. Someone suggests that a human driver can cover any awkward interval. The assumed L3 scenario does not grant an instantaneous takeover. The release authority must evaluate the actual controlled response, operational conditions and recovery, rather than borrowing an unspecified reaction from a nearby person.",
+      "consequence": "The final decision concerns the assembled vehicle, not only its supervisor package.",
+      "gap": "No immediate driver takeover or unverified emergency function can close the missing argument.",
+      "mitigation": "Keep release held until configured response, independence and operational gates are accepted.",
+      "risk": {
+        "hazard": "Unproved degraded response",
+        "exposure": "A human is assigned an unspecified reaction interval",
+        "barrier": "Validated maneuver and release conditions",
+        "evidence": "Vehicle acceptance missing"
+      },
+      "options": [
+        {
+          "id": "driver",
+          "label": "Release with a note asking the driver to be especially alert",
+          "next": "early_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "hold",
+          "label": "Hold release and close the target, vehicle and recovery obligations",
+          "next": "mitigation",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Inspect the vehicle decision authority"
+      }
+    },
+    {
+      "id": "early_gap",
+      "title": "“Please be ready” is not a reaction-time bound.",
+      "kind": "gap",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Mina traces the proposed driver note through the safety argument and finds no accepted timing, usability or control-transfer evidence behind it. The note could inform an operator; it cannot manufacture a validated fallback. Rina rejects this release proposal. No vehicle has been driven by the exercise: the branch exposes an assumption before it becomes somebody else’s unannounced responsibility.",
+      "consequence": "The proposed human substitute does not close the vehicle-level evidence gap.",
+      "gap": "An unspecified human response was used as a compensating safety mechanism.",
+      "mitigation": "Establish the permitted automated response and any human interaction through the applicable assessment.",
+      "risk": {
+        "hazard": "Missing response capability",
+        "exposure": "Human availability is mistaken for proven takeover",
+        "barrier": "Assessed operational and human-interface requirements",
+        "evidence": "No release authorization"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Return to the bounded response and its acceptance evidence",
+          "next": "mitigation",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "mitigation",
+      "title": "Let the fallback earn its authority.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The candidate rejects stale input, qualifies the surviving path and keeps the risk-reducing state latched. The separately justified emergency function remains an explicit obligation if the remaining path is lost. Rina’s record binds the exact configuration, open target tests and independent assessment. It also names what would reopen the decision. The demonstration has improved the argument without granting a vehicle release.",
+      "consequence": "The response and its missing acceptance evidence now have explicit boundaries and owners.",
+      "gap": "Actual hardware timing, resource independence and vehicle controllability remain unresolved.",
+      "mitigation": "Complete target and vehicle campaigns, assess the residual risk and authorize only the accepted configuration.",
+      "risk": {
+        "hazard": "Residual integration and vehicle risk",
+        "exposure": "Host evidence stops at the component boundary",
+        "barrier": "Scoped response and operational acceptance",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "debrief",
+          "label": "Review the distinction the dissent exposed",
+          "next": "debrief",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "A useful objection needs a qualified path behind it.",
+      "kind": "debrief",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The sound route asks whether data is current, whether the surviving path is truly available under its assumptions, and whether the assembled vehicle can perform the required response. The shortcuts confused authenticity with freshness, separate hardware with independence, and a driver’s presence with a verified transition. These local choices create no approval record or permission to test a deployed vehicle.",
+      "consequence": "The candidate integration argument is clearer; the actual vehicle evidence is still required.",
+      "gap": "Target, HIL, controllability and operational acceptance are not supplied.",
+      "mitigation": "Continue through the engineering and accountable release gates.",
+      "risk": {
+        "hazard": "Unresolved assembled-system risk",
+        "exposure": "No actual vehicle was changed",
+        "barrier": "Independent challenge and product authority",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "restart",
+          "label": "Reopen the integration meeting and try another path",
+          "next": "start",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the integration evidence"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "critx-domain-evaluation/hephaestus",
+  "evaluation_id": "domain-posix-safety-cps",
+  "title": "Synthetic POSIX safety-related CPS profile",
+  "data_origin": "synthetic",
+  "domain": {
+    "id": "posix-safety-related-cps",
+    "label": "POSIX safety-related cyber-physical system",
+    "description": "A typed profile for bounded control-cycle, interlock, fault-response, and hazard-note observations; no POSIX controller or CPS was executed."
+  },
+  "profile": {
+    "id": "cps-interlock-fault-response",
+    "label": "CPS interlock and fault response",
+    "description": "Tailors checks to a control loop and fault boundary while leaving assurance applicability and acceptance to the domain owner."
+  },
+  "question": "Has the named safety domain owner determined whether this synthetic evidence is sufficient for the bounded CPS hazard decision?",
+  "criteria": [
+    {"id":"control-cycle-ms","label":"Control-cycle duration","kind":"numeric","unit":"ms","minimum":0.0,"maximum":1000.0,"categories":[],"max_bytes":null},
+    {"id":"interlock-proven","label":"Interlock observation","kind":"boolean","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":null},
+    {"id":"fault-response","label":"Fault response","kind":"category","unit":null,"minimum":null,"maximum":null,"categories":["safe-stop","degraded","unknown"],"max_bytes":null},
+    {"id":"hazard-note","label":"Hazard context note","kind":"text","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":1024}
+  ],
+  "cases": [
+    {"id":"posix-nominal","label":"Nominal control path","description":"Synthetic nominal CPS observations."},
+    {"id":"posix-sensor-fault","label":"Sensor fault path","description":"Synthetic fault-path observations with a missing interlock observation."}
+  ],
+  "records": [
+    {"id":"r-posix-nominal-cycle","case_id":"posix-nominal","criterion_id":"control-cycle-ms","status":"complete","value":18.4,"note":null,"evidence_ids":["ev-posix"]},
+    {"id":"r-posix-nominal-interlock","case_id":"posix-nominal","criterion_id":"interlock-proven","status":"complete","value":true,"note":null,"evidence_ids":["ev-posix"]},
+    {"id":"r-posix-nominal-reaction","case_id":"posix-nominal","criterion_id":"fault-response","status":"complete","value":"safe-stop","note":null,"evidence_ids":["ev-posix"]},
+    {"id":"r-posix-nominal-hazard","case_id":"posix-nominal","criterion_id":"hazard-note","status":"complete","value":"synthetic nominal path; owner must confirm hazard boundary","note":null,"evidence_ids":["ev-posix"]},
+    {"id":"r-posix-fault-cycle","case_id":"posix-sensor-fault","criterion_id":"control-cycle-ms","status":"failed","value":55.0,"note":"fault-path timing exceeded the precommitted observation procedure","evidence_ids":["ev-posix"]},
+    {"id":"r-posix-fault-interlock","case_id":"posix-sensor-fault","criterion_id":"interlock-proven","status":"missing","value":null,"note":"interlock observation was not captured","evidence_ids":["ev-posix"]},
+    {"id":"r-posix-fault-reaction","case_id":"posix-sensor-fault","criterion_id":"fault-response","status":"complete","value":"unknown","note":null,"evidence_ids":["ev-posix"]}
+  ],
+  "exclusions": [
+    {"case_id":"posix-sensor-fault","criterion_id":"hazard-note","reason":"Hazard narrative is excluded pending domain-owner review and remains absent rather than inferred."}
+  ],
+  "evidence": [
+    {"id":"ev-posix","path":"examples/domain-posix-safety-cps.txt","sha256":"sha256:f6fd48ddb4075a8331419ce058cfae6fb4ff8832fa3a53c51b611d7ee250ddb1","kind":"synthetic","subject":"domain-posix-safety-cps","source_locator":"example:posix-cps-cells","provenance":"Repository synthetic fixture; no POSIX controller, CPS execution, hazard determination, or safety certification occurred.","record_ids":["r-posix-nominal-cycle","r-posix-nominal-interlock","r-posix-nominal-reaction","r-posix-nominal-hazard","r-posix-fault-cycle","r-posix-fault-interlock","r-posix-fault-reaction"]}
+  ],
+  "extensions": [
+    {"namespace":"example.org","name":"tailoring","value":{"effects":["Uses control-cycle, interlock, fault-response, and hazard-note concepts.","Requires a safety domain owner to define hazard boundary, target POSIX environment, applicable assurance standard, and environment-specific validation."],"validation_executor":"Reports typed fixture cells and evidence digest; it does not execute a CPS or decide safety suitability."}},
+    {"namespace":"example.org","name":"owner_decision","value":{"domain_acceptance_question":"Has the safety domain owner accepted this evidence for the selected hazard boundary?","assurance_standards":"Owner must determine applicability and edition of IEC 61508, ISO 13849, or another applicable standard; no compliance or certification claim is made.","executed_platform":false,"safety_claim":"not_claimed"}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "regen",
+    "measure",
+    "--from",
+    "jsonl",
+    "--to",
+    "json",
+    "--input",
+    "csv-to-jsonl/result.jsonl",
+    "--output",
+    "jsonl-to-json",
+    "--json"
+  ],
+  "file": "result.json",
+  "sha256": "8c5352ef1c858eb7b6685105d06520032d86f5350d420f820aebaf6623067f9c"
+}

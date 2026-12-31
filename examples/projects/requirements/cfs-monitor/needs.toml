@@ -1,0 +1,23 @@
+[needs]
+id_regex = "^[a-zA-Z][a-zA-Z0-9_]*$"
+id_required = true
+
+[needs.types.row]
+title = "Source row"
+prefix = "ROW_"
+
+[needs.fields.summary]
+nullable = true
+schema = { type = "string" }
+
+[needs.fields.source_id]
+nullable = true
+schema = { type = "string" }
+
+[needs.fields.description]
+nullable = true
+schema = { type = "string" }
+
+[needs.fields.rationale]
+nullable = true
+schema = { type = "string" }

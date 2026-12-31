@@ -1,0 +1,11 @@
+id = "kani"
+tool = "kani@installed"
+executable = "cargo"
+argv = ["kani", "--locked", "--offline", "--default-unwind", "8", "--output-format=terse"]
+data_only = false
+reader = "kani-json"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace", cargo-configuration = "listed" }
+outputs = { report = { from = "stdout", dialect = "kani-json" } }
+target = "native"

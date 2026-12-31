@@ -1,0 +1,150 @@
+{
+  "format": "critx-execution-ledger/2",
+  "store": "fixture-ledger",
+  "mission": "fixture-mission",
+  "provider": {
+    "implementation": "fixture",
+    "version": "1",
+    "namespace": "fixture",
+    "binding": "sha256:b0456ba8799fcd2505a9ee4cddee4a0ab48bf4723c87a3f3aa25b4e5580f66b4"
+  },
+  "revision": 2,
+  "parent": "sha256:58e8912a423c97ce270a1b178f470100a6365a1d821992970cd94e33a477ca10",
+  "next_fence": 0,
+  "operations": {
+    "first": {
+      "attempt": "first",
+      "request": "first-request",
+      "operation_id": "first-operation",
+      "plan": {
+        "id": "plan.json",
+        "format": "critx.plan/1",
+        "digest": "sha256:7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae",
+        "bytes": 9
+      },
+      "dispatch": "sha256:1ae0449100ea83f994bc33cff1b30b3ee394d0aafe172cdfa7dd49677bfac5dd",
+      "retained_inputs": [],
+      "semantic_preferences": "sha256:6bea0bdc5c3d60ced0dd7f71d1314cd3d51d740468802955515fc71cecd1cd15",
+      "registry": {
+        "id": "registry",
+        "format": "raw/1",
+        "digest": "sha256:872491a30d60d598962de6e7b834ab76b2aa65fbab102c6ebaaae6acdc238822",
+        "bytes": 8
+      },
+      "authority": {
+        "mission": "fixture-mission",
+        "principal": "owner",
+        "delegates": [],
+        "issuer": "host",
+        "scope": "sha256:5f161c9149882e0e10124bc5dd5c11f0fbe8ec452edd52bcec76b01e9252cb33",
+        "policy": {
+          "id": "policy",
+          "format": "raw/1",
+          "digest": "sha256:823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812",
+          "bytes": 6
+        },
+        "gates": [],
+        "expires_at_ms": 100
+      },
+      "actor": {
+        "principal": "owner",
+        "issuer": "host",
+        "authentication_binding": "sha256:4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145",
+        "authority_binding": "sha256:bdf49c3c3882102fc017ffb661108c63a836d065888a4093994398cc55c2ea2f",
+        "policy_generation": 1
+      },
+      "state": "admitted",
+      "maximum_parallel": 1,
+      "deadline_ms": 100,
+      "remaining_reservations": 10,
+      "activities": {
+        "verify": {
+          "selection": {
+            "catalog_entry": "tool.toml",
+            "policy": "policy",
+            "reader": {
+              "id": "reader",
+              "version": "1",
+              "build": "1"
+            },
+            "parameters": {},
+            "features": [],
+            "subjects": {},
+            "inputs": {},
+            "required_outputs": []
+          },
+          "role": "verify",
+          "dispatch_basis": null,
+          "cell_id": "cell",
+          "run_id": "first-run",
+          "target": "linux",
+          "check": "test",
+          "activity": "verify",
+          "effect": "first-effect",
+          "definition": {
+            "id": "tool.toml",
+            "format": "raw/1",
+            "digest": "sha256:e5f32517054656e137b83161917831c7ba20cd420dc8c956378a6016bc253a17",
+            "bytes": 9
+          },
+          "capability": {
+            "id": "capability",
+            "format": "raw/1",
+            "digest": "sha256:38a5be91af79d7e5ba9809bf383c699b6864ee50446239fe56a45e32b84638fe",
+            "bytes": 10
+          },
+          "dependencies": [],
+          "effect_class": "pure",
+          "retry": {
+            "maximum_deliveries": 1,
+            "strategy": "never",
+            "reconciliation_capability": null
+          },
+          "limits": {
+            "wall_ms": 1,
+            "cpu_ms": 1,
+            "memory_bytes": 1,
+            "processes": 1,
+            "scratch_bytes": 1,
+            "output_bytes": 1,
+            "log_bytes": 1,
+            "cancel_grace_ms": 1
+          },
+          "capability_parallel": 1,
+          "state": "reserved",
+          "delivery": 0,
+          "fence": 0,
+          "admitted_fence": 0,
+          "reconciliation": "not_required",
+          "reconciliation_observations": 0,
+          "stop_observed": false,
+          "owner": null,
+          "request": null,
+          "authority_binding": null,
+          "started_at_ms": null,
+          "completed_at_ms": null,
+          "atomic_deadline_ms": null,
+          "lease_expires_at_ms": null,
+          "result": null,
+          "last_observation": null,
+          "observer": null
+        }
+      },
+      "receipt": null,
+      "admitted_at_ms": 10,
+      "controls": {},
+      "pause_latched": false,
+      "cancellation_latched": false,
+      "cancellation_targets": []
+    }
+  },
+  "last_request": "first-request",
+  "intent": "sha256:2cbb4b7dc1a09dc80a4fd641b47bc5869bd463708b6a387c1c87d3ff24f4f8d4",
+  "last_scope": {
+    "mission": "fixture-mission",
+    "resource": "fixture-ledger",
+    "action": "request_execution",
+    "destination": "sha256:b0456ba8799fcd2505a9ee4cddee4a0ab48bf4723c87a3f3aa25b4e5580f66b4:admit",
+    "artifact": "sha256:7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae"
+  }
+}

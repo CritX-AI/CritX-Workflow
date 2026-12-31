@@ -1,0 +1,10 @@
+[package]
+name = "native-sample"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+sample-errno = "=0.1.0"

@@ -1,0 +1,18 @@
+hazards	requirement	test	result	harness	result	scope
+HAZ_START	REQ_MA_1	req_ma_1	passed	monitor_dispatch	failed	local requirement
+HAZ_HOT,HAZ_COLD	REQ_MA_2	req_ma_2	passed	monitor_dispatch	failed	local requirement
+HAZ_HOT	REQ_MA_3	req_ma_3	passed	monitor_dispatch	failed	local requirement
+HAZ_HOT	REQ_MA_4	req_ma_4	passed	monitor_dispatch	failed	local requirement
+HAZ_HOT	REQ_MA_5	req_ma_5	passed	monitor_dispatch	failed	local requirement
+HAZ_START	REQ_MHS_1	req_mhs_1	passed	regulator_dispatch	passed	local requirement
+HAZ_COLD	REQ_MHS_2	req_mhs_2	passed	regulator_dispatch	passed	local requirement
+HAZ_HOT	REQ_MHS_3	req_mhs_3	passed	regulator_dispatch	passed	local requirement
+HAZ_COLD	REQ_MHS_4	req_mhs_4	passed	regulator_dispatch	passed	local requirement
+HAZ_HOT	REQ_MHS_5	req_mhs_5	passed	regulator_dispatch	passed	local requirement
+HAZ_COLD	REQ_MHS_5	req_mhs_5	passed	regulator_dispatch	passed	contributing cause
+HAZ_HOT	-	-	-	-	not controlled here	wrong or invalid shared reading
+HAZ_HOT	-	-	-	-	not controlled here	mode selection
+HAZ_COLD	-	-	-	-	not controlled here	wrong or invalid shared reading
+HAZ_COLD	-	-	-	-	not controlled here	mode selection
+HAZ_START	-	-	-	-	not controlled here	wrong or invalid shared reading
+HAZ_START	-	-	-	-	not controlled here	mode selection

@@ -1,0 +1,38 @@
+{
+  "format": "regen.diagram/1",
+  "id": "isolette-alarm",
+  "title": "An alarm at the limit",
+  "description": "If the alarm clears too early, trace the two boundary claims to their common proof and look for the unverified input.",
+  "root": "case",
+  "views": [
+    {
+      "id": "case",
+      "title": "Alarm behavior",
+      "description": "The proof covers a single dispatch, not the sensor or the mode selector.",
+      "size": "fit",
+      "layout": {
+        "kind": "assurance_case"
+      },
+      "nodes": [
+        {"id": "G1", "label": "Sustain the warning", "data": {"kind": "goal", "statement": "The monitor keeps a warning active until recovery from overheating (HAZ_HOT).", "status": "in_progress"}},
+        {"id": "C1", "label": "Normal mode", "data": {"kind": "context", "statement": "Ordered limits and whole-degree samples from −20 through 60 °C."}},
+        {"id": "S1", "label": "Separate the cases", "data": {"kind": "strategy", "statement": "Consider an excursion, an endpoint and the source of the reading separately."}},
+        {"id": "G2", "label": "Signal an excursion", "data": {"kind": "goal", "statement": "REQ_MA_2: A sample outside the interval turns the alarm on.", "status": "supported"}},
+        {"id": "G3", "label": "Remember the limit", "data": {"kind": "goal", "statement": "REQ_MA_3: At either endpoint the previous command survives.", "status": "supported"}},
+        {"id": "G4", "label": "Trust the reading", "data": {"kind": "goal", "statement": "The shared sample and the selected mode reflect the chamber.", "status": "planned", "undeveloped": true}},
+        {"id": "Sn1", "label": "Kani dispatch proof", "data": {"kind": "solution", "statement": "Kani dispatch proof for the corrected thermostat.", "status": "supported", "evidence": {"path": "examples/projects/corpus/isolette/after/kani.txt", "sha256": "65fc7f1c138084e3e08f565e99547586a6b117ce96d7661f76e15952f5537634", "kind": "proof"}}},
+        {"id": "Sn2", "label": "Endpoint regression", "data": {"kind": "solution", "statement": "Endpoint regression for the corrected thermostat.", "status": "supported", "evidence": {"path": "examples/projects/corpus/isolette/after/tests.txt", "sha256": "0c9007e92a83b76c0cd463e8829ec69d8a73ecd82ac4df1b0f55d3ab79b06553", "kind": "test"}}}
+      ],
+      "edges": [
+        {"id": "G1-C1", "from": "G1", "to": "C1", "relation": "in_context_of"},
+        {"id": "G1-S1", "from": "G1", "to": "S1", "relation": "supported_by"},
+        {"id": "S1-G2", "from": "S1", "to": "G2", "relation": "supported_by"},
+        {"id": "S1-G3", "from": "S1", "to": "G3", "relation": "supported_by"},
+        {"id": "S1-G4", "from": "S1", "to": "G4", "relation": "supported_by"},
+        {"id": "G2-Sn1", "from": "G2", "to": "Sn1", "relation": "supported_by"},
+        {"id": "G3-Sn1", "from": "G3", "to": "Sn1", "relation": "supported_by"},
+        {"id": "G3-Sn2", "from": "G3", "to": "Sn2", "relation": "supported_by"}
+      ]
+    }
+  ]
+}

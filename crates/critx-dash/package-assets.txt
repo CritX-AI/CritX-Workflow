@@ -1,0 +1,2 @@
+crates/critx-state/tests/fixtures/execution.json
+crates/critx-workflow/tests/fixtures/release-description/suite.json

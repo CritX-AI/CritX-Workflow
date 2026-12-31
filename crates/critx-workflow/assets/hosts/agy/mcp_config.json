@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "workflow": {
+      "command": "{{critx-workflow-mcp}}",
+      "args": ["--root", "{{root}}"]
+    },
+    "cert": {
+      "command": "{{critx-cert-mcp}}",
+      "args": ["--root", "{{examination-root}}"]
+    },
+    "regen": {
+      "command": "{{regen}}",
+      "args": ["mcp"]
+    }
+  }
+}

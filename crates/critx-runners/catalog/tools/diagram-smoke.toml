@@ -1,0 +1,11 @@
+id = "diagram-smoke"
+tool = "python3@installed"
+executable = "python3"
+argv = ["scripts/diagram_smoke.py", "--binary", "{built:release/regen}"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"

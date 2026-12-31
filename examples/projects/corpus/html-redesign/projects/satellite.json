@@ -1,0 +1,309 @@
+{
+  "slug": "satellite",
+  "title": "Time Out of Orbit",
+  "kicker": "Flight operations · GEO anomaly investigation",
+  "plain_intro": "At eclipse entry, a satellite’s most reassuring instrument begins telling the same story twice. Then three times. Four months into service, the spacecraft still occupies its assigned geostationary neighborhood; it is the evidence about its pointing that has slipped out of the present. Mara Vale must protect the mission while her team decides which apparent reality deserves a command.",
+  "engineer_bridge": "The distinction is acquisition validity versus transport health. A newly delivered packet can contain an old star-tracker sample. The isolated mitigation checks sample age and sequence, qualifies a secondary source, bounds inertial hold, and requests the existing safe mode. It does not implement attitude control or issue flight commands.",
+  "nav_labels": [
+    "Mission scene",
+    "Anomaly anatomy",
+    "Crew & partners",
+    "Flight decision",
+    "Engineering dossier"
+  ],
+  "phases": [
+    {
+      "id": "normal",
+      "label": "Nominal pointing",
+      "caption": "The spacecraft uses stars to check which way it is facing, while its antenna maintains a link to the ground.",
+      "plain": "A star tracker is a camera that recognizes star patterns. The control system combines its orientation estimate with motion sensors. Geostationary service keeps the satellite approximately above one longitude; the illustration compresses the enormous distances involved.",
+      "engineering": "Two qualified trackers and gyro propagation provide observations to an existing attitude controller. New sensor acquisitions and packet envelopes normally advance together. Common power, clocks, drivers and optical exclusions still need explicit independence analysis. This illustration is a scripted explanation, not an orbital or control simulation."
+    },
+    {
+      "id": "anomaly",
+      "label": "Eclipse anomaly",
+      "caption": "Near eclipse entry, fresh packets carry the same acquisition again. The primary tracker appears calm while independent observations show motion.",
+      "plain": "It is like receiving a newly delivered envelope containing yesterday’s photograph. Successful delivery does not make the photograph current. The mission team keeps several explanations open, including real motion, sensor limitations and a software timing fault.",
+      "engineering": "In the fabricated fixture, transport counters continue while acquisition sequence 4102 repeats. Independent tracker angles and gyro increments disagree with the frozen primary value. A toy DMA-ownership model reproduces one possible mechanism; it does not establish the cause in actual flight software. Missing radiation-error logs do not exclude radiation effects."
+    },
+    {
+      "id": "mitigation",
+      "label": "Bounded mitigation",
+      "caption": "Reject the repeated measurement, use a qualified secondary source, and preserve an independent route to safe mode.",
+      "plain": "The change teaches the system to ask whether a reading is new and usable. If the backup is also unavailable, it asks the existing spacecraft protection system to take over after a limited interval. The team still has to prove those limits are safe on the real spacecraft.",
+      "engineering": "Synthetic allocations are a 50 ms monitor period, sample age at most 100 ms, three new primary samples before recovery, and safe-mode request at 500 ms of continuous hold. Seven host test groups pass. Control stability, target timing, real driver behavior, hardware fault campaigns and uplink/rollback rehearsal remain open release obligations."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Aster Reach Operations",
+      "role": "Spacecraft owner and mission operator",
+      "owns": "Operational telemetry, payload service commitments, command authority and flight-window selection.",
+      "decision": "Restricts payload operation during affected eclipse periods and refuses activation during a maneuver or weak communications window.",
+      "conflict": "Service availability creates pressure to reset quickly, but a reset could erase useful evidence or reduce recoverability. The operator freezes the incident record before authorizing diagnostics."
+    },
+    {
+      "name": "Meridian Bus Systems",
+      "role": "Spacecraft prime contractor and software integrator",
+      "owns": "The attitude-control integration, decoder contracts, monitor patch, configuration baseline and inactive-bank update package.",
+      "decision": "Accepts a freshness defense without declaring the flight-driver root cause closed, and allocates target timing and safe-mode verification to named teams.",
+      "conflict": "The supplier calls the packets valid while the operator sees pointing loss. The integrator separates packet integrity from sample validity and makes both obligations explicit."
+    },
+    {
+      "name": "Northstar Optics Works",
+      "role": "Star-tracker and interface supplier",
+      "owns": "Acquisition-counter semantics, reboot behavior, quality flags, calibration and the tracker interface change record.",
+      "decision": "Provides a bounded counter/reset contract and a replay fixture, while stating that a valid quality flag is not a freshness guarantee.",
+      "conflict": "Its component tests pass, but the integrated system rewraps a sample in new transport packets. Supplier acceptance becomes conditional on an acquisition-epoch handshake and target bus reproduction."
+    },
+    {
+      "name": "Clearline Space Assurance",
+      "role": "Independent product-assurance reviewer acting for the mission customer",
+      "owns": "Evidence adequacy review, findings, independence challenges and the assessment recommendation; the mission authority retains flight-release authority.",
+      "decision": "Rejects an AI-written claim that the toy DMA reproduction proves the on-orbit cause, and keeps activation blocked until required target and operations evidence is accepted.",
+      "conflict": "A complete-looking generated report is not enough. The reviewer requires the unproved hypothesis, rejected alternatives and unavailable target results to remain visible."
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "Aster Reach Operations",
+      "to": "Meridian Bus Systems",
+      "artifact": "Frozen incident package: raw packets, command history, clock-correlation uncertainty and payload symptoms.",
+      "gate": "Preserve original data and decoder identity before creating a normalized timeline.",
+      "scenario_impact": "The AI can correlate eclipse events without silently replacing acquisition time with ground reception time."
+    },
+    {
+      "from": "Northstar Optics Works",
+      "to": "Meridian Bus Systems",
+      "artifact": "Versioned tracker contract covering acquisition sequence, quality meaning, counter horizon and reboot epoch.",
+      "gate": "The integrator must satisfy the acquisition-epoch and reset assumptions or reject the reuse.",
+      "scenario_impact": "The proposed mitigation gains a real interface obligation instead of trusting a generic sensor-valid bit."
+    },
+    {
+      "from": "Meridian Bus Systems",
+      "to": "Clearline Space Assurance",
+      "artifact": "Bounded patch, hazard delta, requirement links, seven host-test groups, open target tests and deployment/rollback rehearsal plan.",
+      "gate": "Assessment distinguishes observed host results, synthetic model behavior and evidence still required from flight-representative equipment.",
+      "scenario_impact": "The reviewer permits continued qualification work but does not recommend a flight release on host tests alone."
+    },
+    {
+      "from": "Clearline Space Assurance",
+      "to": "Aster Reach Operations",
+      "artifact": "Assessment findings and an explicit blocked-release recommendation until target and recovery obligations close.",
+      "gate": "A future flight authorization must bind the accepted evidence, exact image digest, compatible configuration and safe operational window.",
+      "scenario_impact": "Neither the model nor the integrator can turn a generated report into command authority. The demonstration ends with no operational deployment."
+    }
+  ],
+  "takeaways": [
+    "A healthy communication channel can deliver an unhealthy measurement.",
+    "A justified mitigation and a proven root cause are different engineering decisions.",
+    "Supplier assumptions, operator constraints and independent scrutiny change what may be released."
+  ],
+  "glossary": [
+    {
+      "term": "Attitude",
+      "meaning": "The direction a spacecraft faces, rather than its position in orbit."
+    },
+    {
+      "term": "Star tracker",
+      "meaning": "An optical instrument that estimates orientation by matching observed stars to a catalogue."
+    },
+    {
+      "term": "Eclipse",
+      "meaning": "A period when Earth blocks direct sunlight from reaching the spacecraft."
+    },
+    {
+      "term": "DMA ownership",
+      "meaning": "The rules deciding when hardware or software may read or update a memory buffer."
+    },
+    {
+      "term": "Safe mode",
+      "meaning": "A separately engineered protective operating state intended to preserve essentials such as power and command access."
+    }
+  ],
+  "original_title": "Eclipse Replay Sentinel",
+  "homage": {
+    "work": "Time Out of Joint",
+    "note": "A nod to Philip K. Dick’s Time Out of Joint: here, the dislocation lies between delivery and acquisition. The story and characters are original; the physics remains subject to verification."
+  },
+  "narrative_aside": "The packet has arrived on time. Its contents appear to have taken a more philosophical position.",
+  "people": [
+    {
+      "name": "Mara Vale",
+      "role": "Mission duty authority",
+      "organization": "Aster Reach Operations",
+      "responsibility": "Owns the operational response, command constraints and choice of an acceptable activation window.",
+      "authority": "May suspend affected payload activity and withhold command authorization; authorizes a specific flight change only within the operator’s established delegation.",
+      "limits": "Does not approve her own technical verification or convert a supplier recommendation into accepted flight evidence.",
+      "evidence": "Incident baseline, spacecraft configuration, communications and maneuver plan, recovery readiness and independently assessed change package.",
+      "escalation": "Keeps activation blocked and escalates unresolved control or recovery risks to the mission safety authority."
+    },
+    {
+      "name": "Ilan Mercer",
+      "role": "Flight-software change owner",
+      "organization": "Meridian Bus Systems",
+      "responsibility": "Maintains the hypothesis register, bounded monitor patch and requirement-to-test links; allocates integration obligations.",
+      "authority": "May propose and revise the change and request bench or simulator runs within the test plan.",
+      "limits": "Cannot authorize uplink or activation, sign independent verification of his own change, or mark the flight-driver cause resolved from the toy model.",
+      "evidence": "Source and toolchain baseline, patch review, counterexamples, host results, open target tests and compatibility record.",
+      "escalation": "Raises unresolved assumptions to Mara Vale and the assurance reviewer before requesting a flight decision."
+    },
+    {
+      "name": "Nessa Corin",
+      "role": "Sensor-interface contract owner",
+      "organization": "Northstar Optics Works",
+      "responsibility": "Defines acquisition counters, reset epochs, flags and timing semantics for the supplied tracker version.",
+      "authority": "Issues supplier interface evidence and accepts or rejects claims about the tracker’s specified behavior.",
+      "limits": "Cannot establish integrated bus behavior or spacecraft stability from component qualification alone.",
+      "evidence": "Versioned interface contract, reset tests, calibration and quality-flag limitations.",
+      "escalation": "Flags any unmet acquisition-epoch or timing assumption to the integrator as an unresolved acceptance condition."
+    },
+    {
+      "name": "Tomas Arlen",
+      "role": "Independent verification lead",
+      "organization": "Meridian Bus Systems",
+      "responsibility": "Challenges the patch with tests derived from requirements and faults, under review arrangements independent of its author.",
+      "authority": "Rejects a verification result or stops an unsafe bench campaign within the agreed test authority.",
+      "limits": "Shares an organization with the integrator; that fact and review independence are declared. He does not own flight release.",
+      "evidence": "Reviewed test oracle, equipment configuration, raw test logs, coverage rationale and failed or skipped cases.",
+      "escalation": "Reports unresolved target timing, stability or recovery failures directly to product assurance and the mission authority."
+    },
+    {
+      "name": "Sera Holt",
+      "role": "Independent product-assurance reviewer",
+      "organization": "Clearline Space Assurance",
+      "responsibility": "Assesses the adequacy of the evidence and the separation of observed results from hypotheses.",
+      "authority": "Issues findings and an assessment recommendation; may withhold a favorable recommendation.",
+      "limits": "Cannot command the spacecraft or accept operational residual risk for the mission owner.",
+      "evidence": "Sampled end-to-end trace walks, provenance records, rejected alternatives, target results and closure of previous findings.",
+      "escalation": "Maintains a blocking finding when an assumption is being presented as an established fact."
+    }
+  ],
+  "decision_example": {
+    "id": "ILLUSTRATIVE-SAT-DEC-01",
+    "question": "May the freshness patch be activated on the deployed spacecraft?",
+    "proposer": "Ilan Mercer — flight-software change owner",
+    "accountable": "Mara Vale — mission duty authority within the operator’s delegation",
+    "challenger": "Sera Holt — independent product-assurance reviewer, informed by Tomas Arlen’s verification record",
+    "evidence": [
+      "Seven host test groups passed on the supplied component example.",
+      "The toy DMA model reproduces one possible mechanism; the actual flight-driver cause is not established.",
+      "Target timing, closed-loop stability, hardware fault campaigns and uplink/recovery rehearsal remain open."
+    ],
+    "options": [
+      "Activate based on the host results.",
+      "Continue controlled bench investigation and keep flight activation blocked.",
+      "Withdraw the candidate and investigate a different mitigation if the proposed bounds cannot be substantiated."
+    ],
+    "decision": "Keep flight activation blocked. Retain the candidate for controlled investigation only.",
+    "rationale": "The component evidence does not establish that the integrated spacecraft response and recovery remain within accepted limits.",
+    "revisit": "Reopen only for a uniquely identified hardware/software configuration after the named target and operations obligations are closed and independently assessed.",
+    "record": "Record decision time, configuration hashes, evidence revisions, unresolved findings, reviewer identity and competence, delegated authority, dissent and the explicit scope of the decision. This is an illustrative record, not an executed flight approval."
+  },
+  "story": {
+    "logline": "A punctual spacecraft delivers news from the wrong moment.",
+    "hook": "What if the healthiest-looking signal is the one keeping the mission in the past?",
+    "stakes": "Preserve pointing, recoverability and the ability to investigate. A hurried reset may erase the clue; an unproved patch may create a different emergency.",
+    "acts": [
+      {
+        "id": "appointment",
+        "label": "The appointment",
+        "title": "Eclipse is on the calendar. The anomaly is not.",
+        "narration": "Mara Vale begins an eclipse watch with a spacecraft four months into geostationary service. The antenna should keep its useful appointment with Earth while the star trackers keep track of the sky. Ground telemetry arrives in orderly succession. It is the sort of uneventful shift everyone would happily decline to turn into a novel.",
+        "phase": "normal",
+        "focus": "environment",
+        "clue": "The orbit is not the first suspect. Pointing observations are.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Meet the spacecraft and its boundaries"
+        }
+      },
+      {
+        "id": "envelope",
+        "label": "The contradiction",
+        "title": "A new envelope. The same old sky.",
+        "narration": "Near the shadow boundary, the primary tracker reports a calm attitude while other observations indicate movement. Its packets are new; the acquisition inside them repeats. Ilan Mercer lays the two counters beside one another. The communications system has delivered precisely what it was given. Unfortunately, punctuality is not the same thing as remembering which century it is.",
+        "phase": "anomaly",
+        "focus": "signal",
+        "clue": "Transport progress can conceal a frozen acquisition.",
+        "technical_link": {
+          "panel": "dossier",
+          "label": "Inspect the contradictory observations"
+        }
+      },
+      {
+        "id": "three-clues",
+        "label": "Three clues",
+        "title": "Ask which clock the evidence belongs to.",
+        "narration": "Nessa Corin brings the tracker’s acquisition and reset contract. Tomas Arlen compares the primary reading with the secondary tracker and gyro increments. Reception time, packet time and acquisition history are kept separate. A toy ownership model reproduces one possible software mechanism. Useful: a hypothesis with a test. Insufficient: a confession from the actual flight driver.",
+        "phase": "anomaly",
+        "focus": "fault",
+        "clue": "A reproduction narrows the investigation; it does not identify the flight cause.",
+        "technical_link": {
+          "panel": "partners",
+          "label": "Follow the people and evidence handoffs"
+        }
+      },
+      {
+        "id": "smaller-promise",
+        "label": "A smaller promise",
+        "title": "Change the trust decision, not the laws of motion.",
+        "narration": "The proposed monitor asks whether a sample is new and usable before letting the existing controller rely on it. A qualified secondary source can take over; bounded hold and the independent safe-mode route remain explicit. The patch does not gain the power to improvise spacecraft control. Its virtue is a smaller, inspectable promise.",
+        "phase": "mitigation",
+        "focus": "response",
+        "clue": "Reject stale input; preserve the existing control and protection boundaries.",
+        "technical_link": {
+          "panel": "system",
+          "label": "Examine the bounded mitigation"
+        }
+      },
+      {
+        "id": "permission",
+        "label": "The withheld key",
+        "title": "Seven host groups pass. The uplink key stays put.",
+        "narration": "Sera Holt reads the results and the omissions together. The host example behaves as checked; target timing, integrated stability and recovery rehearsal remain unresolved. Mara keeps flight activation blocked. The ending is deliberately unfinished: the team has earned a better experiment and a candidate mitigation, not permission to substitute a plausible story for a controlled spacecraft.",
+        "phase": "mitigation",
+        "focus": "evidence",
+        "clue": "A candidate patch is not a flight authorization.",
+        "technical_link": {
+          "panel": "assurance",
+          "label": "Open the evidence and activation gates"
+        }
+      }
+    ],
+    "closing": "The mystery can remain open while the mitigation becomes more precise. The next chapter belongs to evidence the flight team can actually defend.",
+    "homage_note": "A nod to Philip K. Dick’s Time Out of Joint: here, the dislocation lies between delivery and acquisition. The story and characters are original; the physics remains subject to verification."
+  },
+  "book": {
+    "opening": "Four months above Earth, a satellite begins telling yesterday’s story.",
+    "preview": "Fresh envelopes. Yesterday’s sky.",
+    "acts": [
+      {
+        "title": "An ordinary night",
+        "caption": "The satellite keeps watch above Earth. For once, everyone would welcome a boring shift.",
+        "next": "Look closer"
+      },
+      {
+        "title": "The sky gets stuck",
+        "caption": "New messages arrive. Inside them, one tracker repeats the same old view. The delivery service is blameless.",
+        "next": "Compare the clues"
+      },
+      {
+        "title": "Ask another pair of eyes",
+        "caption": "The team compares a second tracker, the motion sensors, and the original timestamps. Three clocks deserve three questions.",
+        "next": "Try a smaller fix"
+      },
+      {
+        "title": "Trust must be earned",
+        "caption": "A proposed guard rejects repeated readings. A qualified backup may help; safe-mode protection remains separate.",
+        "next": "Ask for proof"
+      },
+      {
+        "title": "The key stays on Earth",
+        "caption": "Small tests pass on the ground. Flight timing and recovery still need proof. The uplink key can wait.",
+        "next": "Open the evidence"
+      }
+    ],
+    "ending": "Follow the evidence before anything leaves the ground."
+  }
+}

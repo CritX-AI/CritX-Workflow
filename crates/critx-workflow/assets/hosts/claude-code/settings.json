@@ -1,0 +1,84 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{critx-workflow}}",
+            "args": [
+              "host",
+              "hook",
+              "session-start",
+              "--root",
+              "{{root}}"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{critx-workflow}}",
+            "args": [
+              "host",
+              "hook",
+              "post-tool",
+              "--root",
+              "{{root}}"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{critx-workflow}}",
+            "args": [
+              "host",
+              "hook",
+              "pre-tool",
+              "--root",
+              "{{root}}"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__critx-workflow__critx_workflow_capabilities",
+      "mcp__critx-cert__critx_cert_evaluate",
+      "Bash({{critx-workflow}} assurance-check *)",
+      "Bash({{critx-workflow}} dossier-review *)",
+      "Bash({{critx-workflow}} evaluate *)",
+      "Bash({{critx-workflow}} assurance-case-inspect *)",
+      "Bash({{critx-workflow}} assurance-case-plan *)",
+      "Bash({{critx-workflow}} assurance-case-fold *)",
+      "Bash({{critx-workflow}} assurance-case-project *)",
+      "Bash({{critx-workflow}} assurance-set-check *)",
+      "Bash({{critx-workflow}} assurance-set-plan *)",
+      "Bash({{critx-workflow}} assurance-set-refresh *)",
+      "Bash({{critx-workflow}} archive-verify *)",
+      "Bash({{critx-workflow}} host status *)",
+      "Bash({{critx-workflow}} host check *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh release *)",
+      "Bash(cargo publish *)"
+    ]
+  }
+}

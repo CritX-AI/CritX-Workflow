@@ -1,0 +1,4 @@
+corrected test on baseline code at 39 °C with previous On; rustc 1.100.1 (20ddd0171 2026-11-25)
+test tests::req_ma_3 ... FAILED
+left: Off
+ right: On

@@ -1,0 +1,33 @@
+{
+  "fields": [
+    "Summary",
+    "Requirement ID",
+    "Description",
+    "Requirement Rationale"
+  ],
+  "multiline_rows": 21,
+  "named_rows": 414,
+  "physical_lines": 744,
+  "rows": 596,
+  "selection": [
+    "EVS4000",
+    "EVS4010",
+    "cSB4301",
+    "cSB4303",
+    "cSB4305",
+    "cSB4308",
+    "cSB4311",
+    "cSB4315",
+    "cSB4319",
+    "cSB4323",
+    "cSB4324",
+    "cTBL6300",
+    "cTBL6305",
+    "cTBL6305.1",
+    "cTBL6305.2",
+    "cTBL6306",
+    "cTIME2304"
+  ],
+  "sha256": "a882610cd282660c1dc457ee8b4d128f567811767d100812987833a1e1089017",
+  "unnamed_rows": 182
+}

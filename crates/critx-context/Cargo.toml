@@ -1,0 +1,49 @@
+[package]
+name = "critx-context"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Lossless conversation archives and context folding for CritX Workflow"
+readme = "README.md"
+keywords = ["critx", "workflow", "context", "archive"]
+categories = ["development-tools"]
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/LICENSE.integrations",
+    "/source-provenance.json",
+    "/examples/**",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = []
+unix-store = ["dep:rustix", "dep:getrandom"]
+redb-catalog = ["unix-store", "dep:redb"]
+sqlite-index = ["dep:rusqlite"]
+
+[dependencies]
+rusqlite = { version = "=0.41.0", default-features = false, features = ["bundled"], optional = true }
+critx-wire.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+redb = { version = "=4.4.0", optional = true }
+rustix = { version = "1.1.2", features = ["fs", "process"], optional = true }
+getrandom = { version = "0.3.3", optional = true }
+
+# Retain the source workspace's unsafe-code prohibition for every target.
+
+[lints]
+workspace = true

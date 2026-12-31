@@ -1,0 +1,7 @@
+{
+  "schema": "regen.local-build-pointer/1",
+  "stream_id": "example-product-progress",
+  "sequence": 2,
+  "sha256": "6def6cdaaed26a3cd5dafc1424d2c1ddfc7e447f6e52d60adcfa628ee59cd418",
+  "record": "records/6def6cdaaed26a3cd5dafc1424d2c1ddfc7e447f6e52d60adcfa628ee59cd418.json"
+}

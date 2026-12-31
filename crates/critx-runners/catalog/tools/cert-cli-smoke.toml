@@ -1,0 +1,11 @@
+id = "cert-cli-smoke"
+tool = "{cert-bin}@installed"
+executable = "{built:debug/critx-cert}"
+argv = ["capabilities"]
+data_only = false
+reader = "json"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "json" } }
+target = "native"

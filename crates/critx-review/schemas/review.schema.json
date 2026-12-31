@@ -1,0 +1,1119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:schema:review:1",
+  "$ref": "#/$defs/Review",
+  "$defs": {
+    "Purpose": {
+      "enum": [
+        "draft",
+        "delivered_change"
+      ]
+    },
+    "ActorKind": {
+      "enum": [
+        "person",
+        "agent"
+      ]
+    },
+    "Observed": {
+      "enum": [
+        "rendered",
+        "opened",
+        "examined"
+      ]
+    },
+    "Verdict": {
+      "enum": [
+        "clean",
+        "finding"
+      ]
+    },
+    "WaiverClass": {
+      "enum": [
+        "mechanical",
+        "sampled",
+        "excluded"
+      ]
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "minor",
+        "major",
+        "blocking"
+      ]
+    },
+    "Waiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "item_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "class": {
+          "$ref": "#/$defs/WaiverClass"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Contains a character outside Unicode White_Space.",
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      },
+      "required": [
+        "actor",
+        "unit",
+        "revision",
+        "item_sha256",
+        "class",
+        "reason"
+      ]
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "critx.review/1"
+        },
+        "work_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "purpose": {
+          "$ref": "#/$defs/Purpose"
+        },
+        "profile": {
+          "$ref": "#/$defs/RecordRef"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Subject"
+          }
+        },
+        "baselines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Subject"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Unit"
+          }
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          }
+        },
+        "judgements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Judgement"
+          }
+        },
+        "waivers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Waiver"
+          }
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Actor"
+          }
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Origin"
+          }
+        },
+        "remarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Remark"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Comment"
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Proposal"
+          }
+        },
+        "dispositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Disposition"
+          }
+        },
+        "edits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Edit"
+          }
+        }
+      },
+      "required": [
+        "format",
+        "work_id",
+        "id",
+        "revision",
+        "purpose",
+        "profile",
+        "scope",
+        "subjects",
+        "baselines",
+        "evidence",
+        "units",
+        "observations",
+        "judgements",
+        "waivers",
+        "actors",
+        "origins",
+        "remarks",
+        "comments",
+        "proposals",
+        "dispositions",
+        "edits"
+      ]
+    },
+    "Scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "subjects",
+        "criteria"
+      ]
+    },
+    "Subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/Key"
+        },
+        "original": {
+          "$ref": "#/$defs/Bytes"
+        }
+      },
+      "required": [
+        "path",
+        "original"
+      ]
+    },
+    "Anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/Key"
+        },
+        "revision": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        }
+      },
+      "required": [
+        "document",
+        "revision",
+        "target"
+      ]
+    },
+    "Span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "Unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/Key"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "item_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "criterion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consequential": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "anchor",
+        "item_sha256",
+        "consequential"
+      ]
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "view": {
+          "type": "string"
+        },
+        "observed": {
+          "$ref": "#/$defs/Observed"
+        },
+        "selection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "actor",
+        "unit",
+        "revision",
+        "view",
+        "observed"
+      ]
+    },
+    "Judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "item_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "remarks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "unit",
+        "revision",
+        "item_sha256",
+        "verdict",
+        "remarks"
+      ]
+    },
+    "Actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ActorKind"
+        },
+        "user": {
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "organization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "user"
+      ]
+    },
+    "Origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RecordRef"
+        },
+        "session": {
+          "enum": ["local-session", null]
+        },
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentRun"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "run_id",
+        "source"
+      ]
+    },
+    "AgentRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "harness": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "route_receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "harness",
+        "model",
+        "effort"
+      ]
+    },
+    "Remark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cites": {
+          "type": ["array", "null"],
+          "items": {"type": "string"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "id": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "text": {
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "unmatched_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criterion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "kind",
+        "severity",
+        "text",
+        "anchor",
+        "evidence"
+      ]
+    },
+    "Comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/CommentTarget"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "target",
+        "text"
+      ]
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "expected_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "suggestion": {
+          "$ref": "#/$defs/Suggestion"
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "target",
+        "expected_sha256",
+        "suggestion"
+      ]
+    },
+    "Disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "remark": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "remark",
+        "action"
+      ]
+    },
+    "Edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/Key"
+        },
+        "before": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "after": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "replacements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Replacement"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "document",
+        "before",
+        "after",
+        "replacements"
+      ]
+    },
+    "Replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "replacement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "replacement"
+      ]
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "Bytes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Key"
+        },
+        "byte_len": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      },
+      "required": [
+        "key",
+        "byte_len",
+        "sha256"
+      ]
+    },
+    "RecordRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Key"
+        },
+        "format": {
+          "type": "string"
+        },
+        "byte_len": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      },
+      "required": [
+        "key",
+        "format",
+        "byte_len",
+        "sha256"
+      ]
+    },
+    "Target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "span"
+            },
+            "span": {
+              "$ref": "#/$defs/Span"
+            }
+          },
+          "required": [
+            "kind",
+            "span"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "quote"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "section": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "occurrence": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "quote"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "element"
+            },
+            "id": {
+              "type": "string"
+            },
+            "span": {
+              "$ref": "#/$defs/Span"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256Hex"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "span",
+            "sha256"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "section"
+            },
+            "heading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "heading"
+          ]
+        }
+      ]
+    },
+    "Evidence": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RecordRef"
+        },
+        {
+          "$ref": "#/$defs/Bytes"
+        }
+      ]
+    },
+    "CommentTarget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "anchor": {
+              "$ref": "#/$defs/Anchor"
+            }
+          },
+          "required": [
+            "anchor"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "remark": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "remark"
+          ]
+        }
+      ]
+    },
+    "Suggestion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "disposition": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "disposition"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "replacement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "replacement"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "insertion": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "insertion"
+          ]
+        }
+      ]
+    },
+    "Resolution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "disposition": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "disposition"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "edit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "edit"
+          ]
+        }
+      ]
+    },
+    "Action": {
+      "oneOf": [
+        {
+          "const": "accept"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "apply": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "proposal": {
+                  "type": "string"
+                },
+                "edit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "proposal",
+                "edit"
+              ]
+            }
+          },
+          "required": [
+            "apply"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reject": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          "required": [
+            "reject"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason",
+                "to"
+              ]
+            }
+          },
+          "required": [
+            "defer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "resolve": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": "string"
+                },
+                "support": {
+                  "$ref": "#/$defs/Resolution"
+                }
+              },
+              "required": [
+                "reason",
+                "support"
+              ]
+            }
+          },
+          "required": [
+            "resolve"
+          ]
+        }
+      ]
+    }
+  }
+}

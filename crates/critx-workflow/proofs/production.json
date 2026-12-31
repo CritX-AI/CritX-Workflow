@@ -1,0 +1,21 @@
+{
+  "platform": "x86_64-unknown-linux-gnu",
+  "verifier": "Kani Rust Verifier 0.68.0 (cargo plugin)",
+  "directory": ".",
+  "command": "CARGO_BUILD_BUILD_DIR=\"${CARGO_TARGET_DIR:-$PWD/target}/kani\" cargo kani --output-format=terse -j 2 --lib -p critx-workflow --no-default-features --features native --harness private_native_custody_excludes_every_group_and_other_permission",
+  "inputs": {
+    "src/native/custody.rs": "2d524888888c42a6b91609ce85f01802b3a96f31a6d83bdf550b6def211599e4"
+  },
+  "harnesses": [
+    {
+      "harness": "native::custody::verification::private_native_custody_excludes_every_group_and_other_permission",
+      "result": "verified",
+      "seconds": 0.027660204,
+      "bound": "Every u32 mode; group/other read, write and execute bits; no loop",
+      "source": "src/native/custody.rs"
+    }
+  ],
+  "verification_scope": "Per-harness verifier seconds; run from the workspace with its Cargo overlay configured.",
+  "run_result": "completed",
+  "wall_limit_seconds": 1800
+}

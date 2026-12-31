@@ -1,0 +1,211 @@
+[package]
+name = "critx-workflow"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Plan work, run verification suites and review delivery evidence with CritX Workflow"
+readme = "README.md"
+keywords = ["critx", "workflow", "review", "validation"]
+categories = ["command-line-utilities", "development-tools"]
+default-run = "critx-workflow"
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/examples/**",
+    "/assets/**",
+    "/schemas/**",
+    "/resources/**",
+    "/licenses/**",
+    "/NATIVE.md",
+    "/DURABLE-RELEASE.md",
+    "/DURABLE-HANDOFF.md",
+    "/ARTIFACT-SIGNING.md",
+    "/HOSTS.md",
+    "/CHANGELOG.md",
+    "/package-assets.txt",
+    "/packaged-assets/**",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = ["cli", "lcm", "redb-store", "review", "archive", "artifact-signing", "host"]
+cli = ["graph", "verify-engine", "dep:clap", "dep:critx-dash", "dep:toml", "dep:tokio", "tokio/macros", "tokio/process", "tokio/io-util", "tokio/signal", "regen-formats/workload"]
+# Install and serve the suite inside an agent host; declarative templates in assets/hosts.
+host = ["graph"]
+verify-engine = ["graph", "critx-runners/engine"]
+graph = ["dep:proc-macro2", "dep:syn"]
+# Opt in only when renewing a reviewed Guidelines export.
+guidelines-evidence = ["dep:clap", "dep:tokio", "tokio/process", "tokio/io-util"]
+review = ["cli", "critx-review/studio", "critx-review/acp", "dep:whoami"]
+mutate = ["review", "critx-review/mutate"]
+archive = ["dep:tar", "dep:zstd", "dep:flate2"]
+artifact-signing = []
+memory = ["dep:critx-context", "critx-context/unix-store", "critx-context/sqlite-index"]
+lcm = ["memory"]
+redb-store = ["memory", "critx-state/redb-store", "critx-context/redb-catalog"]
+sqlite-store = ["memory", "critx-state/sqlite-store"]
+pg-store = ["memory", "critx-state/pg-store", "dep:tokio", "dep:sqlx"]
+mcp = ["graph", "verify-engine", "dep:rmcp", "dep:tokio", "tokio/macros", "tokio/rt-multi-thread", "tokio/io-util", "tokio/io-std", "tokio/sync", "tokio/signal", "regen-formats/workload"]
+native = ["critx-runners/local-exec", "dep:tokio", "dep:base64"]
+engine-bridge = ["native", "rustix/time", "dep:regen-host", "dep:regen-state"]
+native-database = ["native", "dep:clap", "dep:regen-db", "dep:regen-formats", "regen-db/source-extraction", "dep:regen-build", "regen-build/json", "dep:rusqlite", "dep:tokio-postgres", "dep:bytes", "tokio/io-util"]
+durable-sqlite = ["durable-release"]
+durable-release = ["lcm", "critx-duroxide/durable-sqlite", "dep:tar", "dep:flate2", "critx-runners/engine", "rustix/system", "dep:base64", "dep:tokio", "dep:critx-duroxide", "dep:duroxide", "dep:tracing-subscriber", "tokio/rt-multi-thread", "tokio/sync", "tokio/signal", "cli", "critx-dash/durable"]
+
+[dependencies]
+proc-macro2 = { version = "=1.0.107", optional = true, features = ["span-locations"] }
+syn = { version = "=2.0.119", optional = true, features = ["full", "visit"] }
+critx-runners = { path = "../critx-runners", version = "=0.2.0", default-features = false }
+critx-dash = { path = "../critx-dash", version = "=0.2.0", default-features = false, optional = true }
+critx-cert = { version = "=0.3.0", default-features = false }
+ed25519-dalek = { version = "=3.0.0", default-features = false }
+sha1 = "0.10.6"
+globset = "0.4.20"
+unicase = "=2.10.0"
+unicode-normalization = "=0.1.26"
+toml = { version = "=0.9.12", optional = true }
+toml_edit = "0.24.1"
+tempfile = "3.21.0"
+critx-wire.workspace = true
+critx-protocol = { version = "=0.4.0", default-features = false, features = ["review"] }
+critx-review = { version = "=0.1.0", path = "../critx-review", default-features = false }
+critx-state = { path = "../critx-state", version = "=0.2.0", default-features = false }
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["std", "fmt", "env-filter"], optional = true }
+clap = { workspace = true, optional = true }
+semver = "=1.0.28"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "net"], optional = true }
+rmcp = { version = "=3.9.0", default-features = false, features = ["server", "macros", "transport-io"], optional = true }
+getrandom = "0.3.3"
+whoami = { version = "=2.1.3", optional = true, default-features = false, features = ["std"] }
+regen-core.workspace = true
+regen-formats = { workspace = true, features = ["json"], optional = true }
+regex = "=1.13.1"
+critx-regen = { version = "=0.2.0", path = "../critx-regen", default-features = false }
+flate2 = { version = "=1.1.10", optional = true }
+tar = { version = "=0.4.45", optional = true }
+zstd = { version = "=0.13.4", default-features = false, optional = true }
+
+critx-context = { path = "../critx-context", version = "=0.2.0", default-features = false, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+sqlx = { version = "=0.8.6", default-features = false, features = ["runtime-tokio-native-tls", "postgres"], optional = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+regen-host = { workspace = true, optional = true }
+regen-state = { workspace = true, optional = true }
+regen-build = { workspace = true, optional = true }
+regen-db = { workspace = true, optional = true }
+rusqlite = { version = "=0.41.0", default-features = false, features = ["bundled", "hooks", "limits"], optional = true }
+tokio-postgres = { version = "=0.7.18", default-features = false, optional = true }
+bytes = { version = "=1.12.1", default-features = false, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+duroxide = { version = "=0.1.30", default-features = false, optional = true }
+base64 = { version = "0.22.1", optional = true }
+critx-duroxide = { path = "../critx-duroxide", version = "=0.2.0", default-features = false, optional = true }
+rustix = { version = "=1.1.6", default-features = false, features = ["std", "process", "fs"] }
+libc = "0.2"
+
+[dev-dependencies]
+jsonschema = { version = "=0.55.0", default-features=false }
+rmcp = { version = "=3.9.0", default-features = false, features = ["client", "transport-async-rw"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt-multi-thread", "io-util", "io-std", "process", "time"] }
+tempfile = "3.21.0"
+
+[[bin]]
+name = "critx-workflow"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "critx-workflow-mcp"
+path = "src/bin/critx-workflow-mcp.rs"
+required-features = ["mcp"]
+
+[[bin]]
+name = "critx-workflow-release"
+path = "src/bin/critx-workflow-release.rs"
+required-features = ["cli"]
+
+[[bin]]
+name = "critx-guidelines-evidence"
+path = "src/bin/guidelines_evidence/main.rs"
+required-features = ["guidelines-evidence"]
+
+# `host processes` and the host integration target use Unix process APIs.
+# Cargo has no target-cfg on [[test]]; tests/host.rs also gates the crate on unix.
+[[test]]
+name = "host"
+path = "tests/host.rs"
+required-features = ["host", "cli"]
+
+[[example]]
+name = "native_database"
+path = "examples/native_database.rs"
+required-features = ["native-database"]
+
+[[example]]
+name = "native_engine"
+path = "examples/native_engine.rs"
+required-features = ["native"]
+
+[package.metadata.critx-guidelines.deviations.rust.unsafe_code]
+value = "deny"
+reason = "J-PLATFORM: src/host/processes/macos.rs calls proc_listpids, proc_pidpath, proc_pidinfo (descriptor list, task usage and cwd), proc_pidfdinfo and sysctl (argument size and bytes); src/native/database/sqlite.rs uses the sqlite3 handle to inspect the filename and URI options and disable extension loading."
+authority = "Coding guidelines CX-RUST-UNSAFE, J-PLATFORM (platform interface)."
+revisit = "Replace each native call when a safe Darwin process or rusqlite API supplies the same information or control."
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_qualifications = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+ambiguous_negative_literals = "warn"
+dead_code_pub_in_binary = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+# Library packages inherit this table. See the binary-only adjustment below.
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "warn"
+indexing_slicing = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+map_err_ignore = "warn"
+unused_result_ok = "warn"
+ignore_without_reason = "warn"
+non_std_lazy_statics = "warn"
+
+[lints.cargo]
+unused_dependencies = "deny"
+
+# Cargo does not merge inherited and member tables. Apply this adjustment when
+# copying the complete baseline into a binary-only member's [lints.*] tables.

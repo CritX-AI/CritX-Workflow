@@ -1,0 +1,12 @@
+id = "build"
+tool = "cargo@installed"
+executable = "cargo"
+argv = ["test", "--no-run", "--all-targets", "{common}"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"
+role = "build"

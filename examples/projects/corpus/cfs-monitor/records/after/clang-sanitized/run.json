@@ -1,0 +1,35 @@
+{
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      "app",
+      "-B",
+      "clang-sanitized",
+      "-G",
+      "Ninja",
+      "-DCMAKE_C_COMPILER=clang",
+      "-DCMAKE_C_FLAGS=-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+    ],
+    [
+      "cmake",
+      "--build",
+      "clang-sanitized"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "clang-sanitized",
+      "--output-on-failure",
+      "--output-junit",
+      "tests.xml"
+    ]
+  ],
+  "ctest_exit": 0,
+  "versions": {
+    "clang": "clang version 23.1.5",
+    "cmake": "cmake version 4.5.1",
+    "ctest": "ctest version 4.5.1",
+    "ninja": "1.13.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "items": {
+    "REQ-1": {
+      "title": "The kernel admits a closure whose members all verify"
+    },
+    "REQ-2": {
+      "title": "The kernel refuses an empty closure"
+    }
+  },
+  "meta": {
+    "project": "packet-example"
+  }
+}

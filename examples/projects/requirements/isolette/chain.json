@@ -1,0 +1,66 @@
+{
+  "format": "critx.example-format-chain/1",
+  "title": "Inspect the conversions",
+  "files": [
+    {
+      "id": "mapping",
+      "path": "mapping.json",
+      "role": "mapping"
+    },
+    {
+      "id": "loss",
+      "path": "loss.json",
+      "role": "loss"
+    },
+    {
+      "id": "needs",
+      "path": "needs.toml",
+      "role": "configuration"
+    },
+    {
+      "id": "source",
+      "path": "requirements.rst",
+      "role": "input"
+    },
+    {
+      "id": "exchange",
+      "path": "delivery.reqif",
+      "role": "output"
+    },
+    {
+      "id": "model",
+      "path": "thermostat.sysml",
+      "role": "output"
+    }
+  ],
+  "steps": [
+    {
+      "from": "source",
+      "to": "exchange",
+      "label": "Export",
+      "title": "Deliver the requirements as ReqIF",
+      "metrics": "reqif/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "trace": "reqif/regen-trace.json",
+      "command": [
+        "regen measure --from rst-needs --to reqif --input requirements.rst --destination delivery.reqif --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --trace --output out/reqif"
+      ]
+    },
+    {
+      "from": "source",
+      "to": "model",
+      "label": "Model",
+      "title": "Project the same source into SysML v2",
+      "metrics": "sysml/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "trace": "sysml/regen-trace.json",
+      "command": [
+        "regen measure --from rst-needs --to sysml --input requirements.rst --destination thermostat.sysml --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --trace --output out/sysml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "critx-execution-ledger/2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "store",
+    "mission",
+    "provider",
+    "revision",
+    "parent",
+    "next_fence",
+    "last_request",
+    "intent",
+    "last_scope",
+    "operations"
+  ],
+  "properties": {
+    "format": {
+      "const": "critx-execution-ledger/2"
+    },
+    "store": {
+      "$ref": "#/$defs/Id"
+    },
+    "mission": {
+      "$ref": "#/$defs/Id"
+    },
+    "provider": {
+      "$ref": "#/$defs/ProviderIdentity"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision"
+    },
+    "parent": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/Digest"
+        }
+      ]
+    },
+    "next_fence": {
+      "$ref": "#/$defs/Count"
+    },
+    "last_request": { "$ref": "#/$defs/Id" },
+    "intent": { "$ref": "#/$defs/Digest" },
+    "last_scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mission", "resource", "action", "destination", "artifact"],
+      "properties": {
+        "mission": { "$ref": "#/$defs/Id" },
+        "resource": { "$ref": "#/$defs/Id" },
+        "action": { "enum": ["govern", "request_execution", "external_operation", "review"] },
+        "destination": { "$ref": "#/$defs/Id" },
+        "artifact": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/Digest" }] }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "$ref": "#/$defs/Id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/OperationRecord"
+      }
+    }
+  },
+  "$defs": {
+    "key": {"pattern": "^(?![A-Za-z]:)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/\\\\\\u0000-\\u001f\\u007f-\\u009f]+(?:/[^/\\\\\\u0000-\\u001f\\u007f-\\u009f]+)*$", "type": "string"},
+    "ref": {"additionalProperties": false, "properties": {"byte_len": {"maximum": 18446744073709551615, "minimum": 0, "type": "integer"}, "format": {"minLength": 1, "pattern": "^(?!.*[\\s\\u0000-\\u001f\\u007f-\\u009f])(?:critx\\.(?:native-test\\.lab-enrollment/1|[a-z][a-z0-9]*(?:-[a-z0-9]+)*/[1-9][0-9]*)|(?!critx\\.).+)$", "type": "string"}, "key": {"$ref": "#/$defs/key"}, "sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"}}, "required": ["byte_len", "key", "sha256", "format"], "type": "object"},
+    "ActorObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal", "issuer", "authentication_binding", "authority_binding", "policy_generation"],
+      "properties": {
+        "principal": { "$ref": "#/$defs/Id" },
+        "issuer": { "$ref": "#/$defs/Id" },
+        "authentication_binding": { "$ref": "#/$defs/Digest" },
+        "authority_binding": { "$ref": "#/$defs/Digest" },
+        "policy_generation": { "$ref": "#/$defs/Count" }
+      }
+    },
+    "ActivityRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "run_id",
+        "target",
+        "selection",
+        "role",
+        "dispatch_basis",
+        "check",
+        "activity",
+        "effect",
+        "definition",
+        "capability",
+        "dependencies",
+        "effect_class",
+        "retry",
+        "limits",
+        "capability_parallel",
+        "state",
+        "delivery",
+        "fence",
+        "admitted_fence",
+        "owner",
+        "request",
+        "authority_binding",
+        "started_at_ms",
+        "completed_at_ms",
+        "atomic_deadline_ms",
+        "lease_expires_at_ms",
+        "reconciliation",
+        "result",
+        "observer",
+        "reconciliation_observations",
+        "stop_observed",
+        "last_observation"
+      ],
+      "properties": {
+        "cell_id": {"$ref": "#/$defs/Id"},
+        "run_id": {"$ref": "#/$defs/Id"},
+        "target": {"$ref": "#/$defs/Id"},
+        "selection": {"additionalProperties": false, "properties": {"catalog_entry": {"$ref": "#/$defs/key"}, "expected_members": {"items": {"$ref": "#/$defs/key"}, "type": "array"}, "features": {"items": {"type": "string"}, "type": "array"}, "inputs": {"additionalProperties": {"items": {"$ref": "#/$defs/key"}, "type": "array"}, "propertyNames": {"type": "string"}, "type": "object"}, "mapping": {"$ref": "#/$defs/key"}, "parameters": {"additionalProperties": true, "propertyNames": {"type": "string"}, "type": "object"}, "policy": {"$ref": "#/$defs/key"}, "reader": {"additionalProperties": false, "properties": {"build": {"type": "string"}, "id": {"type": "string"}, "version": {"type": "string"}}, "required": ["id", "version", "build"], "type": "object"}, "required_outputs": {"items": {"type": "string"}, "type": "array"}, "scan_subjects": {"items": {"$ref": "#/$defs/key"}, "type": "array"}, "subjects": {"additionalProperties": {"items": {"$ref": "#/$defs/key"}, "type": "array"}, "propertyNames": {"type": "string"}, "type": "object"}}, "required": ["catalog_entry", "policy", "parameters", "reader", "features", "subjects", "inputs", "required_outputs"], "type": "object"},
+        "role": {"enum": ["build", "verify"]},
+        "dispatch_basis": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+        "check": {
+          "$ref": "#/$defs/Id"
+        },
+        "activity": {
+          "$ref": "#/$defs/Id"
+        },
+        "effect": {
+          "$ref": "#/$defs/Id"
+        },
+        "definition": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "capability": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "effect_class": {
+          "$ref": "#/$defs/EffectClass"
+        },
+        "retry": {
+          "$ref": "#/$defs/RetryPolicy"
+        },
+        "limits": {
+          "$ref": "#/$defs/ExecutionLimits"
+        },
+        "capability_parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "state": {
+          "$ref": "#/$defs/ExecutionState"
+        },
+        "delivery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "fence": {
+          "$ref": "#/$defs/Count"
+        },
+        "admitted_fence": {"$ref":"#/$defs/Count"},
+        "owner": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            }
+          ]
+        },
+        "request": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Id"
+            }
+          ]
+        },
+        "authority_binding": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Digest"
+            }
+          ]
+        },
+        "observer": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/ActorObservation" }] },
+        "reconciliation_observations": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "stop_observed": { "type": "boolean" },
+        "started_at_ms": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Count"
+            }
+          ]
+        },
+        "completed_at_ms": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/Count" }] },
+        "atomic_deadline_ms": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Count"
+            }
+          ]
+        },
+        "lease_expires_at_ms": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Count"
+            }
+          ]
+        },
+        "reconciliation": {
+          "$ref": "#/$defs/ReconciliationState"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ArtifactBinding"
+            }
+          ]
+        },
+        "last_observation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ArtifactBinding"
+            }
+          ]
+        }
+      }
+    },
+    "ArtifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "format",
+        "digest",
+        "bytes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "format": {
+          "$ref": "#/$defs/Id"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 536870912
+        }
+      }
+    },
+    "AuthorityRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mission",
+        "principal",
+        "delegates",
+        "issuer",
+        "scope",
+        "policy",
+        "gates",
+        "expires_at_ms"
+      ],
+      "properties": {
+        "mission": {
+          "$ref": "#/$defs/Id"
+        },
+        "principal": {
+          "$ref": "#/$defs/Id"
+        },
+        "delegates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Id" },
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "issuer": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArtifactBinding"
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "expires_at_ms": {
+          "$ref": "#/$defs/Count"
+        }
+      }
+    },
+    "Bool": {
+      "type": "boolean"
+    },
+    "CheckId": {
+      "type": "string",
+      "pattern": "^check:[A-Za-z0-9._-]{1,122}$"
+    },
+    "ControlAction": {
+      "type": "string",
+      "enum": [
+        "pause",
+        "resume",
+        "cancel"
+      ]
+    },
+    "ControlReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request",
+        "action",
+        "binding",
+        "requested",
+        "applied",
+        "reconciled",
+        "observed_stop",
+        "time_ms"
+      ],
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/Id"
+        },
+        "action": {
+          "$ref": "#/$defs/ControlAction"
+        },
+        "binding": {
+          "$ref": "#/$defs/Digest"
+        },
+        "requested": {
+          "$ref": "#/$defs/Bool"
+        },
+        "applied": {
+          "$ref": "#/$defs/Bool"
+        },
+        "reconciled": {
+          "$ref": "#/$defs/Bool"
+        },
+        "observed_stop": {
+          "$ref": "#/$defs/Bool"
+        },
+        "time_ms": {
+          "$ref": "#/$defs/Count"
+        }
+      }
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "EffectClass": {
+      "type": "string",
+      "enum": [
+        "pure",
+        "owned_workspace",
+        "external",
+        "physical"
+      ]
+    },
+    "ExecutionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_ms",
+        "cpu_ms",
+        "memory_bytes",
+        "processes",
+        "scratch_bytes",
+        "output_bytes",
+        "log_bytes",
+        "cancel_grace_ms"
+      ],
+      "properties": {
+        "wall_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "cpu_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600000
+        },
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483648
+        },
+        "processes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "scratch_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967296
+        },
+        "output_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 536870912
+        },
+        "log_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "cancel_grace_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      }
+    },
+    "ExecutionState": {
+      "type": "string",
+      "enum": [
+        "reserved",
+        "admitted",
+        "running",
+        "pause_requested",
+        "paused",
+        "cancel_requested",
+        "settling",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "skipped",
+        "unknown"
+      ]
+    },
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "OperationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dispatch",
+        "retained_inputs",
+        "attempt",
+        "request",
+        "operation_id",
+        "plan",
+        "semantic_preferences",
+        "registry",
+        "authority",
+        "actor",
+        "state",
+        "cancellation_latched",
+        "pause_latched",
+        "cancellation_targets",
+        "maximum_parallel",
+        "deadline_ms",
+        "remaining_reservations",
+        "activities",
+        "controls",
+        "receipt",
+        "admitted_at_ms"
+      ],
+      "properties": {
+        "dispatch": {"$ref":"#/$defs/Digest"},
+        "retained_inputs": {"type":"array","maxItems":1024,"items":{"$ref":"#/$defs/ArtifactBinding"}},
+        "attempt": {
+          "$ref": "#/$defs/Id"
+        },
+        "request": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "plan": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "semantic_preferences": {
+          "$ref": "#/$defs/Digest"
+        },
+        "registry": {
+          "$ref": "#/$defs/ArtifactBinding"
+        },
+        "authority": {
+          "$ref": "#/$defs/AuthorityRequirements"
+        },
+        "actor": {
+          "$ref": "#/$defs/ActorObservation"
+        },
+        "state": {
+          "$ref": "#/$defs/ExecutionState"
+        },
+        "cancellation_latched": {
+          "$ref": "#/$defs/Bool"
+        },
+        "pause_latched": {"$ref":"#/$defs/Bool"},
+        "cancellation_targets": { "type": "array", "items": { "$ref": "#/$defs/Id" }, "maxItems": 256, "uniqueItems": true },
+        "maximum_parallel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "deadline_ms": {
+          "$ref": "#/$defs/Count"
+        },
+        "remaining_reservations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "activities": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ActivityRecord"
+          }
+        },
+        "controls": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ControlReceipt"
+          }
+        },
+        "receipt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ArtifactBinding"
+            }
+          ]
+        },
+        "admitted_at_ms": {
+          "$ref": "#/$defs/Count"
+        }
+      }
+    },
+    "ProviderIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation",
+        "version",
+        "namespace",
+        "binding"
+      ],
+      "properties": {
+        "implementation": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "$ref": "#/$defs/Id"
+        },
+        "namespace": {
+          "$ref": "#/$defs/Id"
+        },
+        "binding": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "ReconciliationState": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "required",
+        "in_progress",
+        "resolved",
+        "unknown"
+      ]
+    },
+    "RetryPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximum_deliveries",
+        "strategy",
+        "reconciliation_capability"
+      ],
+      "properties": {
+        "maximum_deliveries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "strategy": {
+          "$ref": "#/$defs/RetryStrategy"
+        },
+        "reconciliation_capability": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ArtifactBinding"
+            }
+          ]
+        }
+      }
+    },
+    "RetryStrategy": {
+      "type": "string",
+      "enum": [
+        "never",
+        "pure_recompute",
+        "idempotent",
+        "reconcile_first"
+      ]
+    },
+    "Revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  }
+}

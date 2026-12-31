@@ -1,0 +1,14 @@
+source = "jsonl"
+dialect = "junit"
+rows = "$[*]"
+
+[fields]
+suite = "tool:string"
+case = "check:string"
+outcome = "outcome:string"
+report = "report:string"
+sha256 = "sha256:string"
+subject = "subject:string"
+edition = "edition:string"
+versions = "versions:string"
+detail = "detail:string"

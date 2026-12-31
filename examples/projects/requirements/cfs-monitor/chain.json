@@ -1,0 +1,106 @@
+{
+  "format": "critx.example-format-chain/1",
+  "title": "Inspect the conversions",
+  "files": [
+    {
+      "id": "mapping",
+      "path": "mapping.json",
+      "role": "mapping"
+    },
+    {
+      "id": "loss",
+      "path": "loss.json",
+      "role": "loss"
+    },
+    {
+      "id": "needs",
+      "path": "needs.toml",
+      "role": "configuration"
+    },
+    {
+      "id": "csv",
+      "path": "source.csv",
+      "role": "input"
+    },
+    {
+      "id": "table",
+      "path": "table.json",
+      "role": "output"
+    },
+    {
+      "id": "records",
+      "path": "records.json",
+      "role": "input"
+    },
+    {
+      "id": "rows",
+      "path": "mapping-rows.json",
+      "role": "mapping"
+    },
+    {
+      "id": "view",
+      "path": "view.json",
+      "role": "output"
+    },
+    {
+      "id": "source",
+      "path": "rows.rst",
+      "role": "output"
+    },
+    {
+      "id": "exchange",
+      "path": "rows.reqif",
+      "role": "output"
+    }
+  ],
+  "steps": [
+    {
+      "from": "csv",
+      "to": "table",
+      "label": "Read CSV",
+      "title": "Preserve all four columns in row order",
+      "metrics": "table/regen-metrics.json",
+      "command": [
+        "regen measure --from csv --to json --input source.csv --destination table.json --capacity large --output out/table"
+      ]
+    },
+    {
+      "from": "records",
+      "to": "view",
+      "label": "Map rows",
+      "title": "Map numbered rows to requirements",
+      "metrics": "view/regen-metrics.json",
+      "mapping": "rows",
+      "command": [
+        "regen measure --from json --to json --input records.json --destination view.json --capacity large --mapping mapping-rows.json --output out/view --conversion json-records-to-requirements"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "source",
+      "label": "Write needs",
+      "title": "Write Sphinx-Needs entries",
+      "metrics": "needs/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "command": [
+        "regen measure --from json --to rst-needs --input view.json --destination rows.rst --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --output out/needs"
+      ]
+    },
+    {
+      "from": "source",
+      "to": "exchange",
+      "label": "Export",
+      "title": "Send the service rows in ReqIF",
+      "metrics": "reqif/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "trace": "reqif/regen-trace.json",
+      "command": [
+        "regen measure --from rst-needs --to reqif --input rows.rst --destination rows.reqif --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --trace --output out/reqif"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      "app",
+      "-B",
+      "gcc",
+      "-G",
+      "Ninja",
+      "-DCMAKE_C_COMPILER=gcc",
+      "-DCMAKE_C_FLAGS=--coverage -O0"
+    ],
+    [
+      "cmake",
+      "--build",
+      "gcc"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "gcc",
+      "--output-on-failure",
+      "--output-junit",
+      "tests.xml"
+    ]
+  ],
+  "ctest_exit": 0,
+  "versions": {
+    "cmake": "cmake version 4.5.1",
+    "ctest": "ctest version 4.5.1",
+    "gcc": "gcc (GCC) 16.2.1 20261122",
+    "ninja": "1.13.2"
+  }
+}

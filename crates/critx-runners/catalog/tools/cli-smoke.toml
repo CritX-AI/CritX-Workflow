@@ -1,0 +1,11 @@
+id = "cli-smoke"
+tool = "python3@installed"
+executable = "python3"
+argv = ["scripts/native_ci.py", "smoke", "--profile", "{param:profile}", "--binary", "{built:release/regen}"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"

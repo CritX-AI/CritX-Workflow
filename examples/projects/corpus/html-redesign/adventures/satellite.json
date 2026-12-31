@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "slug": "satellite",
+  "title": "Take the mission console",
+  "intro": "An original, scripted investigation. Choose a next step, follow its consequences, and recover when the argument runs out. Nothing here commands a spacecraft or creates flight authorization.",
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "title": "The packet is punctual. The sky is not.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Mara Vale has a pointing discrepancy and a very tidy telemetry stream. The primary tracker appears still; independent observations disagree. Ilan Mercer notices that packet counters advance while an acquisition repeats. Before the next eclipse window, you must choose what the team should learn first. A convincing explanation would be welcome. A preserved ability to find out whether it is wrong would be more useful.",
+      "consequence": "The incident remains unexplained; the next action may preserve or destroy discriminating evidence.",
+      "gap": "Packet integrity does not establish acquisition freshness or attitude truth.",
+      "mitigation": "Preserve observations and distinguish acquisition, delivery and independent motion evidence.",
+      "risk": {
+        "hazard": "Stale orientation accepted",
+        "exposure": "Existing controller trusts an old sample",
+        "barrier": "Acquisition validity check",
+        "evidence": "Cause and target response remain open"
+      },
+      "options": [
+        {
+          "id": "polish",
+          "label": "Commission a more reassuring telemetry dashboard",
+          "next": "flourish",
+          "kind": "shortcut"
+        },
+        {
+          "id": "switch",
+          "label": "Move immediately to the other tracker",
+          "next": "near",
+          "kind": "near_miss"
+        },
+        {
+          "id": "preserve",
+          "label": "Freeze the incident record and compare independent observations",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Open the anomaly observations"
+      }
+    },
+    {
+      "id": "flourish",
+      "title": "The dashboard now has excellent posture.",
+      "kind": "consequence",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "The fictional team gives every timely packet a reassuring emerald outline. The delivery graphs are smoother and the shift report has acquired a confident executive summary. Nothing has changed inside the repeated acquisition. Mara asks the revised display one small question: which observation would make you turn amber? The dashboard has no field for that, but it does have rounded corners.",
+      "consequence": "The same stale acquisition is now easier to mistake for healthy behavior.",
+      "gap": "The display emphasizes transport success and omits the claim that matters.",
+      "mitigation": "Display acquisition age, sequence and independent disagreement as separate observations.",
+      "risk": {
+        "hazard": "Misleadingly healthy telemetry",
+        "exposure": "Operator confidence outruns evidence",
+        "barrier": "Separate transport and acquisition claims",
+        "evidence": "No new sensor evidence"
+      },
+      "options": [
+        {
+          "id": "inspect",
+          "label": "Inspect what the green indicator actually measures",
+          "next": "flourish_gap",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "flourish_gap",
+      "title": "A color cannot rehabilitate a timestamp.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Tomas Arlen traces the green tile to its source: it means that a packet arrived and passed its transport check. It says nothing about when the sensor acquired the contents. The presentation is not merely incomplete; it encourages the wrong inference. You can keep the useful delivery metric, provided the acquisition claim becomes explicit and its contradictory observations remain visible.",
+      "consequence": "The cosmetic route has produced no basis for trusting the repeated sample.",
+      "gap": "A transport observation was silently promoted into a sensor-validity claim.",
+      "mitigation": "Return to preserved data and make the two contracts independently testable.",
+      "risk": {
+        "hazard": "Old input remains accepted",
+        "exposure": "A healthy transport tile conceals freshness",
+        "barrier": "Explicit acquisition contract",
+        "evidence": "Counterexample must remain visible"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Keep the honest metric and investigate acquisition history",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "system",
+        "label": "Separate the interfaces and obligations"
+      }
+    },
+    {
+      "id": "near",
+      "title": "The second tracker gives a calmer account.",
+      "kind": "consequence",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "In this branch, the alternate tracker provides a plausible orientation and the disagreement looks smaller. It is tempting to treat the other channel as the answer simply because it is not the first channel. Nessa Corin asks for the backup’s acquisition history, reboot epoch and quality interpretation. She also asks which power, clock and driver assumptions the two trackers share. The silence is informative.",
+      "consequence": "A plausible secondary reading has narrowed the symptom without establishing a qualified fallback.",
+      "gap": "A different sensor is not automatically fresh, healthy or sufficiently independent.",
+      "mitigation": "Qualify secondary input against its own contract and analyze shared dependencies.",
+      "risk": {
+        "hazard": "Unqualified fallback",
+        "exposure": "Both channels may share a failing assumption",
+        "barrier": "Secondary freshness and health qualification",
+        "evidence": "Independence analysis missing"
+      },
+      "options": [
+        {
+          "id": "continue",
+          "label": "Continue the fallback assessment",
+          "next": "near_decision",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "system",
+        "label": "Inspect the fallback boundary"
+      }
+    },
+    {
+      "id": "near_decision",
+      "title": "The symptom improves. What does that establish?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The console looks more orderly, but Tomas has not yet shown what happens when the second tracker is stale, restarts, or disappears during the hold interval. Mara can authorize a controlled investigation; that does not authorize a new flight behavior. Your next decision determines whether the better-looking symptom becomes a hypothesis to test or an unsupported success story.",
+      "consequence": "The branch has reached an evidence boundary, not a demonstrated recovery.",
+      "gap": "Symptom improvement does not establish fallback validity or bounded behavior after another failure.",
+      "mitigation": "Test the secondary contract and preserve the route to the existing safe mode.",
+      "risk": {
+        "hazard": "Fallback confidence without qualification",
+        "exposure": "Loss of the remaining input may exceed bounds",
+        "barrier": "Fault and recovery evidence",
+        "evidence": "No integrated target result"
+      },
+      "options": [
+        {
+          "id": "settle",
+          "label": "Treat the calmer readings as successful recovery",
+          "next": "near_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "qualify",
+          "label": "Retain the observation and test the fallback assumptions",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_gap",
+      "title": "A useful clue has been asked to do a proof’s job.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "Sera Holt challenges the proposed closure. A second reading can help discriminate explanations, but it cannot by itself prove the primary driver’s cause or the secondary path’s adequacy. The toy ownership reproduction has the same limitation. Neither observation establishes integrated stability or the limits of inertial hold. The useful work survives; the claim must become smaller.",
+      "consequence": "The proposed success claim is withdrawn while the observations remain in the record.",
+      "gap": "A symptom change or toy reproduction was generalized beyond its scope.",
+      "mitigation": "Keep alternative hypotheses open and verify the bounded mitigation separately from root-cause closure.",
+      "risk": {
+        "hazard": "Premature causal closure",
+        "exposure": "A real fault can survive a convincing explanation",
+        "barrier": "Independent hypothesis and mitigation arguments",
+        "evidence": "Flight-driver cause unresolved"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Reframe the observation and resume the discriminating investigation",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "See who challenges the claim"
+      }
+    },
+    {
+      "id": "investigate",
+      "title": "Keep the clocks separate and the hypotheses alive.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "The frozen package now retains raw packets, decoder identity, command history and clock-correlation uncertainty. Nessa supplies acquisition-counter and reset semantics. Tomas compares primary and secondary observations with gyro increments. The toy ownership model reproduces one possible mechanism. You have enough structure to propose a freshness defense, while the actual flight cause remains an open investigation.",
+      "consequence": "Acquisition validity can now be stated as a bounded requirement rather than inferred from delivery.",
+      "gap": "A reproduced mechanism is still not evidence that the flight driver followed that mechanism.",
+      "mitigation": "Review a monitor that rejects stale samples while preserving existing control authority.",
+      "risk": {
+        "hazard": "Repeated acquisition reaches control",
+        "exposure": "Transport counters conceal an old measurement",
+        "barrier": "Age, sequence and epoch contract",
+        "evidence": "Target reproduction still required"
+      },
+      "options": [
+        {
+          "id": "patch",
+          "label": "Propose the bounded monitor and an independent test oracle",
+          "next": "host",
+          "kind": "defensible"
+        },
+        {
+          "id": "close",
+          "label": "Close the flight cause because the toy model reproduced it",
+          "next": "near_gap",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Read the hypothesis and verification plan"
+      }
+    },
+    {
+      "id": "host",
+      "title": "The monitor survives its supplied host checks.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "Seven host groups passed in the supplied component example. The proposed monitor rejects repeated input, qualifies a secondary source, bounds hold and requests the existing safe-mode path when its conditions require it. These are valuable observations about the isolated unit. Tomas now asks whether the same configuration meets target timing and whether the existing controller remains stable through the transitions.",
+      "consequence": "The component candidate has recorded host evidence; the spacecraft response is not established.",
+      "gap": "Host behavior does not establish target timing, control stability or operational recovery.",
+      "mitigation": "Build a pinned target and integration campaign before asking for activation.",
+      "risk": {
+        "hazard": "Correct unit, unproved integration",
+        "exposure": "Real timing and control interactions differ",
+        "barrier": "Target and closed-loop verification",
+        "evidence": "Seven host groups; target work open"
+      },
+      "options": [
+        {
+          "id": "gate",
+          "label": "Take the candidate and its omissions to the flight decision",
+          "next": "release",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "release",
+      "title": "Who gets the uplink key?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Ilan presents the candidate. Sera presents the unresolved target, stability, hardware-fault and recovery obligations. Mara owns the mission’s command decision within her delegation; she does not inherit an approval from a test runner. The available window is attractive. It is also just a window. Decide whether the argument is ready for activation or for a better-controlled next experiment.",
+      "consequence": "The operational decision must bind an exact configuration, accepted evidence and recoverability.",
+      "gap": "No accepted flight-representative campaign or uplink/recovery rehearsal is supplied.",
+      "mitigation": "Retain activation hold and assign closure evidence to accountable owners.",
+      "risk": {
+        "hazard": "Unproved update activated",
+        "exposure": "Inaccessible target may be difficult to recover",
+        "barrier": "Activation and recovery acceptance gates",
+        "evidence": "Operational evidence missing"
+      },
+      "options": [
+        {
+          "id": "send",
+          "label": "Activate during the good window and monitor closely",
+          "next": "early_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "hold",
+          "label": "Hold activation and define the missing target and recovery campaign",
+          "next": "mitigation",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Inspect command and assessment authority"
+      }
+    },
+    {
+      "id": "early_gap",
+      "title": "Monitoring is not an undo button.",
+      "kind": "gap",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The proposed shortcut moves uncertainty into the spacecraft. A dashboard may detect a problem after activation, but that is not proof that communications, bank selection or rollback still work under the problem’s conditions. Mara declines the proposed command. This branch has not lost a satellite; it has identified why a review must stop before an experiment becomes an operational commitment.",
+      "consequence": "Activation remains blocked; the candidate returns to controlled verification.",
+      "gap": "Detection and recovery were assumed equivalent, without a demonstrated recovery path.",
+      "mitigation": "Verify update compatibility, safe windows, interruption behavior and recovery before activation.",
+      "risk": {
+        "hazard": "Recovery assumed after activation",
+        "exposure": "Fault may also impair the recovery route",
+        "barrier": "Independent recovery rehearsal",
+        "evidence": "No operational authorization"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Return with a complete activation-and-recovery argument",
+          "next": "mitigation",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "mitigation",
+      "title": "Make the next claim small enough to defend.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The team retains the monitor as a candidate and records who must establish target timing, integrated stability, hardware-fault behavior and recovery. The secondary source is qualified, not merely selected; safe-mode authority remains separate. Sera keeps root-cause uncertainty explicit. Mara’s decision record names the baseline, evidence, dissent and reopening conditions. No animation has moved that record into an accepted flight state.",
+      "consequence": "A defensible verification and decision path replaces the unsupported activation proposal.",
+      "gap": "The required target and operations evidence is still absent from this demonstration.",
+      "mitigation": "Complete the assigned campaigns, independently assess them, and reopen only the scoped decision.",
+      "risk": {
+        "hazard": "Residual integration uncertainty",
+        "exposure": "Spacecraft operation remains outside host proof",
+        "barrier": "Bounded candidate plus explicit hold",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "debrief",
+          "label": "Review what the investigation earned",
+          "next": "debrief",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "You earned a better experiment, not a launch button.",
+      "kind": "debrief",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The sound route separates delivery from acquisition, symptom relief from causal proof, and component checks from flight acceptance. The shortcuts were useful because each revealed a missing argument: a green display, a plausible backup and a good uplink window all answer different questions. Your choices here are local teaching state, not an audit record, operational instruction or authorization.",
+      "consequence": "The candidate mitigation is understandable and its missing evidence has accountable owners.",
+      "gap": "Target timing, integrated stability, hardware faults and recovery remain open.",
+      "mitigation": "Continue with the engineering dossier and the named review gates.",
+      "risk": {
+        "hazard": "Unresolved system risk",
+        "exposure": "No actual spacecraft was changed",
+        "barrier": "Accountable evidence-gated review",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "restart",
+          "label": "Revisit the console and try another argument",
+          "next": "start",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the actual observed results"
+      }
+    }
+  ]
+}

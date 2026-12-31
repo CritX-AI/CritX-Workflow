@@ -1,0 +1,4 @@
+id = "omp-palette"
+unit = "themes/omp"
+host = "omp"
+operation = "load-palette"

@@ -1,0 +1,103 @@
+{
+  "format": "critx.documentation-ui-capture/1",
+  "source": "crates/critx-regen/assets/documentation-ui/",
+  "files": [
+    {
+      "path": "r1.svg",
+      "source": "ReGen examples/documentation/newbrand/r1.svg",
+      "bytes": 2137,
+      "sha256": "bb3343f6ed1421e337c1817ff0c3b5a89f374e4847e39578a6bac590290ee207"
+    },
+    {
+      "path": "r1-paper.svg",
+      "source": "ReGen examples/documentation/newbrand/r1-paper.svg",
+      "bytes": 1782,
+      "sha256": "7c5e866e8d030c2cf98c42a9d4ef9a2264335418bff5ebcc1fcb42d588261df5"
+    },
+    {
+      "path": "r1-tile.svg",
+      "source": "ReGen examples/documentation/newbrand/r1-tile.svg",
+      "bytes": 2242,
+      "sha256": "0c8e7c1fd34c30081d792bca7cbb6f92e52d6cfde067b2985926411ef4a7a14d"
+    },
+    {
+      "path": "type-set.css",
+      "bytes": 3270,
+      "sha256": "422a9c6ed23fcd33408e753eb0d8d5f1123173f6ab8a9a183df96f377970eb9c"
+    },
+    {
+      "path": "brand-tokens.css",
+      "bytes": 5239,
+      "sha256": "489284b2443b6f9eb92d7ef4718a4600faee071128b0397184ccf18227b3b359"
+    },
+    {
+      "path": "fonts/space-grotesk-variable.woff2",
+      "bytes": 49256,
+      "sha256": "8e085aa438094f11487a836652edd5c054fa6a96f63fc7c282105ee3a4b08c07"
+    },
+    {
+      "path": "fonts/exo-2-variable.woff2",
+      "bytes": 106236,
+      "sha256": "231e12534a9bd3c3ec7bfa651f7d8fd1346cf4fe523b7d311cd8dfb8de47393c"
+    },
+    {
+      "path": "fonts/exo-2-italic-variable.woff2",
+      "bytes": 110196,
+      "sha256": "3f79eeab75db93733a2107fb652221ee4c6b339e461757aadc3a3de9f2adb381"
+    },
+    {
+      "path": "mineral-weave.css",
+      "bytes": 3198,
+      "sha256": "7eae82be80b3299db4163325900c00a669a6f7ff7aa69e7cf3068122aba1299c",
+      "source": "Owner-supplied theme input"
+    },
+    {
+      "path": "mineral-weave.js",
+      "bytes": 9335,
+      "sha256": "3c4ea75cf4805ad9696ca36b13b229ab550aa9bdb12e180c1b0f2de3df26aef9",
+      "source": "Owner-supplied theme input"
+    },
+    {
+      "path": "etching.js",
+      "bytes": 4719,
+      "sha256": "9dbddac8f8dd4379542a3f1d6f712bb577d40ca2e23ff78c5e843ece2f57edce",
+      "source": "Owner-supplied theme input"
+    },
+    {
+      "path": "rules.css",
+      "bytes": 2689,
+      "sha256": "b92943e115c3651358fcfead0e17030a22e2e23c294aa5c6e34cb68aeb2e9919",
+      "source": "Owner-supplied theme input"
+    }
+  ],
+  "rights": "Original font and Carbon licenses accompany emitted resources; this capture grants no artwork or trademark rights.",
+  "derived": [
+    {
+      "path": "components.css",
+      "bytes": 12367,
+      "sha256": "f77aae13a296368847bbfe166a47e38958cc58f9e11c7ff741f44d5c3e1eb0ac",
+      "source": "components.css",
+      "selection": "Adapter roles, flow, captions, buttons, Carbon artwork, disclosures, tables, alerts, badges and resource links with unchanged values; selectors extended to the shell's reading markup; layout declarations written out. No Basecoat, Tailwind or other compiled output."
+    },
+    {
+      "path": "carbon/carbon.svg",
+      "bytes": 16571,
+      "sha256": "9bbfe3ed53dfad10c9edbc62fe45b683edb65b109da4cc4426532bbfa1094a6a",
+      "source": "carbon/symbols-source.json",
+      "selection": "Nineteen Carbon symbols (Apache-2.0) and six local additions. See carbon/provenance.json for individual sources."
+    },
+    {
+      "path": "carbon/carbon-masks.css",
+      "bytes": 10006,
+      "sha256": "ce0f60bb2fab2dab35617ca973ca0e58bdda8a3272b23cdb560d7fe3a5982ade",
+      "source": "carbon/symbols-source.json",
+      "selection": "Eight pictograms from the pinned upstream commit, emitted as CSS masks for authored page points; see carbon/provenance.json. Apache-2.0."
+    }
+  ],
+  "maintained": [
+    {
+      "path": "release-identities.css",
+      "note": "Local contexts binding the captured warm and cool material values to the Mineral context roles; not a capture."
+    }
+  ]
+}

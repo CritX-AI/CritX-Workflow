@@ -1,0 +1,21 @@
+--- a/crate/src/lib.rs
++++ b/crate/src/lib.rs
+@@ -57,7 +57,7 @@
+         MonitorMode::Normal(AlarmLimits { low, high }) => {
+             if sample < low || sample > high {
+                 OnOff::On
+-            } else if sample == low {
++            } else if sample == low || sample == high {
+                 previous
+             } else {
+                 OnOff::Off
+--- a/crate/src/tests.rs
++++ b/crate/src/tests.rs
+@@ -26,6 +26,7 @@
+ fn req_ma_3() {
+     for previous in [Off, On] {
+         assert_eq!(alarm(monitor(), 35, previous), previous);
++        assert_eq!(alarm(monitor(), 39, previous), previous);
+     }
+ }
+ 

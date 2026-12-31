@@ -1,0 +1,1 @@
+{"format": "critx-cert-input/1", "release": "Hephaestus", "artifacts": [{"id": "first", "kind": "evidence", "path": "first.txt", "sha256": "sha256:e94045d2493922f0ce901226bf668cfe954f6b503bfab1fef09370af7e972812"}], "bindings": []}

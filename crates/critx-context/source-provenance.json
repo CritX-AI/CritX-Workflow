@@ -1,0 +1,28 @@
+{
+  "format": "critx.context.source-provenance/1",
+  "source_repository": "critx-integrations",
+  "source_revision": "cf5d4bb39ab2a019c851878ba4e46fad3a1262a4",
+  "source_license": "MIT",
+  "copyright_owner": "Jan Toennemann <jt@critx.ai>",
+  "new_source_terms": "SUL-1.0 for the workspace code; the listed adaptations retain their MIT notice",
+  "inputs": [
+    {"path":"LICENSE","source_sha256":"dccf460e5d0e2a02d01ecc542a8aae17d876e7fc0edfc2d8d6ee7d482d6f7360","source_bytes":1083,"sha256":"facb0b1b799fa4a5e71c3715e80f3637c242ff827dac29232a89ed58c06282f9","bytes":1085,"destination":["LICENSE.integrations"],"disposition":"The MIT permission and disclaimer text from the source revision is preserved; the copyright owner corrected the holder line."},
+    {"path":"NOTICE.md","sha256":"ff4153df00c4ef992ae23cda6d9085f489b216391f8d8ab3f3b3b9d53ae52384","bytes":4468,"destination":[],"disposition":"excluded: notice covers components not included in this crate"},
+    {"path":"native/Cargo.toml","sha256":"8b9e2b3d7467180bf2299b5b18017e421d8420cd5e2cf33a48c0694e5045869c","bytes":1225,"destination":["Cargo.toml"],"disposition":"dependency/source lint conventions; no native workspace copy"},
+    {"path":"native/Cargo.lock","sha256":"b0380de85071b15ae50ab89bd9e6e75d269a1cabc36525e3a25b7d4d0b807790","bytes":13586,"destination":[],"disposition":"upstream dependency inventory only; the workspace Cargo.lock selects redb 4.4.0"},
+    {"path":"native/crates/critx-context/Cargo.toml","sha256":"0fd3349117356f9313faedfe6ba308af78b128899a9eeed891fc59fdbddfa2fd","bytes":593,"destination":["Cargo.toml"],"disposition":"portable library manifest; remove addon and build dependencies; empty defaults and genuine optional native/redb closures"},
+    {"path":"native/crates/critx-context/build.rs","sha256":"fcbd1ff3f627a7553fa1704dc6f558998daff8bc256015c37aace62cc49ce584","bytes":39,"destination":[],"disposition":"excluded N-API build hook"},
+    {"path":"native/crates/critx-context/src/addon.rs","sha256":"ee1efc6cefed8cbb68aa5ff293025771deb15f16ae8167ade2f52185972e97a7","bytes":2075,"destination":[],"disposition":"excluded N-API adapter"},
+    {"path":"native/crates/critx-context/src/catalog.rs","sha256":"1047f42c36ac5ff999c7620e237ace07cf0943dd7b1819023abef0627bf9bc0b","bytes":32289,"destination":["src/catalog.rs","src/native.rs","tests/native.rs"],"disposition":"adapt disposable hints, private descriptor file creation, bounded rebuilding, binding freshness and no source-authority rule; remove host checkpoints/accounting/live migration"},
+    {"path":"native/crates/critx-context/src/descriptor.rs","sha256":"bad4213035e6ebbdb07df684f6c837adb48527cb73534eecd476136d3205f9aa","bytes":13808,"destination":["src/native.rs","tests/native.rs"],"disposition":"adapt descriptor-relative component validation/no-follow/ownership containment; remove raw integer descriptor N-API interface and Darwin host adapter"},
+    {"path":"native/crates/critx-context/src/legacy.rs","sha256":"674c4755b67fd194b45f3528096e839346540b4e4d3e61b82b77aa07c1c24ff1","bytes":17831,"destination":[],"disposition":"old host evidence reader excluded from current-format portable capture API; no automatic legacy adoption"},
+    {"path":"native/crates/critx-context/src/lib.rs","sha256":"719cfaa34331b732f795008bb5c769f755aac67d1816df1d2c2ecbde3d737ee3","bytes":368,"destination":["src/lib.rs"],"disposition":"replace addon module topology with standalone public API"},
+    {"path":"native/crates/critx-context/src/main.rs","sha256":"aa23bd18cb6a5dc4feb9bc6a063311988f0f6dce56e89ed7e43a63a196084d1a","bytes":14502,"destination":[],"disposition":"excluded host process/protocol dispatch; shared wire APIs replace local digest/parsing conventions"},
+    {"path":"native/crates/critx-context/src/projection.rs","sha256":"4d06f8265dda8e105f2fc0a3c3dee853619d4068241fadeb75d303d2d8de422d","bytes":31684,"destination":[],"disposition":"excluded OMP message/pressure/projection assumptions; new host-normalized canonical capture and separate curation APIs"},
+    {"path":"native/crates/critx-context/src/store.rs","sha256":"b89dbb1c486973d20a749b50467bc3cbba90264665d3d96223b3dc9d5906d8d3","bytes":58579,"destination":["src/archive.rs","src/storage.rs","src/native.rs","tests/archive.rs","tests/native.rs"],"disposition":"adapt real immutable authenticated chunks/manifests, separate manifest/raw identities, exact selected range checks, safe owned files, atomic immutable publication and source-adapted corruption/reopen/UTF8/path/interruption regressions; replace native-session path binding with explicit logical scope and bounded linked journal; no legacy fold graph aliases"},
+    {"path":"native/crates/critx-context/src/verification.rs","sha256":"a23915a37041c7c2ebf30dcbf00e838ea63f4b462442050bb6d3d95e61eb73b8","bytes":43531,"destination":["src/verification.rs","tests/archive.rs"],"disposition":"adapt bounded incremental SHA256 verification, source-vs-range distinction, process-local freshness and explicit whole-archive traversal; no host directory scanning or legacy redb proof checkpoints"}
+  ],
+  "new_files": ["src/capture.rs", "src/transfer.rs", "examples/logical_archive.rs", "README.md", "NOTICE.md", "source-provenance.json"],
+  "verification": "authored only; child ran no builds/tests/linters/formatters/smokes; main qualifies integrated targets/features",
+  "boundary": "immutable exported source only; no live session/archive/catalog/Hindsight/provider reads or current integrations changes"
+}

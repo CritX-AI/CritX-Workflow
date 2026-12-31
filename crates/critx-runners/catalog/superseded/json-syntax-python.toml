@@ -1,0 +1,15 @@
+id = "json-syntax"
+tool = "json-syntax@1"
+executable = "python3"
+argv = ["-I", "-S", "-B", "{tool:json-syntax.py}"]
+data_only = true
+completion = "whole-input"
+reader = "sarif@2.1.0"
+policy = "no-error-findings"
+required_outputs = ["diagnostics"]
+inputs = { source = "subject.json" }
+outputs = { diagnostics = { from = "stdout", dialect = "sarif@2.1.0" } }
+target = "any"
+stdin = "subject.json"
+identity = "tools/json-syntax.py"
+policy_input = "diagnostics.json"

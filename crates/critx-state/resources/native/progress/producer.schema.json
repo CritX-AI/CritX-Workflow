@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:pinned-regen-offers:1",
+  "oneOf": [{"$ref":"#/$defs/BuildPointer"},{"$ref":"#/$defs/BuildProgress"}],
+  "$defs": {
+    "Id": {"maxLength":128,"minLength":1,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$","type":"string"},
+    "Digest": {"maxLength":64,"minLength":1,"pattern":"^[0-9a-f]{64}$","type":"string"},
+    "Text": {"maxLength":16384,"minLength":0,"type":"string"},
+    "Version": {"maxLength":64,"minLength":1,"pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$","type":"string"},
+    "Path": {"maxLength":4096,"minLength":1,"pattern":"^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[\\\\:\\x00])[A-Za-z0-9._@+/-]+$","type":"string"},
+    "Binding": {
+      "additionalProperties":false,"type":"object","required":["id","version","sha256"],
+      "properties":{"id":{"$ref":"#/$defs/Id"},"version":{"$ref":"#/$defs/Version"},"sha256":{"$ref":"#/$defs/Digest"}}
+    },
+    "RepositoryBinding": {
+      "additionalProperties":false,"type":"object","required":["repository","path","sha256","bytes"],
+      "properties":{"repository":{"$ref":"#/$defs/Id"},"path":{"$ref":"#/$defs/Path"},"sha256":{"$ref":"#/$defs/Digest"},"bytes":{"maximum":2147483648,"minimum":0,"type":"integer"}}
+    },
+    "InterfaceBinding": {
+      "additionalProperties":false,"type":"object","required":["kind","id","version","source"],
+      "properties":{"kind":{"enum":["schema","rust_signature","profile","abi"],"type":"string"},"id":{"$ref":"#/$defs/Id"},"version":{"$ref":"#/$defs/Version"},"source":{"$ref":"#/$defs/RepositoryBinding"}}
+    },
+    "TargetBinding": {
+      "additionalProperties":false,"type":"object","required":["target","toolchain","features"],
+      "properties":{"target":{"$ref":"#/$defs/Id"},"toolchain":{"$ref":"#/$defs/Binding"},"features":{"items":{"$ref":"#/$defs/Id"},"maxItems":128,"minItems":0,"type":"array","uniqueItems":true}}
+    },
+    "QualificationCheck": {
+      "additionalProperties":false,"type":"object","required":["id","disposition","evidence","population"],
+      "properties":{"id":{"$ref":"#/$defs/Id"},"disposition":{"enum":["passed","failed","not_run"],"type":"string"},"evidence":{"$ref":"#/$defs/RepositoryBinding"},"population":{"$ref":"#/$defs/RepositoryBinding"}}
+    },
+    "CoveredComponent": {
+      "additionalProperties":false,"type":"object",
+      "required":["id","source_build_id","source","bindings","target","artifacts","original_qualification","checks","depends_on","exclusions","unavailable_targets","compatibility"],
+      "properties":{
+        "id":{"$ref":"#/$defs/Id"},"source_build_id":{"$ref":"#/$defs/Id"},"source":{"$ref":"#/$defs/RepositoryBinding"},
+        "bindings":{"items":{"$ref":"#/$defs/InterfaceBinding"},"maxItems":128,"minItems":1,"type":"array","uniqueItems":true},
+        "target":{"$ref":"#/$defs/TargetBinding"},
+        "artifacts":{"items":{"$ref":"#/$defs/RepositoryBinding"},"maxItems":1024,"minItems":1,"type":"array"},
+        "original_qualification":{"items":{"$ref":"#/$defs/RepositoryBinding"},"maxItems":1024,"minItems":1,"type":"array"},
+        "checks":{"items":{"$ref":"#/$defs/QualificationCheck"},"maxItems":1024,"minItems":1,"type":"array"},
+        "depends_on":{"items":{"$ref":"#/$defs/Id"},"maxItems":256,"minItems":0,"type":"array","uniqueItems":true},
+        "exclusions":{"items":{"$ref":"#/$defs/Text"},"maxItems":256,"minItems":0,"type":"array"},
+        "unavailable_targets":{"items":{"$ref":"#/$defs/Id"},"maxItems":32,"minItems":0,"type":"array","uniqueItems":true},
+        "compatibility":{"$ref":"#/$defs/RepositoryBinding"}
+      }
+    },
+    "FinalizedBuild": {
+      "additionalProperties":false,"type":"object",
+      "required":["readiness","build_id","milestone","source_binding","covered_components","interface_bindings","artifact_inventory","limitations"],
+      "properties":{
+        "readiness":{"const":"finalized_for_integration","type":"string"},"build_id":{"$ref":"#/$defs/Id"},"milestone":{"$ref":"#/$defs/Id"},"source_binding":{"$ref":"#/$defs/RepositoryBinding"},
+        "covered_components":{"items":{"$ref":"#/$defs/CoveredComponent"},"maxItems":256,"minItems":1,"type":"array"},
+        "interface_bindings":{"items":{"$ref":"#/$defs/InterfaceBinding"},"maxItems":128,"minItems":1,"type":"array","uniqueItems":true},
+        "artifact_inventory":{"$ref":"#/$defs/RepositoryBinding"},"limitations":{"items":{"$ref":"#/$defs/Text"},"maxItems":256,"minItems":0,"type":"array"}
+      }
+    },
+    "Interfaces": {
+      "additionalProperties":false,"type":"object","required":["state","frozen_bindings"],
+      "properties":{"state":{"enum":["draft","frozen","superseded"],"type":"string"},"frozen_bindings":{"items":{"$ref":"#/$defs/InterfaceBinding"},"maxItems":128,"minItems":0,"type":"array","uniqueItems":true}}
+    },
+    "BuildAttempt": {
+      "additionalProperties":false,"type":"object","required":["build_id","source","disposition","evidence","retained_offer_build_id"],
+      "properties":{"build_id":{"$ref":"#/$defs/Id"},"source":{"$ref":"#/$defs/RepositoryBinding"},"disposition":{"enum":["in_progress","failed","qualified"],"type":"string"},"evidence":{"items":{"$ref":"#/$defs/RepositoryBinding"},"maxItems":1024,"minItems":0,"type":"array"},"retained_offer_build_id":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/Id"}]}}
+    },
+    "ProgressAuthority": {
+      "additionalProperties":false,"type":"object","required":["implementation_acceptance","domain_acceptance","publication"],
+      "properties":{"implementation_acceptance":{"const":"not_recorded","type":"string"},"domain_acceptance":{"const":"not_recorded","type":"string"},"publication":{"const":"not_authorized","type":"string"}}
+    },
+    "BuildProgress": {
+      "additionalProperties":false,"type":"object","required":["schema","stream_id","sequence","predecessor","target_release","observed_at","phase","interfaces","finalized_build","latest_attempt","authority","notes"],
+      "properties":{
+        "schema":{"const":"regen.local-build-progress/1","type":"string"},"stream_id":{"$ref":"#/$defs/Id"},"sequence":{"maximum":9007199254740991,"minimum":1,"type":"integer"},
+        "predecessor":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/Digest"}]},"target_release":{"const":"2.0.0","type":"string"},"observed_at":{"maxLength":64,"minLength":1,"type":"string"},"phase":{"$ref":"#/$defs/Id"},"interfaces":{"$ref":"#/$defs/Interfaces"},
+        "finalized_build":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/FinalizedBuild"}]},"latest_attempt":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/BuildAttempt"}]},"authority":{"$ref":"#/$defs/ProgressAuthority"},"notes":{"items":{"$ref":"#/$defs/Text"},"maxItems":256,"minItems":0,"type":"array"}
+      }
+    },
+    "BuildPointer": {
+      "additionalProperties":false,"type":"object","required":["schema","stream_id","sequence","sha256","record"],
+      "properties":{"schema":{"const":"regen.local-build-pointer/1","type":"string"},"stream_id":{"$ref":"#/$defs/Id"},"sequence":{"maximum":9007199254740991,"minimum":1,"type":"integer"},"sha256":{"$ref":"#/$defs/Digest"},"record":{"maxLength":77,"minLength":1,"pattern":"^records/[0-9a-f]{64}\\.json$","type":"string"}}
+    }
+  }
+}

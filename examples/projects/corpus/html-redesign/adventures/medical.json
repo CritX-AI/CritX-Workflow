@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "slug": "medical",
+  "title": "Take the acquisition review",
+  "intro": "A scripted engineering review, not clinical advice or scanner operation. Decide how to preserve acquisition meaning, see what each shortcut fails to establish, and keep data integrity distinct from exposure protection.",
+  "start": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "title": "The picture is persuasive. Its introduction is wrong.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "After a middleware restart, new frames carry acquisition history that does not fit the expected session. The console can still arrange a plausible-looking image. Jonas Arven asks what should count as trustworthy: the pixels, the metadata, or the complete path that binds them. Nora Linden wants an operator to recognize the uncertainty before an incomplete or misidentified result reaches interpretation.",
+      "consequence": "Visual plausibility is competing with contradictory acquisition evidence.",
+      "gap": "A convincing image does not establish identity, freshness or completeness.",
+      "mitigation": "Treat the mismatch as an acquisition-integrity problem and trace its system response.",
+      "risk": {
+        "hazard": "Misidentified or incomplete image used",
+        "exposure": "Plausible output conceals acquisition ambiguity",
+        "barrier": "Identity and complete-result controls",
+        "evidence": "Clinical usability not demonstrated"
+      },
+      "options": [
+        {
+          "id": "beautify",
+          "label": "Ask the reconstruction to look more confident",
+          "next": "flourish",
+          "kind": "shortcut"
+        },
+        {
+          "id": "rust",
+          "label": "Approve the path because the gate is written in Rust",
+          "next": "near",
+          "kind": "near_miss"
+        },
+        {
+          "id": "trace",
+          "label": "Trace identity and restart semantics through the full workflow",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "system",
+        "label": "Locate data and exposure boundaries"
+      }
+    },
+    {
+      "id": "flourish",
+      "title": "The image has acquired a better bedside manner.",
+      "kind": "consequence",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "In this branch, the fictional display smooths the presentation and removes the unsettling incomplete label. The image looks calmer. Its acquisition history has not improved. Nora asks which transformation established the correct study and session. The answer is none. The screen has become better at not asking a question that the engineering team still needs to answer.",
+      "consequence": "The ambiguity is less visible while the underlying integrity problem remains.",
+      "gap": "Presentation quality has been substituted for acquisition validity.",
+      "mitigation": "Preserve the mismatch indication and prevent partial results from appearing accepted.",
+      "risk": {
+        "hazard": "False confidence in output",
+        "exposure": "An operator may treat a plausible image as complete",
+        "barrier": "Unambiguous invalid-result state",
+        "evidence": "No identity or completeness evidence"
+      },
+      "options": [
+        {
+          "id": "inspect",
+          "label": "Inspect the missing acceptance criterion",
+          "next": "flourish_gap",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "flourish_gap",
+      "title": "Clarity includes a clear refusal.",
+      "kind": "gap",
+      "phase": "anomaly",
+      "layer": "gap",
+      "narrative": "The proposed cosmetic change cannot answer whether the frames belong to the expected scan. It also removes a cue that a busy operator needs. Nora asks for a state that unmistakably withholds an invalid or incomplete result, together with a usable explanation of what is required next. That is a system and usability obligation; it cannot be satisfied by choosing a more reassuring color.",
+      "consequence": "The visual improvement is rejected as an integrity mitigation.",
+      "gap": "No criterion connects appearance to the correct acquisition and completed volume.",
+      "mitigation": "Make validity explicit and verify the operator-facing outcome of rejection.",
+      "risk": {
+        "hazard": "Ambiguous clinical result state",
+        "exposure": "Visual confidence hides incomplete acquisition",
+        "barrier": "Validated withholding and status workflow",
+        "evidence": "Usability and end-to-end evidence open"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Restore the uncertainty and investigate the binding rules",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Read the complete-result obligations"
+      }
+    },
+    {
+      "id": "near",
+      "title": "The Rust gate has a disciplined memory model.",
+      "kind": "consequence",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The gate’s safe-language design removes some classes of memory misuse from its narrow implementation. That is useful. Felix Senn then supplies a perfectly well-formed frame whose acquisition epoch is wrong. Nothing about the memory holding that value makes the value true. Kira Voss also asks how the POSIX clock adapter and middleware preserve the time contract on the actual target.",
+      "consequence": "Memory safety helps the component boundary while semantic and timing questions remain.",
+      "gap": "Safe storage and access do not establish correct upstream identity or bounded target timing.",
+      "mitigation": "Validate metadata semantics and qualify the language, FFI, middleware and OS boundaries.",
+      "risk": {
+        "hazard": "Well-formed but wrong acquisition metadata",
+        "exposure": "A valid object can describe the wrong session",
+        "barrier": "Identity, epoch and time contracts",
+        "evidence": "Integrated target behavior unproved"
+      },
+      "options": [
+        {
+          "id": "continue",
+          "label": "Follow the well-formed frame across the next boundary",
+          "next": "near_decision",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_decision",
+      "title": "The frame is rejected. Is the image gone?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The proposed gate detects the mismatch. The next question is whether the reconstruction and display transaction invalidate partial outputs and prevent export. A unit’s rejection does not automatically reach every cached view or downstream consumer. Jonas has also kept the gate outside the independent exposure controller’s authority. You must decide whether to stop at the local return value or inspect the system outcome.",
+      "consequence": "Local rejection is a useful control whose downstream effect remains to be established.",
+      "gap": "The complete-volume and display/export response is not demonstrated by the gate alone.",
+      "mitigation": "Verify that rejection becomes a latched, unambiguous system-level invalidation.",
+      "risk": {
+        "hazard": "Rejected frame but surviving partial output",
+        "exposure": "Cached or exported data may escape the local gate",
+        "barrier": "Complete-volume transaction and suppression",
+        "evidence": "Integration evidence missing"
+      },
+      "options": [
+        {
+          "id": "local",
+          "label": "Accept the unit rejection as proof that no image can be used",
+          "next": "near_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "system",
+          "label": "Inspect reconstruction, display and export invalidation",
+          "next": "investigate",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "near_gap",
+      "title": "A correct return value has a limited jurisdiction.",
+      "kind": "gap",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Lena Corven asks for the chain from rejection to the operator’s unavailable-result state. The proposed claim stops at the gate. It does not establish the full Rust/C and target-OS path, or that a partial reconstruction, cached display or export is invalidated. Nor does it establish exposure protection, which has separate physical controls. The gate can remain useful while the system claim is rejected as incomplete.",
+      "consequence": "The local control remains a candidate; the complete-system claim is not accepted.",
+      "gap": "Component semantics were generalized into unverified image-workflow and physical guarantees.",
+      "mitigation": "Allocate and verify the downstream transaction and independent exposure controls separately.",
+      "risk": {
+        "hazard": "Incomplete result escapes a local control",
+        "exposure": "Unverified consumers retain or export output",
+        "barrier": "End-to-end invalidation and separate interlocks",
+        "evidence": "No complete system evidence"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Reopen the downstream and physical boundary obligations",
+          "next": "investigate",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Meet the owners of each boundary"
+      }
+    },
+    {
+      "id": "investigate",
+      "title": "Bind meaning before trusting the transport.",
+      "kind": "decision",
+      "phase": "anomaly",
+      "layer": "hazard",
+      "narrative": "Jonas, Felix and Kira trace immutable study identity, acquisition epoch, sequence, shape and capture-time assumptions across the interfaces. A restart must not silently renew old metadata. Nora specifies the operator-facing consequence of a latched abort. The exposure controller stays independent. The team can now define separate checks for frame validity, complete-volume commit, physical protection and usable status communication.",
+      "consequence": "The proposed controls address explicit obligations rather than one reassuring technology label.",
+      "gap": "Every boundary still needs evidence for the exact target and intended workflow.",
+      "mitigation": "Review component tests and independently specified integration and system expectations.",
+      "risk": {
+        "hazard": "Identity and restart ambiguity",
+        "exposure": "Meaning changes while frames remain well formed",
+        "barrier": "Explicit contracts and latched rejection",
+        "evidence": "Target and usability work open"
+      },
+      "options": [
+        {
+          "id": "verify",
+          "label": "Inspect actual component results and the missing integration tests",
+          "next": "host",
+          "kind": "defensible"
+        },
+        {
+          "id": "ffi",
+          "label": "Treat language safety as proof of the untested FFI and OS path",
+          "next": "near_gap",
+          "kind": "near_miss"
+        }
+      ],
+      "technical": {
+        "panel": "dossier",
+        "label": "Inspect software and system allocations"
+      }
+    },
+    {
+      "id": "host",
+      "title": "Can the display outlive an abort?",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Jonas brings four passing C clock checks and nine passing Rust gate tests. Lena asks what happens to a cached slice after the gate rejects the next frame. The host checks stop short of the Rust/C interface, RTOS restart and display. The team still needs to demonstrate that a partial volume cannot reach the clinician.",
+      "consequence": "The host evidence covers the clock and gate separately.",
+      "gap": "Target timing, integration and clinical validation remain open.",
+      "mitigation": "Measure the restart on the target and trace the abort to the display and export paths.",
+      "risk": {
+        "hazard": "Unevidenced integration accepted",
+        "exposure": "A plausible design is mistaken for an observed result",
+        "barrier": "Separate host, integration and clinical campaigns",
+        "evidence": "Four C checks and nine Rust tests passed on the host"
+      },
+      "options": [
+        {
+          "id": "gate",
+          "label": "Take the actual evidence to the manufacturer’s decision",
+          "next": "release",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "release",
+      "title": "Can a careful user compensate for an unclear result?",
+      "kind": "decision",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Ada Meren receives a proposed release with the missing integration and usability work still open. Someone offers a training note telling operators to distrust suspicious images. Nora points out that the hazard includes an image that does not look suspicious. Training may belong in the device’s risk controls, but it cannot be invented here as a substitute for the unavailable integrity and clinical evidence.",
+      "consequence": "The manufacturer must decide on the assembled device and intended use.",
+      "gap": "An instruction has not been validated as an adequate control for a convincing invalid result.",
+      "mitigation": "Keep release blocked and close implementation, system, usability and clinical obligations.",
+      "risk": {
+        "hazard": "Invalid result appears credible",
+        "exposure": "Users cannot be assumed to detect hidden metadata faults",
+        "barrier": "Verified suppression and assessed usability",
+        "evidence": "Device-level acceptance absent"
+      },
+      "options": [
+        {
+          "id": "train",
+          "label": "Release with extra training and a prominent caution",
+          "next": "early_gap",
+          "kind": "near_miss"
+        },
+        {
+          "id": "hold",
+          "label": "Hold release and establish the complete intended-use argument",
+          "next": "mitigation",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "partners",
+        "label": "Inspect the manufacturer and clinical roles"
+      }
+    },
+    {
+      "id": "early_gap",
+      "title": "A warning cannot see through plausible pixels.",
+      "kind": "gap",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "Lena challenges the assumption behind the training proposal. The operator may have no visible basis for detecting the wrong acquisition. The manufacturer cannot close the missing integrity argument merely by asking the user to be more vigilant. Ada returns the proposal to controlled development. This is a simulated review outcome; the exercise has not prescribed clinical action or changed a device.",
+      "consequence": "The training-only substitute does not justify the proposed device release.",
+      "gap": "The human detection capability and its adequacy were assumed rather than established.",
+      "mitigation": "Verify the system’s unavailable-result behavior and validate the intended workflow.",
+      "risk": {
+        "hazard": "Hidden semantic failure reaches use",
+        "exposure": "A user is assigned an invisible detection task",
+        "barrier": "System integrity control plus usability evidence",
+        "evidence": "No conformity or release authorization"
+      },
+      "options": [
+        {
+          "id": "recover",
+          "label": "Restore the system obligations and accountable review",
+          "next": "mitigation",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "mitigation",
+      "title": "Withhold the uncertain result. Preserve the independent controls.",
+      "kind": "checkpoint",
+      "phase": "mitigation",
+      "layer": "mitigation",
+      "narrative": "The candidate gate rejects mismatched frames and keeps abort latched. The proposed system transaction must suppress incomplete output and prevent export until its completion conditions are established. Independent physical controls continue to own exposure protection. Ada assigns the missing implementation and validation work, while Nora and Lena retain their challenges. The drawn response is an obligation to prove, not proof that the device implements it.",
+      "consequence": "Data integrity, physical protection and usable operation remain separate, owned arguments.",
+      "gap": "Integrated software, physical protection and clinical evidence are not supplied.",
+      "mitigation": "Complete the missing verification and assessment for the exact device configuration.",
+      "risk": {
+        "hazard": "Residual device and workflow risk",
+        "exposure": "The illustration exceeds the executed component scope",
+        "barrier": "Layered controls with explicit release hold",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "debrief",
+          "label": "Review what “clearly” now requires",
+          "next": "debrief",
+          "kind": "defensible"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect the evidence boundary"
+      }
+    },
+    {
+      "id": "debrief",
+      "title": "The clearest result may be the one withheld.",
+      "kind": "debrief",
+      "phase": "mitigation",
+      "layer": "gap",
+      "narrative": "The sound route keeps acquisition identity, complete-result integrity, exposure protection and clinical usability distinct. The tempting branches confused attractive pixels with valid history, memory safety with semantic truth, a local rejection with complete suppression, and training with an established risk control. Your local choices create no clinical decision, conformity evidence or deployment authorization.",
+      "consequence": "The candidate’s responsibilities are visible without inventing missing results.",
+      "gap": "System, physical, usability and clinical obligations remain open.",
+      "mitigation": "Continue through the actual requirements, test records and manufacturer’s gates.",
+      "risk": {
+        "hazard": "Unresolved assembled-device risk",
+        "exposure": "No actual patient or scanner is involved",
+        "barrier": "Accountable manufacturer and independent challenge",
+        "evidence": "Production release remains BLOCKED"
+      },
+      "options": [
+        {
+          "id": "restart",
+          "label": "Return to the acquisition review and explore another route",
+          "next": "start",
+          "kind": "recover"
+        }
+      ],
+      "technical": {
+        "panel": "assurance",
+        "label": "Inspect recorded results and remaining evidence"
+      }
+    }
+  ]
+}

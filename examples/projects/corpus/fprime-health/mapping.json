@@ -1,0 +1,12 @@
+{
+  "basis": "Authored correspondence between design IDs and tester markers, not a string-matching rule. Titles are editorial labels.",
+  "requirements": {
+    "HTH-001": {"title": "Ping the configured ports", "marker": "ISF-HTH-001"},
+    "HTH-002": {"title": "Count outstanding cycles", "marker": "ISF-HTH-002"},
+    "HTH-003": {"title": "Report the fatal threshold", "marker": "ISF-HTH-003"},
+    "HTH-004": {"title": "Switch monitoring globally", "marker": "ISF-HTH-004"},
+    "HTH-005": {"title": "Switch one entry", "marker": "ISF-HTH-005"},
+    "HTH-006": {"title": "Change an entry's thresholds", "marker": "ISF-HTH-006"},
+    "HTH-007": {"title": "Service the watchdog", "marker": "ISF-HTH-007"}
+  }
+}

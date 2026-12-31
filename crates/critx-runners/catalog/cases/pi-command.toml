@@ -1,0 +1,4 @@
+id = "pi-command"
+unit = "pi"
+host = "pi"
+operation = "list-commands"

@@ -1,0 +1,172 @@
+[
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "LICENSE.txt",
+    "lines": "1-192",
+    "sha256": "84a2c29a962a800b9dc839e5e5f39a319a1270e4781c8d135da79fbe76f807fc",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "excerpt"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "NOTICE.txt",
+    "lines": "1-9",
+    "sha256": "328b90a3d2c57f4913b11de5c19f1702543d6bd49263f515dc7132ada7322d6c",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "excerpt"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/sdd.md",
+    "lines": "1-150",
+    "sha256": "8ec248236ee14bf01a372396c3a0d3f22ae5096e1bc67012cb5f1ed7db7659bc",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "excerpt"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/Health.fpp",
+    "lines": "1-162",
+    "sha256": "7d01d2ba246b966834e0dc76346c4db642e813917028368dd22f1cb6b7529e15",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/HealthComponentImpl.cpp",
+    "lines": "1-219",
+    "sha256": "95858156e0699e5e0536a3279b3602686aea78a419b17eb93078867f4082cea8",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/test/ut/HealthTester.cpp",
+    "lines": "1-705",
+    "sha256": "f7e0c93cfe91867ca817c69e27e848ca7c1c313383fc9587145767b28d6ff432",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/test/ut/HealthTestMain.cpp",
+    "lines": "1-65",
+    "sha256": "b277014828d0154c1804fa34fc9926ad08ceac9ab4bdfdd818114fc8b829ea46",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/CMakeLists.txt",
+    "lines": "1-31",
+    "sha256": "cae78db447fa1906d436b6b9b650c332d262eee053c52bef878d2b2b7010786e",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "requirements.txt",
+    "lines": "1-81",
+    "sha256": "5da018d54e9b33149fbee055797e8c0c5b3507118ed4cff3b2e590faf478a46b",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/Checklist_Code.xlsx",
+    "lines": "whole file",
+    "sha256": "fe276156a9d516d05f07a74439f54cdc21b3e8e3035423cea29c871bb22e8fe6",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/Checklist_Design.xlsx",
+    "lines": "whole file",
+    "sha256": "c2a08228b744ca90b6cfec9fd22e5e7ee174e8020d2f72ec152b1b8ed9466cc1",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/Checklist_Unit_Test.xls",
+    "lines": "whole file",
+    "sha256": "d40bf43a204dda253818edd38bd1318c684531f0ecadfb5bd66c887b09e9354c",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/img/HealthBDD.jpg",
+    "lines": "whole file",
+    "sha256": "1fc269f5a6df5e039bcb056057d5b6d6492cc9ed29a39de65a83f2267d66d45c",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Health/docs/img/PingSequence.jpg",
+    "lines": "whole file",
+    "sha256": "a1c96f7cf4e65b14fae57cd297dfad3d2d090adec240ee865203d9bbb61e8e3f",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Ping/docs/sdd.md",
+    "lines": "1-33",
+    "sha256": "de691c8cec9102844634c7d8750519c73a1261ee3ba20bc958514244cc855e9a",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/Sched/docs/sdd.md",
+    "lines": "1-29",
+    "sha256": "6618d6dc702ae77f409f4ffbf9c111d537ad1f5b374bf9aa0e8a4c07656251f3",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/fprime",
+    "commit": "f22ce8f2f2943e641d454e9daa7f129e6c878d32",
+    "path": "Svc/WatchDog/docs/sdd.md",
+    "lines": "1-33",
+    "sha256": "f896e1dbf03957add9cb65d13d9d99d02f0663f077ea7d16f29799c014d71bfd",
+    "licence": "Apache-2.0 (repository)",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  }
+]

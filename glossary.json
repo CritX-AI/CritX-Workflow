@@ -1,0 +1,234 @@
+{
+  "format": "regen.glossary/1",
+  "id": "critx-workflow-hephaestus",
+  "title": "Workflow glossary",
+  "language": "en",
+  "domains": [
+    {
+      "id": "work",
+      "label": "A change from start to finish",
+      "description": "Terms used when selecting, reviewing and handing over work."
+    }
+  ],
+  "protected": [
+    "CritX.AI"
+  ],
+  "entries": [
+    {
+      "id": "work-id",
+      "term": "work ID",
+      "forms": {},
+      "match": "auto",
+      "definition": "The name that groups a change and its records. Pass it to later commands to select the same work.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "profile",
+      "term": "profile",
+      "forms": {},
+      "match": "auto",
+      "definition": "The steps and minimum rules that apply to a change.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "requirement-set",
+      "term": "requirement set",
+      "forms": {},
+      "match": "auto",
+      "definition": "Identified requirements imported from a specification, with their acceptance conditions and declared scope.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "plan-revision",
+      "term": "plan revision",
+      "forms": {},
+      "match": "auto",
+      "definition": "One frozen statement of the objective, outputs, criteria and review routes for a work ID.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "critic-verdict",
+      "term": "critic verdict",
+      "forms": {},
+      "match": "auto",
+      "definition": "A reviewer’s judgement of one exact plan revision before checks can run. That reviewer is the plan’s critic.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "selection",
+      "term": "selection",
+      "forms": {},
+      "match": "auto",
+      "definition": "The checks, subjects and settings chosen before a tool starts.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "cell",
+      "term": "cell",
+      "forms": {},
+      "match": "auto",
+      "definition": "A suite on one target with a particular feature set and population of units.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "run-record",
+      "term": "run record",
+      "forms": {},
+      "match": "auto",
+      "definition": "The inputs, outputs and observed outcome of one attempted stage.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "review-unit",
+      "term": "review unit",
+      "forms": {},
+      "match": "auto",
+      "definition": "The part of a delivered subject to which a reviewer attaches a judgement.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "decision",
+      "term": "decision",
+      "forms": {},
+      "match": "auto",
+      "definition": "The recorded status of every planned criterion for a particular delivery snapshot.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "domain-acceptance",
+      "term": "domain acceptance",
+      "forms": {},
+      "match": "auto",
+      "definition": "The judgement that the delivered change satisfies its intended use, made on the basis set by the plan.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "release-authorization",
+      "term": "release authorization",
+      "forms": {},
+      "match": "auto",
+      "definition": "An owner’s recorded instruction allowing or denying a specific external operation.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "verification-package",
+      "term": "verification package",
+      "forms": {},
+      "match": "auto",
+      "definition": "A selected run and its bound inputs and settings, assembled for another reader to check.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "inventory",
+      "term": "inventory",
+      "forms": {},
+      "match": "auto",
+      "definition": "A list of logical file keys, lengths and content digests.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "architectural-overlay",
+      "term": "architectural overlay",
+      "forms": {},
+      "match": "auto",
+      "definition": "A set of subsystem boundaries, notes, relationships and input declarations kept separately from the observed repository graph.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "repository-brief",
+      "term": "repository brief",
+      "forms": {},
+      "match": "auto",
+      "definition": "A compact index of a repository snapshot, its boundaries, evidence gaps and relevant checks. Its digests identify the underlying records.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "verification-cell",
+      "term": "verification cell",
+      "forms": {},
+      "match": "auto",
+      "definition": "One catalog suite selected for one stage and target. Its input digest binds the selection and source bytes used in a verification campaign.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    },
+    {
+      "id": "write-fence",
+      "term": "write fence",
+      "forms": {},
+      "match": "auto",
+      "definition": "The paths a worker may change for an assigned task. A rename must stay inside the fence at both ends.",
+      "domains": [
+        "work"
+      ],
+      "level": "basic",
+      "related": []
+    }
+  ]
+}

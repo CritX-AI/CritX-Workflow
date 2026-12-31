@@ -1,0 +1,3 @@
+crates/critx-state/tests/fixtures/lifecycle/run.json
+critx-guidelines.lock
+rust-toolchain.toml

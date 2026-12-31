@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 600" role="img" aria-labelledby="auto-preview-title auto-preview-desc">
+<title id="auto-preview-title">The Minority Retort: the road changes, the old plan does not</title>
+<desc id="auto-preview-desc">A large green vehicle faces a changing road. Beside it, two equal map cards describe different traffic positions. One carries a clock and an intact envelope: successful delivery does not make its information current. This is a symbolic story preview, not a measured traffic scene.</desc>
+<defs xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <linearGradient id="auto-night" x2="0" y2="1"><stop stop-color="#101e2c"/><stop offset="1" stop-color="#1b343a"/></linearGradient>
+ <linearGradient id="auto-road" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#506263"/><stop offset="1" stop-color="#263e43"/></linearGradient>
+ <linearGradient id="auto-window" x2="0" y2="1"><stop stop-color="#3d636c"/><stop offset="1" stop-color="#15333e"/></linearGradient>
+ <linearGradient id="auto-beam" x2="0" y2="1"><stop stop-color="#d8f2b0" stop-opacity="0"/><stop offset="1" stop-color="#d8f2b0" stop-opacity=".14"/></linearGradient>
+ <radialGradient id="auto-halo"><stop stop-color="#accf97" stop-opacity=".16"/><stop offset="1" stop-color="#accf97" stop-opacity="0"/></radialGradient>
+ <marker id="auto-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#a0c5bd" stroke-width="2" stroke-linecap="round"/></marker>
+ <g id="auto-car">
+  <ellipse cx="0" cy="42" rx="48" ry="63" fill="#071b24" opacity=".4"/>
+  <path d="M-37 1V22M37 1V22M-37 52V74M37 52V74" stroke="#061920" stroke-width="11" stroke-linecap="round"/>
+  <path d="M-22 -29Q0 -39 23 -28L34 -10L36 75Q30 93 0 94Q-30 93-35 75L-34-10Z" fill="currentColor" stroke="#cfe5bd" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M-23 -7Q0-15 23-7L27 20H-27Z" fill="url(#auto-window)"/>
+  <path d="M-26 60H26L21 79Q0 85-21 79Z" fill="url(#auto-window)"/>
+  <path d="M-27-20L-13-24M13-24L27-20" stroke="#f4f0ca" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-27 82L-17 85M17 85L27 82" stroke="#e9a38a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-26 29V51M26 29V51" stroke="#163b3d" stroke-opacity=".35" stroke-width="2"/>
+ </g>
+ <g id="auto-plan">
+  <rect x="-55" y="-68" width="110" height="136" rx="15" fill="#203c43" stroke="currentColor" stroke-width="2"/>
+  <path d="M-33 40L-15-35H15L33 40" stroke="currentColor" opacity=".55" stroke-width="2" fill="none"/>
+  <path d="M0-31V-17M0-5V10M0 22V39" stroke="currentColor" opacity=".55" stroke-width="2"/>
+  <rect x="-8" y="8" width="16" height="24" rx="5" fill="currentColor"/>
+  <rect x="-6" y="-26" width="12" height="17" rx="4" fill="#8caab4"/>
+ </g>
+ <g id="auto-clock"><circle r="18" fill="#172d35" stroke="currentColor" stroke-width="2.5"/><path d="M0-10V0L8 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+
+<rect width="1000" height="600" rx="26" fill="url(#auto-night)"/>
+<circle cx="146" cy="105" r="34" fill="#d6dfc0" opacity=".82"/>
+<path d="M0 223Q126 119 245 191T480 182Q590 157 696 227V600H0Z" fill="#29474a"/>
+<path d="M0 311Q145 218 277 275T550 243L700 600H0Z" fill="#203d40"/>
+<path d="M291 160H375L618 600H61Z" fill="url(#auto-road)"/>
+<path d="M293 163L82 600M373 163L599 600" stroke="#a8beb6" stroke-width="3" fill="none" opacity=".7"/>
+<path d="M333 176V211M333 240V284M333 321V377M333 424V490M333 543V600" stroke="#c6d6bf" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<ellipse cx="427" cy="444" rx="180" ry="156" fill="url(#auto-halo)"/>
+<path d="M378 387L348 209H421L463 387Z" fill="url(#auto-beam)"/>
+<path d="M369 199Q387 188 407 200L416 216V270Q390 288 363 270V216Z" fill="none" stroke="#e8b47b" stroke-width="3" stroke-dasharray="7 8"/>
+<g transform="translate(409 306) scale(.7)" color="#94b3bc"><use xlink:href="#auto-car"/></g>
+<g transform="translate(428 444) scale(1.52)" color="#bad99a"><use xlink:href="#auto-car"/></g>
+<!-- Two large peer accounts; no smaller dashboard copied into the thumbnail. -->
+<g transform="translate(735 226) rotate(-8) scale(1.38)"><use xlink:href="#auto-plan" color="#c1d9a4"/></g>
+<g transform="translate(887 298) rotate(8) scale(1.38)"><use xlink:href="#auto-plan" color="#9bd0cf"/>
+ <rect x="-10" y="-30" width="20" height="29" fill="#203c43"/>
+ <rect x="-7" y="-13" width="14" height="14" rx="4" fill="#9ab9c0"/>
+</g>
+<g transform="translate(796 319) scale(1.5)" color="#efbf88"><use xlink:href="#auto-clock"/></g>
+<g transform="translate(651 352) rotate(-7)"><rect width="88" height="62" rx="8" fill="#29434a" stroke="#d5e0bd" stroke-width="2.5"/><path d="M6 8L44 34L82 8" stroke="#d5e0bd" stroke-width="2.5" fill="none"/><circle cx="76" cy="53" r="15" fill="#a6c9a1"/><path d="M68 53L74 59L84 47" stroke="#25473b" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<path d="M563 465Q624 488 680 458" stroke="#a4c1b7" stroke-width="2" fill="none" stroke-dasharray="6 9" opacity=".65"/>
+</svg>

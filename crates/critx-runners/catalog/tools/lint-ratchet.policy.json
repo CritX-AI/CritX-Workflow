@@ -1,0 +1,1 @@
+{"criteria":[{"check":"binding_matches","id":"lint-diagnostics-bound","path":"diagnostics"},{"check":"binding_field_equals","expected":0,"id":"warnings-denied-invocation-completed","path":"stage.json","pointer":"/tool_receipt/termination/code"}],"format":"critx-cert-policy/1","release":"Hephaestus"}

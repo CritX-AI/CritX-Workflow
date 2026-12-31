@@ -1,0 +1,60 @@
+[package]
+name = "critx-review"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Immutable review revisions, local Review Studio and review assistance for CritX Workflow"
+readme = "README.md"
+keywords = ["critx", "workflow", "review"]
+categories = ["development-tools"]
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/schemas/**",
+    "/licenses/**",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = []
+render = ["dep:regen-core", "dep:regen-render", "regen-render/review"]
+store = ["dep:rusqlite", "dep:tempfile", "dep:thiserror"]
+studio = ["render", "regen-render/highlight", "regen-render/diagram", "regen-render/fonts", "store", "dep:axum", "dep:tokio", "dep:pulldown-cmark", "dep:getrandom"]
+acp = ["dep:regen-core", "dep:toml", "dep:shell-words", "dep:rustix"]
+mutate = []
+
+[dependencies]
+getrandom = { version = "0.3.3", optional = true }
+tempfile = { version = "3", optional = true }
+pulldown-cmark = { version = "0.13.5", default-features = false, optional = true }
+critx-wire.workspace = true
+critx-protocol = { version = "=0.4.0", default-features = false, features = ["review"] }
+serde.workspace = true
+serde_json.workspace = true
+regen-render = { workspace = true, optional = true }
+rusqlite = { version = "=0.41.0", default-features = false, features = ["bundled", "fallible_uint"], optional = true }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"], optional = true }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "net", "signal"], optional = true }
+regen-core = { workspace = true, optional = true }
+toml = { version = "0.9.8", optional = true }
+shell-words = { version = "1.1", optional = true }
+thiserror = { workspace = true, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "=1.1.6", default-features = false, features = ["std", "process"], optional = true }
+
+[dev-dependencies]
+boon = "=0.6.1"
+
+# Retain the source workspace's unsafe-code prohibition for every target.
+
+[lints]
+workspace = true

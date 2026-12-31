@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="hephaestus-animated-title hephaestus-animated-desc" style="--forge-cycle: 14s;" class="material-hephaestus-animated">
+<title id="hephaestus-animated-title">Hephaestus — routed forge</title>
+<desc id="hephaestus-animated-desc">Faceted silver forge, vivid flame and preserved steel apertures.</desc>
+<style>
+.hf-motion{animation-duration:var(--forge-cycle,6.4s);animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:linear}
+.hf-flame,.hf-edge{animation-duration:calc(var(--forge-cycle,6.4s)/4);animation-timing-function:ease-in-out}
+.hf-flame{animation-name:hf-flame-flow}
+.hf-tongue{fill:url(#hephaestus-animated-flow-core);animation-name:hf-tongue-flow;animation-duration:calc(var(--forge-cycle,6.4s)/3);animation-timing-function:ease-in-out}
+.hf-edge{animation-name:hf-edge-flow;opacity:.35}
+.hf-spark{opacity:0;offset-anchor:0px 0px;offset-rotate:auto;animation-name:hf-spark-flight}
+.hf-spark-a{offset-path:path("M0 0Q17 -32 33 9")}
+.hf-spark-b{offset-path:path("M0 0Q-22 -23 -39 10")}
+.hf-spark-c{offset-path:path("M0 0Q3 -42 13 5")}
+.hf-spark-d{offset-path:path("M0 0Q21 -16 36 13");animation-name:hf-spark-short}
+.hf-spark-e{offset-path:path("M0 0Q-10 -38 -24 7")}
+.hf-spark-f{offset-path:path("M0 0Q8 -18 21 11");animation-name:hf-spark-short}
+.hf-spark-g{offset-path:path("M0 0Q-25 -9 -42 8");animation-name:hf-spark-short}
+.hf-spark-h{offset-path:path("M0 0Q-2 -29 -7 9")}
+.hf-spark-i{offset-path:path("M0 0Q13 -25 26 4");animation-name:hf-spark-long}
+.hf-spark-j{offset-path:path("M0 0Q-16 -31 -31 3");animation-name:hf-spark-long}
+.hf-spark-k{offset-path:path("M0 0Q25 -8 38 9");animation-name:hf-spark-short}
+.hf-spark-l{offset-path:path("M0 0Q-7 -17 -17 12");animation-name:hf-spark-short}
+svg.hf-static-projection,svg.hf-mono-projection{display:none}
+.hf-cooling{opacity:0;stroke-dasharray:.18 .82;stroke-dashoffset:1;animation-name:hf-temper}
+@keyframes hf-flame-flow{
+0%,100%{d:path("M49 6C46 17 55 21 61 29C69 40 64 49 55 54C53 55 50 55 48 55C44 55 41 55 38 54C27 50 23 42 26 33C28 25 34 21 35 14C42 20 42 26 41 30C49 25 43 16 49 6Z")}
+25%{d:path("M47 7C44 18 57 21 62 30C67 40 62 49 55 54C53 55 50 55 48 55C44 55 41 55 38 54C28 50 25 41 28 32C31 24 34 23 33 16C41 20 43 25 41 31C49 27 42 17 47 7Z")}
+50%{d:path("M51 5C47 16 53 23 59 31C67 42 65 48 55 54C53 55 50 55 48 55C44 55 41 55 38 54C26 49 23 41 25 32C27 25 36 20 36 12C43 21 40 27 40 31C47 25 46 14 51 5Z")}
+75%{d:path("M50 8C50 18 57 23 62 28C71 38 63 50 55 54C53 55 50 55 48 55C44 55 41 55 38 54C29 51 22 43 27 34C30 26 32 20 34 13C40 18 44 27 42 29C51 24 45 17 50 8Z")}
+}
+@keyframes hf-tongue-flow{
+0%,100%{d:path("M46 29C46 39 56 42 54 49C53 52 50 54 47 55C40 54 36 50 38 45C40 40 45 38 46 29Z")}
+25%{d:path("M43 27C42 37 54 43 54 49C53 52 50 54 47 55C40 54 38 50 39 45C40 39 44 36 43 27Z")}
+50%{d:path("M48 25C45 36 55 41 53 48C53 52 50 54 47 55C40 54 35 50 37 44C39 39 47 35 48 25Z")}
+75%{d:path("M45 30C48 38 58 43 54 49C52 52 50 54 47 55C41 54 37 51 38 46C38 41 43 38 45 30Z")}
+}
+@keyframes hf-edge-flow{
+0%,100%{d:path("M29 35C27 42 30 48 36 51C31 46 30 41 31 36ZM53 20C59 26 63 32 62 39C66 32 59 25 53 20Z")}
+25%{d:path("M31 34C29 41 31 48 36 51C33 45 32 40 33 35ZM52 20C59 26 64 33 62 39C66 32 60 25 52 20Z")}
+50%{d:path("M28 34C26 41 29 47 36 51C31 45 29 40 30 35ZM53 21C58 27 62 34 62 40C65 33 59 26 53 21Z")}
+75%{d:path("M30 36C27 43 31 49 36 51C32 47 30 42 32 37ZM54 21C61 26 65 31 63 38C68 31 60 26 54 21Z")}
+}
+@keyframes hf-spark-flight{
+0%,34.99%{opacity:0;offset-distance:0%;animation-timing-function:steps(1,end)}
+35%{opacity:1;offset-distance:0%;animation-timing-function:linear}
+47%,100%{opacity:0;offset-distance:100%}
+}
+@keyframes hf-spark-short{
+0%,34.99%{opacity:0;offset-distance:0%;animation-timing-function:steps(1,end)}
+35%{opacity:1;offset-distance:0%;animation-timing-function:linear}
+43%,100%{opacity:0;offset-distance:100%}
+}
+@keyframes hf-spark-long{
+0%,34.99%{opacity:0;offset-distance:0%;animation-timing-function:steps(1,end)}
+35%{opacity:1;offset-distance:0%;animation-timing-function:linear}
+50%,100%{opacity:0;offset-distance:100%}
+}
+@keyframes hf-temper{0%,44%{opacity:0;stroke-dashoffset:1}51%{opacity:.8;stroke-dashoffset:.8}78%{opacity:.3;stroke-dashoffset:0}88%,100%{opacity:0;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.hf-cycle{display:none}.hf-cycle .hf-motion{animation:none!important}svg.hf-static-projection{display:block}}
+@media print,(forced-colors:active){.hf-cycle,svg.hf-static-projection{display:none}.hf-cycle .hf-motion{animation:none!important}svg.hf-mono-projection{display:block}}
+</style>
+<defs>
+<linearGradient id="hephaestus-animated-steel" gradientUnits="userSpaceOnUse" x1="27" y1="51" x2="62" y2="88"><stop stop-color="#e2e6e8"/><stop offset=".46" stop-color="#c3cdd2"/><stop offset=".72" stop-color="#a5b2ba"/><stop offset="1" stop-color="#cbd4d9"/></linearGradient>
+<linearGradient id="hephaestus-animated-face" gradientUnits="userSpaceOnUse" x1="13" y1="57" x2="85" y2="48"><stop stop-color="#e2e6e8"/><stop offset=".55" stop-color="#f1f3f3"/><stop offset="1" stop-color="#bdc8ce"/></linearGradient>
+<linearGradient id="hephaestus-animated-fire" gradientUnits="userSpaceOnUse" x1="40" y1="9" x2="53" y2="55"><stop stop-color="#ffac66"/><stop offset=".5" stop-color="#ff914d"/><stop offset="1" stop-color="#df6d35"/></linearGradient>
+<radialGradient id="hephaestus-animated-core" gradientUnits="userSpaceOnUse" cx="47" cy="53" r="25" gradientTransform="translate(0 -13.25) scale(1 1.25)"><stop stop-color="#fff1ca"/><stop offset=".48" stop-color="#ffda95"/><stop offset="1" stop-color="#ffab62"/></radialGradient>
+<radialGradient id="hephaestus-animated-flow-core" gradientUnits="userSpaceOnUse" cx="47" cy="53" r="27" gradientTransform="translate(0 -10.6) scale(1 1.2)"><stop stop-color="#ffe0a3" stop-opacity=".9"/><stop offset=".48" stop-color="#ffbe70" stop-opacity=".65"/><stop offset="1" stop-color="#ff914d" stop-opacity="0"/></radialGradient>
+<linearGradient id="hephaestus-animated-edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffdc9a"/><stop offset="1" stop-color="#ffc178" stop-opacity=".25"/></linearGradient>
+<linearGradient id="hephaestus-animated-heat" gradientUnits="userSpaceOnUse" x1="19" y1="54.8" x2="63" y2="54.8"><stop stop-color="#e68143"/><stop offset=".55" stop-color="#ffe2a7"/><stop offset="1" stop-color="#ffad62"/></linearGradient>
+<mask id="hephaestus-animated-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><rect width="96" height="96" fill="white"/><g fill="none" stroke="black" stroke-linecap="round"><path d="M15 61H64L81 49" stroke-width="1.8"/><path d="M43 70L45.5 79M53 70L50.5 79" stroke-width="1.6"/></g><circle cx="28" cy="64" r="1" fill="black"/><circle cx="60" cy="64" r="1" fill="black"/></mask>
+<clipPath id="hephaestus-animated-flow-clip"><use href="#hephaestus-animated-flame"/></clipPath>
+<linearGradient id="hephaestus-animated-study-steel" gradientUnits="userSpaceOnUse" x1="7.68" y1="0" x2="81.6" y2="96"><stop offset="0" stop-color="#b7c9d2"/><stop offset=".45" stop-color="#899eab"/><stop offset="1" stop-color="#637c8a"/></linearGradient><linearGradient id="hephaestus-animated-study-face" gradientUnits="userSpaceOnUse" x1="7.68" y1="0" x2="81.6" y2="96"><stop offset="0" stop-color="#edf3f5"/><stop offset=".55" stop-color="#cad8df"/><stop offset="1" stop-color="#a6bac5"/></linearGradient></defs>
+<g class="hf-cycle" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g>
+<path id="hephaestus-animated-flame" class="hf-motion hf-flame" fill="url(#hephaestus-animated-fire)" d="M49 6C46 17 55 21 61 29C69 40 64 49 55 54C59 45 52 41 48 34C47 43 38 45 38 54C27 50 23 42 26 33C28 25 34 21 35 14C42 20 42 26 41 30C49 25 43 16 49 6Z"/>
+<g class="hf-flame-detail" clip-path="url(#hephaestus-animated-flow-clip)">
+<path class="hf-motion hf-tongue" fill="url(#hephaestus-animated-core)" d="M46 29C46 39 56 42 54 49C53 52 50 54 47 55C40 54 36 50 38 45C40 40 45 38 46 29Z"/>
+<path class="hf-motion hf-edge" fill="url(#hephaestus-animated-edge)" d="M29 35C27 42 30 48 36 51C31 46 30 41 31 36ZM53 20C59 26 63 32 62 39C66 32 59 25 53 20Z"/>
+</g>
+</g>
+<path stroke="#9ba9b1" stroke-width="1.5" d="M23 91H73"/>
+<g class="hf-motion hf-metal">
+<g mask="url(#hephaestus-animated-cuts)">
+<path fill="url(#hephaestus-animated-steel)" d="M10 56H62C67 56 72 46 87 45L85 52L68 67H58L55 78L55 80L58 81H65L68 87H28L31 81H38L41 80L41 78L38 67H25L10 61Z"/>
+<path fill="url(#hephaestus-animated-face)" d="M10 56H62C67 56 72 46 87 45L82 49L65 61H13L10 59Z"/>
+<path fill="#7f929d" fill-opacity=".4" d="M38 67H42L45 78Q46 81 41 83H30L31 81H38Q42 81 41 78Z"/>
+<path stroke="#edf1f2" stroke-opacity=".65" stroke-width=".65" d="M11 56.5H62.5M32 82H64"/>
+<path stroke="#7f929d" stroke-width="1" d="M29 86.5H67"/>
+</g>
+<path stroke="url(#hephaestus-animated-heat)" stroke-width="1.8" d="M19 54.8H63"/>
+<path d="M15 61H64L81 49" stroke="#ffc178" stroke-width="1.2" pathLength="1" class="hf-motion hf-transient hf-cooling"/>
+</g>
+<g transform="translate(87 45) scale(.4)" class="hf-transient">
+<path d="M-2.2 0H0" class="hf-motion hf-spark hf-spark-a" stroke="#fff1ca" stroke-width="1.15"/>
+<path d="M-1.8 0H0" class="hf-motion hf-spark hf-spark-b" stroke="#ffd394" stroke-width="1.1"/>
+<path d="M-1.4 0H0" class="hf-motion hf-spark hf-spark-c" stroke="#ffe6b0" stroke-width=".95"/>
+<path d="M-2.6 0H0" class="hf-motion hf-spark hf-spark-d" stroke="#ffad62" stroke-width=".85"/>
+<path d="M-1.6 0H0" class="hf-motion hf-spark hf-spark-e" stroke="#ffc178" stroke-width="1"/>
+<path d="M-1 0H0" class="hf-motion hf-spark hf-spark-f" stroke="#fff1ca" stroke-width="1.35"/>
+<path d="M-2 0H0" class="hf-motion hf-spark hf-spark-g" stroke="#ff914d" stroke-width=".75"/>
+<path d="M-.8 0H0" class="hf-motion hf-spark hf-spark-h" stroke="#ffd394" stroke-width="1.25"/>
+<circle r=".6" class="hf-motion hf-spark hf-spark-i" fill="#ffe6b0"/>
+<circle r=".45" class="hf-motion hf-spark hf-spark-j" fill="#ffc178"/>
+<circle r=".55" class="hf-motion hf-spark hf-spark-k" fill="#ffad62"/>
+<circle r=".4" class="hf-motion hf-spark hf-spark-l" fill="#fff1ca"/>
+</g>
+</g>
+<svg class="hf-static-projection" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="hephaestus-fallback-static-title hephaestus-fallback-static-desc"><title id="hephaestus-fallback-static-title">Hephaestus — integrated forge</title><desc id="hephaestus-fallback-static-desc">The selected hammer-free forge: vivid flame, faceted steel and an open receiving edge. No peripheral routing ornament.</desc><style>@media print,(forced-colors:active){.projection-art [fill]:not([fill="none"]){fill:CanvasText!important}.projection-art [stroke]:not([stroke="none"]){stroke:CanvasText!important}}</style><defs><mask id="hephaestus-fallback-static-hephaestus-animated-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><rect width="96" height="96" fill="white"/><g fill="none" stroke="black" stroke-linecap="round"><path d="M15 61H64L81 49" stroke-width="1.8"/><path d="M43 70L45.5 79M53 70L50.5 79" stroke-width="1.6"/></g><circle cx="28" cy="64" r="1" fill="black"/><circle cx="60" cy="64" r="1" fill="black"/></mask><clipPath id="hephaestus-fallback-static-hephaestus-animated-flow-clip"><use href="#hephaestus-fallback-static-hephaestus-animated-flame"/></clipPath><linearGradient id="hephaestus-fallback-static-hephaestus-animated-study-steel" gradientUnits="userSpaceOnUse" x1="7.68" y1="0" x2="81.6" y2="96"><stop offset="0" stop-color="#b7c9d2"/><stop offset=".45" stop-color="#899eab"/><stop offset="1" stop-color="#637c8a"/></linearGradient><linearGradient id="hephaestus-fallback-static-hephaestus-animated-study-face" gradientUnits="userSpaceOnUse" x1="7.68" y1="0" x2="81.6" y2="96"><stop offset="0" stop-color="#edf3f5"/><stop offset=".55" stop-color="#cad8df"/><stop offset="1" stop-color="#a6bac5"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round" fill-opacity="1" stroke="none" stroke-width="1px" stroke-opacity="1" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0px" fill-rule="nonzero" clip-rule="nonzero" class="projection-art"><g><path id="hephaestus-fallback-static-hephaestus-animated-flame" fill="rgb(255, 138, 44)" d="M 49 6 C 46 17 55 21 61 29 C 69 40 64 49 55 54 C 53 55 50 55 48 55 C 44 55 41 55 38 54 C 27 50 23 42 26 33 C 28 25 34 21 35 14 C 42 20 42 26 41 30 C 49 25 43 16 49 6 Z"/><g clip-path="url(#hephaestus-fallback-static-hephaestus-animated-flow-clip)"><path fill="rgb(255, 208, 122)" d="M 46 29 C 46 39 56 42 54 49 C 53 52 50 54 47 55 C 40 54 36 50 38 45 C 40 40 45 38 46 29 Z" opacity="0.85"/></g></g><path stroke="rgb(155, 169, 177)" stroke-width="1.5px" d="M 23 91 H 73"/><g data-logo-part="metal"><g mask="url(#hephaestus-fallback-static-hephaestus-animated-cuts)"><path fill="url(#hephaestus-fallback-static-hephaestus-animated-study-steel)" d="M 10 56 H 62 C 67 56 72 46 87 45 L 85 52 L 68 67 H 58 L 55 78 L 55 80 L 58 81 H 65 L 68 87 H 28 L 31 81 H 38 L 41 80 L 41 78 L 38 67 H 25 L 10 61 Z"/><path fill="url(#hephaestus-fallback-static-hephaestus-animated-study-face)" d="M 10 56 H 62 C 67 56 72 46 87 45 L 82 49 L 65 61 H 13 L 10 59 Z"/><path fill="rgb(79, 104, 119)" fill-opacity="0.55" d="M 38 67 H 42 L 45 78 Q 46 81 41 83 H 30 L 31 81 H 38 Q 42 81 41 78 Z"/><path stroke="rgb(229, 238, 242)" stroke-opacity="0.55" stroke-width="0.55px" d="M 11 56.5 H 62.5 M 32 82 H 64"/><path stroke="rgb(127, 146, 157)" d="M 29 86.5 H 67"/></g></g></g></svg>
+<svg class="hf-mono-projection" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="hephaestus-fallback-mono-title hephaestus-fallback-mono-desc"><title id="hephaestus-fallback-mono-title">Hephaestus — integrated forge</title><desc id="hephaestus-fallback-mono-desc">The selected hammer-free forge: vivid flame, faceted steel and an open receiving edge. No peripheral routing ornament.</desc><style>@media(forced-colors:active){svg{color:CanvasText}}</style><defs><mask id="hephaestus-fallback-mono-hephaestus-animated-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><rect width="96" height="96" fill="white"/><g fill="none" stroke="black" stroke-linecap="round"><path d="M15 61H64L81 49" stroke-width="1.8"/><path d="M43 70L45.5 79M53 70L50.5 79" stroke-width="1.6"/></g><circle cx="28" cy="64" r="1" fill="black"/><circle cx="60" cy="64" r="1" fill="black"/></mask><mask id="hephaestus-fallback-mono-hephaestus-mono-flame-cut"><rect width="96" height="96" fill="white"/><path d="M 46 29 C 46 39 56 42 54 49 C 53 52 50 54 47 55 C 40 54 36 50 38 45 C 40 40 45 38 46 29 Z" fill="black"/></mask></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round" fill-opacity="1" stroke="none" stroke-width="1px" stroke-opacity="1" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0px" fill-rule="nonzero" clip-rule="nonzero" class="projection-art"><g><path id="hephaestus-fallback-mono-hephaestus-animated-flame" fill="currentColor" d="M 49 6 C 46 17 55 21 61 29 C 69 40 64 49 55 54 C 53 55 50 55 48 55 C 44 55 41 55 38 54 C 27 50 23 42 26 33 C 28 25 34 21 35 14 C 42 20 42 26 41 30 C 49 25 43 16 49 6 Z" mask="url(#hephaestus-fallback-mono-hephaestus-mono-flame-cut)"/></g><path stroke="currentColor" stroke-width="1.5px" d="M 23 91 H 73"/><g data-logo-part="metal"><g mask="url(#hephaestus-fallback-mono-hephaestus-animated-cuts)"><path fill="currentColor" d="M 10 56 H 62 C 67 56 72 46 87 45 L 85 52 L 68 67 H 58 L 55 78 L 55 80 L 58 81 H 65 L 68 87 H 28 L 31 81 H 38 L 41 80 L 41 78 L 38 67 H 25 L 10 61 Z"/></g></g></g></svg>
+<style>.hf-flame{fill:#f58b40!important;animation-duration:var(--forge-cycle,6.4s)!important}.hf-tongue{fill:#ffca79!important;opacity:.65}.hf-edge{display:none}.hf-spark-d,.hf-spark-e,.hf-spark-f,.hf-spark-g,.hf-spark-h,.hf-spark-i,.hf-spark-j,.hf-spark-k,.hf-spark-l{display:none}.hf-spark{stroke-width:.7!important}.hf-metal [fill*="steel"]{fill:#9eabb5}.hf-metal [fill*="face"]{fill:#c2cbd1}.hf-metal [stroke="#edf1f2"]{stroke-opacity:.25}</style><style>.material-hephaestus-animated .hf-metal [fill*="steel"],.material-hephaestus-animated path[fill*="steel"]{fill:url(#hephaestus-animated-study-steel)!important}.material-hephaestus-animated .hf-metal [fill*="face"],.material-hephaestus-animated path[fill*="face"]{fill:url(#hephaestus-animated-study-face)!important}.material-hephaestus-animated .hf-metal [fill="#7f929d"]{fill:#4f6877;fill-opacity:.55}.material-hephaestus-animated .hf-metal [stroke="#edf1f2"]{stroke:#e5eef2;stroke-opacity:.55;stroke-width:.55}.material-hephaestus-animated .hf-flame{fill:#ff8a2c!important}.material-hephaestus-animated .hf-tongue{fill:#ffd07a!important;opacity:.85}</style></svg>

@@ -1,0 +1,111 @@
+/* Release identities for the shared documentation shell.
+   A documentation identity selects one context. `mineral` is the neutral
+   CritX.AI 2026 default captured above. `hephaestus` and `ares` keep that
+   Mineral foundation — planes, reading ink, rules and feedback — and bind the
+   system's warm and cool material variations to the context roles and to the
+   interactive roles: readable material ink, one bright point and the weave
+   trio carry current position, primary actions and focus. The values are
+   recorded in identity-tokens.json. Material colour is presentation. It never
+   signals a result. */
+
+/* Hephaestus: warm strands, copper light. */
+:root.cx-brand[data-context="hephaestus"] {
+  --material-ink: #edb58f;
+  --material-bright: #ff914d;
+  --weave-first: #e39a62;
+  --weave-middle: #b99e80;
+  --weave-last: #ffbd7d;
+}
+:root.cx-brand[data-context="hephaestus"][data-theme="light"] {
+  --material-ink: #744422;
+  --material-bright: #8b481e;
+  --weave-first: #8b481e;
+  --weave-middle: #8a6b4e;
+  --weave-last: #a3632d;
+}
+
+/* Ares inverse: continuous weave, cool silver. */
+:root.cx-brand[data-context="ares"] {
+  --material-ink: #c4dbe9;
+  --material-bright: #74b9f4;
+  --weave-first: #91b9d4;
+  --weave-middle: #91a7b8;
+  --weave-last: #c3e5f4;
+}
+:root.cx-brand[data-context="ares"][data-theme="light"] {
+  --material-ink: #31526d;
+  --material-bright: #316180;
+  --weave-first: #316180;
+  --weave-middle: #52738b;
+  --weave-last: #226f9b;
+}
+
+/* The material takes the context roles; planes and rules derive from them
+   through the captured Mineral formulas. The seam and the etched cuts use the
+   same three weave values. */
+:root.cx-brand:is([data-context="hephaestus"], [data-context="ares"]) {
+  --context-ink: var(--material-ink);
+  --context-bright: var(--material-bright);
+  --context-hue: var(--material-bright);
+  /* Interaction takes the identity, not the corporate Verdigris and Fluorite:
+     the primary action is the bright point, its hover the last weave value
+     (the material ink in light, which also keeps hover text above 6:1), its
+     label the on-bright ink; focus is the material ink. */
+  --action: var(--material-bright);
+  --action-hover: var(--weave-last);
+  --action-ink: var(--on-bright);
+  --focus: var(--material-ink);
+  --gradient-seam: linear-gradient(110deg, var(--weave-first), var(--silver) 48%, var(--weave-last));
+  --etch-shadow: #030506;
+  --etch-light: var(--weave-middle);
+  --etch-accent: var(--weave-first);
+  --etch-current: var(--weave-last);
+}
+:root.cx-brand:is([data-context="hephaestus"], [data-context="ares"])[data-theme="light"] {
+  --action-hover: var(--material-ink);
+  --gradient-seam: linear-gradient(110deg, var(--weave-first), var(--line-strong) 48%, var(--weave-last));
+  --etch-shadow: #ffffff;
+}
+
+/* Native diagram, viewport and lineage chrome reads the same planes. Set on the
+   body so each value resolves against the active appearance and print. */
+:root.cx-brand:is([data-context="hephaestus"], [data-context="ares"]) body {
+  --rgd-paper: var(--void);
+  --rgd-paper-2: var(--surface);
+  --rgd-surface: var(--surface);
+  --rgd-ink: var(--ink);
+  --rgd-muted: var(--cx-muted-ink);
+  --rgd-soft: var(--dim);
+  --rgd-rule: var(--line);
+  --rgd-rule-solid: var(--line-strong);
+  --rgd-accent: var(--context-ink);
+  --rgd-accent-tint: var(--context-hover);
+  --rgd-link: var(--context-ink);
+  --rgd-on-accent: var(--on-bright);
+}
+
+/* Check outcomes in lineage displays. Reserved for outcomes; each also carries
+   its own icon and word. Held is teal or green, refused violet, failed red or
+   rose: chosen apart from each material hue and from each other and validated
+   for lightness, chroma, colour-vision deficiency and 3:1 contrast on the
+   Mineral page and panel planes, so they are set here and not derived. */
+:root.cx-brand[data-context="hephaestus"] :is(.regen-showcase, .rgd-book) {
+  --rgs-held: #018d87; --rgs-refused: #8460d2; --rgs-failed: #db2b33;
+}
+:root.cx-brand[data-context="hephaestus"][data-theme="light"] :is(.regen-showcase, .rgd-book) {
+  --rgs-held: #018d87; --rgs-refused: #5658ab; --rgs-failed: #e53975;
+}
+:root.cx-brand[data-context="ares"] :is(.regen-showcase, .rgd-book) {
+  --rgs-held: #3fac4a; --rgs-refused: #a86bfd; --rgs-failed: #cd2e8b;
+}
+:root.cx-brand[data-context="ares"][data-theme="light"] :is(.regen-showcase, .rgd-book) {
+  --rgs-held: #008622; --rgs-refused: #9c5eef; --rgs-failed: #c8626d;
+}
+@media print {
+  :root.cx-brand[data-context="hephaestus"] :is(.regen-showcase, .rgd-book) {
+    --rgs-held: #018d87; --rgs-refused: #5658ab; --rgs-failed: #e53975;
+  }
+  :root.cx-brand[data-context="ares"] :is(.regen-showcase, .rgd-book) {
+    --rgs-held: #008622; --rgs-refused: #9c5eef; --rgs-failed: #c8626d;
+  }
+}

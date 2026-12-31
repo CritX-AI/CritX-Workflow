@@ -1,0 +1,4 @@
+id = "vibe-review-tools"
+unit = "vibe"
+host = "vibe"
+operation = "list-tools"

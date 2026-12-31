@@ -1,0 +1,4 @@
+id = "firefox-source"
+unit = "dev-inspector"
+host = "firefox"
+operation = "select-source"

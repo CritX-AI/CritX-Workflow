@@ -1,0 +1,12 @@
+id = "regen-requirements"
+revision = "2"
+profile = "extended"
+workspace = "regen"
+packages = ["regen-formats", "regen-render"]
+default_features = false
+features = ["json", "jsonl", "yaml", "toml", "markdown", "frontmatter", "reqif", "rst", "sysml", "sysml-json", "csv", "html-convert", "xml", "xhtml"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

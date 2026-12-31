@@ -1,0 +1,810 @@
+{
+  "actors": [
+    {
+      "id": "reader",
+      "kind": "person",
+      "user": "Scripted reader"
+    },
+    {
+      "id": "studio-host-config-47a4483cfe1c90544046f955",
+      "kind": "person",
+      "user": "Scripted reviewer"
+    },
+    {
+      "id": "agent-3",
+      "kind": "agent",
+      "user": "example · recorder · medium"
+    }
+  ],
+  "baselines": [
+    {
+      "original": {
+        "byte_len": 2139,
+        "key": ".critx/work/isolette/originals/7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808/crate/src/lib.rs",
+        "sha256": "7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808"
+      },
+      "path": "crate/src/lib.rs"
+    },
+    {
+      "original": {
+        "byte_len": 1429,
+        "key": ".critx/work/isolette/originals/a9e7ea6c3ae5aa7b5e848d6a13692012b3a6804d92d77945a1beb73a66524aae/crate/src/tests.rs",
+        "sha256": "a9e7ea6c3ae5aa7b5e848d6a13692012b3a6804d92d77945a1beb73a66524aae"
+      },
+      "path": "crate/src/tests.rs"
+    }
+  ],
+  "comments": [],
+  "dispositions": [],
+  "edits": [],
+  "evidence": [
+    {
+      "byte_len": 744,
+      "key": "turns/63bc76b2d80eddb33180245ca4f082d87dae85d099effefe3cab2e85729dbf15.json",
+      "sha256": "63bc76b2d80eddb33180245ca4f082d87dae85d099effefe3cab2e85729dbf15"
+    },
+    {
+      "byte_len": 980,
+      "key": "turns/321325f8d773e14f8419f4b7eaac9c5714dc50e01efec38efbc85d7a104a98e3.json",
+      "sha256": "321325f8d773e14f8419f4b7eaac9c5714dc50e01efec38efbc85d7a104a98e3"
+    },
+    {
+      "byte_len": 1086,
+      "key": "turns/ba97f7959ccb0ea0cf3702c49a7576a78dd7242edee897f79db90994e7873f47.json",
+      "sha256": "ba97f7959ccb0ea0cf3702c49a7576a78dd7242edee897f79db90994e7873f47"
+    },
+    {
+      "byte_len": 1264,
+      "key": "turns/03679821eca27dbc2b592746f3fcc1fc5f8efca7072dc580b1b187c2a90507c5.json",
+      "sha256": "03679821eca27dbc2b592746f3fcc1fc5f8efca7072dc580b1b187c2a90507c5"
+    },
+    {
+      "byte_len": 752,
+      "key": "turns/4a137cec5f52318132e3a082b10846d4ecc6f43677b1c47c19895d38eef1c7c1.json",
+      "sha256": "4a137cec5f52318132e3a082b10846d4ecc6f43677b1c47c19895d38eef1c7c1"
+    },
+    {
+      "byte_len": 948,
+      "key": "turns/cb588685e960a73e8b005a8334d391278f2992b0075e46b00fd7f49a9e924237.json",
+      "sha256": "cb588685e960a73e8b005a8334d391278f2992b0075e46b00fd7f49a9e924237"
+    },
+    {
+      "byte_len": 1036,
+      "key": "turns/d3f9770ece4580b00d552823ccad0f56b5291236ea7888987e8b1af854e9f014.json",
+      "sha256": "d3f9770ece4580b00d552823ccad0f56b5291236ea7888987e8b1af854e9f014"
+    },
+    {
+      "byte_len": 1192,
+      "key": "turns/d30acf071a5f83107cec6c0b6686c777c1356c3032d5e1a5c38de49de0c93d56.json",
+      "sha256": "d30acf071a5f83107cec6c0b6686c777c1356c3032d5e1a5c38de49de0c93d56"
+    }
+  ],
+  "format": "critx.review/1",
+  "id": "review",
+  "judgements": [
+    {
+      "item_sha256": "d1aa5b9858fdf91c17b1e747a8ede28a47778b04b6b03481f3aef0cbda2cc783",
+      "origin": "reviewer-10",
+      "remarks": [],
+      "revision": {
+        "byte_len": 2139,
+        "key": ".critx/work/isolette/originals/7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808/crate/src/lib.rs",
+        "sha256": "7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808"
+      },
+      "unit": "u4-685072ab7a7a1e62ffd11323a22cffdb12eb46545665d2f4874c8584bc55b07c",
+      "verdict": "clean"
+    },
+    {
+      "item_sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+      "note": "citing “Keep both comparisons. At 39 °C with an active alarm, clearing here would signal recovery too soon. Explain the whole-degree assumption beside this branch.”",
+      "origin": "reviewer-11",
+      "remarks": [
+        "finding-11"
+      ],
+      "revision": {
+        "byte_len": 2157,
+        "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+        "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+      },
+      "unit": "u4-a14d97e9b600e464f73ab1a3cd554e2521f85498f6bfbc68c10a9875d4874ded",
+      "verdict": "finding"
+    },
+    {
+      "item_sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+      "note": "citing “Both previous commands are covered at 39 °C. The constructor also permits equal limits. Name the harness that covers that case or add a regression check.”",
+      "origin": "reviewer-12",
+      "remarks": [
+        "finding-12"
+      ],
+      "revision": {
+        "byte_len": 1491,
+        "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+        "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+      },
+      "unit": "u4-527c218f342aae91913b75eb0cbdff0273b7a3127723e3de814648053f63e320",
+      "verdict": "finding"
+    }
+  ],
+  "observations": [],
+  "origins": [
+    {
+      "actor": "reader",
+      "id": "notes",
+      "run_id": "isolette",
+      "source": {
+        "byte_len": 474,
+        "format": "critx.inventory/1",
+        "key": "source.json",
+        "sha256": "76778a18ffb2890b86f363a7e7bbdfcb13303539f5005e72b1ab8b839eed229d"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-2",
+      "run_id": "turn-2",
+      "source": {
+        "byte_len": 434,
+        "format": "critx.inventory/1",
+        "key": "manifests/da7d5526e5a01a5e38a6d66d86e9d3d1fd3cf2eebdc6586bc538c49d04c49150.json",
+        "sha256": "da7d5526e5a01a5e38a6d66d86e9d3d1fd3cf2eebdc6586bc538c49d04c49150"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-3",
+      "run_id": "turn-3",
+      "source": {
+        "byte_len": 434,
+        "format": "critx.inventory/1",
+        "key": "manifests/4586444503a00da36082d12633364a3eac848935194cedc29d9c3777fe7aff3b.json",
+        "sha256": "4586444503a00da36082d12633364a3eac848935194cedc29d9c3777fe7aff3b"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-4",
+      "run_id": "turn-4",
+      "source": {
+        "byte_len": 435,
+        "format": "critx.inventory/1",
+        "key": "manifests/7c75f558d57259ed07f4ff866c9529e1221385bcc51224bd6250a305b22ab0ad.json",
+        "sha256": "7c75f558d57259ed07f4ff866c9529e1221385bcc51224bd6250a305b22ab0ad"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-5",
+      "run_id": "turn-5",
+      "source": {
+        "byte_len": 435,
+        "format": "critx.inventory/1",
+        "key": "manifests/8acd1c366e0ef450cf6ebcceaed89b7e40edcad52069cce04e7ab86ef81473df.json",
+        "sha256": "8acd1c366e0ef450cf6ebcceaed89b7e40edcad52069cce04e7ab86ef81473df"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-6",
+      "run_id": "turn-6",
+      "source": {
+        "byte_len": 436,
+        "format": "critx.inventory/1",
+        "key": "manifests/24b2272e2f23febcb286f5d3f5fabd8579620a8fb76be95ffc95b65cde8832d5.json",
+        "sha256": "24b2272e2f23febcb286f5d3f5fabd8579620a8fb76be95ffc95b65cde8832d5"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-7",
+      "run_id": "turn-7",
+      "source": {
+        "byte_len": 436,
+        "format": "critx.inventory/1",
+        "key": "manifests/93b9195b2f4cd6e93b4861d4bc2d450fb83133b6bb5861bfac218ad2df556b8e.json",
+        "sha256": "93b9195b2f4cd6e93b4861d4bc2d450fb83133b6bb5861bfac218ad2df556b8e"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-8",
+      "run_id": "turn-8",
+      "source": {
+        "byte_len": 437,
+        "format": "critx.inventory/1",
+        "key": "manifests/f758c877978c58f9a2469d36220f881b52cb4adb9dbd4bb36a2207ed3824f78a.json",
+        "sha256": "f758c877978c58f9a2469d36220f881b52cb4adb9dbd4bb36a2207ed3824f78a"
+      }
+    },
+    {
+      "actor": "agent-3",
+      "agent": {
+        "effort": "medium",
+        "harness": "example",
+        "model": "recorder"
+      },
+      "id": "turn-9",
+      "run_id": "turn-9",
+      "source": {
+        "byte_len": 437,
+        "format": "critx.inventory/1",
+        "key": "manifests/9c22421c5b491493a62bbdaf2a9081d9f8199155ac6aeb69e634cd634f26004b.json",
+        "sha256": "9c22421c5b491493a62bbdaf2a9081d9f8199155ac6aeb69e634cd634f26004b"
+      }
+    },
+    {
+      "actor": "studio-host-config-47a4483cfe1c90544046f955",
+      "id": "reviewer-10",
+      "run_id": "studio-review-101ad623dd63e274b447b8bb2e9af648b3bb4833038caa5739c6a0e199871f94",
+      "session": "local-session",
+      "source": {
+        "byte_len": 257,
+        "format": "critx.inventory/1",
+        "key": "manifests/101ad623dd63e274b447b8bb2e9af648b3bb4833038caa5739c6a0e199871f94.json",
+        "sha256": "101ad623dd63e274b447b8bb2e9af648b3bb4833038caa5739c6a0e199871f94"
+      }
+    },
+    {
+      "actor": "studio-host-config-47a4483cfe1c90544046f955",
+      "id": "reviewer-11",
+      "run_id": "studio-review-0e319f7b4188cdad1f1f3e51c02cb2665a9653d7225ffede395f16f6f4fe667d",
+      "session": "local-session",
+      "source": {
+        "byte_len": 257,
+        "format": "critx.inventory/1",
+        "key": "manifests/0e319f7b4188cdad1f1f3e51c02cb2665a9653d7225ffede395f16f6f4fe667d.json",
+        "sha256": "0e319f7b4188cdad1f1f3e51c02cb2665a9653d7225ffede395f16f6f4fe667d"
+      }
+    },
+    {
+      "actor": "studio-host-config-47a4483cfe1c90544046f955",
+      "id": "reviewer-12",
+      "run_id": "studio-review-9c488b46662b4fee2de005176bd8cf002be73190d1c111e2d8a1a994a5c928c4",
+      "session": "local-session",
+      "source": {
+        "byte_len": 259,
+        "format": "critx.inventory/1",
+        "key": "manifests/9c488b46662b4fee2de005176bd8cf002be73190d1c111e2d8a1a994a5c928c4.json",
+        "sha256": "9c488b46662b4fee2de005176bd8cf002be73190d1c111e2d8a1a994a5c928c4"
+      }
+    }
+  ],
+  "profile": {
+    "byte_len": 288,
+    "format": "critx.profile/1",
+    "key": ".critx/installed/profiles/mission/1.0.0.json",
+    "sha256": "74562c4b413a2d9da9fbe674f1671f5295e74652bb3b437438ef8b4f0104a0e5"
+  },
+  "proposals": [
+    {
+      "expected_sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+      "id": "proposal-1",
+      "origin": "turn-5",
+      "suggestion": {
+        "replacement": "            } else if sample == low || sample == high {\n                // With whole degrees, only equality is in the hysteresis band.\n"
+      },
+      "target": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "id": "s1441-1497",
+          "kind": "element",
+          "sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      }
+    },
+    {
+      "expected_sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+      "id": "proposal-2",
+      "origin": "turn-9",
+      "suggestion": {
+        "replacement": "        // At the high limit an active alarm must stay on.\n        assert_eq!(alarm(monitor(), 39, previous), previous);\n"
+      },
+      "target": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "id": "s646-708",
+          "kind": "element",
+          "sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      }
+    }
+  ],
+  "purpose": "delivered_change",
+  "remarks": [
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "evidence": [],
+      "id": "endpoint",
+      "kind": "finding",
+      "origin": "notes",
+      "severity": "blocking",
+      "text": "Keep both comparisons. At 39 °C with an active alarm, clearing here would signal recovery too soon. Explain the whole-degree assumption beside this branch."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "evidence": [],
+      "id": "equal-limits",
+      "kind": "finding",
+      "origin": "notes",
+      "severity": "blocking",
+      "text": "Both previous commands are covered at 39 °C. The constructor also permits equal limits. Name the harness that covers that case or add a regression check."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "id": "s1441-1497",
+          "kind": "element",
+          "sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "evidence": [
+        "turns/63bc76b2d80eddb33180245ca4f082d87dae85d099effefe3cab2e85729dbf15.json"
+      ],
+      "id": "note-3",
+      "kind": "explanation",
+      "origin": "turn-2",
+      "severity": "info",
+      "text": "REQ_MA_3 preserves the previous command at either limit. Coming back from 40 to 39 °C must not silence an active warning. At 38 °C with limits 35 and 39 the sample is strictly inside, so REQ_MA_4 clears it."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "id": "s1441-1497",
+          "kind": "element",
+          "sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "evidence": [
+        "turns/321325f8d773e14f8419f4b7eaac9c5714dc50e01efec38efbc85d7a104a98e3.json"
+      ],
+      "id": "note-4",
+      "kind": "summary",
+      "origin": "turn-3",
+      "severity": "info",
+      "text": "The patch adds the upper endpoint to the branch that returns the previous alarm."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "id": "s1441-1497",
+          "kind": "element",
+          "sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "evidence": [
+        "turns/ba97f7959ccb0ea0cf3702c49a7576a78dd7242edee897f79db90994e7873f47.json"
+      ],
+      "id": "note-5",
+      "kind": "questions",
+      "origin": "turn-4",
+      "severity": "info",
+      "text": "If low and high coincide, can a sample ever clear the alarm in Normal? Which assumption justifies whole degrees?"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "id": "s1441-1497",
+          "kind": "element",
+          "sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "evidence": [
+        "turns/03679821eca27dbc2b592746f3fcc1fc5f8efca7072dc580b1b187c2a90507c5.json"
+      ],
+      "id": "note-6",
+      "kind": "proposal",
+      "origin": "turn-5",
+      "severity": "info",
+      "text": "            } else if sample == low || sample == high {\n                // With whole degrees, only equality is in the hysteresis band.\n"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "id": "s646-708",
+          "kind": "element",
+          "sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "evidence": [
+        "turns/4a137cec5f52318132e3a082b10846d4ecc6f43677b1c47c19895d38eef1c7c1.json"
+      ],
+      "id": "note-7",
+      "kind": "explanation",
+      "origin": "turn-6",
+      "severity": "info",
+      "text": "The loop runs with Off and On. Only On exposes the old fall-through to Off. The separate Kani monitor_dispatch harness ranges over ordered limits, including equal ones."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "id": "s646-708",
+          "kind": "element",
+          "sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "evidence": [
+        "turns/cb588685e960a73e8b005a8334d391278f2992b0075e46b00fd7f49a9e924237.json"
+      ],
+      "id": "note-8",
+      "kind": "summary",
+      "origin": "turn-7",
+      "severity": "info",
+      "text": "req_ma_3 now checks both previous commands at the upper limit."
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "id": "s646-708",
+          "kind": "element",
+          "sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "evidence": [
+        "turns/d3f9770ece4580b00d552823ccad0f56b5291236ea7888987e8b1af854e9f014.json"
+      ],
+      "id": "note-9",
+      "kind": "questions",
+      "origin": "turn-8",
+      "severity": "info",
+      "text": "Which iteration fails before the patch? Does this fixed pair of limits cover equal bounds?"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "id": "s646-708",
+          "kind": "element",
+          "sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "evidence": [
+        "turns/d30acf071a5f83107cec6c0b6686c777c1356c3032d5e1a5c38de49de0c93d56.json"
+      ],
+      "id": "note-10",
+      "kind": "proposal",
+      "origin": "turn-9",
+      "severity": "info",
+      "text": "        // At the high limit an active alarm must stay on.\n        assert_eq!(alarm(monitor(), 39, previous), previous);\n"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "cites": [
+        "endpoint"
+      ],
+      "criterion": "AC-2",
+      "evidence": [],
+      "id": "finding-11",
+      "kind": "review finding",
+      "origin": "reviewer-11",
+      "severity": "blocking",
+      "text": "Finding on crate/src/lib.rs: “Keep both comparisons. At 39 °C with an active alarm, clearing here would signal recovery too soon. Explain the whole-degree assumption beside this branch.”",
+      "unit": "u4-a14d97e9b600e464f73ab1a3cd554e2521f85498f6bfbc68c10a9875d4874ded"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "cites": [
+        "equal-limits"
+      ],
+      "criterion": "AC-2",
+      "evidence": [],
+      "id": "finding-12",
+      "kind": "review finding",
+      "origin": "reviewer-12",
+      "severity": "blocking",
+      "text": "Finding on crate/src/tests.rs: “Both previous commands are covered at 39 °C. The constructor also permits equal limits. Name the harness that covers that case or add a regression check.”",
+      "unit": "u4-527c218f342aae91913b75eb0cbdff0273b7a3127723e3de814648053f63e320"
+    }
+  ],
+  "revision": 2,
+  "scope": {
+    "criteria": [
+      "AC-2"
+    ],
+    "plan": {
+      "byte_len": 2097,
+      "format": "critx.plan/1",
+      "key": ".critx/work/isolette/plan/plan-r1.json",
+      "sha256": "31df4cdd2d5945603682f72a7bbacaa66bf1c8f6027a3d22538c094c6dbaf2c5"
+    },
+    "subjects": [
+      "crate/src/lib.rs",
+      "crate/src/tests.rs"
+    ]
+  },
+  "subjects": [
+    {
+      "original": {
+        "byte_len": 2157,
+        "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+        "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+      },
+      "path": "crate/src/lib.rs"
+    },
+    {
+      "original": {
+        "byte_len": 1491,
+        "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+        "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+      },
+      "path": "crate/src/tests.rs"
+    }
+  ],
+  "units": [
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2139,
+          "key": ".critx/work/isolette/originals/7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808/crate/src/lib.rs",
+          "sha256": "7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 1479,
+            "start": 1441
+          }
+        }
+      },
+      "consequential": true,
+      "criterion": "AC-2",
+      "id": "u4-685072ab7a7a1e62ffd11323a22cffdb12eb46545665d2f4874c8584bc55b07c",
+      "item_sha256": "d1aa5b9858fdf91c17b1e747a8ede28a47778b04b6b03481f3aef0cbda2cc783",
+      "subject": "crate/src/lib.rs"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/lib.rs",
+        "revision": {
+          "byte_len": 2157,
+          "key": ".critx/work/isolette/originals/64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314/crate/src/lib.rs",
+          "sha256": "64ed07c50a7c6876b6f963489f6990954d7392f9192cc5b9481e587bc194a314"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 1497,
+            "start": 1441
+          }
+        }
+      },
+      "consequential": true,
+      "criterion": "AC-2",
+      "id": "u4-a14d97e9b600e464f73ab1a3cd554e2521f85498f6bfbc68c10a9875d4874ded",
+      "item_sha256": "6740916a2ade372783bc8ec7371b1317fc0f70960ce29a99b391d68d6272abe6",
+      "subject": "crate/src/lib.rs"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "consequential": true,
+      "id": "u4-e40be0ee38584c2bc6e42a0969fae21d3e6492a655f04b4e5d3dd443ac567f66",
+      "item_sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+      "subject": "crate/src/tests.rs"
+    },
+    {
+      "anchor": {
+        "document": "crate/src/tests.rs",
+        "revision": {
+          "byte_len": 1491,
+          "key": ".critx/work/isolette/originals/b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a/crate/src/tests.rs",
+          "sha256": "b26fc59bd144e6d501bd75422742d67256fa8d12e75aee7372f522314780992a"
+        },
+        "target": {
+          "kind": "span",
+          "span": {
+            "end": 708,
+            "start": 646
+          }
+        }
+      },
+      "consequential": true,
+      "criterion": "AC-2",
+      "id": "u4-527c218f342aae91913b75eb0cbdff0273b7a3127723e3de814648053f63e320",
+      "item_sha256": "e7f8b91d04d5a053ef14e604c952c9f8696e201396126d6d37d9c7a1fc4e6c3b",
+      "subject": "crate/src/tests.rs"
+    }
+  ],
+  "waivers": [],
+  "work_id": "isolette"
+}

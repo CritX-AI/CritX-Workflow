@@ -1,0 +1,1 @@
+{"format": "critx-cert-policy/1", "release": "Hephaestus", "criteria": [{"id": "stage-output", "check": "binding_matches", "path": "report"}]}

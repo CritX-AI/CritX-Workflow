@@ -1,0 +1,55 @@
+{
+  "command": [
+    "gcovr",
+    "--gcov-executable",
+    "gcov",
+    "--root",
+    ".",
+    "--filter",
+    "app/(decision|monitor)\\.c$",
+    "--json-summary",
+    "coverage.json",
+    "gcc"
+  ],
+  "gcov": "gcov (GCC) 16.2.1 20261122",
+  "gcovr": "gcovr 5.2",
+  "summary": {
+    "branch_covered": 80,
+    "branch_percent": 100.0,
+    "branch_total": 80,
+    "files": [
+      {
+        "branch_covered": 4,
+        "branch_percent": 100.0,
+        "branch_total": 4,
+        "filename": "app/decision.c",
+        "function_covered": 1,
+        "function_percent": 100.0,
+        "function_total": 1,
+        "line_covered": 6,
+        "line_percent": 100.0,
+        "line_total": 6
+      },
+      {
+        "branch_covered": 76,
+        "branch_percent": 100.0,
+        "branch_total": 76,
+        "filename": "app/monitor.c",
+        "function_covered": 8,
+        "function_percent": 100.0,
+        "function_total": 8,
+        "line_covered": 102,
+        "line_percent": 100.0,
+        "line_total": 102
+      }
+    ],
+    "function_covered": 9,
+    "function_percent": 100.0,
+    "function_total": 9,
+    "gcovr/summary_format_version": "0.5",
+    "line_covered": 108,
+    "line_percent": 100.0,
+    "line_total": 108,
+    "root": "."
+  }
+}

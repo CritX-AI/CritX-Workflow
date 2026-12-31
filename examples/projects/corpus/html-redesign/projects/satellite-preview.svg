@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="sat-preview-title sat-preview-desc">
+<title id="sat-preview-title">A new envelope, the same sky</title>
+<desc id="sat-preview-desc">An illustrated gold spacecraft floats over Earth's curved limb. Three envelopes each carry the identical star picture. A small amber ring singles out the primary optical head. The scene introduces the mystery of fresh delivery with stale observation.</desc>
+<defs>
+ <radialGradient id="sp-space" cx=".63" cy=".3" r=".9"><stop stop-color="#173141"/><stop offset="1" stop-color="#07111e"/></radialGradient>
+ <linearGradient id="sp-earth" x2=".6" y2="1"><stop stop-color="#2d7b91"/><stop offset="1" stop-color="#102d48"/></linearGradient>
+ <linearGradient id="sp-gold" x2="1" y2="1"><stop stop-color="#f5d8a2"/><stop offset="1" stop-color="#b68a53"/></linearGradient>
+ <g id="sp-note"><rect x="-33" y="-24" width="66" height="48" rx="8" fill="#173543" stroke="#91c8cc" stroke-width="2"/><path d="M-30-18L0 5L30-18" fill="none" stroke="#91c8cc" stroke-width="2"/><rect x="-24" y="-35" width="48" height="35" rx="6" fill="#143241" stroke="#d1dfd5" stroke-width="1.5"/><path d="M-7-30L-5-22L3-20L-5-18L-7-10L-9-18L-17-20L-9-22Z" fill="#e7f1e4"/><circle cx="12" cy="-11" r="2.5" fill="#e7f1e4"/></g>
+</defs>
+<rect width="1000" height="600" rx="28" fill="url(#sp-space)"/>
+<circle cx="139" cy="611" r="331" fill="url(#sp-earth)" stroke="#65b2b9" stroke-width="3"/>
+<path d="M-40 394L37 356L111 371L159 405L171 447L127 485L79 475L45 514L-15 487Z" fill="#79b6aa" opacity=".65"/>
+<path d="M41 394Q112 380 166 420M-8 493Q61 467 101 498" fill="none" stroke="#c9dfd8" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+<g fill="#c3d6d7" opacity=".7"><circle cx="113" cy="103" r="2"/><circle cx="354" cy="72" r="1.5"/><circle cx="830" cy="98" r="1.8"/><circle cx="934" cy="353" r="1.5"/></g>
+<path d="M740 69L744 82L757 86L744 90L740 103L736 90L723 86L736 82Z" fill="#d4e8df"/>
+<g transform="translate(-45 7) scale(1.1)">
+ <path d="M417 218L595 254L592 325L415 286Z" fill="#244965" stroke="#698a9f" stroke-width="2"/><path d="M721 249L900 195L902 270L724 326Z" fill="#244965" stroke="#698a9f" stroke-width="2"/>
+ <path d="M460 227V296M503 235V305M548 245V315M765 235V312M809 222V298M854 208V285" stroke="#7898a9" opacity=".5" stroke-width="1.5"/>
+ <path d="M595 240L662 219L724 252L654 278Z" fill="#f5dfb5"/><path d="M595 240L654 278V365L595 328Z" fill="#9c7448"/><path d="M654 278L724 252V341L654 365Z" fill="url(#sp-gold)"/>
+ <path d="M672 293L708 281V321L672 333Z" fill="#9db1b1"/>
+ <path d="M615 320L563 361" stroke="#c1d5d5" stroke-width="5"/><ellipse cx="556" cy="368" rx="39" ry="16" transform="rotate(-35 556 368)" fill="#a8c3ca" stroke="#dae8e2" stroke-width="2"/>
+ <path d="M617 224L623 201L646 207L650 231Z" fill="#8da6ac"/><ellipse cx="635" cy="215" rx="14" ry="9" fill="#15313b" stroke="#d0e2db" stroke-width="3"/><circle cx="635" cy="215" r="24" fill="none" stroke="#eeb67b" stroke-width="2"/>
+ <path d="M675 220L681 197L703 203L707 227Z" fill="#8da6ac"/><ellipse cx="693" cy="211" rx="13" ry="9" fill="#15313b" stroke="#cfe2da" stroke-width="3"/>
+</g>
+<path d="M539 415Q458 515 300 465" fill="none" stroke="#95d7ca" stroke-width="2" stroke-dasharray="6 10"/>
+<use href="#sp-note" transform="translate(343 464) rotate(-12)"/>
+<use href="#sp-note" transform="translate(425 489) rotate(3)"/>
+<use href="#sp-note" transform="translate(507 463) rotate(15)"/>
+</svg>

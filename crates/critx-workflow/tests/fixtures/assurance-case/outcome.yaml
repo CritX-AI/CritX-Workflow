@@ -1,0 +1,32 @@
+protocol: planner-critic-exchange
+protocol_version: Hephaestus
+artifact_type: mission_outcome
+mission_contract:
+  native_reference: native:release-index.G-restart.mission-contract.json
+  sha256: sha256:0000000000000000000000000000000000000000000000000000000000000000
+recorded_at: '2026-11-12T12:00:00Z'
+terminal: fulfilled
+reason: null
+evidence:
+  - {id: OE-build, kind: build, target_kind: build_contract, target_id: B-G-restart, support_dimension: null, native_reference: native:build-result, sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', mission_contract_sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', sequence: 1, observed_at: '2026-11-12T11:40:00Z'}
+  - {id: OE-validation, kind: validation, target_kind: validation_activity, target_id: V-G-restart, support_dimension: null, native_reference: native:validation-result, sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', mission_contract_sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', sequence: 2, observed_at: '2026-11-12T11:50:00Z'}
+  - {id: OE-restart, kind: claim_support, target_kind: claim_contract, target_id: C-restart, support_dimension: observed_execution, native_reference: native:evidence/restart-drill.txt, sha256: 'sha256:62226ae37ad6984596a8e8e56469f912956e67e9c516f39fdc95dcdb1340b0cd', mission_contract_sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', sequence: 3, observed_at: '2026-11-12T11:55:00Z'}
+  - {id: OE-guard, kind: terminal_guard, target_kind: continuity, target_id: continuity, support_dimension: null, native_reference: native:terminal-guard, sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', mission_contract_sha256: 'sha256:0000000000000000000000000000000000000000000000000000000000000000', sequence: 4, observed_at: '2026-11-12T11:58:00Z'}
+build_results:
+  B-G-restart: {status: completed, evidence_ids: [OE-build]}
+validation_results:
+  V-G-restart: {status: passed, evidence_ids: [OE-validation]}
+claim_results:
+  C-restart:
+    status: established
+    achievements:
+      - {dimension: observed_execution, evidence_ids: [OE-restart]}
+    bridge_result: null
+    accepted_assumption_ids: []
+continuity:
+  mode: bounded
+  terminal_guard_evidence_id: OE-guard
+  last_checkpoint_evidence_id: null
+  recovery_evidence_ids: []
+domain_acceptance: {status: not_recorded, decision_evidence_id: null}
+governed_action: {status: not_applicable, authority_evidence_id: null, action_evidence_id: null}

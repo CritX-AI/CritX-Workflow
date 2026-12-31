@@ -1,0 +1,46 @@
+{
+  "format": "critx-domain-evaluation/hephaestus",
+  "evaluation_id": "domain-macos-workstation",
+  "title": "Synthetic macOS workstation profile",
+  "data_origin": "synthetic",
+  "domain": {
+    "id": "macos-workstation",
+    "label": "macOS workstation",
+    "description": "A typed profile for bounded launch, encryption, power-state, and user-impact observations; no macOS workstation was executed."
+  },
+  "profile": {
+    "id": "managed-workstation-baseline",
+    "label": "Managed workstation baseline",
+    "description": "Tailors checks to workstation launch, FileVault state, power state, and owner impact."
+  },
+  "question": "Would the named domain owner accept this synthetic workstation evidence for the bounded macOS rollout decision?",
+  "criteria": [
+    {"id":"launch-latency-ms","label":"Application launch latency","kind":"numeric","unit":"ms","minimum":0.0,"maximum":120000.0,"categories":[],"max_bytes":null},
+    {"id":"filevault-enabled","label":"FileVault state","kind":"boolean","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":null},
+    {"id":"power-state","label":"Power state","kind":"category","unit":null,"minimum":null,"maximum":null,"categories":["ac","battery","sleep"],"max_bytes":null},
+    {"id":"user-impact-note","label":"User impact note","kind":"text","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":512}
+  ],
+  "cases": [
+    {"id":"macos-baseline","label":"Baseline workstation","description":"Synthetic managed-workstation observations."},
+    {"id":"macos-offline","label":"Offline workstation","description":"Synthetic offline observations with explicit missingness."}
+  ],
+  "records": [
+    {"id":"r-macos-baseline-launch","case_id":"macos-baseline","criterion_id":"launch-latency-ms","status":"complete","value":1260.0,"note":null,"evidence_ids":["ev-macos"]},
+    {"id":"r-macos-baseline-filevault","case_id":"macos-baseline","criterion_id":"filevault-enabled","status":"complete","value":true,"note":null,"evidence_ids":["ev-macos"]},
+    {"id":"r-macos-baseline-power","case_id":"macos-baseline","criterion_id":"power-state","status":"complete","value":"ac","note":null,"evidence_ids":["ev-macos"]},
+    {"id":"r-macos-baseline-impact","case_id":"macos-baseline","criterion_id":"user-impact-note","status":"failed","value":null,"note":"interactive impact note was not collected","evidence_ids":["ev-macos"]},
+    {"id":"r-macos-offline-launch","case_id":"macos-offline","criterion_id":"launch-latency-ms","status":"missing","value":null,"note":"offline launch sample was unavailable","evidence_ids":["ev-macos"]},
+    {"id":"r-macos-offline-filevault","case_id":"macos-offline","criterion_id":"filevault-enabled","status":"complete","value":false,"note":null,"evidence_ids":["ev-macos"]},
+    {"id":"r-macos-offline-impact","case_id":"macos-offline","criterion_id":"user-impact-note","status":"complete","value":"owner must confirm managed-device policy","note":null,"evidence_ids":["ev-macos"]}
+  ],
+  "exclusions": [
+    {"case_id":"macos-offline","criterion_id":"power-state","reason":"Power state is outside the offline fixture and remains absent rather than inferred."}
+  ],
+  "evidence": [
+    {"id":"ev-macos","path":"examples/domain-macos-workstation.txt","sha256":"sha256:6effc3b93b1beeff4cc29455e61f27159700fd95a73b87cc651f84daa8fac9ca","kind":"synthetic","subject":"domain-macos-workstation","source_locator":"example:macos-workstation-cells","provenance":"Repository synthetic fixture; no macOS workstation execution or rollout occurred.","record_ids":["r-macos-baseline-launch","r-macos-baseline-filevault","r-macos-baseline-power","r-macos-baseline-impact","r-macos-offline-launch","r-macos-offline-filevault","r-macos-offline-impact"]}
+  ],
+  "extensions": [
+    {"namespace":"example.org","name":"tailoring","value":{"effects":["Uses launch, FileVault, power-state, and user-impact concepts.","Requires a domain owner to confirm managed-device policy, target OS version, user boundary, and rollback conditions."],"validation_executor":"Reports typed fixture cells and evidence digest; it does not execute macOS or decide workstation suitability."}},
+    {"namespace":"example.org","name":"owner_decision","value":{"domain_acceptance_question":"Is this evidence sufficient for the named workstation rollout boundary?","executed_platform":false,"safety_claim":"not_claimed"}}
+  ]
+}

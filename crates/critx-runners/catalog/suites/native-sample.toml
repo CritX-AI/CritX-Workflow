@@ -1,0 +1,12 @@
+id = "native-sample"
+revision = "1"
+profile = "fixture"
+workspace = "sample"
+packages = ["native-sample"]
+default_features = false
+features = []
+targets = ["x86_64-unknown-linux-gnu", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu"]
+stages = ["build", "discover", "test"]
+fixtures = ["expected.txt"]
+population = "nextest-discovery"
+limitations = []

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic change-impact fixture; illustrative IDs and limits, separate from the satellite component requirement baseline.",
+  "nodes": [
+    {"id":"SAT-SRC-1","domain":"space","kind":"source","content":{"age_limit_ms":200},"depends_on":[]},
+    {"id":"SAT-HZ-1","domain":"space","kind":"hazard","content":{"text":"Stale attitude sample accepted"},"depends_on":[]},
+    {"id":"SAT-REQ-1","domain":"space","kind":"requirement","content":{"text":"Reject data beyond allocated sample age"},"depends_on":["SAT-HZ-1"]},
+    {"id":"SAT-ARCH-1","domain":"space","kind":"architecture","content":{"text":"Freshness monitor"},"depends_on":["SAT-SRC-1","SAT-REQ-1"]},
+    {"id":"SAT-TEST-1","domain":"space","kind":"verification","content":{"text":"Boundary and stale-sample tests"},"depends_on":["SAT-ARCH-1","SAT-REQ-1"]},
+    {"id":"SAT-EVD-1","domain":"space","kind":"artifact","content":{"text":"Host verification report"},"depends_on":["SAT-TEST-1"]}
+  ]
+}

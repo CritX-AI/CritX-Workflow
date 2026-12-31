@@ -1,0 +1,45 @@
+Carbon Design System — curated SVG symbols for the CritX documentation shell
+
+Upstream repository: https://github.com/carbon-design-system/carbon
+Release: v11.119.0
+Commit: 571cd549545dd156e11f06fd046eb14efa6a61c3
+Source trees: packages/icons/src/svg and packages/pictograms/src/svg.
+
+Upstream descriptor header:
+Copyright IBM Corp. 2016, 2023
+
+This source code is licensed under the Apache-2.0 license found in the
+LICENSE file in the root directory of this source tree.
+
+The upstream repository LICENSE, reproduced verbatim as LICENSE.txt here,
+also contains: Copyright 2015 IBM Corp.
+
+The 33 symbol definitions are in the Workflow repository at
+crates/critx-regen/assets/documentation-ui/carbon/symbols-source.json.
+Eight use published Carbon descriptors and nineteen use SVG files from the commit above.
+
+LOCAL MODIFICATIONS by Jan Toennemann <jt@critx.ai>, 2026-11-10:
+Converted nineteen selected SVG files into named symbols in one sprite that
+each generated page embeds, and eight pictograms into CSS masks in
+carbon-masks.css, which the shell stylesheet delivers once. Omitted the
+non-painting defs, title and transparent bounding rectangle and dropped
+element ids. Retained currentColor fill in the sprite, the source viewBoxes
+and every painted element's geometry attributes exactly. XML escaping in the
+sprite; XML escaping and URL encoding in the masks. No redrawing, scaling,
+stroke adjustment or brand marks. The information symbol is also embedded
+once, with the same geometry, as a CSS mask in the shell stylesheet
+docs/assets/workflow.css.
+Exact source mappings and SHA-256 digests are in provenance.json.
+
+Local guide artwork adds six symbols to the same sprite. The checkmark
+reuses the outer ring of carbon-information with a new check path. The
+network and layers icons and the network, verification and system pictograms
+use local geometry. Their carbon- prefix identifies the shared sprite.
+
+This NOTICE.txt is a local attribution record. The pinned upstream source
+supplies a LICENSE and no NOTICE file.
+
+Apache-2.0 section 6 does not grant trademark rights. Carbon and IBM names
+describe the origin of these assets. No IBM or product logos are included.
+Redistribution does not imply IBM sponsorship, approval, certification,
+endorsement or a security guarantee.

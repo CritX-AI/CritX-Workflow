@@ -1,0 +1,84 @@
+{
+  "work_id": "cfs-monitor",
+  "id": "plan",
+  "objective": "Classify a 16-bit counter wrap by its modular increment.",
+  "domain_owner": "Integration reviewer",
+  "scope": {
+    "subjects": [
+      {
+        "key": "app/decision.c",
+        "sha256": "77d2454a49eb35662aebe46e5ca8bdd20909d14aae0b1b0f5b944da454c40768",
+        "byte_len": 467
+      }
+    ],
+    "outputs": [
+      "subject.json",
+      "app/decision.c"
+    ],
+    "in": [
+      "Classify a 16-bit counter wrap by its modular increment.",
+      "Check the syntax of the delivered record index."
+    ],
+    "out": [
+      "Deployment and qualification."
+    ],
+    "constraints": [
+      "No hardware run or system acceptance."
+    ],
+    "effects": [],
+    "reversibility": "Restore the baseline from Git."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "subject": "subject.json",
+      "condition": "The record index parses as JSON.",
+      "basis": "evidence",
+      "claim": {
+        "property": "syntax",
+        "domain": "document",
+        "strength": "V2",
+        "targets": [
+          "x86_64-unknown-linux-gnu"
+        ]
+      },
+      "checks": [
+        {
+          "id": "syntax",
+          "definition": {
+            "key": "tools/json-syntax.toml",
+            "sha256": "1b35d5e04f8f4ed40c911b04231c1766fe1262727ea344cd2138a3a49af6aa86",
+            "byte_len": 463
+          },
+          "policy": {
+            "key": "tools/no-error-findings.policy.json",
+            "sha256": "f458d08b9cb60b30d1447894161e8953d57f8f52c8c373f93fb44dc51227070c",
+            "byte_len": 184,
+            "format": "critx-cert-policy/1"
+          },
+          "predicate": "no-error-findings"
+        }
+      ]
+    },
+    {
+      "id": "AC-2",
+      "subject": "app/decision.c",
+      "basis": "owner",
+      "claim": "Classify a 16-bit counter wrap by its modular increment.",
+      "condition": "Classify a 16-bit counter wrap by its modular increment.",
+      "checks": []
+    }
+  ],
+  "routes": [],
+  "cells": [
+    {
+      "id": "json-syntax-1-x86_64-unknown-linux-gnu-1b711c794e69",
+      "suite": "json-syntax",
+      "target": "x86_64-unknown-linux-gnu",
+      "units": [
+        "document"
+      ],
+      "features": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[package]
+name = "critx-dash"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "Read-only dashboard for CritX Workflow plans, execution attempts and release rounds"
+readme = "README.md"
+keywords = ["critx", "workflow", "dashboard"]
+categories = ["development-tools"]
+include = [
+    "/build.rs",
+    "/src/**",
+    "/tests/**",
+    "/assets/**",
+    "/licenses/**",
+    "/examples/**",
+    "/package-assets.txt",
+    "/packaged-assets/**",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+]
+
+[features]
+default = []
+durable = ["dep:critx-duroxide"]
+
+[dependencies]
+critx-state = { path = "../critx-state", version = "=0.2.0", default-features = false, features = ["execution-ledger"] }
+critx-duroxide = { path = "../critx-duroxide", version = "=0.2.0", default-features = false, optional = true }
+critx-protocol = { version = "=0.4.0", default-features = false }
+critx-wire.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "tokio", "json", "query"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "net", "time", "sync", "io-util", "macros"] }
+
+[dev-dependencies]
+sqlx = { version = "=0.8.6", default-features = false, features = ["postgres", "runtime-tokio-native-tls"] }
+
+[lints]
+workspace = true

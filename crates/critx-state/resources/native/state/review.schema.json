@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"critx-native-review-state/2",
+ "type":"object","additionalProperties":false,"required":["format","id","revision","parent","policy_generation","entity_generation","decisions"],
+ "properties":{
+  "format":{"const":"critx-native-review-state/2"},"id":{"$ref":"#/$defs/id"},"revision":{"type":"integer","minimum":1,"maximum":18446744073709551615},"parent":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/digest"}]},"policy_generation":{"$ref":"#/$defs/number"},"entity_generation":{"$ref":"#/$defs/number"},
+  "decisions":{"type":"object","maxProperties":4096,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/decision"}}
+ },
+ "$defs":{
+  "id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9_.-]+$","not":{"enum":[".",".."]}},"digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},"number":{"type":"integer","minimum":0,"maximum":18446744073709551615},
+  "binding":{"type":"object","additionalProperties":false,"required":["mission_revision","artifact","action","destination","policy_generation","entity_generation"],"properties":{"mission_revision":{"$ref":"#/$defs/number"},"artifact":{"$ref":"#/$defs/digest"},"action":{"const":"review"},"destination":{"oneOf":[{"type":"null"},{"type":"string","minLength":1,"maxLength":256,"pattern":"^[A-Za-z0-9_.:/@+=-]+$"}]},"policy_generation":{"$ref":"#/$defs/number"},"entity_generation":{"$ref":"#/$defs/number"}}},
+  "decision":{"type":"object","additionalProperties":false,"required":["request","actor","kind","record","binding","context","evaluator","configuration","admitted","expires"],"properties":{
+   "request":{"$ref":"#/$defs/id"},"actor":{"$ref":"#/$defs/id"},"kind":{"const":"critx.review/1"},"record":{"$ref":"#/$defs/digest"},"binding":{"$ref":"#/$defs/binding"},"context":{"type":"object","maxProperties":16,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/digest"}},"evaluator":{"$ref":"#/$defs/digest"},"configuration":{"$ref":"#/$defs/digest"},"admitted":{"$ref":"#/$defs/number"},"expires":{"$ref":"#/$defs/number"}
+  }}
+ }
+}

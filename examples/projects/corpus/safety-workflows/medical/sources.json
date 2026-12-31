@@ -1,0 +1,79 @@
+[
+  {
+    "id": "MED-REF-01",
+    "title": "EU MDR consolidated text 19 July 2026",
+    "url": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng",
+    "claim": "Device classification and MDR technical documentation, risk, clinical and post-market obligations; apply a device-specific classification rationale.",
+    "status": "in force; snapshot 2026-11-06"
+  },
+  {
+    "id": "MED-REF-02",
+    "title": "IEC 62304 consolidated 2006+A1:2015",
+    "url": "https://webstore.iec.ch/en/publication/22794",
+    "claim": "Software lifecycle baseline; catalogue lists edition 2 under development and excludes final device validation/release from scope.",
+    "status": "valid edition 1.1; successor under development"
+  },
+  {
+    "id": "MED-REF-03",
+    "title": "ISO 14971:2019",
+    "url": "https://www.iso.org/standard/72704.html",
+    "claim": "Medical device risk management lifecycle.",
+    "status": "published; confirmed 2025"
+  },
+  {
+    "id": "MED-REF-04",
+    "title": "IEC 60601-1 edition 3.2",
+    "url": "https://webstore.iec.ch/en/publication/67497",
+    "claim": "General basic safety and essential performance; catalogue identifies edition 4 under development.",
+    "status": "valid 2005+A1:2012+A2:2020; successor under development"
+  },
+  {
+    "id": "MED-REF-05",
+    "title": "IEC 60601-2-33:2022",
+    "url": "https://webstore.iec.ch/en/publication/67211",
+    "claim": "MRI-specific basic safety and essential performance; current copy includes 2023 and 2025 interpretation sheets.",
+    "status": "valid edition 4"
+  },
+  {
+    "id": "MED-REF-06",
+    "title": "IEC 62366-1:2015",
+    "url": "https://webstore.iec.ch/en/publication/21863",
+    "claim": "Usability engineering for medical-device safety; consolidated edition includes amendment 1 of 2020.",
+    "status": "valid edition 1.1 consolidated"
+  },
+  {
+    "id": "MED-REF-07",
+    "title": "IEC 81001-5-1:2021",
+    "url": "https://webstore.iec.ch/en/publication/63293",
+    "claim": "Health software secure lifecycle activities.",
+    "status": "valid edition 1"
+  },
+  {
+    "id": "MED-REF-08",
+    "title": "European Commission MDR harmonised standards",
+    "url": "https://health.ec.europa.eu/medical-devices-topics-interest/harmonised-standards_en",
+    "claim": "Only referenced harmonised EN standards confer presumption of conformity for covered requirements; verify exact current references.",
+    "status": "current list snapshot 2026-11-06"
+  },
+  {
+    "id": "MED-REF-09",
+    "title": "AI Act Article 6",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6",
+    "claim": "Product high-risk conditions depend on intended safety-component/product role and third-party conformity assessment.",
+    "status": "official consolidated service desk; snapshot 2026-11-06"
+  },
+  {
+    "id": "MED-REF-10",
+    "title": "AI Act Article 113",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+    "claim": "Current amended product high-risk application date is 2 August 2028.",
+    "status": "official amended text; snapshot 2026-11-06"
+  },
+  {
+    "id": "MED-REF-11",
+    "title": "Cyber Resilience Act Article 2",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+    "claim": "MDR-covered products are excluded; separately marketed general-purpose software requires separate scope assessment.",
+    "status": "adopted; Article 2 scope"
+  }
+]

@@ -1,0 +1,12 @@
+id = "regen-requirements-cli"
+revision = "1"
+profile = "extended"
+workspace = "regen"
+packages = ["regen-cli"]
+default_features = false
+features = ["executable", "jsonl", "yaml", "toml", "markdown", "frontmatter", "site", "graph", "diagram", "watch-http", "signing", "mcp", "reqif", "rst", "sysml"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

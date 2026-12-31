@@ -1,0 +1,142 @@
+{
+  "format": "critx-review-input/hephaestus",
+  "title": "Bounded offline review example",
+  "rigor": "release-grade",
+  "style": {
+    "theme": "hephaestus",
+    "reading_measure": 72,
+    "etching": true
+  },
+  "introduction": "This synthetic public packet demonstrates a source-linked review without a private mission dependency. Read the [[review-unit|review unit]] and its exact [[source-binding|source binding]] before deciding.",
+  "decision_purpose": "Decide whether the described offline review mechanism is sufficiently understood for this narrow example scope.",
+  "resources": [
+    {
+      "id": "workflow-guide",
+      "label": "CritX workflow documentation",
+      "description": "Optional public guide; opens external network navigation only when selected.",
+      "href": "https://critx.ai/workflow/",
+      "kind": "external"
+    }
+  ],
+  "source_bindings": [
+    {
+      "id": "source-mechanism",
+      "path": "examples/review-source.md",
+      "sha256": "sha256:e4d8b801b359214024671ac1f2bbedaedee7ab1ff27526a1085b91d9dd79f719",
+      "label": "Synthetic mechanism source",
+      "baseline": {
+        "status": "bound",
+        "path": "examples/review-source-baseline.md",
+        "sha256": "sha256:ad03d11423aaa5e2c37e457a19939a3a1ccf1ad1ece5961ab1947432ac54d021"
+      }
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "id": "evidence-drift-check",
+      "path": "examples/review-evidence.txt",
+      "sha256": "sha256:db3e28b15f9ae45f71bbe6e4fb8f8e7d29ba87e6fca9d1d6dbc868ffd4a33ba8",
+      "label": "Synthetic pre-render observation",
+      "baseline": { "status": "new" }
+    }
+  ],
+  "units": [
+    {
+      "id": "binding-integrity",
+      "label": "Binding integrity",
+      "mechanism": "The builder reads each declared source binding and evidence binding, hashes the exact local UTF-8 bytes, and refuses to render when a digest differs.",
+      "criticality": "high",
+      "audiences": ["owner", "domain-reviewer", "implementer"],
+      "sources": ["source-mechanism"],
+      "evidence": ["evidence-drift-check"],
+      "limits": [
+        "A matching digest identifies bytes but does not prove their relevance, truth, completeness or safety.",
+        "This synthetic observation does not establish domain acceptance or reviewer effectiveness."
+      ],
+      "owner_judgment": "Is the exact-byte check sufficient for this packet's narrow source-lineage purpose?"
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "synthetic-drift-finding",
+      "label": "Changed bytes must stop rendering",
+      "status": "addressed",
+      "detail": "The public observation records the intended stale-binding boundary; it remains context rather than an automatic current assessment.",
+      "bindings": ["evidence-drift-check"]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "review-unit",
+      "term": "review unit",
+      "aliases": ["unit"],
+      "definition": "A bounded mechanism, its source and evidence references, explicit limits, and an owner judgment to answer.",
+      "related": ["owner-judgment", "evidence-binding"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "source-binding",
+      "term": "source binding",
+      "aliases": ["source reference"],
+      "definition": "A repository-relative raw file identified by a stable ID and the SHA-256 digest checked before rendering.",
+      "related": ["evidence-binding", "digest"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "evidence-binding",
+      "term": "evidence binding",
+      "aliases": ["evidence reference"],
+      "definition": "A repository-relative observation file identified by a stable ID and the SHA-256 digest checked before rendering.",
+      "related": ["source-binding", "digest"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "digest",
+      "term": "digest",
+      "aliases": ["SHA-256"],
+      "definition": "A cryptographic identifier for the exact bytes read from a declared file; it is not an authority or truth claim.",
+      "related": ["source-binding", "evidence-binding"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "owner-judgment",
+      "term": "owner judgment",
+      "aliases": ["owner decision"],
+      "definition": "The narrow question a responsible owner answers after reading mechanism, bindings and limits; it is separate from automated validation.",
+      "related": ["validation", "domain-acceptance"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "validation",
+      "term": "Validation",
+      "aliases": ["validator check"],
+      "definition": "A bounded check of packet shape, references and exact bytes; validation does not establish domain acceptance.",
+      "related": ["domain-acceptance", "external-authority"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "domain-acceptance",
+      "term": "domain acceptance",
+      "aliases": ["acceptance"],
+      "definition": "A separate domain-owner judgment that is not automatically granted by this offline review artifact or its validation.",
+      "related": ["owner-judgment", "external-authority"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "external-authority",
+      "term": "External Authority",
+      "aliases": ["authority"],
+      "definition": "Human authorization for a specified governed external or consequential action; this unsigned artifact grants none. Reversible local source work remains within its delegated scope.",
+      "related": ["domain-acceptance", "packet-bound-draft"],
+      "sources": ["source-mechanism"]
+    },
+    {
+      "id": "packet-bound-draft",
+      "term": "packet-bound draft",
+      "aliases": ["draft"],
+      "definition": "A local working record that can be imported only for the same packet digest and binding set, without changing repository state.",
+      "related": ["digest", "external-authority"],
+      "sources": ["source-mechanism"]
+    }
+  ]
+}

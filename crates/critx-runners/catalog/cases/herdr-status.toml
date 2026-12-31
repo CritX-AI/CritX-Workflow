@@ -1,0 +1,4 @@
+id = "herdr-status"
+unit = "herdr"
+host = "herdr"
+operation = "status-pane"

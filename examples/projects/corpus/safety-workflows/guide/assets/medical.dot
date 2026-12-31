@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ hw [label="RF / gradient / acquisition hardware"];
+ interlock [label="Independent physical interlocks
+Exposure inhibition and watchdog",fillcolor="#efe5f6"];
+ driver [label="BSP and C / POSIX adapter
+Unsafe boundary isolated"];
+ gate [label="Rust bounded metadata gate
+Identity • age • sequence • validity"];
+ recon [label="Non-real-time reconstruction
+Image quality and review"];
+ view [label="Clinician display
+Invalid scan suppressed"];
+ hw -> driver; driver -> gate; gate -> recon; recon -> view;
+ interlock -> hw [label="independent inhibit"];
+ interlock -> driver [label="read-only status",style=dashed];
+}

@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"critx-agent-role/1",
+  "type":"object","additionalProperties":false,
+  "required":["format","id","class","purpose","instructions","input","output","required_capabilities","isolation","memory_off"],
+  "properties":{
+    "format":{"const":"critx-agent-role/1"},"id":{"$ref":"#/$defs/id"},"class":{"$ref":"#/$defs/id"},
+    "purpose":{"type":"string","minLength":1,"maxLength":4096},
+    "instructions":{"$ref":"#/$defs/raw"},"input":{"$ref":"#/$defs/raw"},"output":{"$ref":"#/$defs/raw"},
+    "required_capabilities":{"type":"array","maxItems":256,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+    "isolation":{"enum":["in_process","separate_session"]},"memory_off":{"type":"boolean"}
+  },
+  "$defs":{
+    "id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9_.-]+$"},
+    "raw":{"type":"object","additionalProperties":false,"required":["path","sha256","bytes"],"properties":{
+      "path":{"type":"string","minLength":1,"maxLength":256,"pattern":"^[A-Za-z0-9_.:/@+=-]+$"},
+      "sha256":{"type":"string","pattern":"^sha256:[0-9a-f]{64}$"},"bytes":{"type":"integer","minimum":1}
+    }}
+  }
+}

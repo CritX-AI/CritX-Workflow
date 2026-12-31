@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title">
+<title id="title">The supplier exports and packs a requirement. The receiver examines the packet and decides whether to integrate.</title>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#102433"/><stop offset="1" stop-color="#151925"/></linearGradient>
+  <linearGradient id="steel" x2="0.25" y2="1"><stop stop-color="#c6e0e9"/><stop offset="1" stop-color="#51708a"/></linearGradient>
+  <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b2ebed" stroke-width="2" opacity=".26"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#93e3d3"/></marker>
+</defs>
+<style>text{fill:#fff4e8;font:600 27px 'Exo 2',sans-serif} .note{fill:#ffc397;font-size:24px}.wire{stroke:#93e3d3;stroke-width:3;marker-end:url(#arrow)}.tag{fill:#203744;stroke:#6f949e;stroke-width:2}</style>
+<rect width="760" height="340" fill="url(#sky)"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M20 169H739" stroke="#577786" stroke-dasharray="6 9" stroke-width="2"/>
+<g stroke="#a4ccd5" stroke-width="3"><path d="M39 96L55 70L82 57H139L175 82L207 88L218 110V121H37Z" fill="#31505e"/><path d="M64 76L88 62H135L157 80H62Z" fill="#0e202e"/><path d="M107 64V80M195 98H212" stroke="#ffbe90"/><circle cx="71" cy="119" r="15" fill="#101d28"/><circle cx="179" cy="119" r="15" fill="#101d28"/></g>
+<text x="39" y="36">Supplier</text><text x="39" y="215">Receiver</text>
+<g class="tag"><rect x="285" y="41" width="190" height="83" rx="7"/><rect x="285" y="212" width="190" height="83" rx="7"/></g>
+<text x="380" y="76" text-anchor="middle">ReqIF</text><text x="380" y="107" text-anchor="middle" class="note">SUP_DEFAULT</text>
+<text x="380" y="246" text-anchor="middle">CERT</text><text x="380" y="277" text-anchor="middle" class="note">Bindings</text>
+<path class="wire" d="M221 83H278"/><path class="wire" d="M475 83H571"/><path class="wire" d="M633 135V245H485"/><path class="wire" d="M285 254H185"/>
+<path d="M587 54L631 33L677 54V103L631 126L587 103Z" fill="url(#mesh)" stroke="#ffbe90" stroke-width="3"/><path d="M587 54L631 78L677 54M631 78V126" stroke="#ffbe90" stroke-width="3"/>
+<text x="617" y="162" text-anchor="end" class="note">Packet</text><text x="38" y="265" class="note">Decision</text>
+</g></svg>

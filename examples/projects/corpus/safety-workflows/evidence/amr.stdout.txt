@@ -1,0 +1,40 @@
+test_actual_speed_dominates_command (test_envelope.EnvelopeTests.test_actual_speed_dominates_command) ... ok
+PASS test_actual_speed_dominates_command
+test_boot_inhibits_motion (test_envelope.EnvelopeTests.test_boot_inhibits_motion) ... ok
+PASS test_boot_inhibits_motion
+test_calculated_distance (test_envelope.EnvelopeTests.test_calculated_distance) ... ok
+PASS test_calculated_distance
+test_deadline_miss (test_envelope.EnvelopeTests.test_deadline_miss) ... ok
+PASS test_deadline_miss
+test_distance_boundary (test_envelope.EnvelopeTests.test_distance_boundary) ... ok
+PASS test_distance_boundary
+test_environment_interlocks (test_envelope.EnvelopeTests.test_environment_interlocks) ... ok
+PASS test_environment_interlocks
+test_malformed_fail_closed (test_envelope.EnvelopeTests.test_malformed_fail_closed) ... ok
+PASS test_malformed_fail_closed
+test_manual_reset_at_standstill (test_envelope.EnvelopeTests.test_manual_reset_at_standstill) ... ok
+PASS test_manual_reset_at_standstill
+test_monotonic_clearance (test_envelope.EnvelopeTests.test_monotonic_clearance) ... ok
+PASS test_monotonic_clearance
+test_no_automatic_restart (test_envelope.EnvelopeTests.test_no_automatic_restart) ... ok
+PASS test_no_automatic_restart
+test_out_of_domain_formula_rejected (test_envelope.EnvelopeTests.test_out_of_domain_formula_rejected) ... ok
+PASS test_out_of_domain_formula_rejected
+test_release_compatibility_and_maintenance (test_envelope.EnvelopeTests.test_release_compatibility_and_maintenance) ... ok
+PASS test_release_compatibility_and_maintenance
+test_retirement_irreversible (test_envelope.EnvelopeTests.test_retirement_irreversible) ... ok
+PASS test_retirement_irreversible
+test_speed_and_payload_boundary (test_envelope.EnvelopeTests.test_speed_and_payload_boundary) ... ok
+PASS test_speed_and_payload_boundary
+test_stale_scanner_boundary (test_envelope.EnvelopeTests.test_stale_scanner_boundary) ... ok
+PASS test_stale_scanner_boundary
+test_public_metrics_missing_exposure_unknown (test_metrics.MetricsTests.test_public_metrics_missing_exposure_unknown) ... ok
+PASS test_public_metrics_missing_exposure_unknown
+test_public_metrics_reject_unimplemented_correction (test_metrics.MetricsTests.test_public_metrics_reject_unimplemented_correction) ... ok
+PASS test_public_metrics_reject_unimplemented_correction
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
+PASS test_public_metrics_reproducible

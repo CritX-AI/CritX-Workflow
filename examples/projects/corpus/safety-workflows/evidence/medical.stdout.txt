@@ -1,0 +1,32 @@
+PASS clock_units_and_floor
+PASS clock_input_validation
+PASS clock_overflow_preserves_output
+PASS posix_clock_smoke
+
+running 9 tests
+test tests::age_boundary ... ok
+test tests::failure_is_latched ... ok
+test tests::frame_shape_and_saturation ... ok
+test tests::identity_and_epoch ... ok
+test tests::integer_extremes ... ok
+test tests::monotonic_capture ... ok
+test tests::repeated_frame ... ok
+test tests::sequence_wrap ... ok
+test tests::transport_and_interlock ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+PASS age_boundary
+PASS failure_is_latched
+PASS frame_shape_and_saturation
+PASS identity_and_epoch
+PASS integer_extremes
+PASS monotonic_capture
+PASS repeated_frame
+PASS sequence_wrap
+PASS transport_and_interlock

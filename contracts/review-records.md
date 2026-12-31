@@ -1,0 +1,3 @@
+# Read a saved review
+
+A `critx.review/1` record names the original subject bytes, review units, actors, comments, findings and their dispositions. Save appends a revision; a changed source is a distinct subject version. Compare the [exchange schema](../crates/critx-review/schemas/review.schema.json) with [Foundation’s review reader](https://github.com/CritX-AI/CritX-Foundation/tree/main/crates/critx-protocol). To save a revision, use the [Workflow writer](../crates/critx-review/README.md). For live judgments and imported claims, see [review a delivery](../docs/content/en/pages/change-review.md).

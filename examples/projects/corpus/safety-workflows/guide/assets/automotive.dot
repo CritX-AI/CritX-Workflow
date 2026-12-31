@@ -1,0 +1,16 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ perception [label="Perception and primary planning ECU"];
+ fallback [label="Independent fallback ECU
+Bounded minimum-risk maneuver"];
+ manifest [label="Supplier contracts
+Version • timing • validity"];
+ gateway [label="Vehicle-motion supervisor
+Freshness and contract checks",fillcolor="#dce9f7"];
+ actuators [label="Brake / steering ECUs
+Redundant power and communication"];
+ perception -> gateway; fallback -> gateway; manifest -> gateway [style=dashed];
+ gateway -> actuators;
+ actuators -> gateway [label="feedback and fault status"];
+}

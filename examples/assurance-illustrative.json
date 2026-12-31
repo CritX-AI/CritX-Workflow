@@ -1,0 +1,63 @@
+{
+  "format": "critx-assurance/hephaestus",
+  "dossier_id": "assurance-illustrative",
+  "title": "Illustrative claim-boundary dossier (not an operational record)",
+  "claims": [
+    {
+      "id": "goal-explicit-boundaries",
+      "kind": "design_goal",
+      "subject": "portable-workflow-review",
+      "scope": "A neutral local review of a declared workflow dossier",
+      "statement": "A closed dossier should make claim kind, evidence boundary, and re-entry questions visible to a reviewer.",
+      "rationale": "Explicit boundaries are intended to reduce the chance that research rationale is mistaken for a measured workflow effect.",
+      "limitations": "This is a design goal; this fixture contains no study or measured benefit.",
+      "evaluation_question": "Can an independent reader locate each claim's evidence boundary and identify what remains untested?"
+    },
+    {
+      "id": "hypothesis-counterevidence-visible",
+      "kind": "hypothesis",
+      "subject": "portable-workflow-review",
+      "scope": "Future neutral review tasks using comparable dossiers",
+      "statement": "Reviewers may identify open limitations more reliably when contrary rationale is shown beside an intention.",
+      "rationale": "A visible counterevidence relation gives later evaluation a concrete question without declaring an outcome.",
+      "limitations": "No participants, task results, or causal estimate are declared here.",
+      "evaluation_question": "In a predeclared paired review study, do readers find and correctly explain contrary boundaries?"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-assurance-research",
+      "path": "examples/assurance-research-note.txt",
+      "sha256": "sha256:f49d5b913a3690dc8272748eab57291749db206919bec9abe0090e451e626ba1",
+      "kind": "research",
+      "subject": "review-practice-literature",
+      "source_locator": "local-fixture:assurance-research-note",
+      "provenance": "Synthetic illustrative fixture derived from the design rationale; not a CritX measurement or proof record."
+    },
+    {
+      "id": "ev-assurance-counter",
+      "path": "examples/assurance-counter-note.txt",
+      "sha256": "sha256:ced8a4fad3fffe4727dd232acab86e5994ef421e2f68627693c22d39ec6726f6",
+      "kind": "research",
+      "subject": "review-practice-literature",
+      "source_locator": "local-fixture:assurance-counter-note",
+      "provenance": "Synthetic illustrative boundary note; not an observed failure rate or acceptance record."
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-goal-rationale",
+      "kind": "rationale",
+      "claim_id": "goal-explicit-boundaries",
+      "evidence_id": "ev-assurance-research",
+      "reasoning": "The fixture's design rationale motivates separating intention from assertion and preserving explicit evidence boundaries."
+    },
+    {
+      "id": "rel-hypothesis-counter",
+      "kind": "counterevidence",
+      "claim_id": "hypothesis-counterevidence-visible",
+      "evidence_id": "ev-assurance-counter",
+      "reasoning": "The note records a contrary limitation for this intention; it is shown for later evaluation and does not resolve the hypothesis."
+    }
+  ]
+}

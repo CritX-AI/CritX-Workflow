@@ -1,0 +1,119 @@
+# CritX registry package. See CRITX-PROVENANCE.json for the upstream manifest and feature selection.
+[package]
+edition = "2021"
+name = "critx-vendor-duroxide-pg"
+version = "0.1.35-critx.1"
+publish = ["crates-io"]
+homepage = "https://critx.ai/workflow/"
+authors = ["Affan Dar <affandar@gmail.com>"]
+build = false
+include = ["/src/**", "/migrations/**", "/LICENSE", "/README.md", "/CRITX-PROVENANCE.json"]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "PostgreSQL provider for Duroxide with PostgreSQL-only SQLx chrono support for CritX Workflow"
+readme = "README.md"
+keywords = [
+    "duroxide",
+    "postgresql",
+    "workflow",
+    "orchestration",
+    "durable-execution",
+]
+categories = [
+    "database",
+    "asynchronous",
+]
+license = "MIT"
+repository = "https://github.com/microsoft/duroxide-pg"
+
+[lib]
+name = "duroxide_pg"
+path = "src/lib.rs"
+
+[dependencies.anyhow]
+version = "1.0"
+
+[dependencies.async-trait]
+version = "0.1"
+
+[dependencies.azure_core]
+version = "0.35"
+features = [
+    "reqwest",
+    "reqwest_deflate",
+    "reqwest_gzip",
+    "tokio",
+]
+default-features = false
+
+[dependencies.azure_identity]
+version = "0.35"
+features = ["tokio"]
+default-features = false
+
+[dependencies.chrono]
+version = "0.4"
+
+[dependencies.dotenvy]
+version = "0.15"
+
+[dependencies.duroxide]
+version = "0.1.30"
+features = ["provider-test"]
+
+[dependencies.futures-util]
+version = "0.3"
+features = ["std"]
+default-features = false
+
+[dependencies.include_dir]
+version = "0.7"
+
+[dependencies.reqwest]
+version = "0.13"
+features = ["native-tls"]
+default-features = false
+
+[dependencies.semver]
+version = "1.0"
+
+[dependencies.serde]
+version = "1.0"
+features = ["derive"]
+
+[dependencies.serde_json]
+version = "1.0"
+
+[dependencies.sqlx]
+version = "=0.8.6"
+features = [
+    "runtime-tokio-native-tls",
+    "postgres",
+]
+default-features = false
+
+# Activate the actual PostgreSQL chrono codec directly. SQLx's umbrella chrono
+# feature also resolves its optional SQLite edge, conflicting with the selected
+# independent rusqlite backend even though this provider never uses SQLite.
+[dependencies.sqlx-postgres]
+version = "=0.8.6"
+default-features = false
+features = ["chrono"]
+
+[dependencies.tokio]
+version = "1"
+features = ["full"]
+
+[dependencies.tracing]
+version = "0.1"
+
+[dependencies.tracing-subscriber]
+version = "0.3"
+features = ["env-filter"]
+
+[dependencies.uuid]
+version = "1.0"
+features = ["v4"]

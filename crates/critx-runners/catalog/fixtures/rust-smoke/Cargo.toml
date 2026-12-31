@@ -1,0 +1,17 @@
+[package]
+name = "critx-test-chain-smoke"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100.0"
+publish = false
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false

@@ -1,0 +1,27 @@
+[needs]
+id_regex = "^[A-Z][A-Z0-9_]*$"
+id_required = true
+
+[needs.types.req]
+title = "Requirement"
+prefix = "REQ_"
+
+[needs.types.hazard]
+title = "Hazard"
+prefix = "HAZ_"
+
+[needs.fields.source]
+nullable = true
+schema = { type = "string" }
+
+[needs.fields.rationale]
+nullable = true
+schema = { type = "string" }
+
+[needs.links.controls]
+outgoing = "controlled by"
+incoming = "controls hazard"
+
+[needs.links.contributing_causes]
+outgoing = "can also be caused by"
+incoming = "contributes to hazard"

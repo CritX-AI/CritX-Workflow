@@ -1,0 +1,59 @@
+cFE source	local requirement	test or property	result
+cSB4301	-	none (service behavior)	not tested
+cSB4303	-	none (service behavior)	not tested
+cSB4308	-	none (service behavior)	not tested
+cSB4311	-	none (service behavior)	not tested
+cSB4319	-	none (service behavior)	not tested
+cTIME2304	-	none (service behavior)	not tested
+cSB4324	-	none (service behavior)	not tested
+EVS4010	-	none (service behavior)	not tested
+EVS4000	-	none (service behavior)	not tested
+cSB4323	-	none (service behavior)	not tested
+cSB4315	-	none (service behavior)	not tested
+cSB4305	-	none (service behavior)	not tested
+cTBL6300	-	none (service behavior)	not tested
+cTBL6305	-	none (service behavior)	not tested
+cTBL6305.2	-	none (service behavior)	not tested
+cTBL6306	-	none (service behavior)	not tested
+cTBL6305.1	-	none (service behavior)	not tested
+EVS4010	REQ-MON-1	REQ-MON-1	passed
+cSB4301	REQ-MON-1	REQ-MON-1	passed
+cSB4303	REQ-MON-1	REQ-MON-1	passed
+EVS4000	REQ-MON-1	REQ-MON-1	passed
+cSB4311	REQ-MON-2	REQ-MON-2	passed
+cSB4319	REQ-MON-2	REQ-MON-2	passed
+cTIME2304	REQ-MON-3	REQ-MON-3	passed
+cSB4308	REQ-MON-3	REQ-MON-3	passed
+cTIME2304	REQ-MON-3	REQ-MON-3-refresh	passed
+cSB4308	REQ-MON-3	REQ-MON-3-refresh	passed
+-	REQ-MON-3	Mon_Proof.assertion.1	passed
+cSB4311	REQ-MON-4	REQ-MON-4	failed
+-	REQ-MON-4	Mon_Proof.assertion.2	failed
+EVS4000	REQ-MON-5	REQ-MON-5	passed
+cSB4308	REQ-MON-5	REQ-MON-5	passed
+EVS4000	REQ-MON-5	REQ-MON-5-invalid	passed
+cSB4319	REQ-MON-5	REQ-MON-5-invalid	passed
+cSB4323	REQ-MON-6	REQ-MON-6	passed
+cSB4315	REQ-MON-6	REQ-MON-6	passed
+cSB4305	REQ-MON-6	REQ-MON-6	passed
+EVS4010	REQ-MON-7	REQ-MON-7-init	passed
+cSB4301	REQ-MON-7	REQ-MON-7-init	passed
+cTBL6300	REQ-MON-7	REQ-MON-7-init	passed
+cSB4315	REQ-MON-7	REQ-MON-7-init	passed
+cTBL6305	REQ-MON-7	REQ-MON-7-init	passed
+cSB4303	REQ-MON-7	REQ-MON-7-init	passed
+cTBL6306	REQ-MON-7	REQ-MON-7-init	passed
+cSB4308	REQ-MON-7	REQ-MON-7-receive	passed
+cSB4311	REQ-MON-7	REQ-MON-7-receive	passed
+cSB4319	REQ-MON-7	REQ-MON-7-receive	passed
+cSB4324	REQ-MON-8	REQ-MON-8	passed
+cSB4319	REQ-MON-8	REQ-MON-8	passed
+EVS4000	REQ-MON-8	REQ-MON-8	passed
+cTBL6300	REQ-MON-9	REQ-MON-9	passed
+cTBL6305	REQ-MON-9	REQ-MON-9	passed
+cTBL6305.1	REQ-MON-9	REQ-MON-9	passed
+cTBL6305.2	REQ-MON-9	REQ-MON-9	passed
+cTBL6306	REQ-MON-9	REQ-MON-9	passed
+EVS4000	REQ-MON-10	REQ-MON-10-event	passed
+EVS4000	REQ-MON-10	REQ-MON-10-info	passed
+cSB4305	REQ-MON-10	REQ-MON-10-packet	passed

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CritX Workflow dashboard</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script type="module" src="/assets/main.mjs"></script>
+  </head>
+  <body>
+    <header><span>CritX <b>Workflow</b></span><button id="refresh">Refresh</button></header>
+    <main>
+      <div
+        class="title"><h1 id="title">Workspace</h1><button id="back" hidden>Workspace</button></div>
+      <p id="status" role="status">Reading the current state…</p>
+      <section id="release" aria-label="Release round" hidden></section>
+      <div class="panes">
+        <section id="index"
+          aria-labelledby="list-title"><h2 id="list-title">Current records and rounds</h2><label for="filter">Find in this listing</label><input id="filter" type="search" maxlength="160"><nav id="rows" aria-label="Observed items"></nav></section>
+        <section id="inspector" aria-labelledby="selected">
+          <h2 id="selected">Observation</h2>
+          <div id="detail"></div>
+        </section>
+      </div>
+    </main>
+    <footer>Read-only observation: nothing here writes, answers, retries or dismisses. Runtime status is not a CERT verdict.</footer>
+  </body>
+</html>

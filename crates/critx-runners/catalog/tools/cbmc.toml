@@ -1,0 +1,11 @@
+id = "cbmc"
+tool = "cbmc@installed"
+executable = "cbmc"
+argv = ["--json-ui", "--unwinding-assertions", "--unwind", "8", "{harness}"]
+data_only = false
+reader = "cbmc-json"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "cbmc-json" } }
+target = "native"

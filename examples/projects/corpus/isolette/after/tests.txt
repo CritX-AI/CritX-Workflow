@@ -1,0 +1,14 @@
+corrected; rustc 1.100.1 (20ddd0171 2026-11-25)
+running 10 tests
+test tests::req_ma_1 ... ok
+test tests::req_ma_2 ... ok
+test tests::req_ma_3 ... ok
+test tests::req_ma_4 ... ok
+test tests::req_ma_5 ... ok
+test tests::req_mhs_1 ... ok
+test tests::req_mhs_2 ... ok
+test tests::req_mhs_3 ... ok
+test tests::req_mhs_4 ... ok
+test tests::req_mhs_5 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

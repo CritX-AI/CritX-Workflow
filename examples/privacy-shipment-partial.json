@@ -1,0 +1,11 @@
+{
+  "format": "critx-privacy/hephaestus",
+  "purpose": "Synthetic shipment note with direct contact and path details removed",
+  "builtins": ["email", "home_path"],
+  "rules": [
+    {"id":"responsible-person","kind":"literal","pattern":"Example Person","replacement":"[responsible-subject-A]"}
+  ],
+  "files": [
+    {"source":"examples/privacy-common-synthetic.txt","destination":"shipment-note.txt"}
+  ]
+}

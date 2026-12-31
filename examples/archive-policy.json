@@ -1,0 +1,10 @@
+{
+  "format": "critx-archive-policy/1",
+  "compression_level": 3,
+  "mode_policy": "private",
+  "exclude": [
+    {"id": "screenshots", "reason": "Omit screenshots from this derived copy", "selector": {"path_prefix": "screenshots"}},
+    {"id": "png-images", "reason": "Omit PNG images from this derived copy", "selector": {"extension": ".png"}},
+    {"id": "large-artifacts", "reason": "Omit files larger than 64 MiB", "selector": {"size_gt": 67108864}}
+  ]
+}

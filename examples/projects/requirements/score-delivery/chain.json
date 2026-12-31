@@ -1,0 +1,66 @@
+{
+  "format": "critx.example-format-chain/1",
+  "title": "Inspect the conversions",
+  "files": [
+    {
+      "id": "mapping",
+      "path": "mapping.json",
+      "role": "mapping"
+    },
+    {
+      "id": "loss",
+      "path": "loss.json",
+      "role": "loss"
+    },
+    {
+      "id": "needs",
+      "path": "needs.toml",
+      "role": "configuration"
+    },
+    {
+      "id": "source",
+      "path": "requirements.rst",
+      "role": "input"
+    },
+    {
+      "id": "exchange",
+      "path": "delivery.reqif",
+      "role": "output"
+    },
+    {
+      "id": "received",
+      "path": "received.rst",
+      "role": "output"
+    }
+  ],
+  "steps": [
+    {
+      "from": "source",
+      "to": "exchange",
+      "label": "Export",
+      "title": "Deliver the requirements as ReqIF",
+      "metrics": "reqif/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "trace": "reqif/regen-trace.json",
+      "command": [
+        "regen measure --from rst-needs --to reqif --input requirements.rst --destination delivery.reqif --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --trace --output out/reqif"
+      ]
+    },
+    {
+      "from": "exchange",
+      "to": "received",
+      "label": "Receive",
+      "title": "Recover the three items in Sphinx-Needs",
+      "metrics": "receive/regen-metrics.json",
+      "mapping": "mapping",
+      "loss": "loss",
+      "needs_config": "needs",
+      "trace": "receive/regen-trace.json",
+      "command": [
+        "regen measure --from reqif --to rst-needs --input delivery.reqif --destination received.rst --capacity large --mapping mapping.json --loss loss.json --needs-config needs.toml --trace --output out/receive"
+      ]
+    }
+  ]
+}

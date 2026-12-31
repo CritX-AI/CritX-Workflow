@@ -1,0 +1,13 @@
+[needs]
+id_regex = "^HTH-[0-9]{3}$"
+id_required = true
+
+[needs.types.req]
+title = "Requirement"
+prefix = "HTH-"
+
+[needs.fields.source]
+schema = { type = "string" }
+
+[needs.fields.verification]
+schema = { type = "string" }

@@ -1,0 +1,12 @@
+{
+  "plan": "1cbb32d261f1f4f35820935741e6cbaae5baee0400c2ac9ab3ddd273e4e65b83",
+  "index": "437fc5576da13aa743c6a1c2defae4270e6f56d9ee2ac7f1516be61d204bf182",
+  "stage": "json-syntax",
+  "outcome": "completed",
+  "review": {
+    "byte_len": 3117,
+    "format": "critx.review/1",
+    "key": ".critx/work/cfs-monitor/review/review-r1.json",
+    "sha256": "78b2b75319a806615c273c7199074dd0ad5eafdf48d4446b0853db726c292f8b"
+  }
+}

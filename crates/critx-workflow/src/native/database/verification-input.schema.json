@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "critx-workflow-transformation-input/1",
+  "description": "Exact native verification closure inventory. Structural admission does not authenticate events, prove obligations or grant authority. Each artifact retains its original ReGen ArtifactRef and byte digest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "report", "manifest", "invocation", "artifacts"],
+  "properties": {
+    "format": {"const": "critx-workflow-transformation-input/1"},
+    "report": {"$ref": "#/$defs/id"},
+    "manifest": {"$ref": "#/$defs/id"},
+    "invocation": {"$ref": "#/$defs/id"},
+    "artifacts": {"type": "array", "maxItems": 255, "items": {
+      "type": "object", "additionalProperties": false, "required": ["path", "artifact"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "artifact": {"$ref": "urn:regen:contract:common:1#/$defs/ArtifactRef"}
+      }
+    }}
+  },
+  "$defs": {"id": {"type": "string", "minLength": 1, "maxLength": 128}}
+}

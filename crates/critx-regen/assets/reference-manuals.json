@@ -1,0 +1,17 @@
+{
+  "format": "critx.reference-manual-mapping/1",
+  "scope": "Selected source guides for Workflow.",
+  "components": {
+    "workflow": {
+      "root": "workflow",
+      "pages": [
+        "README.md",
+        "docs/README.md",
+        "crates/critx-workflow/README.md",
+        "crates/critx-runners/README.md",
+        "crates/critx-dash/README.md",
+        "crates/critx-review/README.md"
+      ]
+    }
+  }
+}

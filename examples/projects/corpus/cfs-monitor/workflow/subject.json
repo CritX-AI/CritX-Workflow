@@ -1,0 +1,26 @@
+{
+  "project": "cfs-monitor",
+  "scope": "Recorded checks on the delivered sources. The Workflow cell checks JSON syntax only.",
+  "files": {
+    "app/CMakeLists.txt": "ac23d762cd25d166344860707a7d1ef41ed78ac3297c461a8f64fb0aae964277",
+    "app/decision.c": "3d6d480ba33c7610fbf4b70b74907b97f7a05bf6097ac4aeb2dafe131e784133",
+    "app/decision.h": "390fb1d724c871ca37536f92f27a1b2964a91b433bbfd5509315138c188dfda8",
+    "app/host/cfe.h": "62f6533d36a822fecfb90a1361ef4074cfe064ce84b3f8d448c3dec064ab89da",
+    "app/host/stub.c": "e23334e37dcb3deb711e6b8cc9cc30031d138aa82234dbdc094320cc0bb73e65",
+    "app/host/stub.h": "f127c5ad74c8062f24ae648c3ebe6bf1e438a0b22368af3dbcd507d7f157d910",
+    "app/host/types.h": "a655b77fab228796a9f76004f5b28c0fa86b26f9fa16e2fa00bdd798e7dbfc12",
+    "app/monitor.c": "a9df53bbf0f9b55517ba9fdb49de0ab3a0c3926500c3210715ed13fbf2b47ab6",
+    "app/monitor.h": "07a00794cb5ab482dfc8452db2c8fa8df3382d22dcb07c16295a208a8b15d3b8",
+    "app/proof.c": "64315e0cff2c54a8fbd8323fd11f4a032cf36c7da3f87db1e2357d777ba32d11",
+    "app/tests.c": "faa2f88dca891cef49754135d5e19711b087bf98ed795f9b3f86ef4eb15212a6",
+    "requirements.md": "a4158113bd73412e53aef5737ad62bacea96a3b4f09457a6c84cac75756c3422",
+    "records/after/subject.json": "5c2ae142af1f1bf65f3289b2a1869dbe56081ea8182d689fa673270148a124d5",
+    "records/after/gcc/tests.xml": "4298c10f3e2c44f113114b2e997885ec37ce8e0a236484383c58f03a91cf271f",
+    "records/after/clang-sanitized/tests.xml": "4298c10f3e2c44f113114b2e997885ec37ce8e0a236484383c58f03a91cf271f",
+    "records/after/cppcheck.json": "c1b169349170f255a23384b8a2dee07b1c917852f94fe3b4a567ae165438b06f",
+    "records/after/cbmc.json": "a1b44a558578835b9202f700e57bb7d728e643c905829fc854676ba678987e95",
+    "records/after/coverage.json": "824980a7becc633f335b281b47a7ee7f0e3415797f53d5159d32fb8d562a5637",
+    "records/after/trace.tsv": "99d38241ee99fc4491777aa32b3dff437aa6a754e64bf413563261679327b2b1",
+    "records/selection/set.json": "9c8502e96c26afdd354cc966bb6bf7aaf1f20e5859ac9a53c713c693ae9d663d"
+  }
+}

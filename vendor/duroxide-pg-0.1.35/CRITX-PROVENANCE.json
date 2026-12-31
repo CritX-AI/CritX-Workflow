@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "duroxide-pg",
+    "version": "0.1.35",
+    "repository": "https://github.com/microsoft/duroxide-pg",
+    "archive": "https://static.crates.io/crates/duroxide-pg/duroxide-pg-0.1.35.crate",
+    "archive_sha256": "7b9a0c96cefcc9f2b886b2b40b5fca8e48ae234758185715fc5b60c1d804d0db",
+    "license": "MIT"
+  },
+  "profile": "Pinned PostgreSQL chrono dependency selection",
+  "changes": [
+    {
+      "path": "Cargo.toml",
+      "upstream_sha256": "b1b3202d34ee0b210c7f05f3d01a0125ca7901dceb1fcd56642810dde74102f8",
+      "reason": "Select exact sqlx 0.8.6 PostgreSQL support and activate sqlx-postgres/chrono directly instead of sqlx/chrono. The umbrella feature resolves an unused SQLite native-link edge that conflicts with the independently selected rusqlite backend. Publish the adjusted manifest under a distinct package name and version. Keep the upstream library name and include the source, migrations, license, README and provenance. Omit the unused url development dependency for upstream tests outside this distribution."
+    }
+  ],
+  "unchanged": "The Rust sources, SQL migrations, README and MIT license retain the upstream bytes. The checkout also retains the upstream Cargo.toml.orig.",
+  "boundary": "Only the Cargo package and dependency selection change. Provider identities in execution histories continue to identify upstream duroxide-pg 0.1.35.",
+  "registry": {
+    "name": "critx-vendor-duroxide-pg",
+    "version": "0.1.35-critx.1",
+    "library": "duroxide_pg"
+  }
+}

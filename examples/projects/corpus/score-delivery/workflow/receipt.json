@@ -1,0 +1,12 @@
+{
+  "plan": "681fadbd5fabe3f6e87c86ad24d5785c696f34d5fb5c417520e9934df54fdfa5",
+  "index": "5d22b8f14ecfd449b6fe5de9a6db566e728d3270ecdaa0b2070301b29136e66f",
+  "stage": "json-syntax",
+  "outcome": "completed",
+  "review": {
+    "byte_len": 5380,
+    "format": "critx.review/1",
+    "key": ".critx/work/score-delivery/review/review-r1.json",
+    "sha256": "90ef4f8075cf65b1958295ab16ef16fb4fa803e341f08f486475f9108c303113"
+  }
+}

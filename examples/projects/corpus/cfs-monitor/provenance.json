@@ -1,0 +1,94 @@
+[
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "docs/cFE_FunctionalRequirements.csv",
+    "local": "excerpt/docs/cFE_FunctionalRequirements.csv",
+    "lines": "1-744",
+    "sha256": "a882610cd282660c1dc457ee8b4d128f567811767d100812987833a1e1089017",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "excerpt"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "LICENSE",
+    "local": "excerpt/LICENSE",
+    "lines": "1-201",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "licence"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "README.md",
+    "lines": "3-7",
+    "sha256": "e70537b31de3f021f5c4ff626f0170c75e774ee2b12c4cee26b3270d35ba791d",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_sb.h",
+    "lines": "89,302,438,479,717,907-910,936-940",
+    "sha256": "15ec9913eb89acdb87364dc4c3272503cf323977cb8b6a9a690f62117102fe83",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_msg.h",
+    "lines": "61,83,582,657",
+    "sha256": "bf2e1a963ab156c3d2267c67df2bd60925e49f1f04b4c15920217d07ca1899c6",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_evs.h",
+    "lines": "105,155-156",
+    "sha256": "e7fab979ce5be512d05134e999fbcc93c333d2add77fc3d4730d2c229b2a5788",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_es.h",
+    "lines": "346,388",
+    "sha256": "d48d99146f6f0a72d071a212ce1fb050be9b201b49f6e0c21ef6c9fdf3e5d670",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_tbl.h",
+    "lines": "234-238,372,567,597",
+    "sha256": "9003295b95fee445d26aee6f2c000b68e53664760008809105093ed49200aaf4",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  },
+  {
+    "upstream": "https://github.com/nasa/cFE",
+    "commit": "0c0f521ddf63cbc8177142c624e7b18b38590777",
+    "path": "modules/core_api/fsw/inc/cfe_time.h",
+    "lines": "183",
+    "sha256": "a4c3881013b25f6a37582b6bc9497311686a5a48de29d8ad94e1280ce2090ceb",
+    "licence": "Apache-2.0",
+    "read_on": "2026-12-08",
+    "use": "reference"
+  }
+]

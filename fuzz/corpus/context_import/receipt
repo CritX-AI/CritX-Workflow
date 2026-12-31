@@ -1,0 +1,1 @@
+R{"capture":{"bytes":17,"manifest":"d5e71f3772b93d1f8fa0665d6b77d8a8d721ffe68044fcbb2463b7083a1d26b1","messages":1,"raw_sha256":"597125caa8073a4dd534c8b2388a6113d2a2f8539fab91d987b9d4262205b13b"},"excluded_messages":[],"reason":"retain message","scope":{"installation":"fixture","subject":{"id":"one","kind":"session"}}}

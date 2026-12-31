@@ -1,0 +1,12 @@
+id = "review-render"
+revision = "1"
+profile = "portable"
+workspace = "critx-workflow"
+packages = ["critx-review"]
+default_features = false
+features = ["render"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []

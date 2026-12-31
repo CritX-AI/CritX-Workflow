@@ -1,0 +1,23 @@
+{
+  "critx": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "{{critx-workflow-sh}} host hook session-start --host agy --root {{root-sh}}",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{critx-workflow-sh}} host hook post-tool --host agy --root {{root-sh}}",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

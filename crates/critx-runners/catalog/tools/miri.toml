@@ -1,0 +1,11 @@
+id = "miri"
+tool = "miri@installed"
+executable = "cargo"
+argv = ["miri", "test", "--locked", "--offline", "--workspace", "--", "-Z", "unstable-options", "--format", "junit"]
+data_only = false
+reader = "junit"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace", cargo-configuration = "listed" }
+outputs = { report = { from = "stdout", dialect = "junit" } }
+target = "native"

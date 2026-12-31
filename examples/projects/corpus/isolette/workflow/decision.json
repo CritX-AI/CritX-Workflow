@@ -1,0 +1,13 @@
+{
+  "kind": "Illustrative review decision",
+  "project": "isolette",
+  "decision": "hold",
+  "reason": "Hold the system claim. The shared sensor, mode selection, alarm delivery and clinical response remain open in G5 and G6.",
+  "receipt": "0c5a6fe124718c897fe9e587204e238188e480d7da67892b4c8a7164b4d3193a",
+  "authority": "Teaching example only. No person accepted this delivery.",
+  "cert": {
+    "key": "assess.json",
+    "sha256": "67aa02dd3f295520a544f13474b4e3b43d5e49dc0f1d17a2f43268e38e37a608",
+    "byte_len": 8659
+  }
+}

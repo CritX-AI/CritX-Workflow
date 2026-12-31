@@ -1,0 +1,9 @@
+{
+  "format": "critx-wire.adapt-input/1",
+  "adapter": "json-elements",
+  "file": "requirements.json",
+  "pattern": "/items/*",
+  "id": {
+    "prefix": "req."
+  }
+}

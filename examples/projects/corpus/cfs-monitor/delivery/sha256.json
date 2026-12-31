@@ -1,0 +1,7 @@
+{
+  "needs-metrics.json": "e26b6574f3abb63df4afd120f3deaad3dfb5903f7a76469729a8e9e8f53ec52a",
+  "read-back.json": "d05ce8c25e91491b665f87a57e10d36b2cccf6980fab7c647cdea82a25b9c447",
+  "reqif-metrics.json": "190f2d87f2225e73123d127b63a670ce2a0f666b53620b94b1d614b988567265",
+  "table-metrics.json": "da5bb3ef14ccf4e40f2387eff28ff120d949b1e5b0c45701b459a98d1fcc4cba",
+  "view-metrics.json": "c32170378eaf7e5c984228afb72fb42012bb18001ee8e260fad051ffd967eea5"
+}

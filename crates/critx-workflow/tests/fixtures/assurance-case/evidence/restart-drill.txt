@@ -1,0 +1,1 @@
+restart drill: build interrupted after checkpoint 3, resumed, index identical

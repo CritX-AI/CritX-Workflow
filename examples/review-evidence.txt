@@ -1,0 +1,2 @@
+Synthetic observation: the packet builder rejected a changed bound file before rendering.
+Synthetic limit: this observation does not establish domain acceptance or reviewer effectiveness.

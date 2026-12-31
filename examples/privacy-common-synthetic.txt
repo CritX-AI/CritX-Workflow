@@ -1,0 +1,5 @@
+Synthetic workflow record only; no real person, address, or approval is represented.
+Reviewer: Example Person reviewed CASE-2048.
+Contact: example.person@example.test
+Source path: /Users/example-person/project/evidence
+Safety and acceptance decisions remain owner records; this fixture is not approval.

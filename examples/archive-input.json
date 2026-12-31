@@ -1,0 +1,18 @@
+{
+  "format": "critx-cert-input/1",
+  "release": "Hephaestus",
+  "artifacts": [
+    {
+      "id": "illustrative-payload",
+      "kind": "evidence",
+      "path": "examples/archive-source.txt",
+      "sha256": "sha256:cef8fb0588a33a1eadc2e342beb9b692eabe530976e72f71094287cdd4f36d5a"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "examples/archive-source.txt",
+      "sha256": "sha256:cef8fb0588a33a1eadc2e342beb9b692eabe530976e72f71094287cdd4f36d5a"
+    }
+  ]
+}

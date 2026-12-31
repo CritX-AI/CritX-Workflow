@@ -1,0 +1,12 @@
+id = "clippy-fixture"
+revision = "1"
+profile = "fixture"
+workspace = "rust-smoke"
+packages = ["critx-test-chain-smoke"]
+default_features = false
+features = []
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["clippy"]
+fixtures = []
+population = "selected-inputs"
+limitations = []

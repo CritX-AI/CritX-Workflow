@@ -1,0 +1,176 @@
+{
+  "slug": "satellite",
+  "title": "An appointment with Earth",
+  "layout": "mission",
+  "overview": {
+    "label": "Whole mission",
+    "viewbox": [0, 0, 1000, 600],
+    "hint": "Start with the ground link, then ask which observation deserves the controller’s trust. The antenna also leads to the release decision."
+  },
+  "motion_note": "Illustrative dash motion separates acquisition from packet delivery. During the anomaly, primary acquisition freezes while transport continues. The spacecraft does not orbit or rotate in this schematic. Pause stops illustration motion, not the investigation.",
+  "targets": [
+    {
+      "id": "ground-link",
+      "label": "Ground link & records",
+      "short": "Ground link",
+      "point": [351, 336],
+      "viewbox": [0, 150, 650, 390],
+      "panel": "partners",
+      "states": {
+        "normal": {
+          "title": "A link is a witness, not a clock.",
+          "body": "The antenna carries records from spacecraft to ground. Mission control keeps packet arrival, packet sequence and sensor acquisition histories separate before comparing pointing observations. A green communications display only tells us the envelope arrived.",
+          "observation": "Packet and acquisition histories normally advance together.",
+          "uncertainty": "Common clock faults could make two advancing counters misleading.",
+          "next_target": "tracker-a",
+          "next_label": "Ask when A saw the sky",
+          "dive_label": "Who owns each evidence handoff?"
+        },
+        "anomaly": {
+          "title": "The envelope has impeccable punctuality.",
+          "body": "Transport packets continue, but the acquisition inside repeats. Preserve the raw paired records and the eclipse context before resetting anything. Mission control must distinguish delivery success from a live measurement.",
+          "observation": "Packet counters advance while acquisition 4102 repeats.",
+          "uncertainty": "Reception time alone cannot establish sensor freshness or root cause.",
+          "next_target": "tracker-a",
+          "next_label": "Inspect the repeated acquisition",
+          "dive_label": "Follow the investigation handoffs"
+        },
+        "mitigation": {
+          "title": "Make the handoff inspectable.",
+          "body": "Ground operations binds the candidate, build identity, evidence and approvals to one change record. Tracker supplier evidence, platform timing results and independent assessment must agree on the same baseline before a controlled uplink rehearsal.",
+          "observation": "Evidence identifies the candidate; host success is not activation permission.",
+          "uncertainty": "The real uplink and rollback rehearsal remain open.",
+          "next_target": "recovery-gate",
+          "next_label": "Inspect the withheld uplink key",
+          "dive_label": "Meet the accountable decision owners"
+        }
+      }
+    },
+    {
+      "id": "tracker-a",
+      "label": "Primary tracker A",
+      "short": "Primary A",
+      "point": [651, 221],
+      "viewbox": [350, 25, 600, 360],
+      "panel": "dossier",
+      "states": {
+        "normal": {
+          "title": "Which sky did the camera see?",
+          "body": "Tracker A recognizes a star pattern and reports orientation. The monitor needs acquisition identity, validity and age, not just the time the packet was wrapped. These are supplier contracts to verify at the actual driver boundary.",
+          "observation": "New observations normally agree with the secondary tracker and gyro increments.",
+          "uncertainty": "This drawing does not establish sensor independence or timing.",
+          "next_target": "tracker-b",
+          "next_label": "Compare another observation",
+          "dive_label": "Open the acquisition evidence"
+        },
+        "anomaly": {
+          "title": "The calm number is now the clue.",
+          "body": "Tracker A stays fixed while other observations change. Test acquisition freshness and compare hypotheses: actual motion, optical limits, timing and ownership faults. A toy DMA reproduction is an experiment, not a confession from the flight driver.",
+          "observation": "Frozen primary observations contradict tracker B and gyro increments.",
+          "uncertainty": "The actual driver mechanism and radiation effects remain unresolved.",
+          "next_target": "tracker-b",
+          "next_label": "Challenge A with independent evidence",
+          "dive_label": "Separate evidence from the hypothesis"
+        },
+        "mitigation": {
+          "title": "Accept observations, not recycled envelopes.",
+          "body": "Reject a repeated or over-age acquisition before the existing attitude controller trusts it. Require three new primary samples before recovery. The isolated monitor changes source acceptance; it neither redesigns attitude control nor sends spacecraft commands.",
+          "observation": "Host checks exercise stale rejection and delayed primary recovery.",
+          "uncertainty": "Real driver ordering and target timing still require evidence.",
+          "next_target": "tracker-b",
+          "next_label": "Examine the qualified fallback",
+          "dive_label": "Inspect the monitor and host evidence"
+        }
+      }
+    },
+    {
+      "id": "tracker-b",
+      "label": "Secondary B & inertial context",
+      "short": "Secondary B",
+      "point": [705, 217],
+      "viewbox": [400, 45, 600, 360],
+      "panel": "system",
+      "states": {
+        "normal": {
+          "title": "Independent means demonstrated.",
+          "body": "Tracker B and gyro propagation can challenge the primary’s account. They remain useful only within their own validity, optical and timing limits. Shared power, clocks or driver behavior can defeat apparent redundancy. The gyros are inside the bus, not separately depicted.",
+          "observation": "Independent observations support the current pointing estimate.",
+          "uncertainty": "Common-cause and control-stability evidence remain integration work.",
+          "next_target": "ground-link",
+          "next_label": "Compare the records on the ground",
+          "dive_label": "Examine the independence assumptions"
+        },
+        "anomaly": {
+          "title": "A better witness is not a verdict.",
+          "body": "A calmer secondary reading can guide investigation, but switching immediately only changes the symptom. Qualify its acquisition, age, validity and shared dependencies; compare gyro increments. The spacecraft still needs a bounded response if both sources become unusable.",
+          "observation": "The secondary and gyro history disagree with the repeated primary sample.",
+          "uncertainty": "Correlation does not prove independence or stable closed-loop operation.",
+          "next_target": "recovery-gate",
+          "next_label": "Ask what permits activation",
+          "dive_label": "Inspect fallback and control boundaries"
+        },
+        "mitigation": {
+          "title": "Bound the fallback.",
+          "body": "Use the secondary only when qualified. If both inputs fail, bound inertial hold and request the existing safe mode. The synthetic allocations are a 50 ms period, 100 ms maximum sample age and 500 ms continuous-hold limit.",
+          "observation": "The monitor requests protection; the existing protection system must respond.",
+          "uncertainty": "Stability and protection latency need integrated target verification.",
+          "next_target": "recovery-gate",
+          "next_label": "Review what remains to be proved",
+          "dive_label": "Read the bounded mitigation contract"
+        }
+      }
+    },
+    {
+      "id": "recovery-gate",
+      "label": "Antenna, uplink & recovery",
+      "short": "Release gate",
+      "point": [575, 368],
+      "viewbox": [300, 180, 650, 390],
+      "panel": "assurance",
+      "states": {
+        "normal": {
+          "title": "The way back is designed first.",
+          "body": "The reflector anchors the communications boundary, not an automatic approval. Mission operations must retain a verified command path, protected prior image and recovery procedure before any change can be authorized.",
+          "observation": "The existing spacecraft protection system retains its role.",
+          "uncertainty": "This example does not exercise uplink, activation or rollback.",
+          "next_target": "ground-link",
+          "next_label": "Trace the command and evidence owners",
+          "dive_label": "Review the release obligations"
+        },
+        "anomaly": {
+          "title": "Keep the uplink key on the desk.",
+          "body": "A convincing host reproduction cannot authorize flight activation. Preserve recoverability while target timing, control response, actual driver behavior and command recovery are investigated. The release authority needs the unresolved obligations alongside the passing tests.",
+          "observation": "Flight release remains blocked.",
+          "uncertainty": "The target and recovery route have not been demonstrated here.",
+          "next_target": "ground-link",
+          "next_label": "Preserve the investigation record",
+          "dive_label": "Inspect the blocked activation gate"
+        },
+        "mitigation": {
+          "title": "Seven passes. One withheld key.",
+          "body": "Seven host test groups pass. Sera reviews their scope; Mara keeps activation blocked until target timing, integrated stability, hardware faults and recovery rehearsal close. Approval belongs to named people using a baseline and an auditable decision record.",
+          "observation": "Candidate mitigation exists; flight release is not authorized.",
+          "uncertainty": "No host result closes the outstanding spacecraft integration obligations.",
+          "next_target": "ground-link",
+          "next_label": "Review the evidence handoff",
+          "dive_label": "Read the evidence and human decision"
+        }
+      }
+    }
+  ],
+  "story_targets": ["ground-link", "ground-link", "tracker-a", "tracker-b", "recovery-gate"],
+  "adventure_targets": {
+    "start": "ground-link",
+    "flourish": "ground-link",
+    "flourish_gap": "tracker-a",
+    "near": "tracker-b",
+    "near_decision": "tracker-b",
+    "near_gap": "tracker-b",
+    "investigate": "tracker-a",
+    "host": "tracker-a",
+    "release": "recovery-gate",
+    "early_gap": "recovery-gate",
+    "mitigation": "tracker-b",
+    "debrief": "recovery-gate"
+  }
+}

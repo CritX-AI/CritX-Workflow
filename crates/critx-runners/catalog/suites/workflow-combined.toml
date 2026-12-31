@@ -1,0 +1,12 @@
+id = "workflow-combined"
+revision = "1"
+profile = "portable"
+workspace = "critx-workflow"
+packages = ["critx-workflow"]
+default_features = false
+features = ["cli", "mcp", "review", "archive", "artifact-signing", "host"]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest", "workflow-cli-smoke"]
+fixtures = []
+population = "nextest-discovery"
+limitations = [{ kind = "cfg_absent", subject = "Unix host integration tests", source = "crates/critx-workflow/tests/host.rs", detail = "Unix host integration cases are absent on Windows." }]

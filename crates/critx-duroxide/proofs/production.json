@@ -1,0 +1,33 @@
+{
+  "platform": "x86_64-unknown-linux-gnu",
+  "verifier": "Kani Rust Verifier 0.68.0 (cargo plugin)",
+  "directory": ".",
+  "command": "CARGO_BUILD_BUILD_DIR=\"${CARGO_TARGET_DIR:-$PWD/target}/kani\" cargo kani --output-format=terse -j 2 --lib -p critx-duroxide --features local-exec",
+  "bound_sources": [
+    "../critx-state/src/ledger.rs"
+  ],
+  "inputs": {
+    "src/execution.rs": "9f30677783be26fe87c7a2bebdac6377f175b9d8c10ec75a5eb3059c896991d6",
+    "src/outbox.rs": "574ce15841d76fd2e03d022b9c9e166d6b0c4521a9f91f56f81a6b440af17752",
+    "../critx-state/src/ledger.rs": "bb40f288a61ecb08973d796a05e32b545a23cb1290f3e61a319f0047140b3e15"
+  },
+  "harnesses": [
+    {
+      "harness": "execution::proofs::unknown_observation_ordinals_are_distinct",
+      "result": "verified",
+      "seconds": 0.17190832,
+      "bound": "4 fences (0, 1, u64::MAX / 256, u64::MAX); repeated 0..8, initial, unknown and next unknown; no loop",
+      "source": "src/execution.rs"
+    },
+    {
+      "harness": "outbox::uncertain_outbox_never_authorizes_start",
+      "result": "verified",
+      "seconds": 0.024463655,
+      "bound": "Every u8 mapped to one of 4 outbox phases; no loop",
+      "source": "src/outbox.rs"
+    }
+  ],
+  "verification_scope": "Per-harness verifier seconds; run from the workspace with its Cargo overlay configured.",
+  "run_result": "completed",
+  "wall_limit_seconds": 1800
+}

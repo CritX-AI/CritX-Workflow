@@ -1,0 +1,64 @@
+{
+  "format": "critx-wire.packet/1",
+  "id": "packet-example",
+  "occurrences": [
+    {
+      "id": "spec",
+      "kind": "requirement",
+      "role": "specification",
+      "path": "spec.md",
+      "bytes": 79,
+      "sha256": "sha256:badbd66b11d83bb205161deff7176bb862028e5ba8b513054284e5600a010c46",
+      "disclosure": "public",
+      "reader": {
+        "reader_id": "declared",
+        "names": []
+      }
+    },
+    {
+      "id": "kernel",
+      "kind": "source",
+      "role": "kernel",
+      "path": "src/kernel.rs",
+      "bytes": 160,
+      "sha256": "sha256:f62dd15ad90856ff129461a991a94b23a52fc6f657a6a03d8c0da2739f29939d",
+      "disclosure": "public",
+      "reader": {
+        "reader_id": "declared",
+        "names": []
+      }
+    },
+    {
+      "id": "run",
+      "kind": "evidence",
+      "role": "test-run",
+      "path": "runs/kernel.txt",
+      "bytes": 127,
+      "sha256": "sha256:f77eaf4a4d5521fbb45d36b25b3601c0ba1000906fcbd38bc0c302000438c01f",
+      "disclosure": "public",
+      "reader": {
+        "reader_id": "declared",
+        "names": []
+      }
+    }
+  ],
+  "roots": [
+    "run"
+  ],
+  "relations": [
+    {
+      "id": "r-satisfies",
+      "carrier": "kernel",
+      "source": "kernel",
+      "relation": "satisfies",
+      "target": "spec"
+    },
+    {
+      "id": "r-verifies",
+      "carrier": "run",
+      "source": "run",
+      "relation": "verifies",
+      "target": "kernel"
+    }
+  ]
+}

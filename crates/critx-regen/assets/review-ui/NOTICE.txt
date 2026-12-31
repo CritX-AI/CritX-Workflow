@@ -1,0 +1,29 @@
+Workflow review skin — crates/critx-regen/assets/review-ui/
+
+Basecoat CSS 1.1.0
+Copyright (c) 2025 Ronan Berder
+MIT License. Full notice: licenses/basecoat-LICENSE.md
+Source: https://github.com/hunvreus/basecoat
+Exact public release, package integrity and bounded source selection:
+licenses/basecoat-provenance.json
+
+In theme.css, Jan Toennemann <jt@critx.ai> scoped the compiled structural rules
+to .cx-ui and adapted them for the review skin. The CSS header retains the
+full Basecoat MIT license.
+
+Tailwind CSS 4.1.17 (build-time compiler; emitted structural utility code)
+Copyright (c) Tailwind Labs, Inc.
+MIT License. Full notice: licenses/tailwindcss-LICENSE.txt
+Source: https://github.com/tailwindlabs/tailwindcss
+
+PostCSS 8.5.6 (build-time CSS parser)
+MIT License. Full notice: licenses/postcss-LICENSE.txt
+Source: https://github.com/postcss/postcss
+
+theme.css embeds the unmodified Space Grotesk and Exo 2 fonts; their
+SIL Open Font License texts are in licenses/space-grotesk-OFL.txt and
+licenses/exo-2-OFL.txt. manifest.json lists the shipped review resources.
+
+view-tailoring.js adapts the ReGen view component under Apache-2.0.
+See licenses/regen-Apache-2.0.txt.
+The R1 and release artwork is owner-supplied identity material. No artwork or trademark rights are granted.

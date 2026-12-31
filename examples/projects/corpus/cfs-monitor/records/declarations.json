@@ -1,0 +1,22 @@
+{
+  "command": [
+    "gcc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-Wshadow",
+    "-Wstrict-prototypes",
+    "-fsyntax-only",
+    "-Idecls",
+    "-Iapp",
+    "-Iapp/host",
+    "app/monitor.c",
+    "app/host/stub.c"
+  ],
+  "declarations_sha256": "4a8fd22507fe67b1c798bcdbeba50586ad03e0003e0d31d51f42fbae2f458269",
+  "exit": 0,
+  "provenance_sha256": "85ef69e1b0ec693d6f947572765e74469ed95c59bf7299c4d9e228298e00c1b0",
+  "version": "gcc (GCC) 16.2.1 20261122"
+}

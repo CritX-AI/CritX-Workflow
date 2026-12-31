@@ -1,0 +1,11 @@
+id = "discover"
+tool = "cargo@installed"
+executable = "cargo"
+argv = ["nextest", "list", "--all-targets", "{common}", "--config-file", "{config}", "--profile", "ci", "--message-format", "json"]
+data_only = false
+reader = "nextest-population"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "nextest-population" } }
+target = "native"

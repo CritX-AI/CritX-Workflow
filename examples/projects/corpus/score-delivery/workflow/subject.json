@@ -1,0 +1,18 @@
+{
+  "project": "score-delivery",
+  "scope": "Recorded checks on the delivered sources. The Workflow cell checks JSON syntax only.",
+  "files": {
+    "requirements.rst": "93e24a04e080a456a1217484682fdbfb0dbb34d7691481d23c123ef18b34c456",
+    "crate/Cargo.toml": "80fb25afa2193218fea3d218ea4cd1567327d573c821efa01269342236790046",
+    "crate/Cargo.lock": "0ec80e5d9a5f59c19f9cf1cf84f134de5f1433c650a6ae791f64b889a311e26f",
+    "crate/rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "crate/src/lib.rs": "e5fdec00572b09c9086c4e1f23cdadf3bb13e8f70ba07089bbabb246aad90029",
+    "delivery/after/subject.json": "78a73c6716d2c1930b8f67f7fc8fc7793a10ffff1b3add2e477d405c55fb8a16",
+    "delivery/after/tests.txt": "9bd3b4f40b454dd320efe09076399b0e8bf54264fb34e2f5e9b6fb89bad49255",
+    "delivery/after/clippy.jsonl": "91f9ca9c3b9a16af3772660c1b40220fe4b772cb5d2455a70283a2a5dbb00b8d",
+    "lookup-kani.txt": "649770251487ebd1908ebc54f6cb85209d6cfaba9ce57deb414b1385bbe85096",
+    "packet.json": "4df897eda2df5d1f7861575a5c529da7aeb7ac49b445c91ec3b13a357b2bc291",
+    "examination.json": "6b5bba627afad472555c8b3d3418851d8e1bdbaa19e3c31804e489014fe80cc9",
+    "delivery/delta.json": "6ee86cfe3a0ca5541beecb3de8c967ec4555a9c3986dd0c881e68ca6f87ea0cb"
+  }
+}

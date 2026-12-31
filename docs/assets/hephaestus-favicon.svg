@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-128 -128 256 256" role="img" aria-labelledby="title">
+  <title id="title">Hephaestus — CritX Workflow</title>
+  <style>
+    .ink{display:none}
+    @media (forced-colors: active),print{.motion,.settled{display:none}.ink{display:inline;color:CanvasText}}
+    @media print{.ink{color:black}}
+  </style>
+  <defs></defs>
+  <g class="settled">
+    <g class="compact" id="hephaestus-compact"><g stroke-linejoin="round">
+      <path d="M-12 12C-86 2-65-43-43-90Q-19-76-20-52Q7-67 4-111C23-80 69-52 53-14Q45 7 17 12Z" stroke="#3c1712" stroke-width="13" fill="#ff7420"/>
+      <path d="M-39-55Q-29-26-16-34Q7-42 14-75Q74-3 2 10Q-61 7-39-55Z" fill="#ffb364"/>
+      <path d="M4-49Q46 6-4 11Q-36 4 4-49Z" fill="#fff2c9"/>
+      <path d="M-111 11H45Q70 10 111-20L104 16 62 52H34L29 78 63 86 73 111H-73L-63 86-29 78-34 52H-72L-111 34Z" fill="#253445" stroke="#0d1520" stroke-width="14"/>
+      <path d="M-111 11H45Q70 10 111-20L104 16 62 52H-72L-111 34Z" fill="#8ea3b5"/>
+      <path d="M-111 11H45Q70 10 111-20L55 30H-111Z" fill="#eef5fa"/>
+      <path d="M-101 35H57L104 5 61 48H-68Z" fill="#445b71"/>
+      <path d="M-34 51H-11L-15 78H-29ZM34 51H15L20 78H29Z" fill="#8ea3b5"/>
+      <path d="M-29 78H29L63 86 73 111H-73L-63 86Z" fill="#8ea3b5"/>
+      <path d="M-29 78H29L63 86 66 96H-66L-63 86Z" fill="#eef5fa"/>
+    </g></g>
+  </g>
+  <g class="ink" id="hephaestus-ink"><path d="M-111 11H45Q70 10 111-20L104 16 62 52H34L29 78 63 86 73 111H-73L-63 86-29 78-34 52H-72L-111 34Z M-12 12C-86 2-65-43-43-90Q-19-76-20-52Q7-67 4-111C23-80 69-52 53-14Q45 7 17 12Z" fill="currentColor"/></g>
+</svg>

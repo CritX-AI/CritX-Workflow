@@ -1,0 +1,11 @@
+id = "lean"
+tool = "lean@installed"
+executable = "lake"
+argv = ["build"]
+data_only = false
+reader = "critx-proof-receipt/1"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "critx-proof-receipt/1" } }
+target = "native"

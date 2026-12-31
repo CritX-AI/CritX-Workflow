@@ -1,0 +1,627 @@
+# Pushes and pull requests to main run every system. Push ci/<all|linux|windows|macos>/<name> or select a target with workflow_dispatch.
+# Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200;
+# macOS 27 on Apple silicon; jobs use the toolchain in rust-toolchain.toml.
+# ubuntu-26.04 runs Arch with glibc 2.44 in a container sharing the hosted kernel.
+# windows-2025-vs2026 is Windows Server 2025 x64 build 26100, not Windows 11.
+# xcode-27 runs macOS 27 on Apple silicon with full Xcode rather than command-line tools.
+# Workflow checks the locked source overlay against the case-exact sibling checkouts.
+
+name: Native suite checks
+on:
+  push:
+    branches: [main, "ci/all/*", "ci/linux/*", "ci/windows/*", "ci/macos/*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "all, linux, windows or macos"
+        type: choice
+        options: [all, linux, windows, macos]
+        default: all
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.head.sha || inputs.targets || github.event_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PRODUCT: critx-workflow
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+
+jobs:
+  siblings:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      regen: ${{ steps.resolve.outputs.regen }}
+      foundation: ${{ steps.resolve.outputs.foundation }}
+      cert: ${{ steps.resolve.outputs.cert }}
+      guidelines: ${{ steps.resolve.outputs.guidelines }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: critx-guidelines.lock
+          sparse-checkout-cone-mode: false
+      - id: resolve
+        name: Select the qualified sibling revisions
+        run: |
+          python3 -I -B - <<'PY'
+          import json, os, re
+
+          def checked(sha):
+              if not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{40}", sha):
+                  raise SystemExit("Invalid sibling commit")
+              return sha
+
+          with open("critx-guidelines.lock", encoding="utf-8") as lock:
+              guidelines = checked(json.load(lock)["commit"])
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              print("guidelines=" + guidelines, file=out)
+              print("foundation=b86812301dac7b67175e3c04f76fd519bd34865d", file=out)
+              print("cert=150f8b9e64521c27abe82c7b76f0840565685bc1", file=out)
+              print("regen=e80ec33638412bd2a05073bd4dd2df4f10025290", file=out)
+          PY
+
+  linux:
+    needs: siblings
+    timeout-minutes: 90
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
+    name: x86_64-unknown-linux-gnu
+    runs-on: ubuntu-26.04
+    container: archlinux@sha256:97119fd9e21219b02b3c14ba256c9d3c0d031d07fc26c836c41ed793beeb5b74
+    env:
+      TARGET: x86_64-unknown-linux-gnu
+      RUSTUP_SHA: b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+      NEXTEST_ARCHIVE: x86_64-unknown-linux-gnu.tar.gz
+      NEXTEST_SHA: 66786b9abe23920d022a182d1416b1bbc8130dd4872a9553d76985a1708dcd1e
+      UV_SHA: 5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91
+      NODE_ASSET: node-v24.22.1-linux-x64.tar.gz
+      NODE_SHA: eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c
+    steps: &suite_steps
+      - name: Prepare Arch checkout tools
+        if: runner.os == 'Linux'
+        run: |
+          echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
+          pacman -Sy --noconfirm --needed git jq gcc chromium firefox
+          libc=$(getconf GNU_LIBC_VERSION)
+          echo "::notice::$(uname -m) $libc"
+          [[ $(uname -m) == x86_64 && $libc == 'glibc 2.44' ]] || { echo '::error::Expected x86_64 with glibc 2.44.'; exit 1; }
+      - name: Check macOS preview image
+        if: runner.os == 'macOS'
+        run: |
+          version=$(sw_vers -productVersion)
+          echo "::notice::$(uname -m) macOS $version ($(sw_vers -buildVersion))"
+          if [[ $(uname -m) != arm64 ]] || ! awk -F. '$1 == 27 && ($2 > 0 || $3 >= 1) {ok=1} END {exit !ok}' <<< "$version"; then
+            echo '::error::Expected arm64 macOS 27, at least 27.0.1; requested target unexamined.'
+            exit 1
+          fi
+      - name: Check Windows image
+        if: runner.os == 'Windows'
+        run: |
+          version=$(cmd //c ver | tr -d '\r')
+          echo "::notice::$ImageOS $ImageVersion $RUNNER_ARCH $version"
+          [[ $RUNNER_ARCH == X64 && $version =~ 10\.0\.26100\.[0-9]+ ]] || { echo '::error::Expected x64 Windows Server build 10.0.26100.'; exit 1; }
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        id: checkout
+        with:
+          path: ${{ env.PRODUCT }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: regen
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/ReGen
+          ref: ${{ needs.siblings.outputs.regen }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          path: ReGen
+          persist-credentials: false
+      - id: foundation
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/critx-foundation
+          ref: ${{ needs.siblings.outputs.foundation }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          path: critx-foundation
+          persist-credentials: false
+      - id: cert
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/critx-cert
+          ref: ${{ needs.siblings.outputs.cert }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          path: critx-cert
+          persist-credentials: false
+      - id: guidelines
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/critx-guidelines
+          ref: ${{ needs.siblings.outputs.guidelines }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          path: critx-guidelines
+          persist-credentials: false
+      - name: Record checked-out sibling commits
+        run: |
+          set -eu
+          regen=$(git -C ReGen rev-parse HEAD)
+          foundation=$(git -C critx-foundation rev-parse HEAD)
+          cert=$(git -C critx-cert rev-parse HEAD)
+          guidelines=$(git -C critx-guidelines rev-parse HEAD)
+          test "$regen" = "${{ needs.siblings.outputs.regen }}"
+          test "$foundation" = "${{ needs.siblings.outputs.foundation }}"
+          test "$cert" = "${{ needs.siblings.outputs.cert }}"
+          test "$guidelines" = "${{ needs.siblings.outputs.guidelines }}"
+          printf '{"ReGen":"%s","critx-foundation":"%s","critx-cert":"%s","critx-guidelines":"%s"}\n' \
+            "$regen" "$foundation" "$cert" "$guidelines" > sibling-commits.json
+      - name: Retain sibling commits
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sibling-commits-${{ env.TARGET }}
+          path: sibling-commits.json
+          if-no-files-found: error
+      - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
+        id: uv
+        if: &checked-out ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        with:
+          version: '0.13.8'
+          checksum: ${{ env.UV_SHA }}
+          enable-cache: false
+      - name: Select native Python
+        id: python
+        if: ${{ !cancelled() && steps.uv.outcome == 'success' }}
+        run: |
+          uv venv --managed-python --python 3.14.0 "$RUNNER_TEMP/venv"
+          if [[ $RUNNER_OS == Windows ]]; then bin=Scripts; else bin=bin; fi
+          echo "$RUNNER_TEMP/venv/$bin" >> "$GITHUB_PATH"
+      - name: Install catalog Node
+        id: node
+        if: *checked-out
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p node-bin
+          curl -fsSLo node.asset "https://nodejs.org/dist/v24.22.1/$NODE_ASSET"
+          if [[ $RUNNER_OS == macOS ]]; then sum=(shasum -a 256); else sum=(sha256sum); fi
+          printf '%s  node.asset\n' "$NODE_SHA" | "${sum[@]}" -c -
+          if [[ $RUNNER_OS == Windows ]]; then
+            mv node.asset node-bin/node.exe
+          else
+            tar -xzf node.asset -C node-bin --strip-components=2 "${NODE_ASSET%.tar.gz}/bin/node"
+          fi
+          echo "$RUNNER_TEMP/node-bin" >> "$GITHUB_PATH"
+      - name: Install native Rust tools
+        id: rust
+        if: *checked-out
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_HOME="$RUNNER_TEMP/cargo" RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          bin="$CARGO_HOME/bin"
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then bin=$(cygpath -u "$bin"); exe=.exe; fi
+          export PATH="$bin:$PATH"
+          cd "$RUNNER_TEMP"
+          curl -fsSLo "rustup-init$exe" "https://static.rust-lang.org/rustup/archive/1.29.3/$TARGET/rustup-init$exe"
+          curl -fsSLo nextest.asset "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-$NEXTEST_ARCHIVE"
+          if [[ $RUNNER_OS == macOS ]]; then sum=(shasum -a 256); else sum=(sha256sum); fi
+          printf '%s  %s\n' "$RUSTUP_SHA" "rustup-init$exe" "$NEXTEST_SHA" nextest.asset | "${sum[@]}" -c -
+          chmod +x "rustup-init$exe"
+          "./rustup-init$exe" -y --default-toolchain none --no-modify-path
+          if [[ $RUNNER_OS == Windows ]]; then
+            /c/Windows/System32/tar.exe -xf nextest.asset -C "$(cygpath -w "$bin")" cargo-nextest.exe
+          else
+            tar -xzf nextest.asset -C "$bin" cargo-nextest
+          fi
+          cd "$GITHUB_WORKSPACE/$PRODUCT"
+          test -f rust-toolchain.toml
+          echo 'c10483edfed81b1ca2264414f5bfe76ce20ace1fbb9a61b7ce23d107810ac46c  ci/nextest.toml' | "${sum[@]}" -c -
+          # rustup reads the checked-in pin and components in this directory.
+          pin=$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' rust-toolchain.toml)
+          test "$(rustup show active-toolchain | cut -d' ' -f1)" = "$pin-$TARGET"
+          rustup toolchain install 1.100.0 --profile minimal
+          printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          cat > "$RUNNER_TEMP/rust-suite.sh" <<'SH'
+          suite=$1
+          config=$2
+          shift 2
+          common=(--locked --offline --target "$TARGET" --target-dir "$RUNNER_TEMP/target" "$@")
+          if [[ $suite != foundation ]]; then common+=(--no-default-features); fi
+          if [[ $suite != foundation && $suite != infrastructure-smoke ]]; then common+=(--config ci/cargo-siblings.toml); fi
+          selection=("${common[@]}" --all-targets --config-file "$config" --profile ci)
+          cargo test --no-run --all-targets "${common[@]}"
+          cargo nextest list "${selection[@]}" --message-format json > "$RUNNER_TEMP/$suite-nextest-list.json"
+          cargo nextest run "${selection[@]}" --test-threads 2 --no-tests=fail --retries 0 --no-fail-fast
+          cp .test-chain-nextest/ci/junit.xml "$RUNNER_TEMP/$suite-junit.xml"
+          cargo test --doc "${common[@]}" -- --test-threads=2
+          SH
+      # The dependency-free fixture has its own lockfile: run before Cargo sees
+      # the product's workspace-level patches.
+      - name: infrastructure-smoke
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}/crates/critx-runners/catalog/fixtures/rust-smoke
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" infrastructure-smoke ../../nextest.toml -p critx-test-chain-smoke
+      - name: Fetch locked Workflow dependencies
+        id: fetch
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: cargo fetch --locked --config ci/cargo-siblings.toml --target "$TARGET"
+      - name: workflow-combined
+        if: &workflow-ready ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-combined ci/nextest.toml -p critx-workflow --features cli,mcp,review,archive,artifact-signing,host
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
+          tools="$RUNNER_TEMP/target/$TARGET/debug"
+          "$tools/critx-workflow$exe" capabilities
+          "$tools/critx-workflow$exe" guidelines update --from ../critx-guidelines --check
+          mkdir "$RUNNER_TEMP/skill-consumer"
+          "$tools/critx-workflow$exe" host plan --host claude-code --host agy \
+            --root "$RUNNER_TEMP/skill-consumer" --tools "$tools" --source-root workflow=. --list
+      - name: workflow-library
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-library ci/nextest.toml -p critx-workflow
+      - name: workflow-cli
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-cli ci/nextest.toml -p critx-workflow --features cli
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
+          "$RUNNER_TEMP/target/$TARGET/debug/critx-workflow$exe" capabilities
+      - name: workflow-native-database
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' }}
+        timeout-minutes: 15
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/target"
+          # Native database custody requires a non-root real and effective UID.
+          if [[ $(id -u) == 0 ]]; then
+            tmp=$(mktemp -d /tmp/workflow-native-database.XXXXXXXX)
+            trap 'rm -rf -- "$tmp"' EXIT
+            chown 65534:65534 "$tmp"
+            export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER="setpriv --reuid=65534 --regid=65534 --clear-groups env TMPDIR=$tmp"
+          fi
+          bash ci/workflow-native-database.sh --config ci/cargo-siblings.toml
+      - name: workflow-mcp
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-mcp ci/nextest.toml -p critx-workflow --features mcp
+      - name: workflow-mutate
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-mutate ci/nextest.toml -p critx-workflow --features mutate
+      - name: workflow-shared
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-shared ci/nextest.toml -p critx-state -p critx-context
+      - name: workflow-runner
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          if [[ $RUNNER_OS == Windows ]]; then
+            tmp=$(mktemp -d "$RUNNER_TEMP/runner-fixtures.XXXXXXXX")
+            win_tmp=$(cygpath -w "$tmp")
+            export TMP="$win_tmp" TEMP="$win_tmp"
+          else
+            tmp=$(mktemp -d /tmp/runner-fixtures.XXXXXXXX)
+          fi
+          trap 'rm -rf -- "$tmp"' EXIT
+          export TMPDIR="$tmp"
+          bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-runner ci/nextest.toml -p critx-runners -p critx-dash --features engine
+      - name: workflow-durable
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" workflow-durable ci/nextest.toml -p critx-duroxide
+      - name: review-base
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" review-base ci/nextest.toml -p critx-review
+      - name: review-studio
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" review-studio ci/nextest.toml -p critx-review --features studio,acp,mutate
+      - name: review-store
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" review-store ci/nextest.toml -p critx-review --features store
+      - name: review-render
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" review-render ci/nextest.toml -p critx-review --features render
+      - name: foundation
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' && steps.foundation.outcome == 'success' }}
+        working-directory: critx-foundation
+        run: |
+          cargo fetch --locked --target "$TARGET"
+          bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" foundation "$GITHUB_WORKSPACE/$PRODUCT/ci/nextest.toml" -p critx-wire -p critx-protocol --features review
+      - name: mapping-library
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" mapping-library ci/nextest.toml -p critx-regen
+      - name: mapping-render
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" mapping-render ci/nextest.toml -p critx-regen --features render
+      - name: workflow-node
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          node --check docs/assets/workflow.js
+          node --check crates/critx-review/src/studio/studio.js
+      - name: integration-python
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          python -I -B - <<'PY'
+          from pathlib import Path
+          import sys
+          import unittest
+
+          # The catalog adapter is absent here. Keep the same named setup
+          # population, report source applicability, and fail on unexpected skips.
+          def run(directory, names, absent):
+              def cases(suite):
+                  for entry in suite:
+                      if isinstance(entry, unittest.TestSuite):
+                          yield from cases(entry)
+                      else:
+                          yield entry
+
+              sys.path.insert(0, str(Path(directory).resolve()))
+              suite = unittest.TestSuite()
+              for case in cases(unittest.defaultTestLoader.loadTestsFromNames(names)):
+                  test_id = case.id()
+                  if test_id in absent or test_id.rpartition(".")[0] in absent:
+                      print(f"cfg_absent: {test_id}", flush=True)
+                  else:
+                      suite.addTest(case)
+              result = unittest.TextTestRunner(verbosity=2).run(suite)
+              return result.wasSuccessful() and result.testsRun > 0 and not result.skipped
+
+          windows = sys.platform == "win32"
+          setup_absent = {
+              "test_setup.SetupBoundaries.test_linked_outputs_do_not_overwrite_unrelated_files",
+              "test_setup.SetupBoundaries.test_restricted_key_is_not_silently_widened",
+              "test_setup.SetupBoundaries.test_installer_destinations_are_checked_before_vendor_launch",
+              "test_tool_discovery.NativeDiscovery.test_managed_rust_admits_only_the_selected_private_layout",
+              "test_tool_discovery.NativeDiscovery.test_readonly_symlinks_and_hardlinks_allowed_but_write_destination_refuses",
+              "test_tool_discovery.NativeDiscovery.test_unsafe_modes_source_trees_special_files_and_link_ancestry_refuse",
+              "test_tool_discovery.NativeDiscovery.test_rust_companion_cannot_escape_installed_root_through_symlink",
+          } if windows else {
+              "test_setup.SetupBoundaries.test_windows_probe_runs_native_exe_without_ambient_pathext",
+              "test_tool_discovery.WindowsCustody.test_private_directory_owner_rights_map_to_the_checked_owner",
+          }
+          ok = run("tools/test-environments", ("test_setup", "test_tool_discovery", "test_macos_setup.NativeMacObservations"), setup_absent)
+          sys.exit(not ok)
+          PY
+      - name: Advertised builds
+        if: *workflow-ready
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/target" CARGO_BUILD_TARGET="$TARGET" CARGO_NET_OFFLINE=true
+          failed=()
+          attempt() { "$@" || failed+=("$*"); }
+          attempt cargo check --config ci/cargo-siblings.toml --workspace --all-targets --locked --offline
+          attempt cargo check --config ci/cargo-siblings.toml --workspace --all-targets --all-features --locked --offline
+          # Both explicit 1.100.0 release checks prove the declared rust-version.
+          attempt cargo +1.100.0 check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp
+          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow
+          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --no-default-features --features cli,artifact-signing
+          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features cli,mcp,durable-release --bins
+          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features cli,mcp,durable-release --bins
+          attempt cargo +1.100.0 check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp,durable-release
+          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features mcp --bin critx-workflow-mcp
+          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp --bin critx-workflow-mcp
+          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-regen --features render
+          attempt cargo check --locked --config ci/cargo-siblings.toml --offline -p critx-regen --features dev
+          attempt cargo check --config ci/cargo-siblings.toml -p critx-state --all-features
+          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features native
+          if [[ $TARGET == x86_64-unknown-linux-gnu ]]; then
+            attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-runners --features local-exec --example native_oci_tool
+            attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features native --example native_engine
+          fi
+          attempt cargo check --config ci/cargo-siblings.toml -p critx-workflow --no-default-features --features cli,mcp --locked --offline
+          for selection in mcp native native-database engine-bridge durable-release; do
+            attempt cargo check --config ci/cargo-siblings.toml -p critx-workflow --features "$selection" --all-targets --locked --offline
+          done
+          attempt cargo check --config ci/cargo-siblings.toml -p critx-runners --features engine --locked --offline
+          while read -r package selections; do
+            for feature in $selections; do
+              # The native APIs are Linux x86_64 only. On other targets, check
+              # that enabling these flags leaves the portable CLI buildable.
+              selection=$feature
+              if [[ $package == workflow && $TARGET != x86_64-unknown-linux-gnu ]]; then
+                case $feature in
+                  native|engine-bridge|native-database) selection="cli,$feature" ;;
+                esac
+              fi
+              attempt cargo check --config ci/cargo-siblings.toml -p "critx-$package" --no-default-features --features "$selection" --locked --offline
+            done
+          done <<'FEATURES'
+          workflow cli mcp host review mutate archive artifact-signing memory lcm redb-store sqlite-store native engine-bridge native-database durable-release
+          context unix-store redb-catalog
+          dash durable
+          duroxide local-exec
+          runners files-ledger local-exec
+          regen render dev database transformation historical-reproduction
+          review render store studio acp mutate
+          state multi-user redb-store sqlite-store pg-store execution-ledger files-execution-ledger files-receiver-state
+          FEATURES
+          if (( ${#failed[@]} )); then printf 'Failed: %s\n' "${failed[@]}"; exit 1; fi
+      - name: First use from a fresh checkout
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/first-use-target"
+          python ci/first-use.py
+      - name: Build and check the manual
+        id: manual
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/first-use-target"
+          features=render
+          if [[ $RUNNER_OS == Linux ]]; then features=dev; fi
+          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features "$features" -- --source docs --output "$RUNNER_TEMP/manual" --offline
+          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features "$features" -- verify --root "$RUNNER_TEMP/manual" --source docs
+          python check_identity_colours.py --root "$RUNNER_TEMP/manual"
+          python check_monospace.py --root "$RUNNER_TEMP/manual"
+      - name: Check editing in the release preview
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.manual.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: python check_documentation_dev.py --binary "$RUNNER_TEMP/first-use-target/release/critx-regen" --workflow-root .
+      - name: Read the example pages in Chromium and Firefox
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.manual.outcome == 'success' && steps.node.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          mkdir "$RUNNER_TEMP/playwright"
+          curl -fsSLo "$RUNNER_TEMP/playwright.tgz" https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz
+          echo "954be1e183d0ddb9748fe0d2d08b0b66a9210c74dd75c397aeb70303b9f08a00  $RUNNER_TEMP/playwright.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/playwright.tgz" -C "$RUNNER_TEMP/playwright"
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/playwright/package/index.mjs"
+          python -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/manual" &
+          server=$!
+          trap 'kill "$server"; wait "$server" || true' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8000/index.html -o /dev/null
+          HOME=/root node ci/manual-browser.mjs http://127.0.0.1:8000 "$RUNNER_TEMP/captures"
+      - name: Formatting and recorded lint sites
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          cargo fmt --all -- --check
+          base=$(git merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH" 2>/dev/null) || {
+            echo "Cannot determine the branch point with origin/$DEFAULT_BRANCH." >&2
+            exit 1
+          }
+          CARGO_TARGET_DIR="$RUNNER_TEMP/target" python -B ci/lint-sites.py --config ci/cargo-siblings.toml --base "$base"
+      - name: Check locked dependency policy
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-deny --version 0.22.0
+          cargo fetch --locked --config ci/cargo-siblings.toml
+          export PATH="$RUNNER_TEMP/tools/bin:$PATH"
+          mkdir -p .cargo
+          test ! -e .cargo/config.toml
+          trap 'rm -f .cargo/config.toml' EXIT
+          cp ci/cargo-siblings.toml .cargo/config.toml
+          # Hosted jobs have no advisory cache. The release campaign checks its offline database.
+          cargo deny --locked --offline check bans licenses sources
+      - name: Check the recorded proof inputs
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: python -B ci/proof-digests.py
+      - name: Check the native replay sample notices
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: python -B crates/critx-runners/catalog/fixtures/check-native-notices.py
+      - name: Build the parser fuzz targets
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}/fuzz
+        run: |
+          pacman -S --noconfirm --needed clang compiler-rt
+          rustup toolchain install nightly-2026-11-15 --profile minimal
+          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-fuzz --version 0.13.1
+          cargo fetch --locked --config ../ci/cargo-siblings.toml --target "$TARGET"
+          PATH="$RUNNER_TEMP/tools/bin:$PATH" CARGO_TARGET_DIR="$RUNNER_TEMP/fuzz-target" \
+            python -B -c 'from pathlib import Path; from run import build_targets; build_targets(Path("../ci/cargo-siblings.toml"), [])'
+      - name: Test the requirement trace checker
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: python3 -B ci/test_check_trace.py
+      - name: Match requirement tags to the record
+        if: ${{ !cancelled() && runner.os == 'Linux' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: python3 ci/check_trace.py
+      - name: Examine test populations, assurance case, and derived ADD policy with CERT
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && steps.cert.outcome == 'success' && steps.python.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
+          cargo --config ../critx-cert/ci/cargo-siblings.toml build --locked \
+            --manifest-path ../critx-cert/Cargo.toml --all-features --bin critx-cert \
+            --target "$TARGET" --target-dir "$RUNNER_TEMP/cert-target"
+          cert_bin="$RUNNER_TEMP/cert-target/$TARGET/debug/critx-cert$exe"
+          for list_file in "$RUNNER_TEMP"/*-nextest-list.json; do
+            suite_prefix="${list_file%-nextest-list.json}"
+            python -B ci/cert_gate.py junit --cert "$cert_bin" \
+              --discovery "$list_file" \
+              --report "${suite_prefix}-junit.xml"
+          done
+          python -B ci/cert_gate.py case --cert "$cert_bin" --repo .
+          wf_bin="$RUNNER_TEMP/target/$TARGET/debug/critx-workflow$exe"
+          real_temp=$(cd -P "$RUNNER_TEMP" && pwd)
+          "$wf_bin" add policy --case assurance-case.json --output "$real_temp/cert-policy"
+          (cd "$real_temp/cert-policy" && "$cert_bin" assess assurance-case.json --input inventory.json --policy policy.json --format text)
+
+      - name: Retain discovery and JUnit originals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-tests-${{ env.TARGET }}
+          path: |
+            ${{ runner.temp }}/*-nextest-list.json
+            ${{ runner.temp }}/*-junit.xml
+          if-no-files-found: error
+      - name: Retain the derived ADD policy and inventory
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: add-policy-${{ env.TARGET }}
+          path: ${{ runner.temp }}/cert-policy/
+          if-no-files-found: error
+
+  macos:
+    needs: siblings
+    timeout-minutes: 90
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
+    name: aarch64-apple-darwin
+    runs-on: xcode-27
+    env:
+      TARGET: aarch64-apple-darwin
+      RUSTUP_SHA: 63752a1919a3a4793173ec70f8f212621a7ce38ba6a246095984482f4de20f9f
+      NEXTEST_ARCHIVE: universal-apple-darwin.tar.gz
+      NEXTEST_SHA: 4830d430411148d17602a75cc880bfb4dc8dac153dea59a48a2ef4cc93577f07
+      UV_SHA: 6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558
+      NODE_ASSET: node-v24.22.1-darwin-arm64.tar.gz
+      NODE_SHA: 89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7
+    steps: *suite_steps
+
+  windows:
+    needs: siblings
+    timeout-minutes: 90
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
+    name: x86_64-pc-windows-msvc
+    runs-on: windows-2025-vs2026
+    env:
+      TARGET: x86_64-pc-windows-msvc
+      RUSTUP_SHA: 38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db
+      NEXTEST_ARCHIVE: x86_64-pc-windows-msvc.zip
+      NEXTEST_SHA: c670ba18e8731fd2eff33a47af33a0fa53d1afa6d0678344e82dc6f8fc7344ac
+      UV_SHA: 529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8
+      NODE_ASSET: win-x64/node.exe
+      NODE_SHA: d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5
+    steps: *suite_steps

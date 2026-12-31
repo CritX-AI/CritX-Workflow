@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 8 360 360" width="224" height="224" role="img" aria-labelledby="wr-die-title">
+  <title id="wr-die-title">Hephaestus</title>
+
+<defs>
+  <linearGradient id="af-steel" gradientUnits="userSpaceOnUse" x1="145" y1="204" x2="230" y2="350">
+    <stop stop-color="#9baab8"/><stop offset=".24" stop-color="#647587"/><stop offset=".43" stop-color="#263443"/><stop offset=".66" stop-color="#111821"/><stop offset=".88" stop-color="#344253"/><stop offset="1" stop-color="#1c252f"/>
+  </linearGradient>
+  <linearGradient id="af-table" gradientUnits="userSpaceOnUse" x1="136" y1="213" x2="146" y2="251">
+    <stop stop-color="#8191a0"/><stop offset=".21" stop-color="#dce7ed"/><stop offset=".37" stop-color="#8294a5"/><stop offset=".69" stop-color="#435366"/><stop offset=".88" stop-color="#5e7082"/><stop offset="1" stop-color="#a6b8c5"/>
+  </linearGradient>
+  <linearGradient id="af-rim" gradientUnits="userSpaceOnUse" x1="260" y1="180" x2="187" y2="350">
+    <stop stop-color="#f3fafb"/><stop offset=".27" stop-color="#c6d6e2"/><stop offset=".48" stop-color="#a4b7c8"/><stop offset=".74" stop-color="#627385"/><stop offset=".89" stop-color="#c2d0db"/><stop offset="1" stop-color="#879aac"/>
+  </linearGradient>
+  <linearGradient id="af-fold" gradientUnits="userSpaceOnUse" x1="184" y1="263" x2="186" y2="322">
+    <stop stop-color="#586b7f"/><stop offset=".34" stop-color="#243343"/><stop offset=".67" stop-color="#121b27"/><stop offset="1" stop-color="#45586b"/>
+  </linearGradient>
+  <linearGradient id="af-register" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#101821"/><stop offset=".48" stop-color="#273342"/><stop offset="1" stop-color="#111820"/>
+  </linearGradient>
+  <linearGradient id="af-foot" gradientUnits="userSpaceOnUse" x1="187" y1="325" x2="187" y2="348">
+    <stop stop-color="#acbcc9"/><stop offset=".2" stop-color="#536779"/><stop offset=".43" stop-color="#263440"/><stop offset=".73" stop-color="#111923"/><stop offset="1" stop-color="#334252"/>
+  </linearGradient>
+  <linearGradient id="af-steel-prism" gradientUnits="userSpaceOnUse" x1="80" y1="218" x2="320" y2="251">
+    <stop stop-color="#daeaf6" stop-opacity=".32"/><stop offset=".43" stop-color="#9cb8d3" stop-opacity=".08"/><stop offset=".64" stop-color="#dbeaf3" stop-opacity=".55"/><stop offset=".79" stop-color="#899fb9" stop-opacity=".19"/><stop offset="1" stop-color="#ebf9fc" stop-opacity=".73"/>
+  </linearGradient>
+  <radialGradient id="af-cabochon" gradientUnits="userSpaceOnUse" cx="189" cy="281" r="10">
+    <stop stop-color="#d6e8f5"/><stop offset=".32" stop-color="#86a5bd"/><stop offset=".61" stop-color="#4f6b88"/><stop offset=".82" stop-color="#303e55"/><stop offset="1" stop-color="#131926"/>
+  </radialGradient>
+  <linearGradient id="af-copper" gradientUnits="userSpaceOnUse" x1="121" y1="152" x2="250" y2="118">
+    <stop stop-color="#692b26"/><stop offset=".15" stop-color="#a9442c"/><stop offset=".31" stop-color="#d98752"/><stop offset=".47" stop-color="#8d3122"/><stop offset=".65" stop-color="#a83c25"/><stop offset=".82" stop-color="#dc6237"/><stop offset="1" stop-color="#f2a76c"/>
+  </linearGradient>
+  <linearGradient id="af-fire-rim" gradientUnits="userSpaceOnUse" x1="177" y1="24" x2="203" y2="219">
+    <stop stop-color="#ffd4a2"/><stop offset=".35" stop-color="#ef9b65"/><stop offset=".71" stop-color="#c15b40"/><stop offset=".88" stop-color="#ffc587"/><stop offset="1" stop-color="#b15336"/>
+  </linearGradient>
+  <linearGradient id="af-glass" gradientUnits="userSpaceOnUse" x1="200" y1="62" x2="172" y2="219">
+    <stop stop-color="#ffd4ab" stop-opacity=".72"/><stop offset=".43" stop-color="#e8855d" stop-opacity=".4"/><stop offset=".74" stop-color="#9e3b2e" stop-opacity=".16"/><stop offset="1" stop-color="#4e222a" stop-opacity=".76"/>
+  </linearGradient>
+  <linearGradient id="af-core" gradientUnits="userSpaceOnUse" x1="171" y1="207" x2="202" y2="134">
+    <stop stop-color="#d15b31"/><stop offset=".25" stop-color="#f59555"/><stop offset=".54" stop-color="#ffe0a6"/><stop offset=".78" stop-color="#f3a674"/><stop offset="1" stop-color="#a94b39"/>
+  </linearGradient>
+  <linearGradient id="af-heat" gradientUnits="userSpaceOnUse" x1="128" y1="225" x2="227" y2="225">
+    <stop stop-color="#d66b41" stop-opacity="0"/><stop offset=".29" stop-color="#dd885d" stop-opacity=".54"/><stop offset=".64" stop-color="#ffcb96" stop-opacity=".86"/><stop offset="1" stop-color="#df7c45" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="af-fire-cuts" maskUnits="userSpaceOnUse" x="90" y="16" width="182" height="210">
+    <rect x="90" y="16" width="182" height="210" fill="white"/>
+    <path fill="black" d="M139 76C150 90 154 104 151 121C149 135 136 153 137 174C129 158 137 136 143 122C149 108 148 92 139 76Z M201 73C212 103 240 114 247 138C252 155 246 172 235 185C243 167 246 151 241 140C231 115 207 102 201 73Z"/>
+  </mask>
+  <clipPath id="af-fire-bed"><use href="#af-fire-outline"/></clipPath>
+  <mask id="af-metal-cuts" maskUnits="userSpaceOnUse" x="36" y="175" width="316" height="179">
+    <rect x="36" y="175" width="316" height="179" fill="white"/>
+    <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M96 244H256L324 196L341 184.67"/>
+    <path fill="none" stroke="black" stroke-linecap="round" stroke-width="3.1" d="M171 279L181 316M213 279L203 316"/>
+    <circle cx="112" cy="256" r="2.5" fill="black"/><circle cx="240" cy="256" r="2.5" fill="black"/>
+  </mask>
+  <clipPath id="af-metal-bed"><use href="#af-steel-outline"/></clipPath>
+  <pattern id="af-graver" patternUnits="userSpaceOnUse" width="5" height="5">
+    <path d="M0 5L5 0M-1 1L1-1M4 6L6 4" fill="none" stroke="#070c12" stroke-width=".65"/>
+    <path d="M1 5L5 1M-1 2L2-1M4 7L7 4" fill="none" stroke="#bacbd8" stroke-opacity=".32" stroke-width=".38"/>
+  </pattern>
+
+  <g id="af-arcade" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 0C-12-1-8-7 0-11C8-7 12-1 24 0C12 1 8 7 0 11C-8 7-12 1-24 0Z" fill="#131d29" stroke="#070f17" stroke-width="1.7"/>
+    <path d="M-24 0C-12-1-8-7 0-11C8-7 12-1 24 0C12 1 8 7 0 11C-8 7-12 1-24 0Z" stroke="#9caebb" stroke-width=".56"/>
+    <path d="M-22 0C-11-3-7-10 0-14C7-10 11-3 22 0C11 2 7 10 0 14C-7 10-11 2-22 0Z M-19 0C-9-2-5-9 0-11C5-9 9-2 19 0C9 2 5 9 0 11C-5 9-9 2-19 0Z M-16 0C-7-2-4-7 0-9C4-7 7-2 16 0C7 2 4 7 0 9C-4 7-7 2-16 0Z M-13 0C-6-2-3-5 0-7C3-5 6-2 13 0C6 2 3 5 0 7C-3 5-6 2-13 0Z" stroke="#657d91" stroke-width=".44"/>
+    <path d="M-22 0C-12 2-7-3 0-3C7-3 12 2 22 0M-22 0C-12-2-7 3 0 3C7 3 12-2 22 0M-13 0C-9-1-6-5 0-5C6-5 9-1 13 0C9 1 6 5 0 5C-6 5-9 1-13 0Z" stroke="#d7e4eb" stroke-opacity=".69" stroke-width=".43"/>
+    <path d="M-2.8 3.2V-.7Q-2.8-2.2 0-3.6Q2.8-2.2 2.8-.7V3.2Z" fill="#0e1821" stroke="#acc1d0" stroke-width=".55"/>
+    <path d="M0-2.7L1.66-.1 0 2.45-1.66-.1Z" stroke="#d8e6ed" stroke-width=".37"/>
+  </g>
+</defs>
+
+<!-- Register both flame layers on the table before articulating their tips. -->
+<g transform="translate(181 222) scale(.95 .932) translate(-183 -220)">
+<g data-fire-outer="" mask="url(#af-fire-cuts)" stroke-linejoin="round" stroke-linecap="round">
+  <path id="af-fire-outline" d="M196 24C184 68 220 84 244 116C276 160 256 196 220 216C212 220 200 220 192 220C176 220 164 220 152 216C108 200 92 168 104 132C112 100 136 84 140 56C168 80 168 104 164 120C196 100 172 64 196 24Z" fill="url(#af-copper)" stroke="url(#af-fire-rim)" stroke-width="1.8"/>
+  <g clip-path="url(#af-fire-bed)">
+    <path d="M196 24C181 71 197 99 222 130C247 164 224 200 192 220C225 214 249 192 253 167C260 126 222 91 206 70C196 58 193 40 196 24Z" fill="url(#af-glass)"/>
+    <path d="M140 56C151 95 120 118 114 148C106 173 121 198 152 216C119 204 101 182 103 153C105 110 137 84 140 56Z" fill="#e58054" fill-opacity=".51"/>
+    <path d="M190 61C180 95 199 116 189 144C183 162 163 174 158 198C145 184 152 160 165 146C182 126 188 104 187 83Z" fill="#702a26" fill-opacity=".53"/>
+    <path d="M141 66C149 97 120 124 117 155C113 180 128 198 151 209M194 37C184 73 195 97 217 125C238 151 241 176 221 196M140 70C148 95 126 127 123 149C120 179 131 194 147 202" fill="none" stroke="url(#af-fire-rim)" stroke-opacity=".73" stroke-width=".85"/>
+    <g class="wr-alloy-crystal">
+      <path d="M194 36L190 81L210 103L219 135C207 119 189 102 187 81Z" fill="#f2a878" fill-opacity=".47"/>
+      <path d="M221 101L244 116L258 147L255 171L247 150L237 130Z" fill="#ffd2a0" fill-opacity=".39"/>
+      <path d="M126 104L120 136L108 161L115 179L104 168L102 149L112 122Z" fill="#ffc990" fill-opacity=".46"/>
+      <path d="M230 125L235 152L226 182L205 208L220 216L246 192L247 171Z" fill="#a7382d" fill-opacity=".43"/>
+      <path d="M108 174L125 184L159 215L152 216L125 203Z" fill="#f89b68" fill-opacity=".39"/>
+    </g>
+    <g class="wr-alloy-etch" fill="none">
+      <path d="M142 78C148 104 130 127 130 153C129 179 140 194 156 203M145 83C151 109 137 127 135 150C133 170 142 188 157 199M148 87C152 110 143 128 140 150C137 169 143 181 156 194M151 93C156 113 149 130 145 151C142 168 145 180 155 189M154 98C158 116 153 133 150 151C147 167 148 177 155 185" stroke="#4d1e20" stroke-opacity=".69" stroke-width="1.28"/>
+      <path d="M142 78C148 104 131 127 131 153C130 179 141 194 156 203M145 83C151 109 138 127 136 150C134 170 143 188 157 199M148 87C152 110 144 128 141 150C138 169 144 181 156 194M151 93C156 113 150 130 146 151C143 168 146 180 155 189M154 98C158 116 154 133 151 151C148 167 149 177 155 185" stroke="#f1a575" stroke-opacity=".67" stroke-width=".48"/>
+      <path d="M192 55C190 83 203 103 222 126C240 151 241 178 219 199M195 64C196 86 209 104 228 126C247 151 243 181 221 203M199 77C203 97 222 113 235 133C248 157 246 184 224 203M209 94C220 111 235 122 242 142C250 163 245 184 229 202M216 101C228 116 240 124 247 143C254 163 248 185 233 200M225 108C236 120 246 131 251 147C256 165 251 184 240 196" stroke="#54272a" stroke-opacity=".78" stroke-width="1.35"/>
+      <path d="M192 55C190 83 204 103 223 126C241 151 242 178 219 199M195 64C196 86 210 104 229 126C248 151 244 181 221 203M199 77C203 97 223 113 236 133C249 157 247 184 224 203M209 94C220 111 236 122 243 142C251 163 246 184 229 202M216 101C228 116 241 124 248 143C255 163 249 185 233 200M225 108C236 120 247 131 252 147C257 165 252 184 240 196" stroke="#ffc18f" stroke-opacity=".73" stroke-width=".46"/>
+      <path d="M186 96C194 116 189 132 176 149S155 181 161 195M189 102C197 119 192 135 179 152S159 180 164 192M193 108C200 124 195 137 183 153S164 177 168 188" stroke="#ed8857" stroke-opacity=".66" stroke-width=".52"/>
+    </g>
+    <path d="M194 34C191 53 196 71 205 83M239 112C255 132 262 152 254 174M142 64C145 78 132 98 124 108M106 146C102 166 109 186 126 200" fill="none" stroke="#ffe0b7" stroke-opacity=".77" stroke-width="1.05"/>
+    <path d="M152 212C168 218 188 219 205 217C215 216 224 211 231 204" fill="none" stroke="#f49767" stroke-opacity=".86" stroke-width="1.1"/>
+  </g>
+</g>
+<g transform="translate(181 220) scale(.936 1.112) translate(-186 -220)">
+<g data-fire-inner="" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M184 116C183 152 219 165 217 191C216 205 203 218 188 220C168 217 145 204 151 185C157 164 178 156 184 116Z" fill="url(#af-core)" stroke="#fac08b" stroke-width="1.05"/>
+  <path d="M182 137C181 158 170 170 163 181C154 195 165 207 177 212C172 205 171 193 176 186C185 175 190 161 185 145Z" fill="#9f432e" fill-opacity=".67"/>
+  <path d="M189 154C192 170 211 180 208 193C206 202 197 208 188 214C193 204 195 197 192 191C185 180 187 167 189 154Z" fill="#c56540" fill-opacity=".72"/>
+  <path d="M184 163C181 180 176 186 178 198C179 203 182 209 187 213C184 205 191 198 187 190C182 182 185 175 184 163Z" fill="#fff1c7" fill-opacity=".93"/>
+  <path class="wr-alloy-crystal" d="M185 133C187 161 210 173 213 185L205 195L196 176Z M154 189L159 181L164 199L183 215L169 212L157 202Z" fill="#ffe4b2" fill-opacity=".46"/>
+  <g class="wr-alloy-etch" fill="none" stroke="#fff2cd" stroke-opacity=".71" stroke-width=".53">
+    <path d="M182 143C178 166 166 174 162 186C158 200 169 207 181 213M183 150C180 168 169 175 166 186C162 197 171 207 180 211M185 155C182 168 173 179 170 188C168 197 174 205 181 210M189 144C191 163 215 174 212 192C210 201 202 207 193 212M191 154C196 167 211 179 209 190C208 198 201 205 194 209"/>
+  </g>
+  <path d="M183 130C181 150 174 159 168 169M211 178C215 188 211 198 204 204" fill="none" stroke="#fff0c8" stroke-opacity=".81" stroke-width="1.25"/>
+</g>
+</g>
+<g class="wr-extra-cut" fill="none" stroke-width=".62" stroke-linecap="round">
+  <path d="M116 152Q112 189 156 207Q126 190 123 164M119 156Q119 188 158 209Q130 191 126 165M128 174Q139 197 161 209M133 176Q142 195 162 207" stroke="#ffd19f"/>
+  <path d="M210 206Q239 184 234 147Q237 188 209 211M214 208Q245 187 239 148Q247 187 217 208M224 201Q247 179 243 154" stroke="#f8a16c"/>
+</g>
+</g>
+
+<!-- The cuts remove material; the channel centerline and the receiving face are separate references. -->
+<g mask="url(#af-metal-cuts)" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="url(#af-steel)">
+    <path id="af-steel-outline" data-forge-contour="" d="M40 224H248C268 224 288 184 348 180L340 208L272 268H232L220 312V320L232 324H260L272 348H112L124 324H152L164 320V312L152 268H100L40 244Z"/>
+  </g>
+  <g clip-path="url(#af-metal-bed)">
+    <path d="M40 224H248C268 224 288 184 348 180L324 196L256 244H40Z" fill="url(#af-table)"/>
+    <path d="M40 244H256L324 196L348 180L340 208L272 268H100Z" fill="url(#af-register)"/>
+    <path d="M40 244L100 268H272L340 208L336 202L269 262H103L57 246Z" fill="#7790a3" fill-opacity=".44"/>
+    <path d="M152 268H232L220 312V320L232 324H152L164 320V312Z" fill="url(#af-fold)"/>
+    <path d="M152 268H172L182 312L176 318L164 320V312Z M232 268H223L209 308L209 319L220 320V312Z" fill="#080f17" fill-opacity=".71"/>
+    <path d="M152 268H161L174 309L171 319L164 320V312Z" fill="#9ab1c3" fill-opacity=".28"/>
+    <path d="M232 268H227L216 310V318L220 320V312Z" fill="#c0cfda" fill-opacity=".45"/>
+    <path d="M112 348L124 324H152L164 320L175 322H210L220 320L232 324H260L272 348Z" fill="url(#af-foot)"/>
+    <path d="M40 230H248C268 230 290 191 338 185L325 195L256 243H40Z M154 269H171L182 312L172 320H164V312Z M232 268H221L212 310L215 319L220 320V312Z M126 330H258L263 341H120Z" class="wr-alloy-etch" fill="url(#af-graver)" opacity=".61"/>
+    <g class="wr-alloy-crystal">
+      <path d="M42 226H248C263 226 277 211 297 198L271 224L251 233H69Z M97 238L250 231L270 222L257 240Z M285 219L327 190L345 182L331 197L326 198L296 225L281 229Z M156 270H177L191 307L168 310Z M222 272L217 306L202 319L194 307Z M119 344L126 326L150 326L147 330L132 339L155 342Z M242 329L260 328L267 344L234 340Z" fill="url(#af-steel-prism)"/>
+      <path d="M292 216L309 204L321 197L315 205L293 226L285 224Z" fill="#e1eef4" fill-opacity=".18"/>
+      <path d="M331 192L345 184L338 197L324 209L328 200Z" fill="#e4f1f8" fill-opacity=".41"/>
+    </g>
+    <path d="M46 228H248C267 228 285 190 344 182M45 232H247C253 232 261 229 268 224M47 238H242M262 238L324 193L333 189" fill="none" stroke="#e1ecf3" stroke-opacity=".73" stroke-width=".79"/>
+    <path d="M95 248L89 244L95 240H255L322 192L339 185" fill="none" stroke="#16303d" stroke-opacity=".85" stroke-width="1.38"/>
+    <path d="M92 244L96 241H255L324 192L341 185M92 245L96 248H257L326 200L341 189" fill="none" stroke="#c3d6e5" stroke-opacity=".86" stroke-width=".85"/>
+    <path d="M86 244L80 247L74 244L80 241Z" fill="#263544" stroke="#bad1df" stroke-width=".74"/>
+    <path d="M77 244L80 242L83 244L80 245Z" fill="url(#af-rim)"/>
+    <path d="M90 225.65H253" fill="none" stroke="url(#af-heat)" stroke-width="2.4"/>
+    <g class="wr-extra-cut" fill="none" stroke-linejoin="round">
+      <path d="M57 234H105C136 234 154 229 181 229S231 238 251 234C279 228 284 205 323 195M57 236H105Q150 236 181 230Q235 241 253 236Q271 231 288 214" stroke="#203144" stroke-width="1.3"/>
+      <path d="M57 233.4H105C136 233.4 154 228.4 181 228.4S231 237.4 251 233.4C279 227.4 284 204.4 323 194.4M57 235.4H105Q150 235.4 181 229.4Q235 240.4 253 235.4Q271 230.4 288 213.4" stroke="#cddce8" stroke-width=".65"/>
+      <path d="M64 230H115M56 238H109M266 229L321 191" stroke="#e0eaf2" stroke-width="1.35" stroke-dasharray=".7 2.6"/>
+      <use href="#af-arcade" transform="translate(181 234) scale(.97 .29)"/>
+    </g>
+    <path d="M46 245L100 265H272L338 206L344 188M156 270L168 310V320L153 327H125L116 345H268L258 327H231L216 321V310L229 270" fill="none" stroke="#a6b9c9" stroke-opacity=".69" stroke-width=".92"/>
+    <path d="M53 248L101 263H270L335 206M160 272L170 308M225 274L214 308M117 343H267" fill="none" stroke="#080f17" stroke-width="1.2"/>
+    <path d="M109.5 253A3.8 3.8 0 1 1 109 258.5M237.5 253A3.8 3.8 0 1 1 237 258.5" fill="none" stroke="#8197a9" stroke-width=".76"/>
+
+    <g class="wr-alloy-inlay">
+      <path d="M55 247L104 261H266L330 206M73 249L106 259H265L327 207M99 264H271L336 207" fill="none" stroke="#677e92" stroke-width=".46"/>
+      <use href="#af-arcade" transform="translate(72 252) rotate(16) scale(.43 .31)"/>
+      <use href="#af-arcade" transform="translate(93 256) rotate(10) scale(.56 .40)"/>
+      <use href="#af-arcade" transform="translate(135 255) scale(.88 .54)"/>
+      <use href="#af-arcade" transform="translate(192 255) scale(1.34 .58)"/>
+      <use href="#af-arcade" transform="translate(259 253) rotate(-23) scale(.78 .54)"/>
+      <use href="#af-arcade" transform="translate(282 234) rotate(-39) scale(.62 .53)"/>
+      <use href="#af-arcade" transform="translate(303 216) rotate(-39) scale(.49 .41)"/>
+      <use href="#af-arcade" transform="translate(321 204) rotate(-40) scale(.36 .31)"/>
+      <path d="M65 248L72 249M84 251L89 252M107 251H113M124 250H152M159 250H177M204 250H225M231 250H244M261 248L277 236M287 228L299 218M305 213L315 205" fill="none" stroke="#bfced9" stroke-opacity=".82" stroke-width=".65"/>
+      <path d="M122 341C149 339 159 326 192 327C225 326 235 339 262 341M123 340C153 339 166 331 192 329C218 331 231 339 261 340M124 339C156 337 172 334 192 331C212 334 228 337 260 339M127 337C158 338 176 341 192 339C208 341 226 338 257 337M129 335C160 337 171 342 192 341C213 342 224 337 255 335" fill="none" stroke="#7a91a5" stroke-width=".55"/>
+      <use href="#af-arcade" transform="translate(143 335) scale(.69 .34)"/>
+      <use href="#af-arcade" transform="translate(192 334) scale(1.21 .43)"/>
+      <use href="#af-arcade" transform="translate(241 335) scale(.69 .34)"/>
+      <path d="M126 330H149M235 330H258M118 345H266" fill="none" stroke="#b6c8d6" stroke-dasharray=".5 1.9" stroke-width=".64"/>
+    </g>
+
+    <!-- The folded atlas is recessed into the waist, not set behind the forge. -->
+    <path d="M192 263C200 269 206 273 207 281C210 292 201 303 192 311C183 303 174 292 177 281C178 273 184 269 192 263Z" fill="#111923" stroke="#070d13" stroke-width="2.5"/>
+    <path d="M192 265C199 270 204 274 205 282C207 292 200 301 192 308C184 301 177 292 179 282C180 274 185 270 192 265Z" fill="url(#af-fold)" stroke="#7a90a4" stroke-width=".76"/>
+    <path d="M192 269C200 274 204 280 202 287C200 295 196 301 192 304C188 301 184 295 182 287C180 280 184 274 192 269Z" fill="#141e2b" stroke="#a6bac9" stroke-width=".59"/>
+    <g class="wr-alloy-etch" fill="none" stroke-linejoin="round">
+      <path d="M181 287C182 279 188 271 192 269C196 271 202 279 203 287M183 292C184 281 187 276 192 273C197 276 200 281 201 292M186 297C186 288 189 279 192 277C195 279 198 288 198 297M188 301C188 294 189 286 192 284C195 286 196 294 196 301" stroke="#7b92a6" stroke-width=".53"/>
+      <path d="M181 284C184 289 188 291 192 292C196 291 200 289 203 284M182 288C184 292 190 294 192 295C194 294 200 292 202 288M184 293C186 296 189 298 192 299C195 298 198 296 200 293M192 304V298" stroke="#d1dce4" stroke-width=".49"/>
+      <path d="M182 287L181 279L186 276L186 284M202 287L203 279L198 276L198 284M185 295L185 287M199 295L199 287" stroke="#92aabc" stroke-width=".43"/>
+      <path d="M192 302L184 285L192 271L200 285Z" stroke="#b2c5d2" stroke-opacity=".71" stroke-width=".39"/>
+    </g>
+    <path d="M192 276L198 280L199 286L192 291L185 286L186 280Z" fill="#0e1722" stroke="#0b1118" stroke-width="1.65"/>
+    <path d="M192 277L197 280.5L198 285.5L192 290L186 285.5L187 280.5Z" fill="url(#af-cabochon)" stroke="#b0c1ce" stroke-width=".62"/>
+    <g class="wr-alloy-crystal">
+      <path d="M192 277L197 280.5L191 284L187 280.5Z" fill="#e4f0f8" fill-opacity=".59"/>
+      <path d="M197 280.5L198 285.5L192 290L191 284Z" fill="#516982" fill-opacity=".68"/>
+    </g>
+    <path d="M188 281L192 278L195 280" fill="none" stroke="#e1eaf2" stroke-opacity=".91" stroke-width=".61"/>
+    <path d="M174 283L183 315M210 283L201 315" fill="none" stroke="#c6d5e0" stroke-opacity=".69" stroke-width=".75"/>
+    <path d="M167 303L172 318L153 327M217 303L212 318L231 327M174 320Q192 314 210 320M181 320Q192 317 203 320" fill="none" stroke="url(#af-rim)" stroke-width=".9"/>
+  </g>
+  <use href="#af-steel-outline" fill="none" stroke="#0a0f15" stroke-width="3.5"/>
+  <use href="#af-steel-outline" fill="none" stroke="url(#af-rim)" stroke-width="1.65"/>
+</g>
+<path data-forge-channel="" d="M96 244H256L324 196L348 180" fill="none" stroke="#576673" stroke-opacity=".84" stroke-linecap="round" stroke-linejoin="round" stroke-width=".84"/>
+<path data-forge-face="" d="M340 208L272 268" fill="none" stroke="#b6c7d4" stroke-linecap="round" stroke-width="1.1"/>
+
+</svg>

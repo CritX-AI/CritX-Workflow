@@ -1,0 +1,13 @@
+id = "regen-default"
+revision = "2"
+profile = "portable"
+workspace = "regen"
+packages = ["regen-core", "regen-formats", "regen-build", "regen-cli", "regen-state", "regen-host", "regen-render", "regen-dev", "regen-db", "regen-allocation-tests"]
+default_features = true
+features = []
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["build", "discover", "test", "doctest", "cli-build", "cli-smoke", "diagram-smoke"]
+fixtures = []
+population = "nextest-discovery"
+limitations = []
+parameters = { profile = "default" }

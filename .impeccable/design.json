@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-06T00:00:00Z",
+  "title": "Design System: CritX Workflow — Hephaestus",
+  "extensions": {
+    "typographyMeta": {
+      "display": {"displayName": "Documentation task title", "purpose": "Space Grotesk 600; source-owned shell overrides the captured general display scale."},
+      "body": {"displayName": "Mineral reading text", "purpose": "Original Exo 2 normal/italic variable masters; 17px root at standard browser settings, 1.7 line height, 65ch article."},
+      "code": {"displayName": "Exact identifiers and code", "purpose": "System monospace stack; no documentation IBM Plex Mono requirement."}
+    },
+    "breakpoints": [
+      {"name": "documentation-single-column", "value": "760px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Documentation button",
+      "kind": "button",
+      "refersTo": "button-doc",
+      "description": "Presentation-only extraction of the shared workflow.css control; not a source inspector or execution implementation.",
+      "html": "<button class=\"ds-doc-button\" type=\"button\">Clear</button>",
+      "css": ".ds-doc-button{font:400 1rem/1.7 'Exo 2',sans-serif;min-height:44px;padding:.6rem .85rem;border:1px solid var(--line-strong,#817889);border-radius:3px;background:var(--surface,#191d20);color:var(--ink,#f5f7fa);cursor:pointer}.ds-doc-button:hover:not(:disabled){background:var(--raised,#26262f)}.ds-doc-button:focus-visible{outline:2px solid var(--focus,#e3beff);outline-offset:4px}.ds-doc-button:disabled{cursor:default;color:var(--dim,#a29aaf);border-color:var(--line,#42414c)}"
+    },
+    {
+      "name": "Documentation text field",
+      "kind": "input",
+      "refersTo": "input-doc",
+      "description": "Native labelled field geometry; filtering belongs to workflow.js, not this visual sample.",
+      "html": "<label class=\"ds-doc-field\">Find a guide<input class=\"ds-doc-input\" type=\"search\" maxlength=\"200\" autocomplete=\"off\"></label>",
+      "css": ".ds-doc-field{display:grid;gap:.45rem;font:400 1rem/1.7 'Exo 2',sans-serif;color:var(--ink,#f5f7fa)}.ds-doc-input{font:inherit;width:100%;min-width:0;min-height:48px;padding:.65rem .75rem;border:1px solid var(--line-strong,#817889);border-radius:3px;background:var(--surface,#191d20);color:var(--ink,#f5f7fa);caret-color:var(--focus,#e3beff)}.ds-doc-input:focus-visible{outline:2px solid var(--focus,#e3beff);outline-offset:4px}"
+    },
+    {
+      "name": "Neutral documentation navigation",
+      "kind": "nav",
+      "description": "Raised and underlined current-page state, not a result or approval cue.",
+      "html": "<nav class=\"ds-doc-nav\" aria-label=\"Documentation\"><a href=\"https://critx.ai/workflow/\" aria-current=\"page\">Overview</a><a href=\"https://critx.ai/workflow/getting-started/\">Getting started</a></nav>",
+      "css": ".ds-doc-nav{display:flex;flex-direction:column;gap:.25rem;font:400 .9375rem/1.7 'Exo 2',sans-serif}.ds-doc-nav a{display:block;min-height:44px;padding:.55rem .7rem;border:1px solid transparent;color:var(--cx-muted-ink,#bdb9c9);text-decoration:none}.ds-doc-nav a:hover,.ds-doc-nav a:focus-visible{border-color:var(--line-strong,#817889);color:var(--ink,#f5f7fa);background:var(--surface,#191d20)}.ds-doc-nav a:focus-visible{outline:2px solid var(--focus,#e3beff);outline-offset:4px}.ds-doc-nav a[aria-current=page]{border-color:var(--line-strong,#817889);color:var(--ink,#f5f7fa);background:var(--raised,#26262f);text-decoration:underline;text-underline-offset:.3em}"
+    },
+    {
+      "name": "Native explanatory disclosure",
+      "kind": "custom",
+      "description": "Shared article disclosure grammar used by authored journeys; real journeys have two to eight ordered steps.",
+      "html": "<details class=\"ds-doc-details\"><summary>Inspect the source boundary</summary><p>This explanation does not run commands or establish acceptance.</p></details>",
+      "css": ".ds-doc-details{margin-block:1rem;font:400 1rem/1.7 'Exo 2',sans-serif;color:var(--ink,#f5f7fa)}.ds-doc-details summary{min-height:44px;padding-block:.65rem;font-weight:600;cursor:pointer}.ds-doc-details summary:hover{color:var(--verdigris-ink,#92d8cf)}.ds-doc-details summary:focus-visible{outline:2px solid var(--focus,#e3beff);outline-offset:4px}.ds-doc-details p{max-width:65ch}@media print{.ds-doc-details::details-content{display:block;content-visibility:visible}}"
+    },
+    {
+      "name": "Source-linked explanatory note",
+      "kind": "card",
+      "description": "Shared flat note surface, not a judgment badge or elevated panel.",
+      "html": "<aside class=\"ds-doc-note\"><strong>Interpretation boundary</strong><p>A supplied source digest is not Domain Acceptance or External Authority.</p><a href=\"https://critx.ai/workflow/\">Read the documentation</a></aside>",
+      "css": ".ds-doc-note{margin:1.5rem 0;padding:1rem;border:1px solid var(--line,#42414c);border-radius:6px;background:var(--surface,#191d20);color:var(--cx-muted-ink,#bdb9c9);font:400 1rem/1.7 'Exo 2',sans-serif}.ds-doc-note strong{color:var(--ink,#f5f7fa);font-weight:600}.ds-doc-note a{color:var(--ink,#f5f7fa);text-decoration:underline;text-decoration-color:var(--line-strong,#817889);text-underline-offset:.2em}.ds-doc-note a:hover{color:var(--verdigris-ink,#92d8cf);text-decoration-color:currentColor}.ds-doc-note a:focus-visible{outline:2px solid var(--focus,#e3beff);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A real task first; exact source always reachable.",
+    "overview": "This Read-mode contract covers the source-owned Workflow manual and shared CERT documentation shell. It uses the established CritX.AI 2026 Mineral dark/light identity: silver R1, Space Grotesk headings, Exo 2 prose and the selected hammer-free, routed integrated Hephaestus forge. Task selection and prerequisites precede technical depth; existing anchors, reference and exact downloads remain reachable without a tour. Identity is not evidence, acceptance or authority.",
+    "keyCharacteristics": [
+      "One shared Mineral documentation shell, not warm/cool product CSS forks.",
+      "Task-first reading, native disclosures and separately reachable advanced reference.",
+      "Tab-local reading options and static-by-default documentation artwork.",
+      "Exact sources and labelled judgments remain distinct."
+    ],
+    "rules": [
+      {"name": "The Result Boundary Rule", "body": "Navigation, source provenance, identity and context are not assessment results. Success/error tokens require explicit textual result semantics; no color, digest or rendered report grants Domain Acceptance or External Authority.", "section": "colors"}
+    ],
+    "dos": [
+      "Do use the manifest-bound documentation tokens/fonts and shared shell owners.",
+      "Do keep task navigation, source inspection, judgments and authority separate.",
+      "Do preserve 65ch reading, local overflow, 44px controls and native disclosures.",
+      "Do keep static defaults, tab-local preferences, print and forced-color paths.",
+      "Do qualify actual generated pages separately from source-level design facts."
+    ],
+    "donts": [
+      "Don't restore warm-forge/Manrope documentation defaults or fork CERT's shell.",
+      "Don't redraw selected artwork, rewrite licenses or infer rights from digests.",
+      "Don't treat journeys, filters or source links as execution or acceptance.",
+      "Don't claim clinical/AuDHD benefit or successful browser qualification from these mechanics.",
+      "Don't edit generated manuals, prior signed bundles or inventory hashes by hand."
+    ]
+  }
+}

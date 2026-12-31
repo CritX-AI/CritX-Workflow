@@ -1,0 +1,98 @@
+/* Transparent linework around, never inside, the immutable silver R1. */
+.mineral-weave {
+  position: absolute;
+  display: block;
+  inline-size: 125%;
+  block-size: auto;
+  max-inline-size: 730px;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mineral-weave .weave-strands > :is(path, use) {
+  fill: none;
+  stroke-width: .75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: .68;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Blur only the crossing cut itself, not the white mask or the whole field.
+   The authored widths retain the over/under gap; 6 units dissolve its ends. */
+.mineral-weave mask > :is(path, use) {
+  filter: url("#mineral-weave-feather");
+}
+
+/* A sub-unit, low-alpha copy of the ridge's own paint preserves its color. */
+.mineral-weave .weave-strands > .weave-ridge {
+  filter: url("#mineral-weave-glow");
+}
+
+/* Enhancement is required: absent scripts, projection, or a first permitted
+   run, the exact HTML mark remains the only painted logo. Pausing freezes the
+   shared SVG clock, including both source routes and their reflected light. */
+.mineral-weave .weave-reflection { display: none; }
+.mineral-weave[data-weave-projected="true"][data-weave-started="true"] .weave-reflection {
+  display: inline;
+}
+.mineral-weave .weave-reflection > g { color-interpolation: sRGB; }
+
+.mineral-weave .weave-strands > .weave-ridge {
+  stroke-width: 1.05;
+  stroke-opacity: .9;
+}
+
+.mineral-weave .weave-strands > .weave-silver {
+  stroke: color-mix(in srgb, var(--silver) 42%, var(--context-ink));
+  stroke-width: .55;
+  stroke-opacity: .6;
+}
+
+.mineral-weave .weave-strands > .weave-context {
+  stroke: var(--context-ink);
+  stroke-width: .5;
+  stroke-opacity: .45;
+}
+
+/* Every paint source follows the active theme; silver is only a fine edge. */
+.mineral-weave .weave-stop-fluorite { stop-color: var(--fluorite-bright); }
+.mineral-weave .weave-stop-verdigris { stop-color: var(--verdigris-bright); }
+.mineral-weave .weave-stop-context { stop-color: var(--context-ink); }
+
+/* Supporting fields share the hero's routes, at a quieter scale and amplitude. */
+.chapter-weave {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  overflow: hidden;
+}
+.chapter-weave .weave-strands > use { stroke-opacity: .46; }
+.chapter-weave .weave-strands > .weave-ridge { stroke-opacity: .66; }
+.chapter-weave .weave-stop-first { stop-color: var(--weave-first, var(--fluorite-bright)); }
+.chapter-weave .weave-stop-last { stop-color: var(--weave-last, var(--verdigris-bright)); }
+.chapter-weave .weave-stop-middle { stop-color: var(--weave-middle, var(--context-ink)); }
+.gradient-visual .chapter-weave { z-index: -1; }
+.material-sample .chapter-weave { opacity: .8; }
+
+.mineral-weave[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .mineral-weave {
+    inline-size: 115%;
+    max-inline-size: 520px;
+  }
+  .mineral-weave.chapter-weave { inline-size: 100%; max-inline-size: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mineral-weave[data-weave-projected="true"][data-weave-started="true"] .weave-reflection {
+    display: none;
+  }
+}
+
+@media print, (forced-colors: active) {
+  .mineral-weave { display: none; }
+}

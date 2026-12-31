@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title">
+<title id="title">Run dispatches Health. PingSend reaches a task and PingReturn brings back a key.</title>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#102433"/><stop offset="1" stop-color="#151925"/></linearGradient>
+  <linearGradient id="steel" x2="0.25" y2="1"><stop stop-color="#c6e0e9"/><stop offset="1" stop-color="#51708a"/></linearGradient>
+  <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b2ebed" stroke-width="2" opacity=".26"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#93e3d3"/></marker>
+</defs>
+<style>text{fill:#fff4e8;font:600 27px 'Exo 2',sans-serif} .note{fill:#ffc397;font-size:24px}.wire{stroke:#93e3d3;stroke-width:3;marker-end:url(#arrow)}.tag{fill:#203744;stroke:#6f949e;stroke-width:2}</style>
+<rect width="760" height="340" fill="url(#sky)"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g stroke="#496774" stroke-width="2"><path d="M24 50H194L234 90H254M24 66H186L226 106H254M24 82H178L218 122H254M24 285H159L205 239H254M24 301H167L213 255H254M480 272H545L581 308H744M480 289H539L565 319H744"/></g>
+<g stroke="url(#steel)" stroke-width="8"><path d="M289 44V75M326 44V75M363 44V75M400 44V75M437 44V75M289 257V288M326 257V288M363 257V288M400 257V288M437 257V288"/></g>
+<rect x="250" y="72" width="230" height="188" rx="10" fill="#27424d" stroke="#cbe6e9" stroke-width="3"/><rect x="265" y="88" width="200" height="156" rx="5" fill="url(#mesh)"/>
+<path d="M287 145H325L342 119L359 165L378 103L396 145H442" stroke="#ffbe8e" stroke-width="5"/>
+<text x="365" y="213" text-anchor="middle">Svc.Health</text><text x="36" y="151">Scheduler</text><text x="78" y="213" class="note">Run</text>
+<path class="wire" d="M42 171H240"/><path class="wire" d="M480 117H671"/><path class="wire" d="M678 212H490"/>
+<rect x="679" y="100" width="57" height="128" rx="8" class="tag"/><text transform="translate(717 165) rotate(-90)" text-anchor="middle">Task</text>
+<text x="570" y="92" class="note" text-anchor="middle">PingSend</text><text x="577" y="253" class="note" text-anchor="middle">PingReturn</text>
+</g></svg>

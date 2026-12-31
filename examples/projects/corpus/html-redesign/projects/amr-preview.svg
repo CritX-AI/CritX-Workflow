@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="amr-preview-title amr-preview-desc">
+<title id="amr-preview-title">A familiar floor has a new chapter</title>
+<desc id="amr-preview-desc">A close, uncluttered isometric illustration of a tote robot on a factory lane. A bright changed-floor patch interrupts the route ahead. The robot is stationary. This is an illustrative preview, not a measured safety envelope.</desc>
+<defs>
+ <radialGradient id="amrp-night" cx=".48" cy=".38" r=".74"><stop stop-color="#324550"/><stop offset="1" stop-color="#101b25"/></radialGradient>
+ <linearGradient id="amrp-wet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3d6dc" stop-opacity=".7"/><stop offset="1" stop-color="#5d8c9b" stop-opacity=".17"/></linearGradient>
+ <linearGradient id="amrp-shell"><stop stop-color="#f7c58b"/><stop offset="1" stop-color="#df9b60"/></linearGradient>
+</defs>
+<rect width="1000" height="600" rx="24" fill="url(#amrp-night)"/>
+<path d="M67 314L398 160L930 437L597 579Z" fill="#23343f"/>
+<path d="M112 326L623 571M280 250L817 503" stroke="#bda879" stroke-width="4" stroke-dasharray="23 20" opacity=".6"/>
+<path d="M184 290L713 538" stroke="#132632" stroke-width="24" opacity=".5"/>
+<path d="M700 241L814 197L947 268L834 313Z" fill="#526b74" opacity=".5"/>
+<path d="M834 313L947 268V344L834 390Z" fill="#263e4b" opacity=".65"/>
+<path d="M700 241L834 313V390L700 317Z" fill="#3b5360" opacity=".65"/>
+<g transform="translate(-137 -113) scale(1.38)">
+ <ellipse cx="414" cy="385" rx="100" ry="31" fill="#0b1922" opacity=".65"/>
+ <path d="M337 324L425 293L497 337L409 372Z" fill="url(#amrp-shell)" stroke="#f7cd99" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M337 324L409 372V402L337 354Z" fill="#be814c"/>
+ <path d="M409 372L497 337V368L409 402Z" fill="#e5a76b"/>
+ <path d="M352 349L377 365V386L352 371ZM438 389L466 378V398L438 409Z" fill="#10232e"/>
+ <path d="M353 293L421 268L477 301L410 327Z" fill="#819ba3"/>
+ <path d="M353 293L410 327V352L353 318Z" fill="#4f6c77"/>
+ <path d="M410 327L477 301V327L410 352Z" fill="#314e5d"/>
+ <path d="M364 280L419 260L464 287L409 309Z" fill="#bcc8c4"/>
+ <path d="M364 280L409 309V324L364 296Z" fill="#8ea3a6"/>
+ <path d="M409 309L464 287V302L409 324Z" fill="#6b8790"/>
+ <path d="M449 370L483 356V365L449 379Z" fill="#142a35"/>
+ <path d="M453 369L479 359" stroke="#b4e1ce" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M608 403Q625 378 663 390Q700 367 738 399Q782 393 806 424Q829 452 779 469Q741 488 705 466Q666 485 638 457Q596 448 608 403Z" fill="url(#amrp-wet)" stroke="#a7cbd0" stroke-width="2"/>
+<path d="M631 415Q700 403 781 441M646 443Q712 441 762 459" stroke="#d7eeeb" stroke-width="4" stroke-linecap="round" opacity=".65" fill="none"/>
+<path d="M695 343Q702 326 710 343Q719 359 703 365Q688 360 695 343Z" fill="#b3d8dc"/>
+<path d="M735 356Q741 345 746 356Q752 367 741 371Q730 367 735 356Z" fill="#8bb9c5"/>
+</svg>

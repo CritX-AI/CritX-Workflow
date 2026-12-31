@@ -1,0 +1,11 @@
+id = "ctest"
+tool = "ctest@installed"
+executable = "ctest"
+argv = ["--test-dir", "build", "--output-on-failure", "--no-tests=error", "--output-junit", "report.xml"]
+data_only = false
+reader = "junit"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "build/report.xml", dialect = "junit" } }
+target = "native"

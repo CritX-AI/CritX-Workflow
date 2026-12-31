@@ -1,0 +1,98 @@
+{
+  "work_id": "score-delivery",
+  "id": "plan",
+  "objective": "Return the default only when the written key is absent.",
+  "domain_owner": "Integration reviewer",
+  "scope": {
+    "subjects": [
+      {
+        "key": "requirements.rst",
+        "sha256": "46796a9fea870e39a066345daa06895d024082745e7a8e2b6a24f9fdf65be8dd",
+        "byte_len": 1096
+      },
+      {
+        "key": "crate/src/lib.rs",
+        "sha256": "cae4bcbbe6756f34257ee84e1af31841e885f011d8c680cfaf3545ec6dd5a329",
+        "byte_len": 506
+      }
+    ],
+    "outputs": [
+      "subject.json",
+      "requirements.rst",
+      "crate/src/lib.rs"
+    ],
+    "in": [
+      "Return the default only when the written key is absent.",
+      "Check the syntax of the delivered record index."
+    ],
+    "out": [
+      "Deployment and qualification."
+    ],
+    "constraints": [
+      "No hardware run or system acceptance."
+    ],
+    "effects": [],
+    "reversibility": "Restore the baseline from Git."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "subject": "subject.json",
+      "condition": "The record index parses as JSON.",
+      "basis": "evidence",
+      "claim": {
+        "property": "syntax",
+        "domain": "document",
+        "strength": "V2",
+        "targets": [
+          "x86_64-unknown-linux-gnu"
+        ]
+      },
+      "checks": [
+        {
+          "id": "syntax",
+          "definition": {
+            "key": "tools/json-syntax.toml",
+            "sha256": "1b35d5e04f8f4ed40c911b04231c1766fe1262727ea344cd2138a3a49af6aa86",
+            "byte_len": 463
+          },
+          "policy": {
+            "key": "tools/no-error-findings.policy.json",
+            "sha256": "f458d08b9cb60b30d1447894161e8953d57f8f52c8c373f93fb44dc51227070c",
+            "byte_len": 184,
+            "format": "critx-cert-policy/1"
+          },
+          "predicate": "no-error-findings"
+        }
+      ]
+    },
+    {
+      "id": "AC-2",
+      "subject": "requirements.rst",
+      "basis": "owner",
+      "claim": "Return the default only when the written key is absent.",
+      "condition": "Return the default only when the written key is absent.",
+      "checks": []
+    },
+    {
+      "id": "AC-3",
+      "subject": "crate/src/lib.rs",
+      "basis": "owner",
+      "claim": "Return the default only when the written key is absent.",
+      "condition": "Return the default only when the written key is absent.",
+      "checks": []
+    }
+  ],
+  "routes": [],
+  "cells": [
+    {
+      "id": "json-syntax-1-x86_64-unknown-linux-gnu-1b711c794e69",
+      "suite": "json-syntax",
+      "target": "x86_64-unknown-linux-gnu",
+      "units": [
+        "document"
+      ],
+      "features": []
+    }
+  ]
+}

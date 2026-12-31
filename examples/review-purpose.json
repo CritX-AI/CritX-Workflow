@@ -1,0 +1,21 @@
+{
+  "format": "critx-review-purpose/hephaestus",
+  "id": "byte-correspondence",
+  "title": "Declared byte-correspondence scope",
+  "author": "Example author (unauthenticated)",
+  "decision_purpose": "Inspect the declared byte-correspondence mechanism, while separately judging whether this purpose is adequate.",
+  "required_obligations": [
+    "exact-byte-binding"
+  ],
+  "required_bindings": [
+    "source-mechanism",
+    "evidence-drift-check"
+  ],
+  "mandatory_units": [],
+  "assumptions": [
+    "The full unit, obligation and binding mapping was authored and needs human review."
+  ],
+  "exclusions": [
+    "No proof of source truth, decoder correctness, purpose adequacy, human assessment completion or acceptance."
+  ]
+}

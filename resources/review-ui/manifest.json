@@ -1,0 +1,250 @@
+{
+  "format": "critx-review-ui-snapshot/1",
+  "sources": {
+    "brand": "Theme inputs; outputs lists the shipped files relative to crates/critx-regen/assets/review-ui/.",
+    "regen": "explicit ReGen source root",
+    "view": {
+      "path": "crates/regen-dev/browser/view-tailoring.mjs",
+      "sha256": "698b6fae7578a0241aa2f76585c469cf6190a697048a55e66880eb88157e45d7"
+    },
+    "assistance": {
+      "path": "resources/review-ui/assistance.js",
+      "sha256": "a04e87dd2009ca78e3843b5bb083da85a8529108d459a4bfc4fee0a957d6efb8"
+    }
+  },
+  "brand": [
+    {
+      "path": "brand-tokens.css",
+      "source": "Owner-supplied theme input",
+      "bytes": 5239,
+      "sha256": "489284b2443b6f9eb92d7ef4718a4600faee071128b0397184ccf18227b3b359"
+    },
+    {
+      "path": "components.css",
+      "source": "Owner-supplied theme input",
+      "bytes": 49927,
+      "sha256": "2c32e41afe9ab9e17dc0f93d02b24ac7709f19e2e6f80f30462fd3df44b272f5"
+    },
+    {
+      "path": "type-set.css",
+      "source": "Owner-supplied theme input",
+      "bytes": 3270,
+      "sha256": "422a9c6ed23fcd33408e753eb0d8d5f1123173f6ab8a9a183df96f377970eb9c"
+    },
+    {
+      "path": "fonts/space-grotesk-variable.woff2",
+      "source": "Owner-supplied theme input",
+      "bytes": 49256,
+      "sha256": "8e085aa438094f11487a836652edd5c054fa6a96f63fc7c282105ee3a4b08c07"
+    },
+    {
+      "path": "fonts/exo-2-variable.woff2",
+      "source": "Owner-supplied theme input",
+      "bytes": 106236,
+      "sha256": "231e12534a9bd3c3ec7bfa651f7d8fd1346cf4fe523b7d311cd8dfb8de47393c"
+    },
+    {
+      "path": "fonts/exo-2-italic-variable.woff2",
+      "source": "Owner-supplied theme input",
+      "bytes": 110196,
+      "sha256": "3f79eeab75db93733a2107fb652221ee4c6b339e461757aadc3a3de9f2adb381"
+    },
+    {
+      "path": "fonts/space-grotesk-OFL.txt",
+      "source": "Owner-supplied theme input",
+      "bytes": 4402,
+      "sha256": "c6dec685825f73b18c20926fddc65e8315642e12986f15db0699170940a09efc"
+    },
+    {
+      "path": "fonts/exo-2-OFL.txt",
+      "source": "Owner-supplied theme input",
+      "bytes": 4386,
+      "sha256": "7f95a8eeecc6904ffc81cd10cc8ebc7fcee72a67922924bf45f02dff03b88127"
+    },
+    {
+      "path": "r1.svg",
+      "source": "Owner-supplied theme input",
+      "bytes": 2139,
+      "sha256": "bd60eb99731d72da188fa2f311dc7e41fc57b90c32920765d93695df35400911"
+    },
+    {
+      "path": "hephaestus.svg",
+      "source": "CritX release artwork",
+      "bytes": 3237,
+      "sha256": "9628dd775dc0ece4b97eeba8af5bc02785fa7ded9230de0adeb29f637322f464"
+    },
+    {
+      "path": "ares-inverse.svg",
+      "source": "CritX release artwork",
+      "bytes": 17119,
+      "sha256": "86a7190249b9aae7b6648548444e512cf8d04ecc44c349487ad89720c40f60d3"
+    },
+    {
+      "path": "hephaestus-animated.svg",
+      "source": "CritX release artwork",
+      "bytes": 16825,
+      "sha256": "4a68b11bf488fab743b06ef34784aeac68feb62eabf4965887a41f46147bc4da"
+    },
+    {
+      "path": "hephaestus-static.svg",
+      "source": "CritX release artwork",
+      "bytes": 3237,
+      "sha256": "9628dd775dc0ece4b97eeba8af5bc02785fa7ded9230de0adeb29f637322f464"
+    },
+    {
+      "path": "hephaestus-mono.svg",
+      "source": "CritX release artwork",
+      "bytes": 1992,
+      "sha256": "9b8065e23ba41ad4b6aa275f57366bbf6b2bf4ea4337d3f555ee5fb444d47e84"
+    },
+    {
+      "path": "ares-inverse-animated.svg",
+      "source": "CritX release artwork",
+      "bytes": 22716,
+      "sha256": "461dad8598cab824ec69f1a038b438fae8835d8a7c806c59b96e08a74e732ebb"
+    },
+    {
+      "path": "ares-inverse-static.svg",
+      "source": "CritX release artwork",
+      "bytes": 17119,
+      "sha256": "86a7190249b9aae7b6648548444e512cf8d04ecc44c349487ad89720c40f60d3"
+    },
+    {
+      "path": "ares-inverse-mono.svg",
+      "source": "CritX release artwork",
+      "bytes": 13495,
+      "sha256": "a685298ff3e51522d649275c6deefedb4a77a3cf0c5fd882fcdaf3a2f07f512a"
+    },
+    {
+      "path": "basecoat.js",
+      "source": "Owner-supplied theme input",
+      "bytes": 5722,
+      "sha256": "cb9285762bf5bdfb88e5028845dfeeebdd4f07fe6df05b63b5308c5c1e5941b7"
+    },
+    {
+      "path": "tabs.js",
+      "source": "Owner-supplied theme input",
+      "bytes": 3928,
+      "sha256": "58f5df78880ea6141225da080a1efde90aaf2c8351e4e54e3c13433e088ad631"
+    },
+    {
+      "path": "accordion.js",
+      "source": "Owner-supplied theme input",
+      "bytes": 2391,
+      "sha256": "61609020af909bb2fa0e47ecc6043dab47d7d090b4b81eea51f5d6aefe2076d4"
+    },
+    {
+      "path": "NOTICE.txt",
+      "source": "Owner-supplied theme input",
+      "bytes": 1496,
+      "sha256": "c5662ed0394532b821d308e49c5d6a38cc659364a8e9b4c36d43117812746182"
+    },
+    {
+      "path": "licenses/basecoat-LICENSE.md",
+      "source": "Owner-supplied theme input",
+      "bytes": 1068,
+      "sha256": "160a6cea26ff1931297957499ab739e94c4bc79ecea18b490c9f533fa76ace78"
+    },
+    {
+      "path": "licenses/basecoat-provenance.json",
+      "source": "Owner-supplied theme input",
+      "bytes": 1844,
+      "sha256": "2f25c17ea45bfd8be2a9896a3527768ed90ae59e21f13b6dd2cbcae0985653d1"
+    },
+    {
+      "path": "licenses/tailwindcss-LICENSE.txt",
+      "source": "Owner-supplied theme input",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "licenses/postcss-LICENSE.txt",
+      "source": "Owner-supplied theme input",
+      "bytes": 1095,
+      "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "theme.css",
+      "bytes": 412657,
+      "sha256": "959f61f5bf200889456db3e6fab3499487bcb6ca08787035e12d7ece599c1a7b"
+    },
+    {
+      "path": "hephaestus-animated.svg",
+      "bytes": 16825,
+      "sha256": "4a68b11bf488fab743b06ef34784aeac68feb62eabf4965887a41f46147bc4da"
+    },
+    {
+      "path": "hephaestus-static.svg",
+      "bytes": 3237,
+      "sha256": "9628dd775dc0ece4b97eeba8af5bc02785fa7ded9230de0adeb29f637322f464"
+    },
+    {
+      "path": "hephaestus-mono.svg",
+      "bytes": 1992,
+      "sha256": "9b8065e23ba41ad4b6aa275f57366bbf6b2bf4ea4337d3f555ee5fb444d47e84"
+    },
+    {
+      "path": "ares-inverse-animated.svg",
+      "bytes": 22716,
+      "sha256": "461dad8598cab824ec69f1a038b438fae8835d8a7c806c59b96e08a74e732ebb"
+    },
+    {
+      "path": "ares-inverse-static.svg",
+      "bytes": 17119,
+      "sha256": "86a7190249b9aae7b6648548444e512cf8d04ecc44c349487ad89720c40f60d3"
+    },
+    {
+      "path": "ares-inverse-mono.svg",
+      "bytes": 13495,
+      "sha256": "a685298ff3e51522d649275c6deefedb4a77a3cf0c5fd882fcdaf3a2f07f512a"
+    },
+    {
+      "path": "view-tailoring.js",
+      "bytes": 4664,
+      "sha256": "5beabb2d712a849fb17abd9e0ab3a1e541f755ff7ca6a06ed69fb5b1c53beb47"
+    },
+    {
+      "path": "NOTICE.txt",
+      "bytes": 1285,
+      "sha256": "b9fd3f32d5b708a9fcc9f5c850dd2e71cbc8d7a691b7aa5568048d9e0d75f640"
+    },
+    {
+      "path": "licenses/space-grotesk-OFL.txt",
+      "bytes": 4402,
+      "sha256": "c6dec685825f73b18c20926fddc65e8315642e12986f15db0699170940a09efc"
+    },
+    {
+      "path": "licenses/exo-2-OFL.txt",
+      "bytes": 4386,
+      "sha256": "7f95a8eeecc6904ffc81cd10cc8ebc7fcee72a67922924bf45f02dff03b88127"
+    },
+    {
+      "path": "licenses/basecoat-LICENSE.md",
+      "bytes": 1068,
+      "sha256": "160a6cea26ff1931297957499ab739e94c4bc79ecea18b490c9f533fa76ace78"
+    },
+    {
+      "path": "licenses/tailwindcss-LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "licenses/postcss-LICENSE.txt",
+      "bytes": 1095,
+      "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+    },
+    {
+      "path": "licenses/basecoat-provenance.json",
+      "bytes": 1418,
+      "sha256": "8bdf668cf588ddd12c2322193ff96f9cf15600ffc0b216e3e5e424d905d7d093"
+    },
+    {
+      "path": "licenses/regen-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "authority": "unsigned local source snapshot; no publication or deployment"
+}

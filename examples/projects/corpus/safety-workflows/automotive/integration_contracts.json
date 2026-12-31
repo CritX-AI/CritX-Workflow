@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "release_authorized": false,
+  "contracts": [
+    {"id":"MCU-SM-01","supplier_manual":"Synthetic MCU safety manual v3","assumption":"External watchdog and bounded ECC handling; fallback independence cannot rely on identical shared clock and supply.","allocation":["hardware power and clock","software watchdog task"],"owner":"hardware safety integrator","verification":"Schematic, FMEDA and injected stuck-CPU/ECC faults","status":"open-target-evidence"},
+    {"id":"HSM-SM-02","supplier_manual":"Synthetic HSM safety/security manual v2","assumption":"Authenticated boot epoch and verification within 3 ms under bounded queue load.","allocation":["HSM","gateway admission control","middleware metadata"],"owner":"cybersecurity integrator","verification":"Target timing under traffic saturation and key/reset/replay tests","status":"open-target-evidence"},
+    {"id":"RTOS-SM-03","supplier_manual":"Synthetic RTOS safety manual v4","assumption":"Memory and time isolation includes interrupts DMA and shared bus interference.","allocation":["OS partitions","MPU/IOMMU","task and interrupt budgets"],"owner":"software platform integrator","verification":"WCET and response-time analysis plus interference injection","status":"open-target-evidence"},
+    {"id":"BRAKE-SM-04","supplier_manual":"Synthetic actuator safety manual v5","assumption":"Command and power paths remain available for the validated MRM duration.","allocation":["vehicle power architecture","redundant actuator paths","fallback ODD"],"owner":"vehicle safety owner","verification":"Dependent failure analysis, brownout and loaded-vehicle stopping trials","status":"open-target-evidence"}
+  ]
+}

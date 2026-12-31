@@ -1,0 +1,184 @@
+name: Release Workflow
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (vMAJOR.MINOR.PATCH) to publish or resume"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: release-crates
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    environment: release
+    runs-on: ubuntu-26.04
+    container: archlinux@sha256:97119fd9e21219b02b3c14ba256c9d3c0d031d07fc26c836c41ed793beeb5b74
+    timeout-minutes: 90
+    env:
+      TARGET: x86_64-unknown-linux-gnu
+    steps:
+      - name: Select a release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            RELEASE_REF="$GITHUB_REF"
+          elif [[ $GITHUB_EVENT_NAME == workflow_dispatch && $INPUT_TAG =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            RELEASE_REF="refs/tags/$INPUT_TAG"
+          else
+            echo "::error::Select a vMAJOR.MINOR.PATCH tag."
+            exit 1
+          fi
+          printf 'RELEASE_REF=%s\nVERSION=%s\n' "$RELEASE_REF" "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+          printf 'ref=%s\n' "$RELEASE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Arch checkout tools
+        run: |
+          echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
+          pacman -Sy --noconfirm --needed git gcc make pkgconf openssl python curl ca-certificates
+          [[ $(uname -m) == x86_64 && $(getconf GNU_LIBC_VERSION) == 'glibc 2.44' ]] || {
+            echo '::error::Expected x86_64 with glibc 2.44.'
+            exit 1
+          }
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ steps.tag.outputs.ref }}
+          path: critx-workflow
+          persist-credentials: false
+
+      - name: Check the tag, workspace version and registry configuration
+        working-directory: critx-workflow
+        env:
+          CRATES_IO_OWNER: ${{ vars.CRATES_IO_OWNER }}
+          HAS_TOKEN: ${{ secrets.CRATES_IO_TOKEN != '' }}
+        run: |
+          head=$(git rev-parse HEAD)
+          tagged=$(git rev-parse --verify "${RELEASE_REF}^{commit}")
+          changes=$(git status --porcelain)
+          [[ $head == "$tagged" && -z $changes ]] || {
+            echo "::error::Expected a clean checkout of $RELEASE_REF."
+            exit 1
+          }
+          if [[ $GITHUB_EVENT_NAME == push ]]; then
+            test "$head" = "$(git rev-parse --verify "${GITHUB_SHA}^{commit}")"
+          fi
+          python3 -B - <<'PY'
+          import os, tomllib
+          with open("Cargo.toml", "rb") as manifest:
+              if tomllib.load(manifest)["workspace"]["package"]["version"] != os.environ["VERSION"]:
+                  raise SystemExit("Select a tag matching workspace.package.version.")
+          if not os.environ["CRATES_IO_OWNER"].strip() or os.environ["HAS_TOKEN"] != "true":
+              raise SystemExit("Set CRATES_IO_OWNER and CRATES_IO_TOKEN in the release environment.")
+          PY
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/critx-foundation
+          ref: refs/tags/v0.4.0
+          path: critx-foundation
+          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/ReGen
+          ref: refs/tags/v2.2.0
+          path: ReGen
+          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ github.repository_owner }}/critx-cert
+          ref: refs/tags/v0.3.0
+          path: critx-cert
+          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Install pinned Rust toolchain
+        working-directory: critx-workflow
+        env:
+          RUSTUP_SHA: b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+        run: |
+          export CARGO_HOME="$RUNNER_TEMP/cargo" RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          export PATH="$CARGO_HOME/bin:$PATH"
+          cd "$RUNNER_TEMP"
+          curl -fsSLo rustup-init "https://static.rust-lang.org/rustup/archive/1.29.3/$TARGET/rustup-init"
+          printf '%s  rustup-init\n' "$RUSTUP_SHA" | sha256sum -c -
+          chmod +x rustup-init
+          ./rustup-init -y --default-toolchain none --no-modify-path
+          cd "$GITHUB_WORKSPACE/critx-workflow"
+          channel=$(awk -F '"' '/^channel[[:space:]]*=/ { print $2 }' rust-toolchain.toml)
+          test "$(rustup show active-toolchain | cut -d' ' -f1)" = "$channel-$TARGET"
+          printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Check proof inputs and examine the assurance case with CERT
+        working-directory: critx-workflow
+        run: |
+          python3 -B ci/proof-digests.py
+          python3 -B ci/cert_gate.py case --bindings-only --repo .
+          cert=(--manifest-path ../critx-cert/Cargo.toml --config ../critx-cert/ci/cargo-siblings.toml --locked)
+          cargo fetch "${cert[@]}" --target "$TARGET"
+          cargo build "${cert[@]}" --offline --all-features --bin critx-cert --target-dir "$RUNNER_TEMP/cert-target"
+          python3 -B ci/cert_gate.py case --repo . --cert "$RUNNER_TEMP/cert-target/debug/critx-cert"
+
+      - name: Check standalone archives against the locked sibling checkouts
+        working-directory: critx-workflow
+        run: |
+          cargo fetch --locked --config ci/cargo-siblings.toml
+          python3 -B ci/check_packages.py --siblings-dir ..
+
+      - name: Wait for sparse index dependencies and resolve the publish stage
+        working-directory: critx-workflow
+        run: |
+          python3 -B - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from ci.release_packages import registry_lock, snapshot
+
+          expected = registry_lock()
+          stage = Path(os.environ["RUNNER_TEMP"]) / "publish-stage"
+          subprocess.run(["python3", "-B", "ci/check_packages.py", "--stage-only", stage], check=True)
+          subprocess.run(["cargo", "update", "--workspace"], cwd=stage, check=True)
+          if snapshot(stage) != expected:
+              raise SystemExit("Unexpected package, version, source or checksum change in Cargo.lock")
+          PY
+
+      - name: Inspect registry archives and publish missing versions in dependency order
+        working-directory: critx-workflow
+        env:
+          CRATES_IO_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
+        run: |
+          python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          from ci.release_packages import publish
+
+          publish(Path(os.environ["RUNNER_TEMP"]) / "publish-stage", os.environ.pop("CRATES_IO_TOKEN"))
+          PY
+
+      - name: Install and verify the locked crates.io commands
+        working-directory: critx-workflow
+        run: |
+          cargo install critx-runners --version "=${VERSION}" --locked --root "$RUNNER_TEMP/installed"
+          cargo install critx-workflow --version "=${VERSION}" --locked --features mcp --root "$RUNNER_TEMP/installed"
+          bin="$RUNNER_TEMP/installed/bin"
+          workflow=$("$bin/critx-workflow" --version)
+          mcp=$("$bin/critx-workflow-mcp" --version)
+          runners=$("$bin/critx-runners" --version)
+          printf '%s\n' "$workflow" "$mcp" "$runners"
+          test "${workflow%% (*}" = "critx-workflow $VERSION"
+          test "$mcp" = "critx-workflow-mcp $VERSION"
+          test "$runners" = "critx-runners $VERSION"

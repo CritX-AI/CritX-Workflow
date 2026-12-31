@@ -1,0 +1,593 @@
+{
+  "actors": [
+    {
+      "id": "ops",
+      "user": "Field operations",
+      "kind": "person"
+    },
+    {
+      "id": "quality",
+      "user": "Data quality",
+      "kind": "person"
+    },
+    {
+      "id": "archive",
+      "user": "Records team",
+      "kind": "person"
+    }
+  ],
+  "baselines": [],
+  "comments": [],
+  "dispositions": [],
+  "edits": [],
+  "evidence": [],
+  "format": "critx.review/1",
+  "id": "river-handbook",
+  "judgements": [],
+  "observations": [],
+  "origins": [
+    {
+      "id": "ops",
+      "actor": "ops",
+      "run_id": "spring-review",
+      "source": {
+        "key": "source.json",
+        "byte_len": 153,
+        "sha256": "e4ad3ec62cca02e8b93627bc80c421b360fec6609fa5c2f628de6f802721d1fd",
+        "format": "critx.inventory/1"
+      }
+    },
+    {
+      "id": "quality",
+      "actor": "quality",
+      "run_id": "spring-review",
+      "source": {
+        "key": "source.json",
+        "byte_len": 153,
+        "sha256": "e4ad3ec62cca02e8b93627bc80c421b360fec6609fa5c2f628de6f802721d1fd",
+        "format": "critx.inventory/1"
+      }
+    },
+    {
+      "id": "archive",
+      "actor": "archive",
+      "run_id": "spring-review",
+      "source": {
+        "key": "source.json",
+        "byte_len": 153,
+        "sha256": "e4ad3ec62cca02e8b93627bc80c421b360fec6609fa5c2f628de6f802721d1fd",
+        "format": "critx.inventory/1"
+      }
+    }
+  ],
+  "profile": {
+    "byte_len": 2,
+    "format": "critx.profile/1",
+    "key": "profile.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "proposals": [],
+  "purpose": "draft",
+  "remarks": [
+    {
+      "id": "field-1",
+      "origin": "ops",
+      "severity": "blocking",
+      "kind": "finding",
+      "text": "Set a date for confirming the access agreement.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Pending"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-2",
+      "origin": "quality",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Name the calibration record behind this state.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Verified"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-3",
+      "origin": "archive",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Say who can change the access status.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Pending"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-4",
+      "origin": "ops",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Make the pre-visit checks usable by a new field lead.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "section",
+          "heading": "Before the visit"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-5",
+      "origin": "quality",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Specify the units on the paper log.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "staff gauge reading"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-6",
+      "origin": "archive",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Give the cabinet number for the second depot.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "sample fridge"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-7",
+      "origin": "ops",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Name the contact who holds the current agreement.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "private land"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-8",
+      "origin": "quality",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Include the weekend contact procedure.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Call the land steward"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-9",
+      "origin": "archive",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Write down which thermometer is the reference.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "two calibrated thermometers"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-10",
+      "origin": "ops",
+      "severity": "blocking",
+      "kind": "finding",
+      "text": "Check that the spare battery fits this model.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "replacement logger"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-11",
+      "origin": "quality",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Separate access checks from equipment checks.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "section",
+          "heading": "Readiness"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-12",
+      "origin": "archive",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "State what to do if the courier cannot attend.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "morning briefing"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-13",
+      "origin": "ops",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Clarify whether the site lead can delegate this check.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Field lead"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-14",
+      "origin": "quality",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Add a collection window to the transport booking.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "Reserved"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-15",
+      "origin": "archive",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Identify the reference photograph by date.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "mounting plate"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-16",
+      "origin": "ops",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Add the stopping conditions for a flooded site.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "section",
+          "heading": "At the river"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-17",
+      "origin": "quality",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Include a second landmark if the stone shifts.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "marked stone"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-18",
+      "origin": "archive",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Explain how the analyst should flag this pair.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "enter both"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-19",
+      "origin": "ops",
+      "severity": "blocking",
+      "kind": "finding",
+      "text": "Check that the site code remains legible.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "site card in the frame"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-20",
+      "origin": "quality",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Name the model this alignment applies to.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "vent mark"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-21",
+      "origin": "archive",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Define a stable reading in degrees per minute.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "temperature reading"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-22",
+      "origin": "ops",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Say how the operator verifies the copied file.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "incoming folder"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-23",
+      "origin": "quality",
+      "severity": "major",
+      "kind": "finding",
+      "text": "Keep the unit label consistent with the field sheet.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "depth_cm"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-24",
+      "origin": "archive",
+      "severity": "minor",
+      "kind": "finding",
+      "text": "Specify who is responsible for archiving the receipt.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "section",
+          "heading": "Handoff and retention"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "field-25",
+      "origin": "ops",
+      "severity": "major",
+      "kind": "finding",
+      "text": "The old archive instruction no longer appears in this version.",
+      "anchor": {
+        "document": "draft.md",
+        "revision": {
+          "key": "originals/draft.md",
+          "byte_len": 2715,
+          "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+        },
+        "target": {
+          "kind": "quote",
+          "quote": "green archive ledger"
+        }
+      },
+      "evidence": []
+    }
+  ],
+  "revision": 1,
+  "scope": {
+    "criteria": [],
+    "subjects": [
+      "draft.md"
+    ]
+  },
+  "subjects": [
+    {
+      "path": "draft.md",
+      "original": {
+        "key": "originals/draft.md",
+        "byte_len": 2715,
+        "sha256": "57b6cbf6a4a8d465016dca34ef51c89692a3ea68b9ee60f946650d1ca0d60c23"
+      }
+    }
+  ],
+  "units": [],
+  "waivers": [],
+  "work_id": "field-season"
+}

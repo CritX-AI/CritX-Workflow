@@ -1,0 +1,137 @@
+{
+  "format": "critx-native-dispatch/1",
+  "plan": {
+    "id": "plan.json",
+    "format": "critx.plan/1",
+    "digest": "sha256:7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae",
+    "bytes": 9
+  },
+  "dispatch": {
+    "attempt": "first",
+    "request": "first-request",
+    "operation_id": "first-operation",
+    "registry": {
+      "id": "registry",
+      "format": "raw/1",
+      "digest": "sha256:872491a30d60d598962de6e7b834ab76b2aa65fbab102c6ebaaae6acdc238822",
+      "bytes": 8
+    },
+    "authority": {
+      "mission": "fixture-mission",
+      "principal": "owner",
+      "delegates": [],
+      "issuer": "host",
+      "scope": "sha256:5f161c9149882e0e10124bc5dd5c11f0fbe8ec452edd52bcec76b01e9252cb33",
+      "policy": {
+        "id": "policy",
+        "format": "raw/1",
+        "digest": "sha256:823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812",
+        "bytes": 6
+      },
+      "gates": [],
+      "expires_at_ms": 100
+    },
+    "semantic_preferences": "sha256:6bea0bdc5c3d60ced0dd7f71d1314cd3d51d740468802955515fc71cecd1cd15",
+    "maximum_parallel": 1,
+    "ledger": "fixture-ledger",
+    "executor": "native",
+    "profile": "fixture",
+    "provider": {
+      "implementation": "fixture",
+      "version": "1",
+      "namespace": "fixture",
+      "binding": "sha256:b0456ba8799fcd2505a9ee4cddee4a0ab48bf4723c87a3f3aa25b4e5580f66b4"
+    },
+    "limits": {
+      "wall_ms": 1,
+      "cpu_ms": 1,
+      "memory_bytes": 1,
+      "processes": 1,
+      "scratch_bytes": 1,
+      "output_bytes": 1,
+      "log_bytes": 1,
+      "cancel_grace_ms": 1
+    },
+    "created_at_ms": 1,
+    "expires_at_ms": 100,
+    "stages": [
+      {
+        "activity": "verify",
+        "effect": "first-effect",
+        "cell_id": "cell",
+        "run_id": "first-run",
+        "target": "linux",
+        "role": "verify",
+        "dispatch_basis": null,
+        "selection": {
+          "catalog_entry": "tool.toml",
+          "policy": "policy",
+          "reader": {
+            "id": "reader",
+            "version": "1",
+            "build": "1"
+          },
+          "parameters": {},
+          "features": [],
+          "subjects": {},
+          "inputs": {},
+          "required_outputs": []
+        },
+        "capability": {
+          "id": "capability",
+          "format": "raw/1",
+          "digest": "sha256:38a5be91af79d7e5ba9809bf383c699b6864ee50446239fe56a45e32b84638fe",
+          "bytes": 10
+        },
+        "dependencies": [],
+        "effect_class": "pure",
+        "limits": {
+          "wall_ms": 1,
+          "cpu_ms": 1,
+          "memory_bytes": 1,
+          "processes": 1,
+          "scratch_bytes": 1,
+          "output_bytes": 1,
+          "log_bytes": 1,
+          "cancel_grace_ms": 1
+        },
+        "retry": {
+          "maximum_deliveries": 1,
+          "strategy": "never",
+          "reconciliation_capability": null
+        },
+        "capability_parallel": 1,
+        "definition": {
+          "key": "tool.toml",
+          "byte_len": 9,
+          "sha256": "e5f32517054656e137b83161917831c7ba20cd420dc8c956378a6016bc253a17"
+        },
+        "stage_id": "check:test",
+        "operation": "test",
+        "class": "tests"
+      }
+    ]
+  },
+  "sets": [
+    {
+      "view": {
+        "Baseline": "plan.json"
+      },
+      "files": [
+        {
+          "key": "plan.json",
+          "byte_len": 9,
+          "sha256": "7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae"
+        },
+        {
+          "key": "tool.toml",
+          "byte_len": 9,
+          "sha256": "e5f32517054656e137b83161917831c7ba20cd420dc8c956378a6016bc253a17"
+        }
+      ]
+    }
+  ],
+  "other_verdicts": [],
+  "other_plans": [],
+  "other_decisions": []
+}

@@ -1,0 +1,14 @@
+id = "json-keys"
+tool = "json-keys@2"
+executable = "{native:json-scan}"
+argv = ["json-keys"]
+data_only = true
+reader = "json"
+policy = "json-keys"
+required_outputs = ["diagnostics"]
+inputs = { source = "subject.json" }
+outputs = { diagnostics = { from = "stdout", dialect = "json" } }
+target = "any"
+stdin = "subject.json"
+identity = "tools/json-scan.rs"
+policy_input = "diagnostics.json"

@@ -1,0 +1,8 @@
+{
+  "kind": "Illustrative review decision",
+  "project": "cfs-monitor",
+  "decision": "hold",
+  "reason": "Hold flight integration. The host exercises the monitor, not the seventeen cFE service assumptions; six cppcheck locations still need review.",
+  "receipt": "6be53044546733bd997eb1fc539292d0117951b2491317fd9149569d47e0103d",
+  "authority": "Teaching example only. No person accepted this delivery."
+}

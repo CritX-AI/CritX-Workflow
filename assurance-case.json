@@ -1,0 +1,2594 @@
+{
+  "format": "critx.assurance-case/2",
+  "case": {
+    "id": "critx-workflow",
+    "title": "Evidence continuity in CritX Workflow",
+    "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
+    "root_goal": "G1",
+    "revision": {
+      "number": 31,
+      "predecessor_sha256": "sha256:3957c9b24180a598b1ae29df64a9692485a2bef913912eb397ce17dfe402d8aa"
+    },
+    "modules": []
+  },
+  "nodes": [
+    {
+      "id": "G1",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Workflow grants candidate evidence credit only when the selected change, effective inputs, attempt, required populations and review subjects agree. Missing or conflicting bindings remain unresolved.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "C1",
+      "kind": "context",
+      "statement": "Workflow 0.2 revision 31 binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani records report four verified decision harnesses and three verified production harnesses for native permissions, observation ordinals and outbox phases within their stated bounds. The Review support-label property remains open at unwind 1. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "cites": [
+        {
+          "path": "crates/critx-workflow/src/repo_graph/scan.rs",
+          "sha256": "sha256:7e84977c7ad4df5ded0d8e44311ec19a3a08bc4f097617ca487aeaa6650ab3df"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/structural.rs",
+          "sha256": "sha256:56c2844ca3fd65d68b871961441c89e4916988d2ff5371dfeefee4f178ed4cf3"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/targets.rs",
+          "sha256": "sha256:3494ceaac71aa7b66a97823f93efb4015fc95a57e0e3db50d188e7e9b220b402"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/impact.rs",
+          "sha256": "sha256:3d1d7f0428543ae2f99b5b4e2b7bf042da036d665cc51220bcbff4fcf520bd0d"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/brief.rs",
+          "sha256": "sha256:3b72142a3f4819e5fa1adf8e5cd9f2a232dac527a55363cd5ee07d8c3c028964"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/overlay.rs",
+          "sha256": "sha256:4c323d3cf6ff2c9921d22ab801a6659a2d4bd261d21db0ade0ea17aad3651a0d"
+        },
+        {
+          "path": "crates/critx-workflow/src/verify/guard.rs",
+          "sha256": "sha256:a4500525ac1cdb46199364e21b9cf2e081011522b872dbb54aed46005dcfcff9"
+        },
+        {
+          "path": "crates/critx-workflow/src/memory/context.rs",
+          "sha256": "sha256:c3c1bbef75044828f86f8ae7813f888fe5bb75eaf9d5640f8b41abac5feb7b87"
+        },
+        {
+          "path": "crates/critx-workflow/src/decisions.rs",
+          "sha256": "sha256:11a020f7b4617648bc49a7db1d6bc6dfa8675288b839a5308a23b08eddf3345d"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/brief/sources.rs",
+          "sha256": "sha256:8b781bcc15cc54f778d43e6f062f991ccec779cf7064afaad26e0820e634170e"
+        },
+        {
+          "path": "crates/critx-workflow/assets/brief-invariants.json",
+          "sha256": "sha256:091a23a339468bee003c318e3de343d50b4d20623a7b99a07e873965f333db7d"
+        },
+        {
+          "path": "crates/critx-workflow/src/lifecycle/mod.rs",
+          "sha256": "sha256:10252e09ac27a01954556fb2ec09c47879188f06af992b6ee9fe705bd4c06afe"
+        },
+        {
+          "path": "crates/critx-workflow/src/lifecycle/git.rs",
+          "sha256": "sha256:e687130896cc9b29679f71b44f6458763ba2ba552598a8104c3e2c2cb3d3362b"
+        },
+        {
+          "path": "crates/critx-workflow/src/host/mod.rs",
+          "sha256": "sha256:f8336744d01036e3734c309da5a5af9c9137484f204437422ef60e3b8d56fbbd"
+        },
+        {
+          "path": "crates/critx-workflow/src/verify/bootstrap.rs",
+          "sha256": "sha256:045633babb274b1617103ad540441e50303c6414b278bfe709b53ec994c01028"
+        },
+        {
+          "path": "crates/critx-workflow/src/add_loop/capture.rs",
+          "sha256": "sha256:caf34f87ca6fadfee62eeb674744af2832cbff6c0e2917f9100708f2bbb39dac"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph_cli.rs",
+          "sha256": "sha256:991947400699af6a6282aeedda288e2b9fd042c23914b721e650bf709df5f8c4"
+        },
+        {
+          "path": "crates/critx-workflow/src/assurance_case.rs",
+          "sha256": "sha256:08b1dffdd8e9eb95fddf2d61688b2203f7c59979aeb2b088110d666cc2cfed6d"
+        },
+        {
+          "path": "crates/critx-workflow/proofs/results.json",
+          "sha256": "sha256:31bcef01bbc54ffaf4f0eca5b54367a2715736f56ecaf913159dc68a2b4a857c"
+        },
+        {
+          "path": "crates/critx-workflow/proofs/production.json",
+          "sha256": "sha256:f0752cf58eb8d4687dd709399a64f4b5e09edbde6be5deb6d105de3a686d080e"
+        },
+        {
+          "path": "crates/critx-workflow/src/native/custody.rs",
+          "sha256": "sha256:2d524888888c42a6b91609ce85f01802b3a96f31a6d83bdf550b6def211599e4"
+        },
+        {
+          "path": "crates/critx-duroxide/proofs/production.json",
+          "sha256": "sha256:79a3b663d50f263a21d91502d8fd8ccc1991398a2f32870cacdbe2b6efb3f47e"
+        },
+        {
+          "path": "crates/critx-duroxide/src/execution.rs",
+          "sha256": "sha256:9f30677783be26fe87c7a2bebdac6377f175b9d8c10ec75a5eb3059c896991d6"
+        },
+        {
+          "path": "crates/critx-duroxide/src/outbox.rs",
+          "sha256": "sha256:574ce15841d76fd2e03d022b9c9e166d6b0c4521a9f91f56f81a6b440af17752"
+        },
+        {
+          "path": "crates/critx-state/src/ledger.rs",
+          "sha256": "sha256:bb40f288a61ecb08973d796a05e32b545a23cb1290f3e61a319f0047140b3e15"
+        },
+        {
+          "path": "crates/critx-runners/src/dispatch.rs",
+          "sha256": "sha256:c97b666f127b9fd10fac4c300f2397d36e07f2ef02e9f03bdd97da2a3c1f996a"
+        },
+        {
+          "path": "crates/critx-review/src/lib.rs",
+          "sha256": "sha256:be7edb3e83fd7e7468dbc6fc650f63017fbbe424038104c9a0c1b7e5d9792ff5"
+        },
+        {
+          "path": "crates/critx-review/src/mcp.rs",
+          "sha256": "sha256:c75e271135285d23176e45b67e9675584805f3ac93678c1b844d98d695d06c6b"
+        },
+        {
+          "path": "crates/critx-review/src/studio/presets.rs",
+          "sha256": "sha256:c6b7db464b35761d2d24c78e2ae94fb9154b19527fb69dbdb880654dc45396aa"
+        },
+        {
+          "path": "crates/critx-workflow/src/bin/guidelines_evidence/source.rs",
+          "sha256": "sha256:9799fa4e72924462d512c82a5d3115b340741692aad60fad7c40603ec6a5e8d3"
+        },
+        {
+          "path": "crates/critx-workflow/src/main.rs",
+          "sha256": "sha256:ad6d397928a7281cdec626092181dbb839fa963a43cbf1283918cdf4950dfaa1"
+        },
+        {
+          "path": "crates/critx-workflow/src/mcp/mod.rs",
+          "sha256": "sha256:8961034e3bf7e9a46154b7816deb4328fbc515a858137a07b1d6f69eda2d494e"
+        },
+        {
+          "path": "crates/critx-workflow/src/repo_graph/snapshot.rs",
+          "sha256": "sha256:62b8a1662448604e3036da256199d14a287bfed0b276b1d19f30d38fe473b7b0"
+        },
+        {
+          "path": "crates/critx-workflow/src/studio_mcp.rs",
+          "sha256": "sha256:44cd66532ce2848949ada40e153d19c4f67af390a9e8c9467a6f3ef4e44ce6b5"
+        },
+        {
+          "path": "crates/critx-workflow/src/workspace.rs",
+          "sha256": "sha256:0094a1865710edb4f6facb2413d9b9304a9ea8e04a17bfdd7f998b4f121fea89"
+        },
+        {
+          "path": "crates/critx-workflow/tests/mcp_client/mod.rs",
+          "sha256": "sha256:1dde9a027722dd31764d47fa964a24d210eb0694169caffb2da86a9b9bd27b24"
+        },
+        {
+          "path": "critx-guidelines.lock",
+          "sha256": "sha256:3dd1241d8cb4ebcc42f1966f401bcc58ed2589455fa2a08b5e47dc1254961af7"
+        },
+        {
+          "path": "docs/content/en/pages/agents.md",
+          "sha256": "sha256:07670237cfb9da946a4358adf16b0dbb11bbd67d66148043f72feafacc43ef5e"
+        },
+        {
+          "path": "skills/critx/SKILL.md",
+          "sha256": "sha256:f83cee048b0e018965f4f6e67ec1fa1b6a0cacacf3282f2c7cd7fb0bc19f36d4"
+        },
+        {
+          "path": "crates/critx-duroxide/src/engineering.rs",
+          "sha256": "sha256:e18dff9f46a608efbb2cd0a5378af4fae0ec94894114d3b6d9407f24107596a7"
+        },
+        {
+          "path": "crates/critx-context/src/search/index.rs",
+          "sha256": "sha256:9827c8b09cf03a39083ce5e5208f79fdfa7d0adf0ca00e4f7818c427e173b266"
+        },
+        {
+          "path": "crates/critx-workflow/src/memory/mod.rs",
+          "sha256": "sha256:c09e2224c57a632644e6a7cd6357fce6acbdf65d3261689e015d4234d32d0585"
+        },
+        {
+          "path": "crates/critx-workflow/src/native/mission/control.rs",
+          "sha256": "sha256:a9a5f463d8ad2783bd9144f7ba223ee11cc372855f6b48ab85e61e22b7b6cd58"
+        },
+        {
+          "path": "crates/critx-workflow/src/lifecycle/plan.rs",
+          "sha256": "sha256:ec539ea3bcc87afd0127c4fbd828c12d3cdb9d4335985ca20230f6676ee95265"
+        },
+        {
+          "path": "crates/critx-workflow/src/assurance_case/gsn.rs",
+          "sha256": "sha256:76f517178418fdaad8156cc95d43dc7fce322072d925cc56a1da355eacd58f38"
+        },
+        {
+          "path": "crates/critx-workflow/src/operations.rs",
+          "sha256": "sha256:d632062b6f8cfbefddb7cc31c7ceb58db796e16065f4b8ca087e93e1d2432fe0"
+        },
+        {
+          "path": "crates/critx-review/proofs/results.json",
+          "sha256": "sha256:a3d4942883ceb3eb6288538757f6fb06b66215bf9020279b2520a68db99302bb"
+        },
+        {
+          "path": "docs/content/en/pages/reference/proofs.md",
+          "sha256": "sha256:d202afa86287e63a063e9c6bab9d862d63e7c9ad58628cc296edc72268359871"
+        },
+        {
+          "path": "fuzz/src/main.rs",
+          "sha256": "sha256:5a7b4a8cb369736186a2c06a5eac07d06b211044127d23e05fed34d1d6e30fd8"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "kind": "assumption",
+      "statement": "AoU-1 through AoU-6 assume a trusted host, account, OS, filesystem, tools and Git, explicitly enrolled runners, pinned offline builds, one writer per tree and local state, owner-controlled publication and no local adversary. The operator selects readers, tools, policies, change scope, target interfaces and required populations independently of supplied inputs. Readers treat those inputs as bounded data and refuse malformed records.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S1",
+      "kind": "strategy",
+      "statement": "Join branch results only for the selected revision. Match its effective inputs including external providers, the producing attempt and its fence, the required test and interface populations and the reviewed units. Withhold aggregate credit for omissions, substitutions and unknown outcomes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G11",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Workflow carries declared scope and frozen definitions into dispatch, applies plan criticism according to the resolved risk and profile policy, stages runner infrastructure and checks manual references.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S2",
+      "kind": "strategy",
+      "statement": "Derive permitted checks from declared targets, frozen cells and policy. Compare the selected runner, tool, required approvals and published references with their bound definitions.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G3",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Import preserves declared targets and the source digest. Prose alone leaves scope undeclared. Admission checks frozen cells, tools and policy classes, requiring approval for the exact revision when resolved risk and profile policy require criticism.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn1",
+      "kind": "solution",
+      "statement": "Import tests preserve two distinct Targets values and the Markdown digest. A platform mentioned only in prose leaves the target list undeclared.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-regen/src/requirements.rs",
+        "sha256": "sha256:9dd7dc7f807a3b9cc1eca889aeb8d94cbc6332749469690fce106dc58d82843d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn2",
+      "kind": "solution",
+      "statement": "PlanBasis loads bound plans and referenced files, refusing execution whenever the installed runner cell differs from the frozen plan.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/src/basis.rs",
+        "sha256": "sha256:e6724b5fa860903a45c3125662708fe219482044078f84e8f7b87c6417dccacf",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn23",
+      "kind": "solution",
+      "statement": "Critic admission checks the verdict against the plan revision and admitted run when criticism applies.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/critic.rs",
+        "sha256": "sha256:0911acb9ec18031d1ef5b96e76d2fa707466972e3b049fa78ebb620417173814",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn29",
+      "kind": "solution",
+      "statement": "The policy-lock reader recomputes and verifies the full guidelines lock digest before admitting justification classes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/guidelines.rs",
+        "sha256": "sha256:d1ef264bd884027d444d767275b179bdfbac8233af638b09a118486a92383ee3",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G5",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "The json-keys@2 catalog tool and runner replay checks separate subject inputs from tool commands and distinguish duplicate-key policy failures from syntax passes and exact diagnostic replays.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn4",
+      "kind": "solution",
+      "statement": "The data-only json-keys tool manifest fixes the scanner command, standard-input subject, and required diagnostics output.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/catalog/tools/json-keys.toml",
+        "sha256": "sha256:b8ba80d498420547c1dc3915f93c54d5577220ac55653b65844045091953d539",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn5",
+      "kind": "solution",
+      "statement": "The catalog policy requires an empty findings array even when replay reproduces duplicate-key diagnostics byte for byte.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/catalog/tools/json-keys.policy.json",
+        "sha256": "sha256:474fd7ea3ac80910a06cb5d0474ad96da249c756a35b7b69780666fcc1f82623",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn8",
+      "kind": "solution",
+      "statement": "Runner candidate tests refuse resealed tool versions, digests, or commands under unchanged cell IDs and confirm json-keys fails duplicate-key policy despite exit 0.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/tests/candidate.rs",
+        "sha256": "sha256:0b929c4eb7f249b60c1b6d775eedbe75d9d3dd53819c9a920663fb09387a1d7f",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G24",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Manual verification checks static HTML, SVG and stylesheet references against the published inventory, resolves fragments outside inert templates, and checks glossary entries and worked-example traces.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn10",
+      "kind": "solution",
+      "statement": "The verifier reads srcset URL tokens including embedded commas, checks quoted image-set candidates and url() references, and resolves connected HTML IDs before trying decoded fragments.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-regen/src/verify/links.rs",
+        "sha256": "sha256:9f2e15c8bc07e270c6855a58b0a2d0199bd72b834947b5f73b79efd4d22924be",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn11",
+      "kind": "solution",
+      "statement": "Fixtures distinguish a comma-bearing URL from two files and require quoted image-set resources. They also cover inert IDs, #top, encoded fragments, formaction and imagesrcset.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-regen/src/verify/tests.rs",
+        "sha256": "sha256:2e031928c711034cd0ae66248bcea7fb7a1bbc467d31d18f0bec55c85b0d0244",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn13",
+      "kind": "solution",
+      "statement": "Publication tests build the Workflow and CERT manuals for offline and hosted use. Project traces bind the quoted source, the observation and its limits to named files. The verifier checks links, fragments and glossary entries.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-regen/tests/publication.rs",
+        "sha256": "sha256:19a2600bd01aa1c8b2f2078680945b08e6a5a8d31aca8ad805524d0769007175",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn14",
+      "kind": "solution",
+      "statement": "The trace checker compares requirement records, source test annotations and supplied trace results for requirement-to-test consistency.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "ci/check_trace.py",
+        "sha256": "sha256:7cdbf40332686e3c6fc525ea5b62218d1491306e292605b56c7f159d1a44a231",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G25",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Infrastructure provisioning stages inventory-bound runner and verification manifests through ReGen without mutating live hosts unless --apply is selected, and delegation isolates read-only critic environments across configured agent hosts.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn15",
+      "kind": "solution",
+      "statement": "Tests read back the generated services and loopback port, exclude incomplete or unsupported targets from local use, and check inventory drift. Fixture drivers exercise ordered startup and reverse teardown without provisioning a real host.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/infra.rs",
+        "sha256": "sha256:405f7d480dff81b49d878ba25cd2cdbed62a01b3f84e1b46ed7916c9845fb891",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn16",
+      "kind": "solution",
+      "statement": "Delegation fixtures exercise linked-worktree selection, isolated read tools, Pi preset routing, writable Claude arguments and cleanup of a loopback proxy on exit and mission cancellation. Stand-ins exercise launch policy without a live model turn.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/delegate.rs",
+        "sha256": "sha256:d9030a0ac10351f03273a3c5dfda85514b018cb7126ef5d83eb4b338206e9d31",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G12",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "A delivery decision depends on matching attempt records, effective inputs, required test members and witnesses for the applicable review routes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S3",
+      "kind": "strategy",
+      "statement": "Reconcile discovery with its own attempt report. Compare both with the independent target list, compare baseline and delivery inputs with the attempt, and check route satisfaction on current units.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G4",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Nextest reconciliation matches the discovery producer and JUnit report to the same attempt and accounts for discovered members. Ignored outcomes stay unknown. Empty and entirely ignored suites supply no observed pass.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn3",
+      "kind": "solution",
+      "statement": "The stage examiner requires member policy and one bound same-attempt discovery producer, withholding pass credit on unreadable lists or producer failures.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/src/check.rs",
+        "sha256": "sha256:3d134313b106524f02ea6f60515a45284aba1d57573fa05149a01b99f7929dd8",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G7",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Recovery requires equivalent effective inputs, roles, originals and guarded completion. Population completeness also requires comparing discovery and outcomes against the independently selected test IDs per target and configuration.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn32",
+      "kind": "solution",
+      "statement": "The test procedure compares independent target IDs with discovery and the same attempt’s JUnit outcomes. It retains omissions and ignored members explicitly.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "docs/content/en/pages/verification-routes.md",
+        "sha256": "sha256:c307d9cbe00dca186e5216f92c2fd3edcba0c10e0c1636b66cdd8fdf67e4b1c7",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn28",
+      "kind": "solution",
+      "statement": "Stage discovery reconciliation compares JUnit cases only against tests enumerated by the same attempt's runner invocation, so a pre-discovery Cargo or target filter reduces both lists identically.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/src/check.rs",
+        "sha256": "sha256:3d134313b106524f02ea6f60515a45284aba1d57573fa05149a01b99f7929dd8",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG5",
+      "kind": "goal",
+      "claim_kind": "hypothesis",
+      "statement": "The same filter can omit a required test from both discovery and its matching report.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true
+    },
+    {
+      "id": "G6",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Decision and assessment rules separate delivered verifier inputs from attempts or missing baselines, detect uncommitted policy-lock edits, and keep plan criticism, delivery review, and owner criteria distinct from technical syntax checks.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn6",
+      "kind": "solution",
+      "statement": "The reference plan separates plan criticism and delivery review routes and reserves AC-1 editorial judgment without technical-check substitution.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "examples/chapter-plan.json",
+        "sha256": "sha256:837bebfb891af9f937101527bdb86c07f2ff87de65222f65b72935d7a959b397",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn21",
+      "kind": "solution",
+      "statement": "Assessment tests change baselines, deliveries and verifier definitions. They distinguish disabled routine criticism from required consequential criticism with missing approval.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/assessment/tests.rs",
+        "sha256": "sha256:09750cd58d67eb5212633e484f7702af5e6c1802d82b7d4428f13e7718e0353d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn24",
+      "kind": "solution",
+      "statement": "CLI integration tests freeze and execute a JSON cell in disposable checkouts and verify resulting work and decision records.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/consumer_cli.rs",
+        "sha256": "sha256:9342c5c8a39b4ca8cb9f82d235d9b6cb3272ae3c518241f81e4f1debbcf2c8ed",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn30",
+      "kind": "solution",
+      "statement": "Policy-lock tests mutate uncommitted index, chapter, and justification-class files independently and verify rooted MCP lock checks.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/guidelines.rs",
+        "sha256": "sha256:73bf0bb8af49f228bc2be9e84d08aa65127248fa7167e99bd7c5a0e4380f6836",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G8",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Inspection reports current claims. The decision checks the unit, revision, item digest and witness against the required route. A configured Studio session, verified person attestation and admitted agent dispatch have distinct attribution rules.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn9",
+      "kind": "solution",
+      "statement": "Route witness tests confirm that identical wording on a second unit earns zero independent credit from a dispatch on the first unit, an imported name, or an unconfirmed dispatch.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/review/routes.rs",
+        "sha256": "sha256:fceb9a4d53204965d876a7e2b2a45a5fd16e09a00962de966e08ba9e091ec0df",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G13",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Recovery preserves uncertain effects and context retrieval checks original bytes independently of indexes, folds and summaries.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S4",
+      "kind": "strategy",
+      "statement": "Settle effects only from observations bound to the attempted operation. Resolve requested context spans against the selected manifest and authenticate the original bytes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G9",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "The native worker reconciles a write using its attempt receipt. Without it, matching readback leaves the effect unknown and the worker avoids repeating the write. Release workers serialize round transitions.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn22",
+      "kind": "solution",
+      "statement": "File reconciliation inspects the attempt's completion receipt and records unknown outcome with the original fence when absent, even if target bytes match.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/release/filesystem.rs",
+        "sha256": "sha256:d1c8b9cc45f53e3ddcf0d88ecd404fe58b47f9ee2d885dc8ce86f1a560fdbc5b",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G23",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Portable readers check bounded capture batches. Native retrieval preserves the selected manifest and absolute byte range across shared chunks. Summary export traces authenticated leaves to the originals.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn7",
+      "kind": "solution",
+      "statement": "Native fixtures compare Pi branch selection, capture and retrieval through CLI, resident and MCP. Two captures share a first chunk. Expansion at byte 100 and at 256 KiB plus 100 retains each selected manifest. Other fixtures reopen folds and check summary tiers.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/context.rs",
+        "sha256": "sha256:2dfd1981ad4add6ccc50e672a101d20a3a9a6741083c56ba56ac7d86d483ae9c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn12",
+      "kind": "solution",
+      "statement": "Feature- and platform-gated procedures compare portable CLI and MCP canonical bytes, digest-pinned pages, wrong-source refusal and native admission without the required OS support.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/portable_context.rs",
+        "sha256": "sha256:8f902be59fe60a39189d404cc33c6534e6f2516d1b5d5153e0ab58d14dd2816c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn54",
+      "kind": "solution",
+      "statement": "The portable fold planner tests check marker emission, protection of the first and recent turns, tokenizer-based pressure and reuse of the same captured bytes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-context/src/fold.rs",
+        "sha256": "sha256:bb8d9bda406fd82b7508b9443227e1dcdd2fec8be75b2e055e930b907236339e",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G14",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Graph planning, regression checks and ADD sealing retain the selected revisions and distinguish affected checks from executed results.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S5",
+      "kind": "strategy",
+      "statement": "Trace the selected change through graph impact, replay at consumer interfaces and the sealed inventory. Compare coverage with independent criteria and require current review of the bound delivery subjects.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G22",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "At CP1 the reviewer compares each changed criterion against the independent interface and target list. Each applicable pair needs an assertion and results for the change and its control.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn20",
+      "kind": "solution",
+      "statement": "The product guide maps criterion IDs to interfaces, targets, commands, assertions, before-and-after results and controls. Missing rows leave CP1 unresolved.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "docs/content/en/pages/product-case.md",
+        "sha256": "sha256:e8d28f9f9b3177639774f4e6af3e65e091c619dd151317be2cf63f5590cc0d74",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G15",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "The regression procedure replays the same consumer command on old and delivered revisions with an unchanged control. ADD fixtures exercise refusal and sealing at that boundary.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn31",
+      "kind": "solution",
+      "statement": "The ADD procedure calls for the same consumer command across revisions and an unchanged control to discriminate a faulty variant from its fix.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "docs/content/en/pages/assurance-driven-development.md",
+        "sha256": "sha256:b0e28398d44cc4d92834146b4a0dab5e62d064632c006a3e7411d20b89920bc3",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G26",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Graph planning widens uncertain impact and checks overlay freshness. Assignments preserve ancestor reads and portable path ownership across waves and mutations. MCP refuses duplicate request keys before planning.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn17",
+      "kind": "solution",
+      "statement": "Graph tests distinguish packages with repeated names and requirements in different directories. They check transitive impact, changed edges, local headers, Git path boundaries, declared overlay links, MCP and ReGen export. They verify Git membership across selected repositories and the omission of unsupported edges when solution evidence is missing.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/repo_graph.rs",
+        "sha256": "sha256:16ac78dade2edca637d2971ba5a908ab2aa49d455b2dd96bbb6af700d4bd23bc",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn25",
+      "kind": "solution",
+      "statement": "The graph assessor checks the current scan and overlay notes and collects the selected graph inputs, implementation and verification subjects for delivery review.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/add_loop/graph.rs",
+        "sha256": "sha256:4270ea165455f79c28b236e2d789f33b1b27cfdde78e0cad108fbaac5fc1d078",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G27",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "The ADD handoff binds the graph, overlay, policy, case, originals and review evidence. Candidate review requires current coverage of the bound delivery subjects. Bundle checks reproduce that decision from the staged inventory.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn18",
+      "kind": "solution",
+      "statement": "The ADD evaluator derives whole-file units from retained originals and matches current clean judgments to the required subjects. Omitted units leave coverage partial.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/add_loop.rs",
+        "sha256": "sha256:d757fe081f574c79c1b22d01fcefbe6af0c5dca2ab8f945bd7446762ee78c671",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn19",
+      "kind": "solution",
+      "statement": "ADD tests compare draft-only, partial and complete reviews through check, bundle and status. They also check omitted originals, stale overlays, review blockers and the workspace graph after failed sealing.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/add_loop.rs",
+        "sha256": "sha256:a3a64a62358e789869d1c4f4469eb329bf8fc2a86c1f175392dadceaafa76f92",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn26",
+      "kind": "solution",
+      "statement": "Bundle staging verifies copied originals and exact inventory membership. Status rebuilds the required subjects from the sealed graph and evidence.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/add_loop/files.rs",
+        "sha256": "sha256:213e20697e6d8329562f7dd2e8c5d38de3dca2a5609b8c0bc521659155709866",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn27",
+      "kind": "solution",
+      "statement": "The linked-set ADD reader validates member cases, collects Solution and Context bindings, and derives unresolved challenge counts.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/assurance_case/set/add.rs",
+        "sha256": "sha256:905fb7713dc9bb58dfb82546a984f27ff8544f02103b8f08f0f19d3847de9aee",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn33",
+      "kind": "solution",
+      "statement": "An ADD handoff assembles workspace GSN cases, repository-graph annotations, requirement traces, and review records across separate mutable files that can diverge before sealing.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/assurance_case/set/add.rs",
+        "sha256": "sha256:905fb7713dc9bb58dfb82546a984f27ff8544f02103b8f08f0f19d3847de9aee",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-ADD1",
+      "kind": "goal",
+      "claim_kind": "hypothesis",
+      "statement": "A valid review of another subject could combine with current graph and case records to suggest a reviewed delivery. Omitted originals or changed graph bindings could survive sealing.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true
+    },
+    {
+      "id": "G30",
+      "kind": "goal",
+      "statement": "Project onboarding and local interfaces preserve the selected input and output boundaries.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "S6",
+      "kind": "strategy",
+      "statement": "Check the selected subject, destination and operation-specific input bounds at each consumer before crediting a record or publishing an output.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G28",
+      "kind": "goal",
+      "statement": "Under A1, initialization checks for scaffold collisions and migration preserves build files. A disjoint overlay binds one canonical subject and keeps GSN cases, graphs, ADD bundles, work records, run outputs and handoffs outside the read-only subject.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "G29",
+      "kind": "goal",
+      "statement": "Workflow inventories selected C, C++ and Rust recipe inputs and reports. Each V5 step declares proof and agreement outputs. The C fixture exercises CERT with synthetic pairs. Substantive V5 credit requires separate proof and implementation agreement for the actual model and inputs.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "G31",
+      "kind": "goal",
+      "statement": "The loopback preview requires a supplied Origin to match the Host authority. Duplicate provenance headers and cross-site requests fail before file lookup. Responses restrict resource sharing and MIME sniffing (AC-11-1).",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "G32",
+      "kind": "goal",
+      "statement": "Before extraction, Cargo package preparation checks compressed and decoded byte limits, entry counts, relative paths and entry types. It accepts only regular files and directories (AC-11-2).",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "Sn34",
+      "kind": "solution",
+      "statement": "Overlay initialization checks ancestors and disjoint roots, records the canonical subject in project.json and refuses a different subject on reuse. Reads resolve each logical key separately and isolate private work records.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/workspace_overlay.rs",
+        "sha256": "sha256:7adb40346a824e09a3cddeb32974681a73691032a144a952330ab285881ad79b",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn35",
+      "kind": "solution",
+      "statement": "Project commands preflight scaffold paths, keep migration outputs separate from build files, and compare the attachment snapshot before and after publication.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/project/mod.rs",
+        "sha256": "sha256:1fb06bf8acd2417c384d13fc6d7d9cdcf0f93d275cbfbbae18c47f1ccb0a8c93",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn36",
+      "kind": "solution",
+      "statement": "The CLI tests compare digests, paths and modification times across attachment, GSN edits, work, runs, graph creation and handoff. Separate bare runs check configuration precedence and profile inheritance across the two roots. The tests check overlapping roots, links and output escapes. On Unix they remove write permissions throughout the subject.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/overlay.rs",
+        "sha256": "sha256:47e62b50b751f3528af6573cb8c1537f5647d43b6548a02f726c034f59ab5892",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-Overlay",
+      "kind": "solution",
+      "statement": "A graph file can have a safe destination while a separate render or policy path redirects writes into the subject.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true,
+      "evidence": {
+        "path": "crates/critx-workflow/src/repo_graph/mod.rs",
+        "sha256": "sha256:2e0cee1441178757471ff8c9b771d3a5afe5650544c0ab63c1211323e89590c0",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn38",
+      "kind": "solution",
+      "statement": "The route planner declares separate proof and agreement roles for each V5 prover and requires a mechanical tie without admitted axioms. The C route selects Lean, Frama-C WP and Z3.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/project/routes.rs",
+        "sha256": "sha256:ca251a9f57e34fd75a2d106e7bd53fee9af0b63dea9c9cd3f3b964434c7f3d4f",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn39",
+      "kind": "solution",
+      "statement": "Staging binds reports by step and role, including the proof selector shorthand. It resolves migration, overlay and subject inputs and publishes measurement and probe originals with their inventories.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/project/stage.rs",
+        "sha256": "sha256:b28dd7ee51d395a4feaa18c2042649497b4f6b28e155fcebdcd6bc920ee1bc6c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn40",
+      "kind": "solution",
+      "statement": "Project tests stage one synthetic proof and agreement pair across three C prover steps. They check duplicate roles and overlay isolation, preserve measurement originals and environment shortfalls, and refuse identical probe builds.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/project.rs",
+        "sha256": "sha256:527c014e361284213c4675eb64f63ed1effb3e0e04bff61c6d12defb8cae5a72",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn41",
+      "kind": "solution",
+      "statement": "Catalog tests load the C, C++ and Rust drivers, inspect the installed executables, bound arguments, report readers and policy files, and reject custom dispatch.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/tests/verifiers.rs",
+        "sha256": "sha256:851f8177a6969bec900a964741f49fcc9707165421aeb3a1a5b896f64fa4554e",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-Recipe",
+      "kind": "solution",
+      "statement": "A catalog entry can identify a tool and reader even when a report is missing or supplied twice for one step and role.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true,
+      "evidence": {
+        "path": "crates/critx-runners/src/catalog.rs",
+        "sha256": "sha256:6845eb19100c63bb8b277e2529915a539cc817c9ae9840cdb72e3de1aad3913f",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn43",
+      "kind": "solution",
+      "statement": "The preview checks the listener, compares Origin and Host including the port, and checks Sec-Fetch-Site before serving files.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/preview.rs",
+        "sha256": "sha256:0e0d90a5ad0f8059000b87455c4219074c8856b8734f84c7358e84b25a8365a6",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-Origin",
+      "kind": "solution",
+      "statement": "A valid loopback Host can accompany an Origin from a different site or a different loopback alias on the same port.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true,
+      "evidence": {
+        "path": "crates/critx-workflow/src/preview.rs",
+        "sha256": "sha256:0e0d90a5ad0f8059000b87455c4219074c8856b8734f84c7358e84b25a8365a6",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn44",
+      "kind": "solution",
+      "statement": "The loopback test varies the origin while holding Host fixed. It rejects a different loopback alias and accepts a matching authority, then checks the response headers.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/preview.rs",
+        "sha256": "sha256:d21885afaf9f02fef3887f9b58f49e4ec60268343f5272ff558a6432388dcb7b",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn45",
+      "kind": "solution",
+      "statement": "The release adapter bounds package reads and validates the gzip and tar stream before extracting either packaged or upstream Cargo inputs.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/release/targets/cargo.rs",
+        "sha256": "sha256:cd38f572bd31672ab4e1447a3a831010e1e6ecb3ebbb706a9d3d9b04aa31a6be",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn46",
+      "kind": "solution",
+      "statement": "The cross-platform reader counts decoded bytes through padding and checksum, inspects raw headers and refuses extensions, special files, traversal and trailing streams.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/package_archive.rs",
+        "sha256": "sha256:0bb353c1d7cb474102af43a09e9664d87bd10d863106a474ebac991fc349b4c1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn47",
+      "kind": "solution",
+      "statement": "Package tests distinguish directories and regular files from traversal, links, device and extension entries, and compare at-limit and excessive populations.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/package_archive.rs",
+        "sha256": "sha256:9aeec21baec40a305be1d9f3a7f3b1408fabeeea25efaf7a01f0f27022889169",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-Archive",
+      "kind": "solution",
+      "statement": "Compressed length and digest alone permit excessive decoded bytes or an entry that redirects a later extraction.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/release/targets/cargo.rs",
+        "sha256": "sha256:cd38f572bd31672ab4e1447a3a831010e1e6ecb3ebbb706a9d3d9b04aa31a6be",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G33",
+      "kind": "goal",
+      "statement": "CLI and rooted MCP declarations bind measurement samples or paired traces to selected originals and retain actual and required environments. Probe staging refuses identical binaries. Qualification and worst-case timing require separate target evidence.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "Sn50",
+      "kind": "solution",
+      "statement": "Shared project actions encode channel budgets and measurement provenance or probe isolation, timing limits and paired originals with Foundation validators. The declarations carry false authority flags. The examiner checks the stream contents and the operator substantiates probe isolation.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/project/observations.rs",
+        "sha256": "sha256:c90dca065610a9442b1a359ce3fa4b6d4c4a5d4067253b102242ac21c4582791",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn51",
+      "kind": "solution",
+      "statement": "Stdio tests reject duplicate IDs and nested arguments in both orders. Review inspection reports stale subjects and zero judgment credit. Measurement tests compare CLI inventories and check rooted destinations and authority refusals.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/mcp.rs",
+        "sha256": "sha256:b6c8963af3960ac87c50b98df660e2ad5d7c9814a0695608d8f629ca94a9720f",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn52",
+      "kind": "solution",
+      "statement": "The project trace reader checks run status, declared populations and distinct PASS records. The medical fixture requires thirteen observations from safety-workflows/evidence/medical.stdout.txt against safety-workflows/evidence/manifest.json.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-regen/src/projects/trace.rs",
+        "sha256": "sha256:09abe2ef419cac314bb09cf0921c50929e7bd9ee4c591998b6f18fa4e69985cb",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn53",
+      "kind": "solution",
+      "statement": "The corpus inventory pins the medical stdout, run manifest and requirement links by SHA-256. The four C clock checks and nine Rust tests describe host observations. Target and clinical work remain open.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "examples/projects/corpus/SHA256SUMS.json",
+        "sha256": "sha256:e6db532925c76d1052eae0a0ff976974c4a7f25a483b295a4bd495debb74ce09",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn55",
+      "kind": "solution",
+      "statement": "Read-only inspection compares the current selection with the saved plan and subjects. It reports stale, waived and missing judgments, unlocated remarks and claimed closures separately from credited review.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/review/inspection.rs",
+        "sha256": "sha256:a5745935dfa01c97f1688ea70f575f64af44e2618a4db44b38949548d0bb7674",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn56",
+      "kind": "solution",
+      "statement": "The Studio exercise checks the bytes included in an ACP request, reopening a question without sending it, and the difference between a proposed case edit and an applied edit. It uses a local test peer, not an independent reviewer.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-review/tests/assistance.browser.mjs",
+        "sha256": "sha256:79cd7984a53cc749a56c8432bc22b971988cf046576682b28f5a3b2bedf0ddb0",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn57",
+      "kind": "solution",
+      "statement": "Studio tests (under the acp feature) distinguish explanations, summaries, and questions from edit proposals, and check that asking a question cannot record a decision.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-review/tests/review_studio.rs",
+        "sha256": "sha256:99d879a22e5cd0bb81d868e6155c57c1d0760844ddd03f75eca6d5072bb8754a",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G34",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Admission binds each request to one intent. Dispatch checks the live source. Settlement requires the campaign, job, source, attempt and fence of the held operation and the corresponding runner evidence.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn58",
+      "kind": "solution",
+      "statement": "The Pi reader validates the selected branch and canonical view before publishing raw chunks. It retains byte offsets into the supplied JSONL.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-context/src/pi_session.rs",
+        "sha256": "sha256:91c1e7c923c9da8a97c072f97c6e8647cc4ddcbe5d3d3d5727902f8c1b74dff2",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn59",
+      "kind": "solution",
+      "statement": "Expansion authenticates the selected range and UTF-8 boundaries. A manifest selects absolute offsets. A bare chunk key requires one unambiguous position. Index matches leave unread chunks unexamined.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-context/src/search.rs",
+        "sha256": "sha256:a1808499bed1b045edfad4dd6c36244a182033388283a6f808cfe5e4d8f8229d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn60",
+      "kind": "solution",
+      "statement": "Summary verification checks ordered source spans, tier transitions and immutable children. It leaves the semantic accuracy of derived text open.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-context/src/summary_dag.rs",
+        "sha256": "sha256:cfbf087d546c19d79ea01ab3366c371c1fa2301a34b83bf217ed57fe87b05af4",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn61",
+      "kind": "solution",
+      "statement": "The workstation provider binds genesis to the selected history and schema, checks private storage and claims the exclusive file lock before writing.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-duroxide/src/sqlite_provider.rs",
+        "sha256": "sha256:6bab4411b75c4db088a7cac7929548aad32e3e21b29a3d56dba93a3f6ab1c4ce",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn62",
+      "kind": "solution",
+      "statement": "Admission checks retained history and live reservations together. Repeated request IDs must match their saved intent and checkpoint branches require a fresh linked worktree.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-duroxide/src/mission.rs",
+        "sha256": "sha256:3a2f0821c267a19e355475b6f341a4ef675ea20471439de2257bf2df049c716b",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn63",
+      "kind": "solution",
+      "statement": "The activity host persists the attempt fence, holds unknown outcomes, derives the expected campaign and attempt again and checks the receipt and required artifacts before settlement.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-duroxide/src/mission_activity.rs",
+        "sha256": "sha256:c100f4c53a9a9cf92d5731d12f49fba1726a696e6d4a51bd10f7380bc2f9cb9d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn64",
+      "kind": "solution",
+      "statement": "The CLI selects the enrolled history and passes its private storage to the registered worker and reconciliation path.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/mission.rs",
+        "sha256": "sha256:a1189727285cd235c8b8ca35da5cbf74b47b55289da8ede2c694238367d632b8",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn65",
+      "kind": "solution",
+      "statement": "The workstation test resumes a queued scan through the release CLI and checks the exported inventory, journal and status with CERT. A round without publication has unknown completion.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/release/whole_round/handoff.rs",
+        "sha256": "sha256:72a6df0e8cd2aaa7f9e094daaf2648e9681337f9b6d42c39ff8998734892ebd4",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn66",
+      "kind": "solution",
+      "statement": "The Pi runner bounds prompts and streams, supervises the process group and reports quantitative limit refusals. These controls describe the invocation and cannot establish reviewer independence.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/src/pi.rs",
+        "sha256": "sha256:842e0f346dfdbd6807e17d0b4615a1f9e2db167b1b0e249454b1ba136d793ad1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn67",
+      "kind": "solution",
+      "statement": "A recorded stage refusal can be reconciled and replayed from the same attempt when the process exited without its required report.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-runners/src/engine/stage_executor.rs",
+        "sha256": "sha256:20c6e3dcca2c3ecfbec2495a66dfed284d07952d3c034711eca850cf5fde8ad1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn68",
+      "kind": "solution",
+      "statement": "Dispatch selects the stage attempt and reconciles each retained role with the runner receipt, including CERT examination of test originals and Linux guard records.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/verify/execution.rs",
+        "sha256": "sha256:602c8bb763e6eb9259e0e751049e2a7bb08865145095dbac99b810bcd2a659c1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn69",
+      "kind": "solution",
+      "statement": "The worker launcher removes inherited Pi context selection for isolated roles and restricts Claude proxy configuration to a loopback endpoint. It owns the lifetime of a proxy it starts.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/delegate/process.rs",
+        "sha256": "sha256:d8498fe7cc6fed533c2c77a4aeef409ea2517b0c2b0b44ed6446c14d734870ad",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn70",
+      "kind": "solution",
+      "statement": "An enrolled SQLite release worker serializes round transitions and rechecks the expected journal head before a send. PostgreSQL uses its native round lock.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/release/provider.rs",
+        "sha256": "sha256:34226fce11aa2d056ce492fc76889febdc4c551306559c849fcfec87693ab6f8",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-DISJOINT",
+      "kind": "solution",
+      "statement": "A nearby filename can hide a descendant in an ordered lookup. A case alias can bypass a reserved path if lookup and mutation use different equivalence rules.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true,
+      "evidence": {
+        "path": "crates/critx-workflow/src/repo_graph/fence.rs",
+        "sha256": "sha256:7a477db099e69a981ce02412bb7dcfa314bef0048916ff55901e730c43564fd6",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn72",
+      "kind": "solution",
+      "statement": "Planner tests cover ancestor reads, sibling writes and case-folded finalizers. Kani ordered_tiers_and_convergence checks all five conflict, dependency, sharing and completeness flags and four origin bits. mutations_check_both_endpoints checks four allowlist and finalizer flags for create, delete and rename. Both assume the path comparisons.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/repo_graph/worktree.rs",
+        "sha256": "sha256:3af8a02d1ddc0c43983c116d1f9a42f1348b2ba28eae0a5693a6579fe3908c24",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG-REUSE",
+      "kind": "goal",
+      "claim_kind": "hypothesis",
+      "statement": "A matching suite or job can hide a changed provider, a different attempt or an incomplete population when combining otherwise valid records.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true
+    },
+    {
+      "id": "Sn73",
+      "kind": "solution",
+      "statement": "A suite name can outlive changed inputs. Cell identity binds the planner, runner definitions, roles, workspace and captured Cargo path providers. Incomplete provider capture withholds reuse.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/verify.rs",
+        "sha256": "sha256:214fde98caf5dae743ccfe69247ee735f1756fec824b612156998e8ca87906ff",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn74",
+      "kind": "solution",
+      "statement": "Recovery rechecks cell identity, originals and completion. A sibling source edit alone invalidates reuse. Kani incremental_receipts_preserve_authority checks Boolean input equality, guard, roles, pass, failure and ignored-member accounting with incremental and fallback flags. It assumes upstream validation and checks status and authority boundaries.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/verify/execution.rs",
+        "sha256": "sha256:602c8bb763e6eb9259e0e751049e2a7bb08865145095dbac99b810bcd2a659c1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn75",
+      "kind": "solution",
+      "statement": "The decision consumer distinguishes an account label from a configured Studio reviewer, verifies person attestations and checks agent dispatch evidence before crediting a route. Tests exercise the attestation path. The separate review support-label proof remains open at unwind 1.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/review.rs",
+        "sha256": "sha256:a74062b3b2f3c273e612ff9de96ee35ce93783f07a70993fdff2a29966461d73",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn76",
+      "kind": "solution",
+      "statement": "The verification activity captures live workspace and provider inputs before dispatch. It refuses source drift and checks the saved execution record against the proposed observation before reconciliation.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/native/mission/activities.rs",
+        "sha256": "sha256:483e9a99ff9dfda46c12b8c78b1aa46fcfc60c1059727a25c3c311aa22caa26f",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn77",
+      "kind": "solution",
+      "statement": "Two requests share one job. The held attempt rejects the other request’s receipt, altered identities and missing artifacts, then accepts its own receipt.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-duroxide/src/mission_tests.rs",
+        "sha256": "sha256:2603650cf1f55b0c1f6234126156ba985d56aa565be41a0b5689ba1e2a850ebf",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn78",
+      "kind": "solution",
+      "statement": "The work handle resolves needs_critic before selecting approval and checks the selected verdict when admitting a build run.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/lifecycle/handle.rs",
+        "sha256": "sha256:6dee24d8e9843240e60118b33d0ab1aef6dbb168e15b1382e3afb934f8063b6e",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn79",
+      "kind": "solution",
+      "statement": "Agent tests distinguish an approval for the selected plan from a stale verdict under AC-01-3.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/agents.rs",
+        "sha256": "sha256:c421997e5afa31aaf925bc649575fe0bf342f625450d949585000a9a2eedc30d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn80",
+      "kind": "solution",
+      "statement": "The transport bounds raw frames and validates JSON keys recursively before the RPC decoder selects an ID, tool or argument.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/src/mcp_support/transport.rs",
+        "sha256": "sha256:082ed86da67ca22dfaf659761ba68d0e569a1b624abed31096b541b092de261c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn81",
+      "kind": "solution",
+      "statement": "The repository case test requires a complete inspection and a successful projection within the 32-view limit.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "crates/critx-workflow/tests/assurance_case.rs",
+        "sha256": "sha256:7df3e0df037a833290777bbf0ca9e263b17fbb6b03c78a7853f77e42f1e509d3",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "kind": "in_context_of",
+      "from": "G1",
+      "to": "C1"
+    },
+    {
+      "id": "L2",
+      "kind": "in_context_of",
+      "from": "G1",
+      "to": "A1"
+    },
+    {
+      "id": "L3",
+      "kind": "supported_by",
+      "from": "G1",
+      "to": "S1"
+    },
+    {
+      "id": "L4",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G11"
+    },
+    {
+      "id": "L5",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G12"
+    },
+    {
+      "id": "L6",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G13"
+    },
+    {
+      "id": "L7",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G14"
+    },
+    {
+      "id": "L8",
+      "kind": "supported_by",
+      "from": "G11",
+      "to": "S2"
+    },
+    {
+      "id": "L9",
+      "kind": "supported_by",
+      "from": "S2",
+      "to": "G3"
+    },
+    {
+      "id": "L10",
+      "kind": "supported_by",
+      "from": "S2",
+      "to": "G5"
+    },
+    {
+      "id": "L11",
+      "kind": "supported_by",
+      "from": "S2",
+      "to": "G24"
+    },
+    {
+      "id": "L12",
+      "kind": "supported_by",
+      "from": "S2",
+      "to": "G25"
+    },
+    {
+      "id": "L13",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn1"
+    },
+    {
+      "id": "L14",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn2"
+    },
+    {
+      "id": "L15",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn23"
+    },
+    {
+      "id": "L16",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn29"
+    },
+    {
+      "id": "L17",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn4"
+    },
+    {
+      "id": "L18",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn5"
+    },
+    {
+      "id": "L19",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn8"
+    },
+    {
+      "id": "L20",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn10"
+    },
+    {
+      "id": "L21",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn11"
+    },
+    {
+      "id": "L22",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn13"
+    },
+    {
+      "id": "L23",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn14"
+    },
+    {
+      "id": "L24",
+      "kind": "supported_by",
+      "from": "G25",
+      "to": "Sn15"
+    },
+    {
+      "id": "L25",
+      "kind": "supported_by",
+      "from": "G25",
+      "to": "Sn16"
+    },
+    {
+      "id": "L26",
+      "kind": "supported_by",
+      "from": "G12",
+      "to": "S3"
+    },
+    {
+      "id": "L27",
+      "kind": "supported_by",
+      "from": "S3",
+      "to": "G4"
+    },
+    {
+      "id": "L28",
+      "kind": "supported_by",
+      "from": "S3",
+      "to": "G7"
+    },
+    {
+      "id": "L29",
+      "kind": "supported_by",
+      "from": "S3",
+      "to": "G6"
+    },
+    {
+      "id": "L30",
+      "kind": "supported_by",
+      "from": "S3",
+      "to": "G8"
+    },
+    {
+      "id": "L31",
+      "kind": "supported_by",
+      "from": "G4",
+      "to": "Sn3"
+    },
+    {
+      "id": "L32",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn3"
+    },
+    {
+      "id": "L33",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn32"
+    },
+    {
+      "id": "L-CG5",
+      "kind": "challenges",
+      "from": "CG5",
+      "to": "G7"
+    },
+    {
+      "id": "L-CG5-Sup",
+      "kind": "supported_by",
+      "from": "CG5",
+      "to": "Sn28"
+    },
+    {
+      "id": "L-Defeat-CG5",
+      "kind": "challenges",
+      "from": "Sn32",
+      "to": "CG5"
+    },
+    {
+      "id": "L34",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn6"
+    },
+    {
+      "id": "L35",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn21"
+    },
+    {
+      "id": "L36",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn24"
+    },
+    {
+      "id": "L37",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn30"
+    },
+    {
+      "id": "L38",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn9"
+    },
+    {
+      "id": "L39",
+      "kind": "supported_by",
+      "from": "G13",
+      "to": "S4"
+    },
+    {
+      "id": "L40",
+      "kind": "supported_by",
+      "from": "S4",
+      "to": "G9"
+    },
+    {
+      "id": "L41",
+      "kind": "supported_by",
+      "from": "S4",
+      "to": "G23"
+    },
+    {
+      "id": "L42",
+      "kind": "supported_by",
+      "from": "G9",
+      "to": "Sn22"
+    },
+    {
+      "id": "L43",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn7"
+    },
+    {
+      "id": "L44",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn12"
+    },
+    {
+      "id": "L45",
+      "kind": "supported_by",
+      "from": "G14",
+      "to": "S5",
+      "claim_point": {
+        "id": "CP1",
+        "confidence": "G22"
+      }
+    },
+    {
+      "id": "L46",
+      "kind": "supported_by",
+      "from": "G22",
+      "to": "Sn20"
+    },
+    {
+      "id": "L47",
+      "kind": "supported_by",
+      "from": "S5",
+      "to": "G15"
+    },
+    {
+      "id": "L48",
+      "kind": "supported_by",
+      "from": "S5",
+      "to": "G26"
+    },
+    {
+      "id": "L49",
+      "kind": "supported_by",
+      "from": "S5",
+      "to": "G27"
+    },
+    {
+      "id": "L50",
+      "kind": "supported_by",
+      "from": "G15",
+      "to": "Sn19"
+    },
+    {
+      "id": "L51",
+      "kind": "supported_by",
+      "from": "G15",
+      "to": "Sn31"
+    },
+    {
+      "id": "L52",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn17"
+    },
+    {
+      "id": "L53",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn25"
+    },
+    {
+      "id": "L54",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn18"
+    },
+    {
+      "id": "L55",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn19"
+    },
+    {
+      "id": "L56",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn26"
+    },
+    {
+      "id": "L57",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn27"
+    },
+    {
+      "id": "L-CG-ADD1",
+      "kind": "challenges",
+      "from": "CG-ADD1",
+      "to": "G27"
+    },
+    {
+      "id": "L-CG-ADD1-Sup",
+      "kind": "supported_by",
+      "from": "CG-ADD1",
+      "to": "Sn33"
+    },
+    {
+      "id": "L-Defeat-ADD1",
+      "kind": "challenges",
+      "from": "Sn19",
+      "to": "CG-ADD1"
+    },
+    {
+      "id": "L58",
+      "kind": "supported_by",
+      "from": "S6",
+      "to": "G28"
+    },
+    {
+      "id": "L59",
+      "kind": "supported_by",
+      "from": "S6",
+      "to": "G29"
+    },
+    {
+      "id": "L60",
+      "kind": "supported_by",
+      "from": "S6",
+      "to": "G31"
+    },
+    {
+      "id": "L61",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G30"
+    },
+    {
+      "id": "L62",
+      "kind": "supported_by",
+      "from": "G30",
+      "to": "S6"
+    },
+    {
+      "id": "L63",
+      "kind": "supported_by",
+      "from": "S6",
+      "to": "G32"
+    },
+    {
+      "id": "L64",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn34"
+    },
+    {
+      "id": "L65",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn35"
+    },
+    {
+      "id": "L66",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn36"
+    },
+    {
+      "id": "L67",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn19"
+    },
+    {
+      "id": "L68",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn30"
+    },
+    {
+      "id": "L69",
+      "kind": "challenges",
+      "from": "CG-Overlay",
+      "to": "G28"
+    },
+    {
+      "id": "L71",
+      "kind": "challenges",
+      "from": "Sn36",
+      "to": "CG-Overlay"
+    },
+    {
+      "id": "L72",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn38"
+    },
+    {
+      "id": "L73",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn39"
+    },
+    {
+      "id": "L74",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn40"
+    },
+    {
+      "id": "L75",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn40"
+    },
+    {
+      "id": "L76",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn41"
+    },
+    {
+      "id": "L77",
+      "kind": "challenges",
+      "from": "CG-Recipe",
+      "to": "G29"
+    },
+    {
+      "id": "L79",
+      "kind": "challenges",
+      "from": "Sn40",
+      "to": "CG-Recipe"
+    },
+    {
+      "id": "L80",
+      "kind": "supported_by",
+      "from": "G31",
+      "to": "Sn43"
+    },
+    {
+      "id": "L81",
+      "kind": "challenges",
+      "from": "CG-Origin",
+      "to": "G31"
+    },
+    {
+      "id": "L83",
+      "kind": "challenges",
+      "from": "Sn44",
+      "to": "CG-Origin"
+    },
+    {
+      "id": "L84",
+      "kind": "supported_by",
+      "from": "G32",
+      "to": "Sn45"
+    },
+    {
+      "id": "L85",
+      "kind": "supported_by",
+      "from": "G32",
+      "to": "Sn46"
+    },
+    {
+      "id": "L86",
+      "kind": "supported_by",
+      "from": "G32",
+      "to": "Sn47"
+    },
+    {
+      "id": "L87",
+      "kind": "challenges",
+      "from": "CG-Archive",
+      "to": "G32"
+    },
+    {
+      "id": "L89",
+      "kind": "challenges",
+      "from": "Sn46",
+      "to": "CG-Archive"
+    },
+    {
+      "id": "L90",
+      "kind": "supported_by",
+      "from": "G31",
+      "to": "Sn44"
+    },
+    {
+      "id": "L91",
+      "kind": "supported_by",
+      "from": "S6",
+      "to": "G33"
+    },
+    {
+      "id": "L92",
+      "kind": "supported_by",
+      "from": "G33",
+      "to": "Sn35"
+    },
+    {
+      "id": "L93",
+      "kind": "supported_by",
+      "from": "G33",
+      "to": "Sn39"
+    },
+    {
+      "id": "L94",
+      "kind": "supported_by",
+      "from": "G33",
+      "to": "Sn40"
+    },
+    {
+      "id": "L95",
+      "kind": "supported_by",
+      "from": "G33",
+      "to": "Sn50"
+    },
+    {
+      "id": "L96",
+      "kind": "supported_by",
+      "from": "G33",
+      "to": "Sn51"
+    },
+    {
+      "id": "L97",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn52"
+    },
+    {
+      "id": "L98",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn53"
+    },
+    {
+      "id": "L99",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn54"
+    },
+    {
+      "id": "L-G8-Sn55",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn55"
+    },
+    {
+      "id": "L-G8-Sn51",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn51"
+    },
+    {
+      "id": "L-G8-Sn56",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn56"
+    },
+    {
+      "id": "L-G8-Sn57",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn57"
+    },
+    {
+      "id": "L-S4-G34",
+      "kind": "supported_by",
+      "from": "S4",
+      "to": "G34"
+    },
+    {
+      "id": "L-G23-Sn58",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn58"
+    },
+    {
+      "id": "L-G23-Sn59",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn59"
+    },
+    {
+      "id": "L-G23-Sn60",
+      "kind": "supported_by",
+      "from": "G23",
+      "to": "Sn60"
+    },
+    {
+      "id": "L-G34-Sn61",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn61"
+    },
+    {
+      "id": "L-G34-Sn62",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn62"
+    },
+    {
+      "id": "L-G34-Sn63",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn63"
+    },
+    {
+      "id": "L-G34-Sn64",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn64"
+    },
+    {
+      "id": "L-G9-Sn65",
+      "kind": "supported_by",
+      "from": "G9",
+      "to": "Sn65"
+    },
+    {
+      "id": "L-G25-Sn66",
+      "kind": "supported_by",
+      "from": "G25",
+      "to": "Sn66"
+    },
+    {
+      "id": "L-G7-Sn67",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn67"
+    },
+    {
+      "id": "L-G7-Sn68",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn68"
+    },
+    {
+      "id": "L-G25-Sn69",
+      "kind": "supported_by",
+      "from": "G25",
+      "to": "Sn69"
+    },
+    {
+      "id": "L-G9-Sn70",
+      "kind": "supported_by",
+      "from": "G9",
+      "to": "Sn70"
+    },
+    {
+      "id": "L-CG-DISJOINT-G26",
+      "kind": "challenges",
+      "from": "CG-DISJOINT",
+      "to": "G26"
+    },
+    {
+      "id": "L-G26-Sn72",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn72"
+    },
+    {
+      "id": "L-Defeat-DISJOINT",
+      "kind": "challenges",
+      "from": "Sn72",
+      "to": "CG-DISJOINT"
+    },
+    {
+      "id": "L-CG-REUSE-G7",
+      "kind": "challenges",
+      "from": "CG-REUSE",
+      "to": "G7"
+    },
+    {
+      "id": "L-CG-REUSE-Sn68",
+      "kind": "challenges",
+      "from": "CG-REUSE",
+      "to": "Sn68"
+    },
+    {
+      "id": "L-CG-REUSE-Sup",
+      "kind": "supported_by",
+      "from": "CG-REUSE",
+      "to": "Sn73"
+    },
+    {
+      "id": "L-G7-Sn74",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn74"
+    },
+    {
+      "id": "L-Defeat-REUSE",
+      "kind": "challenges",
+      "from": "Sn74",
+      "to": "CG-REUSE"
+    },
+    {
+      "id": "L-G8-Sn75",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "Sn75"
+    },
+    {
+      "id": "L-G34-Sn76",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn76"
+    },
+    {
+      "id": "L-G34-Sn77",
+      "kind": "supported_by",
+      "from": "G34",
+      "to": "Sn77"
+    },
+    {
+      "id": "L-G3-Sn78",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn78"
+    },
+    {
+      "id": "L-G3-Sn79",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn79"
+    },
+    {
+      "id": "L-G26-Sn80",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn80"
+    },
+    {
+      "id": "L-G26-Sn51",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn51"
+    },
+    {
+      "id": "L-G27-Sn81",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn81"
+    },
+    {
+      "id": "L-CG-ADD1-S1",
+      "kind": "challenges",
+      "from": "CG-ADD1",
+      "to": "S1"
+    },
+    {
+      "id": "L-CG-REUSE-S1",
+      "kind": "challenges",
+      "from": "CG-REUSE",
+      "to": "S1"
+    }
+  ],
+  "authority_boundary": {
+    "domain_acceptance": false,
+    "external_authority": false
+  }
+}

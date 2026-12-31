@@ -1,0 +1,46 @@
+{
+  "format": "critx-domain-evaluation/hephaestus",
+  "evaluation_id": "domain-linux-server",
+  "title": "Synthetic Linux server service checks",
+  "data_origin": "synthetic",
+  "domain": {
+    "id": "linux-server",
+    "label": "Linux server service",
+    "description": "A typed profile for a bounded service-management review; no Linux host was executed."
+  },
+  "profile": {
+    "id": "system-service-baseline",
+    "label": "System service baseline",
+    "description": "Tailors checks to startup, health, restart policy, and operator context."
+  },
+  "question": "Would the named domain owner accept this synthetic service evidence for the bounded Linux deployment decision?",
+  "criteria": [
+    {"id":"startup-latency-ms","label":"Startup latency","kind":"numeric","unit":"ms","minimum":0.0,"maximum":60000.0,"categories":[],"max_bytes":null},
+    {"id":"health-endpoint-ok","label":"Health endpoint response","kind":"boolean","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":null},
+    {"id":"restart-policy","label":"Restart policy","kind":"category","unit":null,"minimum":null,"maximum":null,"categories":["on-failure","always","manual"],"max_bytes":null},
+    {"id":"operator-note","label":"Operator context note","kind":"text","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":512}
+  ],
+  "cases": [
+    {"id":"linux-service-baseline","label":"Baseline service","description":"Synthetic healthy-path service observations."},
+    {"id":"linux-service-fault","label":"Fault-path service","description":"Synthetic failure and missingness observations."}
+  ],
+  "records": [
+    {"id":"r-linux-baseline-startup","case_id":"linux-service-baseline","criterion_id":"startup-latency-ms","status":"complete","value":840.0,"note":null,"evidence_ids":["ev-linux"]},
+    {"id":"r-linux-baseline-health","case_id":"linux-service-baseline","criterion_id":"health-endpoint-ok","status":"complete","value":true,"note":null,"evidence_ids":["ev-linux"]},
+    {"id":"r-linux-baseline-restart","case_id":"linux-service-baseline","criterion_id":"restart-policy","status":"complete","value":"on-failure","note":null,"evidence_ids":["ev-linux"]},
+    {"id":"r-linux-baseline-note","case_id":"linux-service-baseline","criterion_id":"operator-note","status":"failed","value":null,"note":"journal excerpt unavailable in fixture","evidence_ids":["ev-linux"]},
+    {"id":"r-linux-fault-startup","case_id":"linux-service-fault","criterion_id":"startup-latency-ms","status":"missing","value":null,"note":"no second startup sample was captured","evidence_ids":["ev-linux"]},
+    {"id":"r-linux-fault-health","case_id":"linux-service-fault","criterion_id":"health-endpoint-ok","status":"complete","value":false,"note":null,"evidence_ids":["ev-linux"]},
+    {"id":"r-linux-fault-note","case_id":"linux-service-fault","criterion_id":"operator-note","status":"complete","value":"owner must confirm distribution and rollback boundary","note":null,"evidence_ids":["ev-linux"]}
+  ],
+  "exclusions": [
+    {"case_id":"linux-service-fault","criterion_id":"restart-policy","reason":"Policy observation is outside this bounded fixture and remains absent rather than inferred."}
+  ],
+  "evidence": [
+    {"id":"ev-linux","path":"examples/domain-linux-server.txt","sha256":"sha256:edb4b7e9a60962ba63bbf0cfa1424518ca0a597fb3c6e5f348f4df78e86c6d35","kind":"synthetic","subject":"domain-linux-server","source_locator":"example:linux-service-cells","provenance":"Repository synthetic fixture; no Linux host execution or deployment occurred.","record_ids":["r-linux-baseline-startup","r-linux-baseline-health","r-linux-baseline-restart","r-linux-baseline-note","r-linux-fault-startup","r-linux-fault-health","r-linux-fault-note"]}
+  ],
+  "extensions": [
+    {"namespace":"example.org","name":"tailoring","value":{"effects":["Uses service-manager startup and restart-policy concepts.","Requires a domain owner to confirm target distribution, unit policy, and rollback boundary."],"validation_executor":"Reports typed fixture cells and evidence digest; it does not execute Linux or decide service suitability."}},
+    {"namespace":"example.org","name":"owner_decision","value":{"domain_acceptance_question":"Is this evidence sufficient for the named deployment boundary?","executed_platform":false,"safety_claim":"not_claimed"}}
+  ]
+}

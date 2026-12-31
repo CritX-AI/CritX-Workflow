@@ -1,0 +1,35 @@
+{
+  "format": "critx.example-format-chain/1",
+  "title": "Inspect the conversions",
+  "files": [
+    {
+      "id": "needs",
+      "path": "needs.toml",
+      "role": "configuration"
+    },
+    {
+      "id": "source",
+      "path": "requirements.rst",
+      "role": "input"
+    },
+    {
+      "id": "view",
+      "path": "health.json",
+      "role": "output"
+    }
+  ],
+  "steps": [
+    {
+      "from": "source",
+      "to": "view",
+      "label": "Read needs",
+      "title": "Inspect the extracted requirement references",
+      "metrics": "index/regen-metrics.json",
+      "needs_config": "needs",
+      "trace": "index/regen-trace.json",
+      "command": [
+        "regen measure --from rst-needs --to json --input requirements.rst --destination health.json --capacity large --needs-config needs.toml --trace --output out/index"
+      ]
+    }
+  ]
+}

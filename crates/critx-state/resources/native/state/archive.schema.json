@@ -1,0 +1,20 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"critx-knowledge-archive/1",
+ "type":"object","additionalProperties":false,"required":["format","entry","revisions","content","restricted"],
+ "properties":{
+  "format":{"const":"critx-knowledge-archive/1"},"entry":{"$ref":"#/$defs/id"},"restricted":{"type":"boolean"},
+  "revisions":{"type":"object","minProperties":1,"maxProperties":4096,"propertyNames":{"$ref":"#/$defs/digest"},"additionalProperties":{"$ref":"#/$defs/entry"}},
+  "content":{"type":"object","maxProperties":4096,"propertyNames":{"$ref":"#/$defs/digest"},"additionalProperties":{"type":"string","maxLength":1048576}}
+ },
+ "$defs":{
+  "id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9_.-]+$","not":{"enum":[".",".."]}},"digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},"nullable_digest":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/digest"}]},"number":{"type":"integer","minimum":0,"maximum":18446744073709551615},"ref":{"type":"string","minLength":1,"maxLength":256,"pattern":"^[A-Za-z0-9_.:/@+=-]+$"},
+  "validity":{"type":"object","additionalProperties":false,"required":["not_before","expires","revoked"],"properties":{"not_before":{"$ref":"#/$defs/number"},"expires":{"$ref":"#/$defs/number"},"revoked":{"type":"boolean"}}},
+  "body":{"oneOf":[
+   {"type":"object","additionalProperties":false,"required":["kind","digest"],"properties":{"kind":{"const":"held"},"digest":{"$ref":"#/$defs/digest"}}},
+   {"type":"object","additionalProperties":false,"required":["kind","reference","digest"],"properties":{"kind":{"const":"external"},"reference":{"$ref":"#/$defs/ref"},"digest":{"$ref":"#/$defs/digest"}}}
+  ]},
+  "entry":{"type":"object","additionalProperties":false,"required":["id","revision","parents","kind","title","author","created","changed","sources","sensitivity","validity","body","supersedes","restored_from"],"properties":{
+   "id":{"$ref":"#/$defs/id"},"revision":{"type":"integer","minimum":1,"maximum":18446744073709551615},"parents":{"type":"array","maxItems":8,"uniqueItems":true,"items":{"$ref":"#/$defs/digest"}},"kind":{"enum":["observation","convention","question","decision_reference"]},"title":{"type":"string","minLength":1,"maxLength":512},"author":{"$ref":"#/$defs/id"},"created":{"$ref":"#/$defs/number"},"changed":{"$ref":"#/$defs/number"},"sources":{"type":"array","maxItems":256,"items":{"type":"object","additionalProperties":false,"required":["reference","digest"],"properties":{"reference":{"$ref":"#/$defs/ref"},"digest":{"$ref":"#/$defs/digest"}}}},"sensitivity":{"enum":["repository","restricted"]},"validity":{"$ref":"#/$defs/validity"},"body":{"$ref":"#/$defs/body"},"supersedes":{"$ref":"#/$defs/nullable_digest"},"restored_from":{"$ref":"#/$defs/nullable_digest"}
+  }}
+ }
+}

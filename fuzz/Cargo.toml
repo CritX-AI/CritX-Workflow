@@ -1,0 +1,38 @@
+[package]
+name = "workflow-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "SUL-1.0"
+
+[workspace]
+
+[package.metadata]
+cargo-fuzz = true
+
+[[bin]]
+name = "workflow-fuzz"
+path = "src/main.rs"
+test = false
+doc = false
+bench = false
+
+[dependencies]
+critx-protocol = { version = "=0.4.0", default-features = false, features = ["review"] }
+critx-workflow = { path = "../crates/critx-workflow", default-features = false, features = ["archive", "artifact-signing", "graph"] }
+critx-review = { path = "../crates/critx-review", features = ["store"] }
+critx-state = { path = "../crates/critx-state" }
+critx-context = { path = "../crates/critx-context" }
+critx-runners = { path = "../crates/critx-runners" }
+critx-wire = "=0.4.0"
+quick-xml = "=0.41.0"
+serde_json = "1"
+tempfile = "3"
+tar = "=0.4.45"
+zstd = "0.13"
+
+[profile.release]
+opt-level = 1
+codegen-units = 64
+lto = "off"
+panic = "abort"

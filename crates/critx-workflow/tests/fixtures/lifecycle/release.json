@@ -1,0 +1,60 @@
+{
+  "work_id": "product",
+  "id": "plan",
+  "objective": "Review the chapter.",
+  "domain_owner": "editor",
+  "scope": {
+    "subjects": [],
+    "outputs": [
+      "chapter.md",
+      "candidate.json",
+      "argument.json"
+    ],
+    "in": [
+      "chapter"
+    ],
+    "out": [],
+    "constraints": [],
+    "effects": [],
+    "reversibility": "Revert the chapter."
+  },
+  "criteria": [
+    {
+      "id": "AC-1",
+      "basis": "owner",
+      "condition": "The chapter is clear.",
+      "subject": "chapter.md",
+      "claim": "The heading names the subject.",
+      "checks": []
+    }
+  ],
+  "routes": [
+    {
+      "subject": "plan",
+      "author": "author",
+      "reviewer": "critic"
+    },
+    {
+      "subject": "delivery",
+      "author": "author",
+      "reviewer": "reviewer"
+    }
+  ],
+  "cells": [
+    {
+      "id": "portable",
+      "suite": "portable@1",
+      "units": [
+        "lib",
+        "cli"
+      ],
+      "target": "linux",
+      "features": []
+    }
+  ],
+  "release": {
+    "candidate": "candidate.json",
+    "argument": "argument.json",
+    "scope": "product"
+  }
+}

@@ -1,0 +1,4 @@
+id = "claude-plan-binding"
+unit = "claude-code"
+host = "claude-code"
+operation = "PostToolUse"

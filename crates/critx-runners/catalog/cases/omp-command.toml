@@ -1,0 +1,4 @@
+id = "omp-command"
+unit = "omp"
+host = "omp"
+operation = "list-commands"

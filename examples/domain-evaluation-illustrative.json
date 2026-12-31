@@ -1,0 +1,163 @@
+{
+  "format": "critx-domain-evaluation/hephaestus",
+  "evaluation_id": "domain-evaluation-illustrative",
+  "title": "Neutral typed-domain example",
+  "data_origin": "synthetic",
+  "domain": {
+    "id": "workflow-observation",
+    "label": "Workflow observation",
+    "description": "A neutral example of criteria tailored to one workflow domain."
+  },
+  "profile": {
+    "id": "starter",
+    "label": "Starter profile",
+    "description": "Shows numeric, boolean, category, and text criterion contracts."
+  },
+  "question": "Which declared workflow observations are available for this illustrative case set?",
+  "criteria": [
+    {
+      "id": "latency-ms",
+      "label": "Latency",
+      "kind": "numeric",
+      "unit": "ms",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "categories": [],
+      "max_bytes": null
+    },
+    {
+      "id": "reviewed",
+      "label": "Reviewed",
+      "kind": "boolean",
+      "unit": null,
+      "minimum": null,
+      "maximum": null,
+      "categories": [],
+      "max_bytes": null
+    },
+    {
+      "id": "path-kind",
+      "label": "Path kind",
+      "kind": "category",
+      "unit": null,
+      "minimum": null,
+      "maximum": null,
+      "categories": ["direct", "recovered"],
+      "max_bytes": null
+    },
+    {
+      "id": "note",
+      "label": "Context note",
+      "kind": "text",
+      "unit": null,
+      "minimum": null,
+      "maximum": null,
+      "categories": [],
+      "max_bytes": 256
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-a",
+      "label": "Case A",
+      "description": "Illustrative complete and failed records."
+    },
+    {
+      "id": "case-b",
+      "label": "Case B",
+      "description": "Illustrative missing, excluded, and absent cells."
+    }
+  ],
+  "records": [
+    {
+      "id": "r-a-latency",
+      "case_id": "case-a",
+      "criterion_id": "latency-ms",
+      "status": "complete",
+      "value": 42.5,
+      "note": null,
+      "evidence_ids": ["ev-domain"]
+    },
+    {
+      "id": "r-a-reviewed",
+      "case_id": "case-a",
+      "criterion_id": "reviewed",
+      "status": "complete",
+      "value": true,
+      "note": null,
+      "evidence_ids": ["ev-domain"]
+    },
+    {
+      "id": "r-a-path",
+      "case_id": "case-a",
+      "criterion_id": "path-kind",
+      "status": "complete",
+      "value": "direct",
+      "note": null,
+      "evidence_ids": ["ev-domain"]
+    },
+    {
+      "id": "r-a-note",
+      "case_id": "case-a",
+      "criterion_id": "note",
+      "status": "failed",
+      "value": null,
+      "note": "Illustrative text capture failed; retain the failure.",
+      "evidence_ids": ["ev-domain"]
+    },
+    {
+      "id": "r-b-latency",
+      "case_id": "case-b",
+      "criterion_id": "latency-ms",
+      "status": "missing",
+      "value": null,
+      "note": "No illustrative latency was recorded.",
+      "evidence_ids": ["ev-domain"]
+    },
+    {
+      "id": "r-b-reviewed",
+      "case_id": "case-b",
+      "criterion_id": "reviewed",
+      "status": "complete",
+      "value": false,
+      "note": null,
+      "evidence_ids": ["ev-domain"]
+    }
+  ],
+  "exclusions": [
+    {
+      "case_id": "case-b",
+      "criterion_id": "path-kind",
+      "reason": "Excluded from this illustrative profile; no path observation was requested."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-domain",
+      "path": "examples/domain-evaluation-illustrative.txt",
+      "sha256": "sha256:563e8b499030c0df577264a2b3590afb1312dc68cc4d9d13678c0e044d9db79a",
+      "kind": "synthetic",
+      "subject": "domain-evaluation-illustrative",
+      "source_locator": "example:domain-cells",
+      "provenance": "Repository fixture bytes; illustrative only.",
+      "record_ids": [
+        "r-a-latency",
+        "r-a-reviewed",
+        "r-a-path",
+        "r-a-note",
+        "r-b-latency",
+        "r-b-reviewed"
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "namespace": "example.org",
+      "name": "display_hint",
+      "value": {
+        "emphasis": "retain-statuses",
+        "version": 1
+      }
+    }
+  ]
+}

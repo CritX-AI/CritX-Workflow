@@ -1,0 +1,19 @@
+{
+  "format": "critx-review-lens/hephaestus",
+  "id": "byte-correspondence-lens",
+  "label": "Byte correspondence",
+  "review": {
+    "path": "examples/review-lens-input.json",
+    "sha256": "sha256:d17a76007b3d4104cfa68b8bfbcd73549410b5dc44b1f13f109ad502dfb44941"
+  },
+  "purpose": "byte-correspondence",
+  "selected_units": [
+    "binding-integrity"
+  ],
+  "omitted_units": [
+    {
+      "id": "full-population-presentation",
+      "reason": "Outside the declared byte-correspondence purpose; retained in the full review and assessment denominator."
+    }
+  ]
+}

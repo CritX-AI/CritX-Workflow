@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="medp-title medp-desc">
+<title id="medp-title">A quiet scanner, and a frame with the wrong name</title>
+<desc id="medp-desc">A picture-book preview of a portable brain scanner at the bedside. A large floating data frame carries an amber diamond label, while its matching study token is round. The mismatch invites the acquisition-integrity story. Abstract marks are not diagnostic imagery.</desc>
+<defs>
+ <radialGradient id="medp-bg" cx=".41" cy=".48" r=".8"><stop stop-color="#2c3c55"/><stop offset=".68" stop-color="#152138"/><stop offset="1" stop-color="#0b1426"/></radialGradient>
+ <linearGradient id="medp-shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9dcef"/><stop offset="1" stop-color="#7888b0"/></linearGradient>
+ <linearGradient id="medp-blanket" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8dc7d0"/><stop offset="1" stop-color="#527b97"/></linearGradient>
+</defs>
+<rect width="1000" height="600" rx="24" fill="url(#medp-bg)"/>
+<ellipse cx="434" cy="477" rx="316" ry="39" fill="#071120" opacity=".55"/>
+<path d="M354 365 442 338 745 379 698 416 357 389Z" fill="#b3c7d2"/>
+<path d="M359 384 698 416V434L359 403Z" fill="#536b89"/>
+<path d="M440 402V463M691 432V485" stroke="#6e8ba5" stroke-width="13" stroke-linecap="round"/>
+<g fill="#14243b" stroke="#819eb9" stroke-width="6"><circle cx="440" cy="479" r="15"/><circle cx="691" cy="498" r="15"/></g>
+<path d="M376 354Q401 327 436 333L481 350 590 352Q674 360 720 384L691 407 393 376Z" fill="url(#medp-blanket)"/>
+<path d="M482 345 500 379M580 357 607 391" stroke="#b9dce1" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+<path d="M177 176Q176 153 204 143L246 127Q267 122 289 126L395 142Q425 147 436 177L451 220 404 244Z" fill="#a7b1cd"/>
+<path d="M402 203 451 220V430Q451 451 423 466L398 475Z" fill="#536993"/>
+<path d="M177 181Q177 160 203 164L377 187Q408 192 408 223V436Q408 461 379 456L202 431Q177 427 177 403Z" fill="url(#medp-shell)"/>
+<path d="M189 432 380 458 434 441 452 459 393 486 184 456Z" fill="#3c5379"/>
+<ellipse cx="341" cy="306" rx="76" ry="104" fill="#bdb6df"/>
+<ellipse cx="350" cy="307" rx="60" ry="85" fill="#14253d"/>
+<path d="M319 237C289 270 290 336 316 365" stroke="#d8cff2" stroke-width="5" stroke-opacity=".5" stroke-linecap="round" fill="none"/>
+<ellipse cx="359" cy="312" rx="24" ry="31" transform="rotate(-11 359 312)" fill="#c8b3aa"/>
+<path d="M336 305Q336 279 357 278Q377 279 383 293Q368 283 349 292L343 311Z" fill="#656473"/>
+<path d="M376 308 384 315 377 320" fill="none" stroke="#8c797a" stroke-width="2"/>
+<path d="M345 343 368 337 403 351 391 364 355 357Z" fill="#b3c4cf"/>
+<path d="M204 204V316" stroke="#61779d" stroke-width="10" stroke-linecap="round"/>
+<circle cx="204" cy="222" r="6" fill="#a6eadf"/>
+<g fill="#122039" stroke="#8a9ebc" stroke-width="5"><circle cx="215" cy="472" r="14"/><circle cx="378" cy="497" r="14"/></g>
+<!-- A single large clue is designed for the preview rather than a miniature dashboard. -->
+<path d="M433 216Q489 156 600 173" fill="none" stroke="#84cfdb" stroke-width="3" stroke-dasharray="11 11"/>
+<g transform="translate(695 208) rotate(8)">
+ <rect x="-76" y="-103" width="152" height="206" rx="24" fill="#25364e" stroke="#acb9d5" stroke-width="3"/>
+ <path d="M-49 28-27 4-5 31 18-25 47 15" fill="none" stroke="#bcc7e5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M42-126 70-98 42-70 14-98Z" fill="#f0bb86" stroke="#ffdeb7" stroke-width="3"/>
+</g>
+<g transform="translate(825 393) rotate(-8)"><path d="M-43-42H31L43-29V44H-43Z" fill="#1b2f45" stroke="#86cbd2" stroke-width="2.5"/><circle cy="-12" r="13" fill="#a2e3d9"/><path d="M-19 17H19M-12 29H12" stroke="#6e9cad" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M730 324Q761 357 791 366" fill="none" stroke="#a8a8c4" stroke-width="2" stroke-dasharray="3 8"/>
+</svg>

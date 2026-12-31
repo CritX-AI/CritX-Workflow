@@ -1,0 +1,24 @@
+/* Decorative separators: content and reading order never depend on these rules.
+   data-rule-fade: both (default), left-only, right-only, none.
+   Only an explicit data-rule-boundary ancestor participates in edge detection.
+   Declare known flush edges with data-rule-flush="left|right|both" for no-JS use. */
+.cx-rule { --rule-left-alpha: 0; --rule-right-alpha: 0; --rule-fade-size: min(24%, 8rem); position: relative; display: grid; align-items: center; inline-size: 100%; min-inline-size: 0; block-size: 1px; pointer-events: none; mask-image: linear-gradient(to right, rgb(0 0 0 / var(--rule-left-alpha)), #000 var(--rule-fade-size), #000 calc(100% - var(--rule-fade-size)), rgb(0 0 0 / var(--rule-right-alpha))); }
+.cx-rule[data-rule-fade="left-only"] { --rule-right-alpha: 1; }
+.cx-rule[data-rule-fade="right-only"] { --rule-left-alpha: 1; }
+.cx-rule[data-rule-fade="none"] { --rule-left-alpha: 1; --rule-right-alpha: 1; }
+.cx-rule:is([data-rule-flush="left"], [data-rule-flush="both"], [data-rule-touch="left"], [data-rule-touch="both"]) { --rule-left-alpha: 1; }
+.cx-rule:is([data-rule-flush="right"], [data-rule-flush="both"], [data-rule-touch="right"], [data-rule-touch="both"]) { --rule-right-alpha: 1; }
+.cx-rule:not([data-rule-kind]), .cx-rule[data-rule-kind="seam"] { background: var(--gradient-seam); }
+.cx-rule[data-rule-kind="interlace"] { block-size: auto; aspect-ratio: 600 / 64; }
+.cx-rule[data-rule-kind="interlace"] svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; fill: none; stroke: var(--context-ink); stroke-width: 1; }
+.cx-rule[data-rule-kind="interlace"] path { vector-effect: non-scaling-stroke; }
+.cx-rule[data-rule-kind="interval"] { block-size: 80px; grid-template-columns: minmax(24px, 1fr) auto minmax(24px, 1fr); gap: 1rem; }
+.cx-rule[data-rule-kind="interval"]::before, .cx-rule[data-rule-kind="interval"]::after { content: ''; inline-size: min(100%, 5rem); block-size: 3px; background: radial-gradient(circle, var(--context-ink) 1px, transparent 1.5px) left center / 9px 3px repeat-x; }
+.cx-rule[data-rule-kind="interval"]::after { justify-self: end; }
+.cx-rule[data-rule-kind="interval"] > span { max-inline-size: 32ch; color: var(--dim); text-align: center; font-size: .8125rem; }
+@media (forced-colors: active), print {
+  .cx-rule { mask-image: none; }
+  .cx-rule:not([data-rule-kind]), .cx-rule[data-rule-kind="seam"] { background: currentColor; }
+  .cx-rule[data-rule-kind="interlace"] svg, .cx-rule[data-rule-kind="interlace"] path { stroke: currentColor; }
+  .cx-rule[data-rule-kind="interval"]::before, .cx-rule[data-rule-kind="interval"]::after { background: none; border-block-start: 1px dotted currentColor; }
+}

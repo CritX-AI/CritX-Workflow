@@ -1,0 +1,24 @@
+{
+  "schema": "regen.local-build-progress/1",
+  "stream_id": "example-product-progress",
+  "sequence": 1,
+  "predecessor": null,
+  "target_release": "2.0.0",
+  "observed_at": "2025-01-01T00:00:00Z",
+  "phase": "architecture-review",
+  "interfaces": {
+    "state": "draft",
+    "frozen_bindings": []
+  },
+  "finalized_build": null,
+  "latest_attempt": null,
+  "authority": {
+    "implementation_acceptance": "not_recorded",
+    "domain_acceptance": "not_recorded",
+    "publication": "not_authorized"
+  },
+  "notes": [
+    "Synthetic draft predecessor; no implementation build has been qualified.",
+    "Frozen interface bindings will be recorded in a later sequence."
+  ]
+}

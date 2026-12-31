@@ -1,0 +1,46 @@
+{
+  "format": "critx-domain-evaluation/hephaestus",
+  "evaluation_id": "domain-rtos-safety-mcu",
+  "title": "Synthetic RTOS safety-critical MCU profile",
+  "data_origin": "synthetic",
+  "domain": {
+    "id": "rtos-safety-critical-mcu",
+    "label": "RTOS safety-critical MCU",
+    "description": "A typed profile for bounded loop jitter, watchdog, fault reaction, and trace observations; no RTOS, MCU, board, or toolchain was executed."
+  },
+  "profile": {
+    "id": "mcu-control-loop-watchdog",
+    "label": "MCU control loop and watchdog",
+    "description": "Tailors checks to embedded timing and fault response while leaving target selection, assurance applicability, and acceptance to the domain owner."
+  },
+  "question": "Has the named embedded-systems owner determined whether this synthetic evidence is sufficient for the bounded MCU safety decision?",
+  "criteria": [
+    {"id":"control-loop-jitter-us","label":"Control-loop jitter","kind":"numeric","unit":"us","minimum":0.0,"maximum":500.0,"categories":[],"max_bytes":null},
+    {"id":"watchdog-configured","label":"Watchdog configuration","kind":"boolean","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":null},
+    {"id":"fault-reaction","label":"Fault reaction","kind":"category","unit":null,"minimum":null,"maximum":null,"categories":["safe-state","reset","unverified"],"max_bytes":null},
+    {"id":"trace-note","label":"Trace context note","kind":"text","unit":null,"minimum":null,"maximum":null,"categories":[],"max_bytes":1024}
+  ],
+  "cases": [
+    {"id":"rtos-nominal","label":"Nominal loop","description":"Synthetic nominal embedded-loop observations."},
+    {"id":"rtos-watchdog-fault","label":"Watchdog fault","description":"Synthetic watchdog fault observations with hardware trace missingness."}
+  ],
+  "records": [
+    {"id":"r-rtos-nominal-jitter","case_id":"rtos-nominal","criterion_id":"control-loop-jitter-us","status":"complete","value":42.0,"note":null,"evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-nominal-watchdog","case_id":"rtos-nominal","criterion_id":"watchdog-configured","status":"complete","value":true,"note":null,"evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-nominal-reaction","case_id":"rtos-nominal","criterion_id":"fault-reaction","status":"complete","value":"safe-state","note":null,"evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-nominal-trace","case_id":"rtos-nominal","criterion_id":"trace-note","status":"complete","value":"synthetic trace shape only; no hardware timing claim","note":null,"evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-fault-jitter","case_id":"rtos-watchdog-fault","criterion_id":"control-loop-jitter-us","status":"missing","value":null,"note":"fault-injection timing was not captured","evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-fault-watchdog","case_id":"rtos-watchdog-fault","criterion_id":"watchdog-configured","status":"complete","value":false,"note":null,"evidence_ids":["ev-rtos"]},
+    {"id":"r-rtos-fault-reaction","case_id":"rtos-watchdog-fault","criterion_id":"fault-reaction","status":"failed","value":null,"note":"fault-reaction trace was not available for this fixture","evidence_ids":["ev-rtos"]}
+  ],
+  "exclusions": [
+    {"case_id":"rtos-watchdog-fault","criterion_id":"trace-note","reason":"Hardware trace is excluded until the owner selects a target board and environment-specific validation procedure."}
+  ],
+  "evidence": [
+    {"id":"ev-rtos","path":"examples/domain-rtos-safety-mcu.txt","sha256":"sha256:40ced5dbf1dd4b49fe11384ab26f0ab7caf1e9cc0d9ac472bdb58d3ee3007b8c","kind":"synthetic","subject":"domain-rtos-safety-mcu","source_locator":"example:rtos-mcu-cells","provenance":"Repository synthetic fixture; no RTOS, MCU, board, toolchain execution, hazard determination, or safety certification occurred.","record_ids":["r-rtos-nominal-jitter","r-rtos-nominal-watchdog","r-rtos-nominal-reaction","r-rtos-nominal-trace","r-rtos-fault-jitter","r-rtos-fault-watchdog","r-rtos-fault-reaction"]}
+  ],
+  "extensions": [
+    {"namespace":"example.org","name":"tailoring","value":{"effects":["Uses control-loop jitter, watchdog, fault-reaction, and trace concepts.","Requires an embedded-systems owner to define target MCU/RTOS/toolchain, hazard boundary, applicable assurance standard, and hardware-in-the-loop validation."],"validation_executor":"Reports typed fixture cells and evidence digest; it does not execute an RTOS or decide embedded safety suitability."}},
+    {"namespace":"example.org","name":"owner_decision","value":{"domain_acceptance_question":"Has the embedded-systems owner accepted this evidence for the selected MCU safety boundary?","assurance_standards":"Owner must determine applicability and edition of IEC 61508, ISO 26262, DO-178C, or another applicable standard; no compliance or certification claim is made.","executed_platform":false,"safety_claim":"not_claimed"}}
+  ]
+}

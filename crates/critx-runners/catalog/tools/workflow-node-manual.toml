@@ -1,0 +1,11 @@
+id = "workflow-node-manual"
+tool = "node@installed"
+executable = "node"
+argv = ["--check", "docs/assets/workflow.js"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"

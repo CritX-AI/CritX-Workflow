@@ -1,0 +1,135 @@
+[portable]
+suites = ["json-keys"]
+targets = ["host"]
+
+[native]
+suites = ["native-sample"]
+targets = ["suite-targets"]
+
+[json-keys]
+suites = ["json-keys"]
+targets = ["suite-targets"]
+
+[cert-cli]
+suites = ["cert-cli"]
+targets = ["suite-targets"]
+
+[cert-combined]
+suites = ["cert-combined"]
+targets = ["suite-targets"]
+
+[cert-library]
+suites = ["cert-library"]
+targets = ["suite-targets"]
+
+[cert-mcp]
+suites = ["cert-mcp"]
+targets = ["suite-targets"]
+
+[clippy-fixture]
+suites = ["clippy-fixture"]
+targets = ["suite-targets"]
+
+[critx-engine-files-ledger]
+suites = ["critx-engine-files-ledger"]
+targets = ["suite-targets"]
+
+[critx-state-files-receiver-state]
+suites = ["critx-state-files-receiver-state"]
+targets = ["suite-targets"]
+
+[foundation]
+suites = ["foundation"]
+targets = ["suite-targets"]
+
+[infrastructure-smoke]
+suites = ["infrastructure-smoke"]
+targets = ["suite-targets"]
+
+[json-syntax]
+suites = ["json-syntax"]
+targets = ["suite-targets"]
+
+[mapping-library]
+suites = ["mapping-library"]
+targets = ["suite-targets"]
+
+[mapping-render]
+suites = ["mapping-render"]
+targets = ["suite-targets"]
+
+[regen-default]
+suites = ["regen-default"]
+targets = ["suite-targets"]
+
+[regen-minimal]
+suites = ["regen-minimal"]
+targets = ["suite-targets"]
+
+[regen-node]
+suites = ["regen-node"]
+targets = ["suite-targets"]
+
+[regen-python]
+suites = ["regen-python"]
+targets = ["suite-targets"]
+
+[regen-requirements]
+suites = ["regen-requirements"]
+targets = ["suite-targets"]
+
+[regen-requirements-cli]
+suites = ["regen-requirements-cli"]
+targets = ["suite-targets"]
+
+[review-base]
+suites = ["review-base"]
+targets = ["suite-targets"]
+
+[review-render]
+suites = ["review-render"]
+targets = ["suite-targets"]
+
+[review-store]
+suites = ["review-store"]
+targets = ["suite-targets"]
+
+[review-studio]
+suites = ["review-studio"]
+targets = ["suite-targets"]
+
+[workflow-cli]
+suites = ["workflow-cli"]
+targets = ["suite-targets"]
+
+[workflow-combined]
+suites = ["workflow-combined"]
+targets = ["suite-targets"]
+
+[workflow-default-build]
+suites = ["workflow-default-build"]
+targets = ["suite-targets"]
+
+[workflow-durable]
+suites = ["workflow-durable"]
+targets = ["suite-targets"]
+
+[workflow-library]
+suites = ["workflow-library"]
+targets = ["suite-targets"]
+
+[workflow-mcp]
+suites = ["workflow-mcp"]
+targets = ["suite-targets"]
+
+[workflow-node]
+suites = ["workflow-node"]
+targets = ["suite-targets"]
+
+[workflow-runner]
+suites = ["workflow-runner"]
+targets = ["suite-targets"]
+
+[workflow-shared]
+suites = ["workflow-shared"]
+targets = ["suite-targets"]

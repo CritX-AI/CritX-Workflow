@@ -1,0 +1,12 @@
+id = "test"
+tool = "cargo@installed"
+executable = "cargo"
+argv = ["nextest", "run", "--all-targets", "{common}", "--config-file", "{config}", "--profile", "ci", "--test-threads", "2", "--no-tests=fail", "--retries", "0", "--no-fail-fast"]
+data_only = false
+reader = "nextest-junit"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = ".test-chain-nextest/ci/junit.xml", dialect = "nextest-junit" } }
+target = "native"
+members = "discover/report"

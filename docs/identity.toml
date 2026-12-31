@@ -1,0 +1,229 @@
+short_name = "Workflow"
+release_name = "Hephaestus"
+home_label = "Hephaestus workflow documentation home"
+nav_title = "Workflow documentation"
+slogan = "Forging trust into autonomous workflows."
+source_url = "https://github.com/CritX-AI/CritX-Workflow"
+online_url = "https://critx.ai/workflow/"
+route_prefix = "/workflow"
+logo_label = "Hephaestus: routed integrated forge"
+animated_asset = "hephaestus-animated.svg"
+static_asset = "hephaestus-static.svg"
+mono_asset = "hephaestus-mono.svg"
+favicon_asset = "hephaestus-favicon.svg"
+theme = "hephaestus"
+# The page that holds the glossary (:::glossary): term references and term help lead to its entries.
+glossary_page = "glossary"
+
+# Release metadata for consumers of the shared identity.
+[[versions]]
+label = "Hephaestus suite"
+value = "0.1.0"
+
+[[versions]]
+label = "Workflow packages"
+value = "0.2.0"
+
+[[related]]
+label = "CERT manual"
+url = "https://critx.ai/cert/"
+
+[[related]]
+label = "CritX guidelines"
+url = "https://critx.ai/guidelines/"
+
+[[related]]
+label = "CritX foundation"
+url = "https://critx.ai/foundation/"
+
+[[nav_group]]
+id = "start"
+label = "Plan and challenge"
+icon = "carbon-compass"
+pictogram = "carbon-pictogram-flow"
+
+[[nav]]
+id = "overview"
+label = "Overview"
+route = ""
+group = "start"
+
+[[nav]]
+id = "getting-started"
+label = "Set up a project"
+route = "getting-started"
+group = "start"
+
+[[nav]]
+id = "verification-routes"
+label = "Verification routes for C, C++, and Rust"
+route = "verification-routes"
+group = "start"
+
+[[nav]]
+id = "workflows"
+label = "Choose a profile, evidence, and checks"
+route = "workflows"
+group = "start"
+
+[[nav]]
+id = "assurance-driven-development"
+label = "Assurance-driven development"
+route = "assurance-driven-development"
+group = "start"
+
+[[nav_group]]
+id = "host"
+label = "Agentic workflow enhancements"
+icon = "carbon-concept"
+pictogram = "carbon-pictogram-network"
+
+[[nav]]
+id = "context"
+label = "Lossless context management"
+route = "context"
+group = "host"
+
+[[nav]]
+id = "repo-graph"
+label = "Repository graphs"
+route = "repo-graph"
+group = "host"
+
+[[nav]]
+id = "agents"
+label = "Cross-provider delegation"
+route = "agents"
+group = "host"
+
+[[nav]]
+id = "host-install"
+label = "Harness optimizations and host install"
+route = "host-install"
+group = "host"
+
+[[nav]]
+id = "infrastructure"
+label = "Provision runners and infrastructure"
+route = "infrastructure"
+group = "host"
+
+[[nav_group]]
+id = "finish"
+label = "Verify, review, and hand over"
+icon = "carbon-checkmark-outline"
+pictogram = "carbon-pictogram-verify"
+
+[[nav]]
+id = "change-review"
+label = "Review the delivery"
+route = "change-review"
+group = "finish"
+
+[[nav]]
+id = "evidence"
+label = "Examine runs and decisions"
+route = "evidence"
+group = "finish"
+
+[[nav]]
+id = "handoff"
+label = "Hand over evidence across tools"
+route = "handoff"
+group = "finish"
+
+[[nav]]
+id = "package"
+label = "Distribute and repeat checks"
+route = "package"
+group = "finish"
+
+[[nav]]
+id = "archive"
+label = "Archive a delivery"
+route = "archive"
+group = "finish"
+
+[[nav_group]]
+id = "worked"
+label = "Worked engineering cases"
+icon = "carbon-tools"
+pictogram = "carbon-pictogram-tools"
+
+[[nav]]
+id = "examples"
+label = "Engineering projects"
+route = "examples"
+group = "worked"
+
+[[nav]]
+id = "integrations"
+label = "Open-source integrations"
+route = "integrations"
+group = "worked"
+
+[[nav_group]]
+id = "system"
+label = "Architecture and assurance"
+icon = "carbon-code"
+pictogram = "carbon-pictogram-system"
+
+[[nav]]
+id = "architecture"
+label = "Architecture and dependencies"
+route = "architecture"
+group = "system"
+
+[[nav]]
+id = "product-case"
+label = "Assess Workflow for your project"
+route = "product-case"
+group = "system"
+
+[[nav]]
+id = "crates"
+label = "Build features by platform"
+route = "crates"
+group = "system"
+
+[[nav]]
+id = "manuals"
+label = "Generate offline manuals"
+route = "manuals"
+group = "system"
+
+[[nav_group]]
+id = "read"
+label = "Reference and glossary"
+icon = "carbon-book"
+pictogram = "carbon-pictogram-data"
+
+[[nav]]
+id = "cli-and-mcp"
+label = "Assurance commands and MCP"
+route = "cli-and-mcp"
+group = "read"
+
+[[nav]]
+id = "reference"
+label = "Follow the records"
+route = "reference"
+group = "read"
+
+[[nav]]
+id = "other-commands"
+label = "Release recovery and other commands"
+route = "other-commands"
+group = "read"
+
+[[nav]]
+id = "glossary"
+label = "Glossary"
+route = "glossary"
+group = "read"
+
+[[nav]]
+id = "contributing"
+label = "Propose a change"
+route = "contributing"
+group = "read"

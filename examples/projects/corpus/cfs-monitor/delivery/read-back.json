@@ -1,0 +1,15 @@
+{
+  "source": "a882610cd282660c1dc457ee8b4d128f567811767d100812987833a1e1089017",
+  "rows": 596,
+  "fields": [
+    "Summary",
+    "Requirement ID",
+    "Description",
+    "Requirement Rationale"
+  ],
+  "equal_fields_per_delivery": 2384,
+  "deliveries": {
+    "rows.rst": "29a93f0ec3078227d335efbd0eab070fdc2e62d3bae463c9494f024d2020b780",
+    "rows.reqif": "046164bbcae13ca38e330fc04671b191d5e466e1bb01a158abcebbeb2ea0ff98"
+  }
+}

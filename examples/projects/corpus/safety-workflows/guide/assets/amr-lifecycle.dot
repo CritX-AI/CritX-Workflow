@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=TB,bgcolor="transparent",pad=0.18,nodesep=0.32,ranksep=0.40];
+      node [shape=box,style="rounded,filled",fillcolor="#edf3f4",color="#c8d6db",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.12",fontcolor="#17333f"];
+      edge [color="#607983",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10,fontcolor="#425d69"]; 
+ needs [label="Needs and operating domain"];
+ design [label="Architecture and implementation"];
+ validate [label="Verification and site validation"];
+ assess [label="Independent assessment"];
+ release [label="Signed release and deployment"];
+ maintain [label="Maintenance and field change"];
+ retire [label="Decommission
+Revoke • erase • recycle"];
+ public [label="Public indicators and decision history",fillcolor="#f6ecd5"];
+ needs -> design; design -> validate; validate -> assess;
+ assess -> release; release -> maintain; maintain -> retire;
+ maintain -> needs [label="new condition",style=dashed];
+ assess -> public; maintain -> public; retire -> public;
+}

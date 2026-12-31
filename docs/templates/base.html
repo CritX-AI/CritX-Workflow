@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="{{ language.code }}" class="cx-brand cx-type dark" data-theme="dark" data-reading-default-theme="dark" data-context="{{ docs_theme }}" data-site-runtime="static">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ page.title }} — {{ project.title }}</title><meta name="description" content="{{ page.description }}">
+<meta name="color-scheme" content="dark">
+{% if page.data.offline %}{% set docs_assets = page.data.offline_root %}{% set nav_root = page.data.offline_root %}{% set nav_leaf = "/index.html" %}{% set nav_home = page.data.offline_root ~ "index.html" %}{% else %}{% set docs_assets = site_root ~ "assets/" %}{% set nav_root = site_root %}{% set nav_leaf = "/" %}{% set nav_home = site_root %}{% endif %}
+<script src="{{ docs_assets }}reading-theme.js"></script>
+<script src="{{ docs_assets }}regen-search.js" defer></script>
+<link rel="icon" href="{{ docs_assets }}{{ docs_favicon_asset }}" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="{{ docs_assets }}regen-fonts.css">
+<link rel="stylesheet" href="{{ docs_assets }}doc-brand.css">
+<link rel="stylesheet" href="{{ docs_assets }}workflow.css">
+<link rel="stylesheet" href="{{ docs_assets }}structured-docs.css">
+<link rel="stylesheet" href="{{ docs_assets }}regen-viewport.css">
+<link rel="stylesheet" href="{{ docs_assets }}regen-showcase.css">
+<link rel="stylesheet" href="{{ docs_assets }}regen-diagram.css">
+<link rel="stylesheet" href="{{ docs_assets }}regen-syntax.css">
+<link rel="stylesheet" href="{{ docs_assets }}regen-exploration.css">
+{% if page.data.flagship is defined %}
+<link rel="stylesheet" href="{{ docs_assets }}regen-explorer.css">
+<link rel="stylesheet" href="{{ docs_assets }}projects.css">
+<script src="{{ docs_assets }}regen-explorer.js" defer></script>
+<script src="{{ docs_assets }}projects.js" defer></script>
+{% if page.data.docs_project.acts is defined %}
+<link rel="stylesheet" href="{{ docs_assets }}stories.css">
+<script src="{{ docs_assets }}stories.js" defer></script>
+{% endif %}
+{% endif %}
+{% if page.data.terms is defined and page.data.terms %}<link rel="stylesheet" href="{{ docs_assets }}regen-terms.css">{% endif %}
+{% if not page.data.offline %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="{% if page.data.nav == 'overview' %}website{% else %}article{% endif %}">
+<meta property="og:site_name" content="CritX.AI">
+<meta property="og:title" content="{{ page.title }} — {{ docs_short_name }} | CritX.AI">
+<meta name="twitter:title" content="{{ page.title }} — {{ docs_short_name }} | CritX.AI">
+<meta property="og:description" content="{{ page.description }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ docs_online_url }}assets/argent-manual/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ docs_logo_label }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ docs_online_url }}assets/argent-manual/social-preview.png">
+<meta name="twitter:image:alt" content="{{ docs_logo_label }}">
+{% endif %}
+{% if page.data.docs_stylesheet_url %}<link rel="stylesheet" href="{{ page.data.docs_stylesheet_url }}">{% endif %}
+</head>
+<body class="workflow-doc cx-ui{% if page.data.offline %} workflow-doc--offline{% endif %}" data-page="workflow" data-nav-group="{{ page.data.docs_nav_group | default(value='') }}">
+<a class="skip-link" href="#main">Skip to content</a>
+{{ docs_icon_sprite | safe }}
+<header class="doc-masthead">
+<div class="doc-masthead__inner">
+<div class="doc-masthead__identity">
+<a class="doc-brand" href="https://critx.ai/" aria-label="CritX.AI home">
+<img class="doc-brand__silver" src="{{ docs_assets }}identity/r1.svg" width="36" height="36" alt="">
+<img class="doc-brand__paper" src="{{ docs_assets }}identity/r1-paper.svg" width="36" height="36" alt="">
+</a>
+<a class="release-lockup" href="{{ nav_home }}" aria-label="{{ docs_home_label }}">
+<picture class="release-lockup__art"><source media="print, (forced-colors: active)" srcset="{{ docs_assets }}identity/{{ docs_mono_asset }}"><img src="{{ docs_assets }}identity/{{ docs_static_asset }}" data-doc-logo-src="{{ docs_assets }}identity/{{ docs_animated_asset }}" width="44" height="44" alt=""></picture>
+<span class="release-lockup__copy"><span class="release-name type-wordmark">{{ docs_release_stem }}{% if docs_release_exponent %}<sup>{{ docs_release_exponent }}</sup>{% endif %}</span> <span class="release-lockup__product">{{ docs_short_name }} documentation</span></span>
+</a>
+</div>
+{% set docs_root = nav_root %}
+<form class="guide-search" data-guide-search hidden role="search" data-search-index="{{ docs_root }}assets/regen-search-data.js" data-page="{{ page.data.route }}" data-root="{{ docs_root }}">
+<label class="visually-hidden" for="guide-search">Search {{ docs_short_name }} documentation</label>
+<input id="guide-search" type="search" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Search the guide" aria-controls="search-results" aria-describedby="guide-search-help">
+<svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-search"/></svg>
+<kbd aria-hidden="true">/</kbd>
+<span id="guide-search-help" class="visually-hidden">Press / to search, the arrow keys to select a passage and Escape to clear.</span>
+<div id="search-results" hidden>
+<div class="guide-search__tools">
+<span role="status" aria-live="polite"></span>
+<button type="button" data-prev hidden>Previous</button>
+<button type="button" data-next hidden>Next</button>
+<button type="button" data-close>Close</button>
+</div>
+<ol></ol>
+</div>
+</form>
+<details class="doc-reading" data-reading-controls hidden>
+<summary><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-settings"/></svg><span>Reading options</span></summary>
+<form class="doc-reading-options">
+<label for="doc-theme">Appearance<select id="doc-theme" data-reading-theme><option value="dark">Dark</option><option value="light">Light</option><option value="system">Use device setting</option></select></label>
+<label for="doc-spacing">Text spacing<select id="doc-spacing" data-reading-spacing><option value="standard">Standard</option><option value="relaxed">More space</option></select></label>
+<label class="doc-check"><input type="checkbox" data-reading-focus>Hide guide navigation</label>
+<label class="doc-check"><input type="checkbox" data-reading-motion checked>Animate release artwork</label>
+<p class="caption">Dark is the default. Options stay in this tab. Your reduced-motion setting always takes priority.</p>
+{% if page.data.terms is defined and page.data.terms %}{# Filled by regen-terms.js: term help, its filters and its own storage note. #}<div class="regen-terms-settings" data-regen-terms-settings hidden></div>
+{% endif %}<button class="btn btn-secondary" type="button" data-reading-reset>Reset reading options</button>
+<p class="caption" data-reading-status role="status" aria-live="polite"></p>
+</form></details>
+<a class="doc-repo-link" href="{{ docs_source_url }}" aria-label="{{ docs_short_name }} on GitHub" title="{{ docs_short_name }} on GitHub"><svg class="cx-art" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#logo-github"/></svg></a>
+</div>
+<div class="cx-rule doc-masthead__seam" data-rule-fade="none" aria-hidden="true"></div>
+</header>
+<main{% if page.data.terms.glossary is defined %} data-regen-terms-glossary="{{ page.data.terms.glossary }}" data-regen-terms-exclude="{{ page.data.terms.exclude }}"{% endif %}>
+<div class="workflow-shell">
+<details class="workflow-nav">
+<summary>{{ docs_nav_title }}</summary>
+<nav aria-label="{{ docs_nav_title }}">
+{% for group in docs_nav_groups %}
+<section class="doc-nav-group" data-nav-group="{{ group.id }}" aria-label="{{ group.label }}"><p class="doc-nav-group-label"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#{{ group.icon }}"/></svg><span>{{ group.label_html | safe }}</span></p>
+<ul>
+{% for item in group.items %}<li><a data-guide-link href="{% if item.route %}{{ nav_root }}{{ item.route }}{{ nav_leaf }}{% else %}{{ nav_home }}{% endif %}"{% if item.id == page.data.docs_nav_section %}{% if page.data.docs_nav_here %} aria-current="page"{% else %} data-nav-section{% endif %}{% endif %}>{{ item.label_html | safe }}{% if item.id == page.data.docs_nav_section and not page.data.docs_nav_here %}<span class="visually-hidden"> (current section)</span>{% endif %}</a></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}
+{% if page.data.docs_api_href is defined %}<a class="doc-api resource-link" href="{{ page.data.docs_api_href }}"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-code"/></svg>Package APIs and source readers</a>{% endif %}
+</nav></details>
+{% if page.data.toc_html %}<details class="doc-toc" data-doc-toc>
+<summary><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-list"/></svg>On this page</summary>
+<nav class="doc-toc__list" aria-label="On this page">{{ page.data.toc_html | safe }}</nav>
+</details>{% endif %}
+<article class="workflow-content" id="main" tabindex="-1">
+{% if page.data.nav != "overview" or page.data.docs_assurance_links is defined %}
+<div class="doc-context-bar">
+{% if page.data.nav != "overview" %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+{% if page.data.offline %}<a href="{{ page.data.offline_root }}index.html">{{ docs_short_name }} docs</a>{% else %}<a href="https://critx.ai/">CritX.AI</a>{% endif %}
+{% if page.data.parent_url is defined and page.data.parent_url %}<a href="{% if page.data.offline %}{{ page.data.offline_parent_url }}{% else %}{{ page.data.parent_url }}{% endif %}">{{ page.data.parent_title }}</a>{% endif %}
+<span aria-current="page">{% if page.data.crumb is defined %}{{ page.data.crumb }}{% else %}{{ page.data.title_html | safe }}{% endif %}</span>
+</nav>
+{% endif %}
+{% if page.data.docs_assurance_links is defined and page.data.docs_assurance_links | length > 0 %}
+<details class="doc-assurance-menu" data-assurance-menu>
+<summary><span>Assurance</span><span class="doc-assurance-menu__count">{{ page.data.docs_assurance_links | length }}</span></summary>
+<div class="doc-assurance-menu__panel" role="list">
+{% for claim in page.data.docs_assurance_links %}<div role="listitem"><a class="doc-assurance-chip" data-assurance-claim="{{ claim.id }}" href="{{ claim.href }}">{{ claim.label }}</a></div>{% endfor %}
+</div>
+</details>
+{% endif %}
+</div>
+{% endif %}
+{% block content %}{% endblock %}
+<footer class="doc-page-end">
+<div class="cx-rule" data-rule-kind="interlace" aria-hidden="true"><svg viewBox="0 0 600 64" preserveAspectRatio="xMidYMid meet"><path d="M0 42C140 42 180 10 300 26S460 50 600 22"/><path d="M0 46C140 46 180 14 300 30S460 54 600 26" opacity=".5"/><path class="doc-interlace-counter" d="M0 20C140 20 185 49 300 34S460 12 600 42"/></svg></div>
+{% for group in docs_nav_groups %}{% for item in group.items %}{% if item.id == page.data.docs_nav_section %}
+<nav class="doc-pager" aria-label="Continue reading">
+{% if page.data.docs_nav_here %}
+{% if item.previous %}<a class="doc-pager__previous" rel="prev" href="{% if item.previous.route %}{{ nav_root }}{{ item.previous.route }}{{ nav_leaf }}{% else %}{{ nav_home }}{% endif %}"><span class="doc-pager__label"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-arrow-left"/></svg>Previous</span><span class="doc-pager__title">{{ item.previous.label_html | safe }}</span></a>{% endif %}
+{% if item.next %}<a class="doc-pager__next" rel="next" href="{% if item.next.route %}{{ nav_root }}{{ item.next.route }}{{ nav_leaf }}{% else %}{{ nav_home }}{% endif %}"><span class="doc-pager__label">Next<svg class="cx-art" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#carbon-arrow-right"/></svg></span><span class="doc-pager__title">{{ item.next.label_html | safe }}</span></a>{% endif %}
+{% else %}
+<a class="doc-pager__previous" href="{% if item.route %}{{ nav_root }}{{ item.route }}{{ nav_leaf }}{% else %}{{ nav_home }}{% endif %}"><span class="doc-pager__label"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-arrow-left"/></svg>Back to</span><span class="doc-pager__title">{{ item.label_html | safe }}</span></a>
+{% endif %}
+</nav>
+{% endif %}{% endfor %}{% endfor %}
+{% if not page.data.docs_nav_section %}<nav class="doc-pager" aria-label="Continue reading"><a class="doc-pager__previous" href="{{ nav_home }}"><span class="doc-pager__label"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-arrow-left"/></svg>Back to</span><span class="doc-pager__title">{{ docs_short_name }} documentation</span></a></nav>{% endif %}
+<div class="accordion">
+{% if page.data.source_href is defined %}<details class="doc-source-details"><summary><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-document"/></svg>Exact page source</summary><div><p><a class="resource-link" href="{{ page.data.source_href }}" download><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-download"/></svg>Download page Markdown</a></p><p class="caption"><span class="cx-nobr">SHA-256</span> <code>{{ page.data.source_sha256 }}</code></p></div></details>{% endif %}
+</div>
+</footer>
+</article></div></main>
+<script src="{{ docs_assets }}critx-materials.js" defer></script>
+{% if page.data.offline %}{{ page.data.offline_script | safe }}{% else %}<script src="{{ docs_assets }}workflow.js" defer></script>{% endif %}
+<script src="{{ docs_assets }}regen-viewport.js" defer></script>
+{% if page.data.terms is defined and page.data.terms %}{# Term help: the glossary's data, then the component, which the diagram inspector calls. #}<script src="{{ docs_assets }}regen-terms-data.js" defer></script>
+<script src="{{ docs_assets }}regen-terms.js" defer></script>
+{% endif %}<script src="{{ docs_assets }}regen-diagram.js" defer></script>
+<script src="{{ docs_assets }}regen-exploration.js" defer></script>
+<script src="{{ docs_assets }}regen-showcase.js" defer></script>
+</body></html>

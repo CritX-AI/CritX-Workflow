@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "qualification_status": "unqualified demonstration",
+  "created_utc": "2026-12-26T19:31:25Z",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "tools": {
+      "gcc": {
+        "available": true,
+        "path": "/usr/bin/gcc",
+        "version": "gcc (Debian 14.2.0-19) 14.2.0"
+      },
+      "cargo": {
+        "available": false
+      },
+      "rustc": {
+        "available": false
+      }
+    }
+  },
+  "engine_hashes": {
+    "shared/engine.py": "0e207696758574db083b8d73aa613c6beada7cf7d35c2331e4f4c87f9ebe7d45",
+    "shared/fixtures/ai_proposal.json": "5b2040ee97e6abfc20e32e0f3a8479b3ca3d6118931151028f003f9727f445d6",
+    "shared/fixtures/trace_graph.json": "151f2f203bfed8f24f54d16c4d7aea39b1831665d2ed7ef12b36630a8c5550f9",
+    "shared/run.py": "929de8527b3b2fc6a30289878483df4e48f7969818517d1457620559bc7827a0",
+    "shared/run_tests.sh": "f376a1bf17fda58e0fb9426ae148d4318b6dc2f5de66722537667ce07eb99040",
+    "shared/scenario.md": "a0bbc7513c449f31b7781ae9d86b61702f9ac41eae7c0606e09909e472112a13",
+    "shared/tests/test_engine.py": "2b189ef3c44f2ec8b7305904109e0e5856136bff5bab918f1691b1852c0aa8ce"
+  },
+  "runs": [
+    {
+      "project": "satellite",
+      "domain": "space",
+      "command": [
+        "bash",
+        "run.sh"
+      ],
+      "working_directory": "satellite",
+      "started_utc": "2026-11-06T19:32:19.638795+00:00",
+      "completed_utc": "2026-11-06T19:32:19.816628+00:00",
+      "exit_code": 0,
+      "status": "passed",
+      "source_hashes": {
+        "satellite/HOST_RESULTS.md": "310b0aca336884adccd6d63f76d2eb2b51ddf312bbceef2c750940d4c681ded0",
+        "satellite/README.md": "0c1b83ffbdd01e6e015daa18f45c12488f9fa44543f9cb06e6409f6e96157045",
+        "satellite/dma_model.py": "c138bfe85eca5d2fd7deee82c55cde4592fb1dc19c536f9e275896d908aa3711",
+        "satellite/monitor.c": "399799c2136e3e89c38554d4c92c40a6709179c8212e362c5e3df34dc63c7aab",
+        "satellite/monitor.h": "323b83dbde0c3cfd33953a8db899a933f2f3af0431c57de3d9c281a9a3cf48bd",
+        "satellite/requirements.json": "bc2f36ec0a9bfcc07fc7b58000245a3b8f22f33926b1cff89635a1d747e813d4",
+        "satellite/run.sh": "d532564bcbdad719d3e068d1a890a71dba89212e766e779f05ebf3f351013a71",
+        "satellite/scenario.md": "e2b3e1220760fe77895c2c18d42eb107db94accfa7538682cb788981d7672ec8",
+        "satellite/sources.json": "bffb0039c1307cfd9f61bfaba622efd392cdb2cfd91ffde76a2a3628be74db94",
+        "satellite/telemetry.csv": "c49c32263c099512a3f935f18ee689cf50554ec542d0c77d2f5c004a474a85e4",
+        "satellite/test_monitor.c": "e098d0df106076ec9463bc7c8e6745eb9cf8d05c62bc9839df98ceb1a6d70894"
+      },
+      "source_changed_during_run": [],
+      "host_build_artifact_hashes": {
+        "satellite/build/test_monitor": "dcbbdc5d3b0cd6541428744846f0cedb27a93cec4c8958ecfdf94247a1b3ea40"
+      },
+      "schema_errors": [],
+      "passed_tests": [
+        "test_boundaries_quality_order",
+        "test_deployment_gates",
+        "test_descriptor_interleaving",
+        "test_exhaustive_invalid_inputs",
+        "test_failed_trial_rolls_back",
+        "test_replay_failover_recovery",
+        "test_wrap_and_latched_safe"
+      ],
+      "stdout": {
+        "file": "satellite.stdout.txt",
+        "sha256": "714a4f3e5a546d0c66f35f2b74fb9f88f364bb21af9a9c2801b95859bab0ef02"
+      },
+      "stderr": {
+        "file": "satellite.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "requirements": [
+        {
+          "requirement_id": "SAT-R01",
+          "text": "Reject repeated or backward acquisition sequences despite a valid packet CRC.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_replay_failover_recovery",
+            "test_boundaries_quality_order"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R02",
+          "text": "Accept only present, CRC-valid, qualified samples with age at most 100 ms and forward sequence progress.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_boundaries_quality_order"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R03",
+          "text": "Require three consecutive accepted primary frames before returning to the primary source.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_replay_failover_recovery"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R04",
+          "text": "Request safe mode at 500 ms continuous hold and latch the request until controlled initialization.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_wrap_and_latched_safe"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R05",
+          "text": "Handle counter wrap within documented half-range timing and ordering assumptions.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_wrap_and_latched_safe"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R06",
+          "text": "Reject all invalid combinations of presence, CRC and qualification flags.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_exhaustive_invalid_inputs"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R07",
+          "text": "Prevent candidate activation until authenticity, digest, compatibility, evidence, safe-window, dual-authorization and fallback gates succeed.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_deployment_gates"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R08",
+          "text": "Retain installed version during trial; commit after three healthy windows, or request rollback on health or identity failure.",
+          "domain": "space",
+          "scope": "isolated host demonstrator",
+          "declared_status": "host-tested; target qualification open",
+          "tests": [
+            "test_deployment_gates",
+            "test_failed_trial_rolls_back"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "SAT-R09",
+          "text": "Demonstrate that a poll before DMA completion can replay a valid old acquisition and that explicit ownership rejects that modeled schedule.",
+          "domain": "space",
+          "scope": "deterministic Python causal toy model, not actual flight driver",
+          "declared_status": "host-tested; real driver diagnosis open",
+          "tests": [
+            "test_descriptor_interleaving"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        }
+      ]
+    },
+    {
+      "project": "automotive",
+      "domain": "automotive",
+      "command": [
+        "bash",
+        "run.sh"
+      ],
+      "working_directory": "automotive",
+      "started_utc": "2026-11-06T19:32:19.817809+00:00",
+      "completed_utc": "2026-11-06T19:32:19.940150+00:00",
+      "exit_code": 0,
+      "status": "passed",
+      "source_hashes": {
+        "automotive/README.md": "0126d9e3497338b6a7bbadddb4048036017ba82175fd6dfe866982a5bc432a7e",
+        "automotive/integration_contracts.json": "2962e013c979a614d3df64f1a18fe5e398705c9ede8ae9a957661fd32997b051",
+        "automotive/requirements.json": "4b24eb4f60b40c9763b9ae2f28b0cf4b77b71d8dd46fcb425a3bfa007d963ad3",
+        "automotive/run.sh": "757eaf9c4062d86ad8d0def34dffac6958cf943922c9c653f58406a80092819e",
+        "automotive/scenario.md": "ecd0b2f61626cacfd189064591272d2c5d4bf1a514aaea2203532527304bb462",
+        "automotive/sources.json": "04a250d5950ffc31b46bca4a757cd16b5e964bbc42b62c5330b911079c5141f5",
+        "automotive/supervisor.c": "259addf77ecbeff8ef8da69659749af0b89d95ed1c3e4ac6907aaf180333f147",
+        "automotive/supervisor.h": "d6442dc6d834487b0957d94c2491337e195bd5d8b7b2e5ca446b613c35464406",
+        "automotive/test_supervisor.c": "c887e59ca1f2c16489350cf76821e6820726f3253c2dda0a2a4891bd73e6dcad"
+      },
+      "source_changed_during_run": [],
+      "host_build_artifact_hashes": {
+        "automotive/build/test_supervisor": "fee39cad250c35681ced147e4ad2365c067e26628e05eb4c3a5d1d24498f2942"
+      },
+      "schema_errors": [],
+      "passed_tests": [
+        "contract_rejection",
+        "failover_and_latch",
+        "fallback_loss_with_good_primary",
+        "freshness_boundary",
+        "modular_counters",
+        "nominal",
+        "repeated_fault_injection",
+        "replay_and_sequence_window"
+      ],
+      "stdout": {
+        "file": "automotive.stdout.txt",
+        "sha256": "4139447058dd032a1aa49085527606d21c612c693e030b7b091b450ce083872c"
+      },
+      "stderr": {
+        "file": "automotive.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "requirements": [
+        {
+          "requirement_id": "AUTO-SW-001",
+          "text": "Accept healthy authenticated primary and fallback packets from the approved schema and boot epochs.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "nominal"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-002",
+          "text": "Accept age 30 ms and reject age 31 ms without advancing replay state.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "freshness_boundary"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-003",
+          "text": "Reject duplicate, backward and forward sequence jumps above 16 while accepting a forward jump of 16.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "replay_and_sequence_window"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-004",
+          "text": "Reject failed authentication, unhealthy paths, unexpected schemas and unapproved epochs without initializing replay state.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "contract_rejection"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-005",
+          "text": "Handle bounded modular time and sequence wrap and reject future capture time.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "modular_counters"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-006",
+          "text": "Latch MRM on a primary contract failure and latch emergency request on subsequent fallback failure.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "failover_and_latch"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-007",
+          "text": "Latch primary-channel MRM on fallback loss; request emergency only if the selected survivor, both paths or supervisor state are unavailable.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "fallback_loss_with_good_primary"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AUTO-SW-008",
+          "text": "Reject unauthenticated fresh-sequence input without advancing primary replay state across 1024 independent histories.",
+          "domain": "automotive",
+          "scope": "host-component",
+          "declared_status": "implemented",
+          "tests": [
+            "repeated_fault_injection"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        }
+      ]
+    },
+    {
+      "project": "medical",
+      "domain": "medical",
+      "command": [
+        "./run.sh"
+      ],
+      "working_directory": "medical",
+      "started_utc": "2026-12-26T19:31:25Z",
+      "completed_utc": "2026-12-26T19:31:25Z",
+      "exit_code": 0,
+      "status": "passed",
+      "source_hashes": {
+        "medical/Cargo.lock": "ca8c2bc5c0ae4758d3a1255b9ac2a7000672c662bc629b9e29556b5fe441ecf2",
+        "medical/Cargo.toml": "8f94b4a4fdd3a976f95eb921e29602cd0d285d6500a6dc7f7c1413aec0bcac45",
+        "medical/README.md": "f97f657dabd082ef2b0f822783dfe7d9c0d1e660ed4535c32b6ac8e46b98b906",
+        "medical/posix/clock_adapter.c": "f02c1c864e700ab5a1a848be24832531a709de2e0e8d294d5886903910bf1abc",
+        "medical/posix/clock_adapter.h": "a88eebc6580a9f3fb12aebbd56022472593afb80395a752a961858fb5b4d211a",
+        "medical/requirements.json": "45efe3a92c1df0a75ca6ecfaa281f5ee7dece6e3dc571e5da0701a4cb055bc4e",
+        "medical/run.sh": "6384385c38b39375b0ffaf4f9c0374d2915426de32a980a9cb447577a9b2b10b",
+        "medical/scenario.md": "6c6d354fa3e9a99a21e5cde23e279553f11098e726e2e2cb9016a068dd53ccd0",
+        "medical/sources.json": "bb83baa827e355bb78bb401159f48a04ec3ba72e7276bc23a9843402c0b7c797",
+        "medical/src/lib.rs": "7c7832fdd07cf470c8df8449186a8f0f7cc57b9c6fd8fd4303d95dfa7c4f7a5f",
+        "medical/tests/test_clock.c": "2026f35007dd7020b230f94375ab0c453cf7ee1b5c00115ce847d860dd2342a8",
+        "medical/verification-status.json": "29db11e2a8ac5c18eaeaea4c0fbc5771d570de758ed4784e40e98ed2cefb8502"
+      },
+      "source_changed_during_run": [],
+      "host_build_artifact_hashes": {
+        "medical/build/test_clock": "3042465066a675c6c6dc318113a01a4d3cb664c03865dd44bbb2231c50ca288d",
+        "target/release/libscanner_quality_gate.rlib": "001bad9e6582cfd9539cdae830850c26b6826fb719669bb6930dc43965688664"
+      },
+      "schema_errors": [],
+      "passed_tests": [
+        "age_boundary",
+        "clock_input_validation",
+        "clock_overflow_preserves_output",
+        "clock_units_and_floor",
+        "failure_is_latched",
+        "frame_shape_and_saturation",
+        "identity_and_epoch",
+        "integer_extremes",
+        "monotonic_capture",
+        "posix_clock_smoke",
+        "repeated_frame",
+        "sequence_wrap",
+        "transport_and_interlock"
+      ],
+      "stdout": {
+        "file": "medical.stdout.txt",
+        "sha256": "f11ac014bf982c3f5d9181b7eb070955729b08dad1fb84908cbc16eececa08ef"
+      },
+      "stderr": {
+        "file": "medical.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "requirements": [
+        {
+          "requirement_id": "MED-SW-001",
+          "text": "Reject frame age above 2000 microseconds and timestamps in the future.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "age_boundary"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-002",
+          "text": "Accept only the current scan identifier and acquisition epoch.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "identity_and_epoch"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-003",
+          "text": "Reject repeated or out-of-order sequence values.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "repeated_frame"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-004",
+          "text": "Require strictly advancing capture timestamps within the acquisition.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "monotonic_capture"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-005",
+          "text": "Accept exact modulo-u32 sequence wrap when time advances.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "sequence_wrap"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-006",
+          "text": "Accept only 256-sample metadata with at most four saturated samples; reject inconsistent counts.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "frame_shape_and_saturation"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-007",
+          "text": "Reject failed transport integrity or open interlock status.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "transport_and_interlock"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-008",
+          "text": "Latch all frame rejection until a separately authorized new acquisition.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "failure_is_latched"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-SW-009",
+          "text": "Avoid arithmetic overflow and invalid subtraction at timestamp limits.",
+          "domain": "medical",
+          "scope": "software",
+          "declared_status": "proposed",
+          "tests": [
+            "integer_extremes"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-OS-001",
+          "text": "Convert valid POSIX timespec values to integer microseconds with explicit floor semantics.",
+          "domain": "medical",
+          "scope": "software-adapter",
+          "declared_status": "proposed",
+          "tests": [
+            "clock_units_and_floor"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-OS-002",
+          "text": "Reject invalid timespec fields and null output.",
+          "domain": "medical",
+          "scope": "software-adapter",
+          "declared_status": "proposed",
+          "tests": [
+            "clock_input_validation"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-OS-003",
+          "text": "Reject conversion overflow without overwriting output.",
+          "domain": "medical",
+          "scope": "software-adapter",
+          "declared_status": "proposed",
+          "tests": [
+            "clock_overflow_preserves_output"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "MED-OS-004",
+          "text": "Read a nondecreasing host monotonic clock in the smoke test.",
+          "domain": "medical",
+          "scope": "host-smoke-only",
+          "declared_status": "proposed",
+          "tests": [
+            "posix_clock_smoke"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        }
+      ],
+      "environment": {
+        "platform": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.9",
+        "tools": {
+          "gcc": {
+            "available": true,
+            "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+          },
+          "cargo": {
+            "available": true,
+            "version": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)"
+          },
+          "rustc": {
+            "available": true,
+            "version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)"
+          }
+        }
+      }
+    },
+    {
+      "project": "amr",
+      "domain": "industrial_robot",
+      "command": [
+        "bash",
+        "run.sh"
+      ],
+      "working_directory": "amr",
+      "started_utc": "2026-11-06T19:32:20.003520+00:00",
+      "completed_utc": "2026-11-06T19:32:20.134265+00:00",
+      "exit_code": 0,
+      "status": "passed",
+      "source_hashes": {
+        "amr/README.md": "895102456540e559300f1000029873d085b92d1327435eeaa077a54bf6106054",
+        "amr/envelope.py": "8c20a75510561773a12be88761012a19e311bef93895a5a3b12e12e4738ff817",
+        "amr/metrics.py": "4805030420cba29e084171386df6598eaf52a377653c4ca9889ab3d5c54f2f0d",
+        "amr/public_events.json": "dca4570cbd0d862cc0562e9c7aca258ba4fd05f10d129d630d83265a7413d8de",
+        "amr/public_metrics.json": "7d7ac4de55d207aab687e227e3c22a2cfabbe93d9e6f786f2d4582d27413b524",
+        "amr/requirements.json": "d7f5a78d998d4703255f7979cb7d31f3bec51c37fce539ffe758f5ab163a9769",
+        "amr/run.sh": "c7eda6b90596d30cfbd8258e57097042b4228b7e3e4e4236e9aeac5a00e5a828",
+        "amr/run_tests.py": "718164ad709e340df5f34db803a3eaacb21d55ce829c8c4bd9e7e0ba7b657b3f",
+        "amr/scenario.md": "28924c1f1aceccf6b85a9255f58ab5f3728124f160df9c18bff57d50bddd4c68",
+        "amr/sources.json": "87b27a94b1627e380f48752f1ed64099ce6629f39d892d0564941f027aafc0e1",
+        "amr/test_envelope.py": "00ca85cd23f48117e1dc7b43496e69361be914d8a3c1fabb6ec03fede9526c5b",
+        "amr/test_metrics.py": "b39577350bb428186193d071b6abe3b98b52d2c137584257670edff34306bc69"
+      },
+      "source_changed_during_run": [],
+      "host_build_artifact_hashes": {},
+      "schema_errors": [],
+      "passed_tests": [
+        "test_actual_speed_dominates_command",
+        "test_boot_inhibits_motion",
+        "test_calculated_distance",
+        "test_deadline_miss",
+        "test_distance_boundary",
+        "test_environment_interlocks",
+        "test_malformed_fail_closed",
+        "test_manual_reset_at_standstill",
+        "test_monotonic_clearance",
+        "test_no_automatic_restart",
+        "test_out_of_domain_formula_rejected",
+        "test_public_metrics_missing_exposure_unknown",
+        "test_public_metrics_reject_unimplemented_correction",
+        "test_public_metrics_reproducible",
+        "test_release_compatibility_and_maintenance",
+        "test_retirement_irreversible",
+        "test_speed_and_payload_boundary",
+        "test_stale_scanner_boundary"
+      ],
+      "stdout": {
+        "file": "amr.stdout.txt",
+        "sha256": "43208a52bea201520473cf382cf3265938bcfc162956dd972425a2bca7aa61db"
+      },
+      "stderr": {
+        "file": "amr.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "requirements": [
+        {
+          "requirement_id": "AMR-R01",
+          "text": "Motion shall be inhibited on boot until manually acknowledged at standstill.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_boot_inhibits_motion",
+            "test_manual_reset_at_standstill"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R02",
+          "text": "Requested and measured speeds shall be within 0 to 1000 mm/s; payload shall be within 0 to 150 kg.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_speed_and_payload_boundary"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R03",
+          "text": "Motion shall require conservative clearance for the greater of measured and requested speeds.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_calculated_distance",
+            "test_distance_boundary",
+            "test_actual_speed_dominates_command",
+            "test_monotonic_clearance"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R04",
+          "text": "Scanner age above 100 ms or cycle completion above 20 ms shall inhibit motion.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_stale_scanner_boundary",
+            "test_deadline_miss"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R05",
+          "text": "Any protective or invalid-input condition shall latch a stop until manual safe reset.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_no_automatic_restart",
+            "test_malformed_fail_closed",
+            "test_environment_interlocks"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R06",
+          "text": "Missing release approval, incompatible configuration or overdue maintenance shall inhibit motion and reset.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_release_compatibility_and_maintenance"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R07",
+          "text": "Retirement shall prevent motion and reset for the lifetime of the gate instance.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_retirement_irreversible"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R08",
+          "text": "The clearance function shall reject all input outside its declared domain.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_out_of_domain_formula_rejected"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        },
+        {
+          "requirement_id": "AMR-R09",
+          "text": "Published illustrative process metrics shall be reproducible from the supplied synthetic event ledger.",
+          "domain": "industrial_robot",
+          "scope": "host-reference-model",
+          "declared_status": "implemented; target evidence pending",
+          "tests": [
+            "test_public_metrics_reproducible",
+            "test_public_metrics_missing_exposure_unknown",
+            "test_public_metrics_reject_unimplemented_correction"
+          ],
+          "observation": "HOST_TEST_OBSERVED",
+          "missing_tests": [],
+          "assessment": "Independent adequacy assessment and target closure are not established."
+        }
+      ]
+    }
+  ],
+  "engine_self_tests": {
+    "command": [
+      "bash",
+      "shared/run_tests.sh"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "dc0beb00c72801e05b6372f9c67614ef3b092c876c80c8eb591119af63b7f9af"
+  },
+  "duplicate_requirement_ids": [],
+  "change_impact_demo": {
+    "before": {
+      "SAT-SRC-1": "11adc8150b6e1af002fe909be69fc0813063c71923434d2c308a94c4b4f37444",
+      "SAT-HZ-1": "53a23950516830a32b05faa25c04813d6f21d72d851850c14d7fc6b4ea4fc59d",
+      "SAT-REQ-1": "f4da471c9b597c4e84a2bcfa874b4496763ba9286d4ac6c08aa99c3a5c96d754",
+      "SAT-ARCH-1": "73c9ae9c8fcb3adc9cc6200a24c39955bb0d09c1a3fa27ec379f3e5b08e31d44",
+      "SAT-TEST-1": "cb424abd6f046c5761ac1cc56ffe82564930650b23f05113cc9b210eaa6c1f86",
+      "SAT-EVD-1": "4ac61ee5411d04a744f23d62f2080572d83784584f5713517be4c4dc9f2908df"
+    },
+    "after": {
+      "SAT-SRC-1": "f22729d89464fa9fba3ab4fb5b8a79f612af3d294c1259e530252b2dc32c60d5",
+      "SAT-HZ-1": "53a23950516830a32b05faa25c04813d6f21d72d851850c14d7fc6b4ea4fc59d",
+      "SAT-REQ-1": "f4da471c9b597c4e84a2bcfa874b4496763ba9286d4ac6c08aa99c3a5c96d754",
+      "SAT-ARCH-1": "154ae869ebdecf675ad5d58a14a09fd309e41e98cc8d2441fa8225cfc3c901c6",
+      "SAT-TEST-1": "41a7e7fa779223858239fcbbee6a80499070ab3004e3606a76b1eb29d21a6757",
+      "SAT-EVD-1": "fb9d03e898190dd28c191c3fad23a7c63f3dd0c3e5d81e2aa50e407cb9f1d9de"
+    },
+    "stale_nodes": [
+      "SAT-ARCH-1",
+      "SAT-EVD-1",
+      "SAT-SRC-1",
+      "SAT-TEST-1"
+    ],
+    "affected_nodes": [
+      "SAT-ARCH-1",
+      "SAT-EVD-1",
+      "SAT-SRC-1",
+      "SAT-TEST-1"
+    ]
+  },
+  "release_gate": {
+    "decision": "BLOCKED",
+    "production_authorization": false,
+    "reasons": [
+      "No trusted signature verifier or independent assessor approvals are installed in this demonstration.",
+      "Target timing, hardware fault injection, system validation and deployment rehearsal evidence are absent.",
+      "AI proposal missing reviewer",
+      "AI proposal has not been approved",
+      "AI proposal lacks an independent output check"
+    ]
+  }
+}

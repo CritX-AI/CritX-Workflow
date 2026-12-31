@@ -1,0 +1,91 @@
+ReGen 2.0
+ReGen code and documentation are licensed under Apache-2.0.
+The licensor and sole copyright owner of the first-party work is Jan Toennemann <jt@critx.ai>.
+
+Jan Toennemann <jt@critx.ai>, the rights holder, authorized the adaptation
+and use of the seven ReGen wordmarks in assets/brand/ for ReGen documentation
+and packages. The dark and light wordmarks, compact wordmarks, monochrome
+wordmark and motion wordmarks share the ReGen lettering. The starters include
+the dark, motion and monochrome variants. The reference guide also displays
+the silver CritX symbol
+(examples/documentation/newbrand/r1.svg) and adapted plate artwork in the
+start-page header (examples/documentation/landing.html).
+
+The Apache-2.0 grant does not cover this artwork or grant trademark rights.
+Modified distributions must remove or replace the silver CritX symbol and must
+not imply CritX affiliation or endorsement. Reusing or modifying the marks
+outside their authorized use requires written permission from the rights holder.
+See vendor/ for the licenses of the forked dependencies and licenses/ for
+supplemental notices.
+
+Third-party materials retain their own licenses.
+ReGen pins the upstream conformance suites it is tested against. The source
+release, crates and generated starter sites and reports contain none of the
+files from JSONTestSuite, yaml-test-suite,
+toml-test, html5lib-tests, esbuild and sass-spec (MIT) and the CommonMark
+0.31.2 specification with its 652 examples (Copyright (C) 2014-16 John
+MacFarlane, CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/).
+The tests/upstream/ directories of crates/regen-formats, crates/regen-render
+and extensions/regen-assets/conformance record each source, revision, archive
+SHA-256, license, attribution and every file's SHA-256;
+scripts/materialize_upstream.py downloads and verifies the files into a
+checkout's git-ignored .regen-upstream/, under their upstream licenses.
+Registry archives of the forks under vendor/ are pinned in the source-provenance manifests
+under crates/regen-formats/ and crates/regen-render/.
+Selected dependency license obligations remain the respective upstream terms.
+
+Bundled first-party presentation fonts retain SIL Open Font License 1.1 terms:
+Space Grotesk, Copyright 2020 The Space Grotesk Project Authors
+(https://github.com/floriankarsten/space-grotesk);
+Manrope, Copyright 2018 The Manrope Project Authors
+(https://github.com/googlefonts/manrope);
+IBM Plex Mono, Copyright 2017 IBM Corp., Reserved Font Name "Plex".
+The complete copyright notices and OFL 1.1 text accompany the embedded fonts in
+examples/site/font-notices.txt and crates/regen-cli/starters/shared/font-notices.txt,
+and in the corresponding fonts.css files. Generated site starters copy these
+notices and the Apache LICENSE; self-contained report starters embed both full
+license texts and the artwork, test-suite and font notices above. The Apache grant does not relicense these fonts.
+
+The documentation shell lists the digests of its local resources in
+examples/documentation/newbrand/NOTICE.txt.
+The Space Grotesk and Exo 2 masters and their supplied SIL OFL copyright
+and license notices are under crates/regen-render/src/fonts/.
+The documentation reading shell is set in IBM Plex Sans (Copyright 2017 IBM
+Corp., Reserved Font Name "Plex"; complete upstream normal variable master,
+unchanged) and Terminess Nerd Font Mono Regular (Terminus Font, Copyright 2010
+Dimitar Toshkov Zhekov, Reserved Font Name "Terminus Font"; Terminus (TTF),
+Copyright 2011-2021 Tilman Blumenbach, Reserved Font Name "Terminus (TTF)";
+patched and renamed by Nerd Fonts 3.5.1). Both are SIL OFL 1.1. The guide
+ships an OFL Modified Version of Terminess: a fontTools pyftsubset subset
+that uses no Reserved Font Name. crates/regen-render/src/fonts/ contains their
+OFL texts, the complete glyph-set notice bundle companion-fonts-NOTICES.txt
+(further Reserved Font Name: Pomicons) and its acquisition record
+companion-provenance.json. crates/regen-render/NOTICE binds each embedded
+font, license and companion file by path and SHA-256. The complete Terminess
+source master, compressed to WOFF2 without other change and not shipped in the guide, is bound separately in
+examples/documentation/newbrand/NOTICE.txt.
+The optional native diagram renderer embeds these same Space Grotesk and Exo 2
+masters in self-contained HTML, with their complete original copyright/license
+texts. The source fonts and notices are in crates/regen-render/src/fonts/.
+The diagram identity does not import or relicense corporate artwork.
+
+The lineage component of regen-render draws eleven icons from the Carbon Design
+System (https://github.com/carbon-design-system/carbon), Copyright IBM Corp.
+2016, 2023, licensed under Apache-2.0: release v11.119.0, commit
+571cd549545dd156e11f06fd046eb14efa6a61c3, as published in @carbon/icons 11.91.0.
+Changed here: the standalone svg wrapper is written by the renderer; the icon
+geometry is unchanged. crates/regen-render/src/icons.provenance.json records
+each upstream path and SHA-256 digest. The upstream repository and package
+supply no NOTICE file. Carbon and IBM are named to state origin only; no
+trademark right, sponsorship or endorsement is implied.
+
+The documentation shell under examples/documentation/ draws twenty-one icons
+and three pictograms from the same Carbon Design System release and commit,
+Copyright IBM Corp. 2016, 2023, licensed under Apache-2.0, as published in
+@carbon/icons 11.91.0 and @carbon/pictograms 12.87.0. Changed here: each
+standalone svg wrapper becomes a named symbol in carbon/carbon.svg and a
+percent-encoded mask image in docs.css; the geometry is unchanged.
+examples/documentation/carbon/ holds the curated source, the upstream LICENSE
+verbatim, a local NOTICE.txt and symbols-source.json with each upstream path and
+SHA-256 digest. No IBM or product logo is included; the statement above on
+names, trademark and endorsement applies.

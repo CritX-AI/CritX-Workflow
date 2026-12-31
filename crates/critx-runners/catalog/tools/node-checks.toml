@@ -1,0 +1,11 @@
+id = "node-checks"
+tool = "python3@installed"
+executable = "python3"
+argv = ["-I", "-B", "{tool:node-checks.py}", "{exe:node}"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"

@@ -1,0 +1,12 @@
+id = "regen-python"
+revision = "1"
+profile = "portable"
+workspace = "regen"
+packages = []
+default_features = true
+features = []
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["python-guards"]
+fixtures = []
+population = "selected-inputs"
+limitations = [{ kind = "cfg_absent", subject = "Platform-specific documentation guards", source = "scripts/test_documentation.py", detail = "Windows omits test_documentation_cache. Windows and macOS omit the case-sensitive documentation output test." }]

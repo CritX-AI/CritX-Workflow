@@ -1,0 +1,7 @@
+platform	url	sha256	bytes	member
+linux-x86_64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-unknown-linux-gnu.tar.gz	5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91	16855069	uv-x86_64-unknown-linux-gnu/uv
+linux-aarch64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-unknown-linux-gnu.tar.gz	74f2f5c6024d397481db228db8fc25eed420db192243f88438c118e7e013e585	16065638	uv-aarch64-unknown-linux-gnu/uv
+macos-x86_64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-apple-darwin.tar.gz	a04c2ffeac28b2003a2c13caf538ab425fcd7def3e4a41571f4a8fb370a66af3	17208261	uv-x86_64-apple-darwin/uv
+macos-aarch64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-apple-darwin.tar.gz	6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558	14375545	uv-aarch64-apple-darwin/uv
+windows-x86_64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-pc-windows-msvc.zip	529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8	15529884	uv.exe
+windows-aarch64	https://github.com/astral-sh/uv/releases/download/0.13.8/uv-aarch64-pc-windows-msvc.zip	59e6d919bed1f72035e622a7c930058f08a8931c4c78ceaf9f56e7fb74dd2c48	15590791	uv.exe

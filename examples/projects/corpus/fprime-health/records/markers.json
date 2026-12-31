@@ -1,0 +1,86 @@
+[
+  {
+    "marker": "ISF-HTH-001",
+    "method": "nominalTlm",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:142",
+    "cases": [
+      {
+        "case": "Test.NominalTlm",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:7",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:9"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-002",
+    "method": "warningTlm",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:175",
+    "cases": [
+      {
+        "case": "Test.WarningTlm",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:12",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:14"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-003",
+    "method": "faultTlm",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:205",
+    "cases": [
+      {
+        "case": "Test.FaultTlm",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:17",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:19"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-004",
+    "method": "disableAllMonitoring",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:279",
+    "cases": [
+      {
+        "case": "Test.DisableAllMonitoring",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:27",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:29"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-005",
+    "method": "disableOneMonitoring",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:367",
+    "cases": [
+      {
+        "case": "Test.DisableOneMonitoring",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:32",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:34"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-006",
+    "method": "updatePingTimeout",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:428",
+    "cases": [
+      {
+        "case": "Test.UpdatePingTimeout",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:37",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:39"
+      }
+    ]
+  },
+  {
+    "marker": "ISF-HTH-007",
+    "method": "watchdogCheck",
+    "location": "Svc/Health/test/ut/HealthTester.cpp:463",
+    "cases": [
+      {
+        "case": "Test.WatchdogCheck",
+        "declaration": "Svc/Health/test/ut/HealthTestMain.cpp:42",
+        "call": "Svc/Health/test/ut/HealthTestMain.cpp:44"
+      }
+    ]
+  }
+]

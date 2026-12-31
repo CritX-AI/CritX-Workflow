@@ -1,0 +1,3 @@
+Illustrative synthetic paired observations for the portable evaluation example.
+Values are hand-authored fixture data, not participant measurements and not an operational success record.
+One treatment row is failed, one baseline row is missing, and one participant/task pair is explicitly excluded in the JSON protocol.

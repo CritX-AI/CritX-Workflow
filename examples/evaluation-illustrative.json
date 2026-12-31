@@ -1,0 +1,195 @@
+{
+  "format": "critx-evaluation/hephaestus",
+  "evaluation_id": "evaluation-illustrative",
+  "title": "Illustrative paired-task evaluation (synthetic data only)",
+  "data_origin": "synthetic",
+  "study": {
+    "question": "Do paired baseline/treatment observations expose the descriptive boundaries a later review should inspect?",
+    "description": "This neutral fixture demonstrates complete, failed, missing, and explicitly excluded pairs. It is not a study result."
+  },
+  "conditions": {
+    "baseline": {
+      "id": "baseline",
+      "label": "Baseline workflow",
+      "description": "Declared baseline condition for the illustrative task."
+    },
+    "treatment": {
+      "id": "treatment",
+      "label": "Traceable workflow",
+      "description": "Declared treatment condition for the illustrative task."
+    }
+  },
+  "metrics": [
+    {
+      "id": "correctness",
+      "label": "Outcome correctness",
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "id": "effort-minutes",
+      "label": "Active effort",
+      "unit": "minutes",
+      "direction": "lower_is_better",
+      "minimum": 0.0,
+      "maximum": 120.0
+    }
+  ],
+  "participants": [
+    { "id": "p1", "label": "Illustrative participant 1" },
+    { "id": "p2", "label": "Illustrative participant 2" },
+    { "id": "p3", "label": "Illustrative participant 3" }
+  ],
+  "tasks": [
+    { "id": "t1", "label": "Boundary identification task" },
+    { "id": "t2", "label": "Evidence re-entry task" }
+  ],
+  "observations": [
+    {
+      "id": "o-p1-t1-b",
+      "participant_id": "p1",
+      "task_id": "t1",
+      "condition": "baseline",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.8 },
+        { "metric_id": "effort-minutes", "value": 12.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p1-t1-x",
+      "participant_id": "p1",
+      "task_id": "t1",
+      "condition": "treatment",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.9 },
+        { "metric_id": "effort-minutes", "value": 10.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p1-t2-b",
+      "participant_id": "p1",
+      "task_id": "t2",
+      "condition": "baseline",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.7 },
+        { "metric_id": "effort-minutes", "value": 15.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p1-t2-x",
+      "participant_id": "p1",
+      "task_id": "t2",
+      "condition": "treatment",
+      "status": "failed",
+      "metrics": [],
+      "note": "timeout before task completion"
+    },
+    {
+      "id": "o-p2-t1-b",
+      "participant_id": "p2",
+      "task_id": "t1",
+      "condition": "baseline",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.6 },
+        { "metric_id": "effort-minutes", "value": 20.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p2-t1-x",
+      "participant_id": "p2",
+      "task_id": "t1",
+      "condition": "treatment",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.8 },
+        { "metric_id": "effort-minutes", "value": 16.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p2-t2-b",
+      "participant_id": "p2",
+      "task_id": "t2",
+      "condition": "baseline",
+      "status": "missing",
+      "metrics": [],
+      "note": "withdrawn before baseline"
+    },
+    {
+      "id": "o-p2-t2-x",
+      "participant_id": "p2",
+      "task_id": "t2",
+      "condition": "treatment",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.75 },
+        { "metric_id": "effort-minutes", "value": 18.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p3-t2-b",
+      "participant_id": "p3",
+      "task_id": "t2",
+      "condition": "baseline",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.85 },
+        { "metric_id": "effort-minutes", "value": 11.0 }
+      ],
+      "note": null
+    },
+    {
+      "id": "o-p3-t2-x",
+      "participant_id": "p3",
+      "task_id": "t2",
+      "condition": "treatment",
+      "status": "complete",
+      "metrics": [
+        { "metric_id": "correctness", "value": 0.9 },
+        { "metric_id": "effort-minutes", "value": 9.0 }
+      ],
+      "note": null
+    }
+  ],
+  "exclusions": [
+    {
+      "participant_id": "p3",
+      "task_id": "t1",
+      "reason": "scheduled task was not assigned"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-evaluation-synthetic",
+      "path": "examples/evaluation-synthetic-observations.txt",
+      "sha256": "sha256:1786d8d6d697547090d5c376ac0332d124bdf71544e2a89d7394f43dc6297ef4",
+      "kind": "synthetic",
+      "subject": "evaluation-illustrative",
+      "source_locator": "local-fixture:evaluation-synthetic-observations",
+      "provenance": "Hand-authored synthetic fixture; values are illustrative and are not participant measurements.",
+      "observation_ids": [
+        "o-p1-t1-b",
+        "o-p1-t1-x",
+        "o-p1-t2-b",
+        "o-p1-t2-x",
+        "o-p2-t1-b",
+        "o-p2-t1-x",
+        "o-p2-t2-b",
+        "o-p2-t2-x",
+        "o-p3-t2-b",
+        "o-p3-t2-x"
+      ]
+    }
+  ]
+}

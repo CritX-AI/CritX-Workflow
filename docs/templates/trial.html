@@ -1,0 +1,218 @@
+{% set project = page.data.flagship %}
+<section class="project-trial" data-workbench="{{ project }}" aria-label="Explore the example">
+<div class="trial-tabs" role="tablist" aria-label="Exercise views" hidden>
+{% for title in trial.views %}
+<button type="button" role="tab" id="trial-tab-{{ loop.index }}" aria-controls="trial-panel-{{ loop.index }}">{{ title }}</button>
+{% endfor %}
+</div>
+<div class="trial-stage">
+<section id="trial-panel-1" data-trial-panel {% if project == "score-delivery" %}data-lookup{% else %}data-trial data-threshold="{{ trial.threshold }}"{% endif %}>
+<h3 class="trial-static">{{ trial.views[0] }}</h3>
+{% if project == "score-delivery" %}
+<p class="trial-static trial-fallback">A written zero wins over the supplier’s default of 42. A missing key resolves to 42 only if the receiver loads defaults. With both inputs absent the lookup returns no value.</p>
+{% else %}
+<p class="trial-static trial-fallback">{{ page.data.docs_project.report }}</p>
+{% endif %}
+<div class="trial-live">
+<div class="trial-controls">
+{% if project != "score-delivery" %}
+<label for="trial">{{ trial.label }} <strong data-reading aria-hidden="true"></strong></label>
+<input id="trial" type="range" data-min="{{ trial.min }}" data-max="{{ trial.max }}" data-start="{{ trial.value }}">
+{% endif %}
+{% if project == "isolette" %}
+<fieldset>
+<legend>Previous alarm</legend>
+<div class="trial-choices">
+<label><input type="radio" name="previous" value="on" checked> On</label>
+<label><input type="radio" name="previous" value="off"> Off</label>
+</div>
+</fieldset>
+{% elif project == "cfs-monitor" %}
+<label for="packet">Packet counter (u16)</label>
+<select id="packet">
+<option value="65534,2">65,534 to 2 (wrap)</option>
+<option value="100,101">100 to 101 (nominal)</option>
+<option value="100,100">100 to 100 (duplicate)</option>
+</select>
+{% elif project == "fprime-health" %}
+<div class="trial-choices">
+<button type="button" data-run>Step Run()</button>
+<button type="button" data-reply>PingReturn</button>
+</div>
+{% else %}
+<fieldset>
+<legend>Key and opening policy</legend>
+<label><input type="checkbox" id="written-zero"> Written 0</label>
+<label><input type="checkbox" id="load-default" checked> Load default (42)</label>
+</fieldset>
+{% endif %}
+</div>
+<svg class="trial-plot" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+{% if project == "isolette" %}
+<path d="M16 43H304M16 32V54M62.08 32V54M304 36V50"/>
+<path class="trial-signal" stroke-width="7" d="M16 43H62.08"/>
+<path stroke-dasharray="1 10.52" d="M73.6 43H302" stroke-width="7"/>
+<text x="16" y="21">35</text><text x="62" y="21">39</text><text x="289" y="21">60 °C</text>
+<path data-sample class="trial-pointer" d="M0 43l-7 14H7Z"/>
+<path d="M16 70H304M160 82V135"/>
+<text x="82" y="96">Unpatched</text><text x="238" y="96">Patched</text>
+<g data-before transform="translate(52 121)"><circle r="7"/><text class="trial-value" x="39" y="7"></text></g>
+<g data-after transform="translate(208 121)"><circle r="7"/><text class="trial-value" x="39" y="7"></text></g>
+{% elif project == "cfs-monitor" %}
+<path d="M16 36H304M16 30V42M40 23V45M304 30V42M64 32V40M112 32V40M160 32V40M208 32V40M256 32V40"/>
+<path class="trial-signal" d="M16 36H40" stroke-width="6"/>
+<text x="16" y="19">0</text><text x="40" y="19">5</text><text x="292" y="19">60 s</text>
+<path class="trial-pointer" data-sample d="M0 36l-6 12H6Z"/>
+<path d="M15 110A69 69 0 0 1 145 110" stroke-dasharray="4 4"/>
+<path class="trial-signal" data-arc pathLength="4" d="M15 110A69 69 0 0 1 145 110" stroke-width="3"/>
+<path d="M80 55V69M15 104V115M145 104V115"/>
+<text x="80" y="104" class="trial-value" data-delta></text>
+<text x="25" y="133" data-from></text><text x="145" y="133" data-to></text>
+<text x="242" y="74">Age check</text><text x="242" y="100" class="trial-value" data-age></text>
+<text x="242" y="133">Max step 4</text>
+{% elif project == "fprime-health" %}
+<path d="M36 58H284M63 53l5 5-5 5M146 53l5 5-5 5M229 53l5 5-5 5"/>
+<text x="160" y="16">Compare before increment</text>
+<g data-cycle="1" transform="translate(36 58)"><circle r="22"/><text class="trial-value" y="7">1</text><text y="54">Nominal</text></g>
+<g data-cycle="2" transform="translate(119 58)"><circle r="22"/><text class="trial-value" y="7">2</text><text y="54">Warning</text></g>
+<g data-cycle="3" transform="translate(202 58)"><circle r="22"/><text class="trial-value" y="7">3</text><text y="54">Fatal</text></g>
+<g data-cycle="4" transform="translate(284 58)"><circle r="22"/><text class="trial-value" y="7">4+</text><text y="54">Past</text><text y="72">equality</text></g>
+{% else %}
+<text x="73" y="18">Supplier</text><text x="244" y="18">Receiver KVS</text>
+<rect x="4" y="30" width="138" height="38" rx="3"/>
+<path d="M142 49H176M169 43l7 6-7 6M244 68V96H194M201 90l-7 6 7 6"/>
+<text x="73" y="54">written.or(default)</text>
+<g data-policy><rect x="177" y="30" width="134" height="38" rx="3"/><text x="244" y="54"></text></g>
+<text x="73" y="97" data-supplier></text>
+<g data-result><circle cx="160" cy="96" r="25"/><text x="160" y="102" class="trial-value"></text></g>
+<text x="160" y="141">Resolved value</text>
+{% endif %}
+</svg>
+<output for="{% if project == 'score-delivery' %}written-zero load-default{% elif project == 'cfs-monitor' %}trial packet{% else %}trial{% endif %}" aria-live="polite"></output>
+</div>
+{% if project == "isolette" %}
+<p>The <a href="../records/isolette/story.json.txt">exercise</a> models one Normal dispatch. <a href="../records/isolette/change/upper-endpoint.patch.txt">upper-endpoint.patch</a> preserves the command at both limits (REQ_MA_3).</p>
+{% elif project == "cfs-monitor" %}
+<p>The <a href="../records/cfs-monitor/story.json.txt">example</a> models two independent <a href="../records/cfs-monitor/app/decision.c.txt">checks</a> at report time. Age above 5 s is stale. A step above 4 is suspect.</p>
+{% elif project == "fprime-health" %}
+<p>This <a href="../records/fprime-health/story.json.txt">example</a> sets warning at 2 and fatal at 3. The <a href="../records/fprime-health/figure-data.json.txt">handler</a> compares before incrementing. Stepping past fatal assumes control returns.</p>
+{% else %}
+<p>The exercise models the <a href="../records/score-delivery/delivery/after/lib.rs.txt">Rust rule</a> after loading. The receiver’s <a href="../records/score-delivery/excerpt/persistency/score/kvs/kvs_types.h.txt">KvsDefaults</a> policy can skip the default at open.</p>
+{% endif %}
+</section>
+<section id="trial-panel-2" data-trial-panel>
+<h3 class="trial-static">{{ trial.views[1] }}</h3>
+{% if project == "isolette" %}
+<p class="trial-static trial-fallback">At 38, 40, 39 and 38 °C, the patched alarm reads Off, On, On, Off. The original drops to Off at 39 °C. All ten original tests passed without exercising that return.</p>
+{% elif project == "cfs-monitor" %}
+<p class="trial-static trial-fallback">Clang with sanitizers passed 15 host tests. CBMC checked 13 properties of one decision. Cppcheck reported six locations. The host supplied stubs for the 17 cFE dependencies.</p>
+{% elif project == "fprime-health" %}
+<p class="trial-static trial-fallback">With a warning threshold of two, the component emits a warning at count two. WarningTlm returns at line 181 before either assertion. All 11 GoogleTest cases passed.</p>
+{% else %}
+<ul class="trial-static trial-fallback">
+{% for fault in trial.faults %}
+<li>{{ fault.label }} ({{ fault.check }}) — {{ fault.target }}, {{ fault.criterion }}, {{ fault.outcome }} ({{ fault.reason }})</li>
+{% endfor %}
+</ul>
+{% endif %}
+<div class="trial-live">
+<div class="trial-controls">
+{% if project == "isolette" %}
+<fieldset>
+<legend>Excursion step</legend>
+<div class="trial-choices">
+{% for sample in [38, 40, 39, 38] %}
+<button type="button" data-step="{{ loop.index }}" data-sample="{{ sample }}" aria-label="Step {{ loop.index }}, {{ sample }} degrees Celsius">{{ loop.index }}</button>
+{% endfor %}
+</div>
+</fieldset>
+<p>All <a href="../records/isolette/before/tests.txt.txt">10 original tests</a> passed. The endpoint test covered only 35 °C.</p>
+{% elif project == "cfs-monitor" %}
+<label for="record">Host check or cFE service</label>
+<select id="record">
+<optgroup label="Host checks">
+<option value="clang">Clang with ASan and UBSan</option>
+<option value="cbmc">CBMC wrap harness</option>
+<option value="cppcheck">Cppcheck</option>
+</optgroup>
+<optgroup label="17 cFE assumptions">
+{% for service in trial.services %}
+<option data-key="{{ service.target }}" data-statement="{{ service.statement }}">{{ service.target }}</option>
+{% endfor %}
+</optgroup>
+</select>
+<p>The <a href="../records/cfs-monitor/records/after/trace.tsv.txt">trace</a> separates the host checks from the service behavior they assume.</p>
+{% elif project == "fprime-health" %}
+<label for="record">Execution path</label>
+<select id="record">
+<option value="component">HealthComponentImpl.cpp</option>
+<option value="tester">HealthTester.cpp, 175–204</option>
+</select>
+<p>The <a href="../records/fprime-health/records/markers.json.txt">marker at line 175</a> links WarningTlm to HTH-002.</p>
+{% else %}
+<label for="record">Altered transfer</label>
+<select id="record">
+{% for fault in trial.faults %}
+<option data-key="{{ fault.key }}" data-check="{{ fault.check }}" data-target="{{ fault.target }}" data-criterion="{{ fault.criterion }}" data-outcome="{{ fault.outcome }}" data-reason="{{ fault.reason }}">{{ fault.label }}</option>
+{% endfor %}
+</select>
+<p>Inspect the first affected obligation in the <a href="../records/score-delivery/attacks.json.txt">five saved cases</a> offline.</p>
+{% endif %}
+</div>
+<svg class="trial-plot" viewBox="0 0 320 144" aria-hidden="true" focusable="false">
+{% if project == "isolette" %}
+<text x="24" y="24">40</text><text x="24" y="61">39</text><text x="24" y="98">38</text>
+<text x="24" y="132">°C</text>
+<path d="M47 56H311" stroke-dasharray="4 4"/>
+<path class="trial-signal" stroke-width="2.5" d="M65 93L142 19 219 56 296 93"/>
+{% for x in [65, 142, 219, 296] %}
+<g data-point="{{ loop.index }}">
+<circle r="6"/>
+<text x="{{ x }}" y="132">{{ loop.index }}</text>
+</g>
+{% endfor %}
+{% elif project == "cfs-monitor" %}
+<text x="160" y="16">Host monitor</text>
+<g data-check="clang"><rect x="4" y="29" width="95" height="34" rx="3"/><text x="51" y="51">Clang</text></g>
+<g data-check="cbmc"><rect x="112" y="29" width="95" height="34" rx="3"/><text x="159" y="51">CBMC</text></g>
+<g data-check="cppcheck"><rect x="220" y="29" width="95" height="34" rx="3"/><text x="267" y="51">Cppcheck</text></g>
+<path d="M4 82H316" stroke-dasharray="5 4"/>
+{% for service in trial.services %}
+<g data-check="{{ service.target }}"><circle cy="103" r="5"/></g>
+{% endfor %}
+<text x="160" y="136">17 stubbed cFE service assumptions</text>
+{% elif project == "fprime-health" %}
+<g data-check="component">
+<text x="53" y="20">Run()</text><path d="M10 46H140M131 40l7 6-7 6"/>
+<rect x="10" y="30" width="86" height="32" rx="3"/><text x="53" y="51">Count 2</text>
+<rect x="140" y="30" width="170" height="32" rx="3"/><text x="225" y="51">Emit warning</text>
+</g>
+<g data-check="tester">
+<text x="54" y="91">WarningTlm</text><path d="M10 117H116M116 102V132" stroke-width="3"/>
+<rect x="10" y="101" width="86" height="32" rx="3"/><text x="53" y="122">Return</text>
+<text x="116" y="91">181</text>
+</g>
+<path d="M124 117H140M140 101H310V133H140Z" stroke-dasharray="4 4"/>
+<text x="225" y="122">Assertions skipped</text>
+{% else %}
+<path d="M16 28V116M16 28H36M16 116H36M167 28H184M167 116H184"/>
+<g data-check="bytes"><rect x="36" y="9" width="131" height="38" rx="3"/><text x="101" y="33">Bytes</text></g>
+<g data-check="packet"><rect x="36" y="97" width="131" height="38" rx="3"/><text x="101" y="121">Packet</text></g>
+<text data-fault x="101" y="77"></text>
+<text x="247" y="33">Round trip</text><text x="247" y="121">Pins</text>
+{% endif %}
+</svg>
+<output aria-live="polite"></output>
+</div>
+{% if project == "isolette" %}
+<p><a href="../records/isolette/evidence/counterexample.txt.txt">Kani</a> found the reset with limits 39 and 40 °C in a −20 to 60 °C search. <a href="../records/isolette/case.json.txt">G5 and G6</a> leave sensor and mode validity, alarm delivery and clinical timing open.</p>
+{% elif project == "cfs-monitor" %}
+<p>The <a href="../records/cfs-monitor/workflow/decision.json.txt">example decision</a> holds flight integration pending service tests and review of six Cppcheck locations.</p>
+{% elif project == "fprime-health" %}
+<p><a href="../records/fprime-health/records/native/health.xml.txt">11/11 GoogleTest cases passed</a>. The early return leaves HTH-002 unverified by WarningTlm.</p>
+{% else %}
+<p>The receiver supplies <a href="../records/score-delivery/pins.json.txt">signer pins</a> and separately checks the <a href="../records/score-delivery/delivery/delta.json.txt">round trip</a>. These five findings concern member bytes or packet bindings.</p>
+{% endif %}
+</section>
+</div>
+</section>

@@ -1,0 +1,88 @@
+{
+  "format": "critx-host/1",
+  "root": "{{root}}",
+  "record": "{{record}}",
+  "tools": {
+    "critx-workflow": "{{critx-workflow}}",
+    "critx-workflow-mcp": "{{critx-workflow-mcp}}",
+    "critx-workflow-release": "{{critx-workflow-release}}",
+    "critx-regen": "{{critx-regen}}",
+    "critx-cert": "{{critx-cert}}",
+    "critx-cert-mcp": "{{critx-cert-mcp}}",
+    "regen": "{{regen}}"
+  },
+  "sources": {
+    "workflow": "{{source:workflow}}",
+    "cert": "{{source:cert}}",
+    "regen": "{{source:regen}}",
+    "guidelines": "{{source:guidelines}}"
+  },
+  "probes": {
+    "critx-workflow": {
+      "version": ["--version"],
+      "features": [
+        {"name": "archive", "argv": ["archive", "--help"]},
+        {"name": "artifact-signing", "argv": ["artifact-sign", "--help"]},
+        {"name": "memory", "argv": ["memory", "--help"]},
+        {"name": "mcp", "argv": ["mcp", "--help"]},
+        {"name": "native", "argv": ["native", "--help"]},
+        {"name": "host", "argv": ["host", "--help"]}
+      ]
+    },
+    "critx-workflow-mcp": {
+      "version": ["--version"],
+      "features": [
+        {"name": "memory", "note": "attached only by the operator with --memory; not started by this check"}
+      ]
+    },
+    "critx-workflow-release": {
+      "version": [],
+      "features": [{"name": "durable-release", "argv": ["--help"]}]
+    },
+    "critx-regen": {
+      "version": ["--version"],
+      "features": [{"name": "dev", "note": "live preview; not observable without starting a session"}]
+    },
+    "critx-cert": {
+      "version": ["--version"],
+      "features": [
+        {"name": "render", "argv": ["showcase", "--help"]},
+        {"name": "archive", "mcp_tool": "critx-cert:critx_archive_inspect"},
+        {"name": "review-graph", "note": "not observable from the installed binary"},
+        {"name": "transformation-receipts", "note": "not observable from the installed binary"},
+        {"name": "db-snapshots", "note": "not observable from the installed binary"},
+        {"name": "native", "note": "not observable from the installed binary"}
+      ]
+    },
+    "critx-cert-mcp": {"version": [], "features": []},
+    "regen": {
+      "version": ["--version"],
+      "features": [
+        {"name": "mcp", "mcp_tool": "regen:*"},
+        {"name": "executable", "note": "not observable from the installed binary"},
+        {"name": "graph", "note": "not observable from the installed binary"}
+      ]
+    }
+  },
+  "run": {
+    "docs-workflow": {
+      "cwd": "{{source:workflow}}",
+      "env": {"RAYON_NUM_THREADS": "2", "TOKIO_WORKER_THREADS": "2"},
+      "argv": ["{{critx-regen}}", "--dev", "--offline", "--source", "{{source:workflow}}/docs", "--artifact-root", "{{source:workflow}}", "--glossary", "{{source:workflow}}/glossary.json", "--output", "{new_output}", "--session", "{session}", "--http", "127.0.0.1:0"]
+    },
+    "docs-cert": {
+      "cwd": "{{source:workflow}}",
+      "env": {"RAYON_NUM_THREADS": "2", "TOKIO_WORKER_THREADS": "2"},
+      "argv": ["{{critx-regen}}", "--dev", "--offline", "--source", "{{source:cert}}/docs", "--artifact-root", "{{source:cert}}", "--shared-source", "{{source:workflow}}/docs", "--glossary", "{{source:workflow}}/glossary.json", "--output", "{new_output}", "--session", "{session}", "--http", "127.0.0.1:0"]
+    },
+    "docs-regen": {
+      "cwd": "{{source:regen}}",
+      "env": {"RAYON_NUM_THREADS": "2", "TOKIO_WORKER_THREADS": "2"},
+      "argv": ["{{regen}}", "docs-dev", "--source-root", "{{source:regen}}", "--output", "{new_output}", "--session", "{session}", "--http", "127.0.0.1:0"]
+    },
+    "release-inspect": {
+      "argv": null,
+      "needs": "operator configuration: $XDG_CONFIG_HOME/critx-workflow/release-inspect.json (default ~/.config/critx-workflow/release-inspect.json)"
+    }
+  }
+}

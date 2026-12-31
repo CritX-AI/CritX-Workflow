@@ -1,0 +1,11 @@
+id = "frama-c-wp"
+tool = "frama-c-wp@installed"
+executable = "frama-c"
+argv = ["-wp", "-wp-rte", "{source}"]
+data_only = false
+reader = "critx-proof-receipt/1"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace" }
+outputs = { report = { from = "stdout", dialect = "critx-proof-receipt/1" } }
+target = "native"

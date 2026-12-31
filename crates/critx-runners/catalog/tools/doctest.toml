@@ -1,0 +1,11 @@
+id = "doctest"
+tool = "cargo@installed"
+executable = "cargo"
+argv = ["test", "--doc", "{common}", "--", "--test-threads=2"]
+data_only = false
+reader = "text"
+policy = "stage-completion"
+required_outputs = ["report"]
+inputs = { source = "workspace", cargo-configuration = "listed" }
+outputs = { report = { from = "stdout", dialect = "text" } }
+target = "native"

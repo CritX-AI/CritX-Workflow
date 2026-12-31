@@ -1,0 +1,12 @@
+{
+  "id":"AI-DEMO-001",
+  "model":"illustrative-engineering-assistant",
+  "model_version":"synthetic-placeholder-not-a-record-of-this-session",
+  "prompt_hash":"a792d3d2f2cf415f82c2d74be9c6b1b5461f4384ce36a8dc2f83b1e3068d7095",
+  "input_hashes":{"requirements":"b000000000000000000000000000000000000000000000000000000000000000"},
+  "raw_output_hash":"c000000000000000000000000000000000000000000000000000000000000000",
+  "human_status":"proposed",
+  "reviewer":"",
+  "independent_check":"pending",
+  "notice":"Fabricated provenance fixture for rejection tests. No external model is invoked and no approval is implied."
+}

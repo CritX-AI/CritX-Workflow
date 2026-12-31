@@ -1,0 +1,9 @@
+{
+  "crate/Cargo.lock": "f40880e3ea5448baba3aec9dc10c898dc94e8eac2da2800fe985364f4bbed853",
+  "crate/Cargo.toml": "8f5bb29571527e30a27aa0062465c4eae12a645b30f7cdf2fb902b83a0c9af23",
+  "crate/rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+  "crate/src/lib.rs": "7f3c2d78df935b9a1bb136eb9d1b26a527b8d27bd72626f252ee2dcd7eb7f808",
+  "crate/src/proofs.rs": "c0ad6cfa528f7278d5957c389e43b353c119a29163366a8621d88439c5fbe8f4",
+  "crate/src/tests.rs": "a9e7ea6c3ae5aa7b5e848d6a13692012b3a6804d92d77945a1beb73a66524aae",
+  "requirements.rst": "65533a9287e29ad836b546d7e3164b483f1fe65938c2b9db852061cc8b24cd80"
+}

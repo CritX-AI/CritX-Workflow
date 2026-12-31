@@ -1,0 +1,12 @@
+id = "json-syntax"
+revision = "1"
+profile = "fixture"
+workspace = "."
+packages = []
+default_features = true
+features = []
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-pc-windows-msvc"]
+stages = ["json-syntax"]
+fixtures = []
+population = "selected-inputs"
+limitations = []

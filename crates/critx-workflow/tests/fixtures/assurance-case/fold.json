@@ -1,0 +1,16 @@
+{
+  "format": "critx.assurance-case-fold/1",
+  "case": "case.json",
+  "outcomes": [
+    "outcome.yaml"
+  ],
+  "evidence": [
+    {
+      "goal": "G-fit",
+      "path": "evidence/review-note.txt",
+      "kind": "review",
+      "dimension": "independently_reviewed",
+      "statement": "Second-person reading of the generator against the schema."
+    }
+  ]
+}

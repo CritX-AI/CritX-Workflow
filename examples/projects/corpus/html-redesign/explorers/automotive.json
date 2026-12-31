@@ -1,0 +1,219 @@
+{
+  "slug": "automotive",
+  "title": "Follow the right to move",
+  "layout": "road",
+  "overview": {
+    "label": "Road + control paths",
+    "viewbox": [
+      0,
+      0,
+      1000,
+      600
+    ],
+    "hint": "The road is one view; the peer planning channels are another. Select an object to connect them."
+  },
+  "motion_note": "Animated dashes show information paths, not vehicle speed, stopping distance or measured latency. A frozen primary source can still send packets.",
+  "targets": [
+    {
+      "id": "road",
+      "label": "Road context",
+      "short": "Road",
+      "point": [
+        416,
+        445
+      ],
+      "viewbox": [
+        50,
+        180,
+        600,
+        360
+      ],
+      "panel": "system",
+      "states": {
+        "normal": {
+          "title": "Start with the world, not the packets.",
+          "body": "The vehicle is inside an assumed motorway operating domain below 60 km/h. Traffic, visibility and lane geometry define what its two planning paths must understand. The road does not promise to stay compatible with yesterday’s plan.",
+          "observation": "Both planning paths must use an eligible, current road model.",
+          "uncertainty": "The pictured distance is schematic; vehicle controllability is not demonstrated.",
+          "next_target": "primary-path",
+          "next_label": "Follow the primary account",
+          "dive_label": "Inspect the operating-domain boundary"
+        },
+        "anomaly": {
+          "title": "An authentic plan points at an expired gap.",
+          "body": "The lead vehicle is nearer than the old primary plan assumes. Correctly delivered, authenticated traffic can therefore authorize the wrong motion unless acquisition freshness and physical validity are checked.",
+          "observation": "A 90 ms source age violates the assumed 30 ms ingress limit.",
+          "uncertainty": "The drawing does not predict a collision or quantify risk.",
+          "next_target": "primary-path",
+          "next_label": "Trace where time was refreshed",
+          "dive_label": "Inspect freshness and physical validity"
+        },
+        "mitigation": {
+          "title": "Controlled slowing still has conditions.",
+          "body": "A qualified surviving path supports a bounded risk-reducing manoeuvre. A driver’s presence is no instant spare controller. The road, sensing, braking and power assumptions must remain valid throughout the manoeuvre.",
+          "observation": "Degraded operation stays latched; a brief recovery does not rearm automation.",
+          "uncertainty": "Actual stopping response and operating-domain coverage need vehicle evidence.",
+          "next_target": "motion-gate",
+          "next_label": "Check who retains motion authority",
+          "dive_label": "Inspect the manoeuvre obligations"
+        }
+      }
+    },
+    {
+      "id": "primary-path",
+      "label": "Planner A",
+      "short": "A",
+      "point": [
+        733,
+        194
+      ],
+      "viewbox": [
+        400,
+        0,
+        600,
+        360
+      ],
+      "panel": "dossier",
+      "states": {
+        "normal": {
+          "title": "A current source earns consideration.",
+          "body": "Planner A supplies its original capture time, sequence, boot epoch, schema and health. These describe the plan’s source and eligibility. Transport arrival time alone does not tell the supervisor when the road was observed.",
+          "observation": "The assumed source-age limit is 30 ms at supervisor ingress.",
+          "uncertainty": "Clock uncertainty and target scheduling remain integration obligations.",
+          "next_target": "fallback-path",
+          "next_label": "Compare the peer path",
+          "dive_label": "Read the source-time contract"
+        },
+        "anomaly": {
+          "title": "The envelope is fresh. The contents are old.",
+          "body": "Planner A repeats a stale trajectory while communication metadata looks healthy. A valid message authentication check establishes the checked security property; it does not renew the captured scene. The freshness check must reach past the envelope.",
+          "observation": "Original capture age is 90 ms in the synthetic incident.",
+          "uncertainty": "Authentication load may also delay the other planning path.",
+          "next_target": "fallback-path",
+          "next_label": "Inspect the backup’s dependencies",
+          "dive_label": "Read the replay and restart cases"
+        },
+        "mitigation": {
+          "title": "Rejected means no control authority.",
+          "body": "The supervisor rejects the stale primary plan. Passing packets may continue, but their motion request is not eligible. A transient fresh sample does not silently restore automated operation or erase the degradation history.",
+          "observation": "Freshness, epoch and health qualification precede acceptance.",
+          "uncertainty": "Target execution and recovery behaviour still need integrated verification.",
+          "next_target": "motion-gate",
+          "next_label": "Follow the rejection to the gate",
+          "dive_label": "Read the supervisor implementation"
+        }
+      }
+    },
+    {
+      "id": "fallback-path",
+      "label": "Planner B",
+      "short": "B",
+      "point": [
+        890,
+        194
+      ],
+      "viewbox": [
+        400,
+        0,
+        600,
+        360
+      ],
+      "panel": "partners",
+      "states": {
+        "normal": {
+          "title": "A peer path needs its own usable resources.",
+          "body": "Planner B has a separate planning responsibility. Calling it a backup does not prove its power, sensing, clock, network or security-service resources survive the relevant failures. Supplier assumptions have to meet at the vehicle boundary.",
+          "observation": "Two ECU labels do not establish independence.",
+          "uncertainty": "Power, interference and shared-service evidence must close the claim.",
+          "next_target": "motion-gate",
+          "next_label": "See where both paths are qualified",
+          "dive_label": "Review supplier assumption ownership"
+        },
+        "anomaly": {
+          "title": "Newer is promising. Independent is a claim.",
+          "body": "Planner B has a newer plan, but the security update can congest a resource needed by both channels. Selecting it immediately would skip the question that matters: can this path continue to sense, compute and actuate in time?",
+          "observation": "Shared authentication processing is an explicit common-resource concern.",
+          "uncertainty": "The proposed 3 ms security-service bound is not measured evidence.",
+          "next_target": "motion-gate",
+          "next_label": "Examine the complete reaction chain",
+          "dive_label": "Review the cross-supplier timing gate"
+        },
+        "mitigation": {
+          "title": "The surviving path earns bounded authority.",
+          "body": "Planner B supports the latched manoeuvre only while its qualification contracts hold. If B alone fails, healthy A must support the manoeuvre instead. Losing both paths calls for a separately justified emergency function.",
+          "observation": "Survival is conditional on sensing, timing, power and actuation.",
+          "uncertainty": "HIL, hardware independence and vehicle controllability evidence remain open.",
+          "next_target": "motion-gate",
+          "next_label": "Inspect the latched decision",
+          "dive_label": "Review the integration handoffs"
+        }
+      }
+    },
+    {
+      "id": "motion-gate",
+      "label": "Motion gate",
+      "short": "Gate",
+      "point": [
+        813,
+        413
+      ],
+      "viewbox": [
+        400,
+        220,
+        600,
+        360
+      ],
+      "panel": "assurance",
+      "states": {
+        "normal": {
+          "title": "Two accounts. One explicit authority boundary.",
+          "body": "The motion supervisor checks both planning paths before passing a bounded request to steering and braking. It does not settle disagreement by popularity. Compatibility, timing and health define which account can support the intended behaviour.",
+          "observation": "A and B feed the supervisor as peers, not as a serial chain.",
+          "uncertainty": "The supervisor and actuators have their own hardware and timing assumptions.",
+          "next_target": "road",
+          "next_label": "Return to the physical consequence",
+          "dive_label": "Inspect the qualification evidence"
+        },
+        "anomaly": {
+          "title": "Count all the way to the actuator.",
+          "body": "Evan traces acquisition age, polling, arbitration and actuator response together. A fast unit test cannot close a whole-vehicle reaction budget. Shared-service delays must fit the same argument as the freshness rejection.",
+          "observation": "The assumed 100 ms fault-tolerant interval applies to the complete reaction chain.",
+          "uncertainty": "Worst-load security timing, hardware behaviour and vehicle response remain unproved.",
+          "next_target": "fallback-path",
+          "next_label": "Challenge the surviving-path claim",
+          "dive_label": "Inspect the open evidence gates"
+        },
+        "mitigation": {
+          "title": "Latch the response; keep release blocked.",
+          "body": "The model allocates 30 ms source age, 10 ms polling, 10 ms arbitration and 30 ms actuator response. That totals 80 ms against an assumed 100 ms interval. Rina retains release authority while missing integration evidence is obtained.",
+          "observation": "The 80 ms arithmetic is an allocation, not a measured end-to-end result.",
+          "uncertainty": "Host success does not close HIL, independence or vehicle acceptance.",
+          "next_target": "road",
+          "next_label": "Recheck the manoeuvre in context",
+          "dive_label": "Inspect the accountable release decision"
+        }
+      }
+    }
+  ],
+  "story_targets": [
+    "road",
+    "primary-path",
+    "fallback-path",
+    "motion-gate",
+    "motion-gate"
+  ],
+  "adventure_targets": {
+    "start": "primary-path",
+    "flourish": "primary-path",
+    "flourish_gap": "road",
+    "near": "fallback-path",
+    "near_decision": "fallback-path",
+    "near_gap": "fallback-path",
+    "investigate": "motion-gate",
+    "host": "motion-gate",
+    "release": "road",
+    "early_gap": "road",
+    "mitigation": "motion-gate",
+    "debrief": "motion-gate"
+  }
+}

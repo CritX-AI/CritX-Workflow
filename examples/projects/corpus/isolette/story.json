@@ -1,0 +1,86 @@
+{
+  "title": "The alarm at 39 °C",
+  "description": "An incubator warning clears too early when the temperature falls back to the upper limit. Follow the monitor path in this Rust teaching model, not a clinical controller.",
+  "data": {
+    "domain": "Medical | Rust",
+    "caption": "The monitor reads the sample, not the heater command.",
+    "steps": [
+      {
+        "id": "try",
+        "short": "Alarm",
+        "tool": "ReGen model",
+        "title": "Should the alarm clear?",
+        "text": "Start with an active alarm and limits of 35 and 39 °C. Try 40, 39 and 38 in turn. At 39 the original code checked only the lower limit and switched the alarm off.",
+        "report_text": "With limits of 35 and 39 °C, the alarm turns on at 40 °C, stays on at 39 °C and clears at 38 °C. The original code cleared it at 39 °C.",
+        "code": "if sample < low || sample > high {\n    OnOff::On\n} else if sample == low || sample == high {\n    previous\n} else {\n    OnOff::Off\n}",
+        "measure": "Ten original tests passed, but Kani found a counterexample at the upper limit with the previous alarm on. The added assertion fails on that code. All ten corrected tests and all three harnesses pass."
+      },
+      {
+        "id": "trace",
+        "short": "Hand off",
+        "tool": "ReGen trace",
+        "title": "Which values arrived?",
+        "text": "Search for REQ_MA_3. The trace follows the first text span from Sphinx-Needs into two separate deliveries. Each range starts at byte zero of its file and excludes its end offset.",
+        "measure": "ReqIF carries all 332 typed units. SysML v2 carries 243. The mapping excludes 87, including the three hazards and their links. Two typed units remain unknown: a member name and a link container. Both formats omit seven spelling units. These counts do not check how another application reads the files."
+      },
+      {
+        "id": "diagram",
+        "short": "Argument",
+        "tool": "ReGen diagram",
+        "title": "What remains open?",
+        "text": "The dispatch proof covers whole-degree samples from −20 through 60 °C, with an ordered pair of limits and either previous command. The diamond marks the undeveloped sensor and mode claim."
+      },
+      {
+        "id": "review",
+        "short": "Review",
+        "tool": "CritX Workflow",
+        "title": "Inspect the endpoint fix",
+        "text": "Compare the original and corrected branch in change/upper-endpoint.patch. The new condition preserves the last alarm command at both endpoints.",
+        "decision": "Does the selected mode and the shared sensor reading justify using these results? A code review must address those assumptions separately."
+      },
+      {
+        "id": "case",
+        "short": "Examine",
+        "tool": "CritX CERT",
+        "title": "Check the two citations",
+        "text": "Match each solution in the diagram to the corrected record by its path from the repository root and its SHA-256 digest. The records contain no assessment result.",
+        "measure": "One Kani record supports two goals. The endpoint test adds a second record, not another independent sensor check."
+      }
+    ],
+    "trial": {
+      "label": "Temperature (°C)",
+      "min": 36,
+      "max": 60,
+      "value": 40,
+      "threshold": 39,
+      "delta": 1,
+      "reference": "Degrees above the upper limit",
+      "below": "Inside both limits: clear the alarm.",
+      "equal": "Exactly at the limit: keep the alarm on.",
+      "above": "Above the limit: turn the alarm on."
+    },
+    "start": "REQ_MA_3",
+    "trace_title": "Text ranges in bytes, with hazard and host test",
+    "columns": [
+      "Source and hazard",
+      "Sphinx-Needs",
+      "ReqIF",
+      "SysML v2",
+      "Test"
+    ],
+    "files": [
+      "requirements.rst",
+      "change/upper-endpoint.patch",
+      "delivery/nextest.xml",
+      "delivery/clippy.jsonl",
+      "delivery/findings.json",
+      "delivery/reqif-trace.json",
+      "delivery/sysml-trace.json",
+      "before/kani.txt",
+      "after/kani.txt",
+      "after/tests.txt",
+      "case.json"
+    ],
+    "detail": "HAZ_HOT: the sensor and mode still need an argument."
+  }
+}

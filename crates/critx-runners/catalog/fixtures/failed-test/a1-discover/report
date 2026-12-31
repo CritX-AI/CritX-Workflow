@@ -1,0 +1,1 @@
+{"rust-suites":{"fixture":{"binary-id":"fixture","status":"listed","testcases":{"checks::addition":{"filter-match":{"status":"matches"},"ignored":false,"kind":"test"}}}},"test-count":1}

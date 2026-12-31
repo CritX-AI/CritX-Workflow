@@ -1,0 +1,4 @@
+id = "agy-plan-binding"
+unit = "agy"
+host = "agy"
+operation = "PostToolUse"

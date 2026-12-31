@@ -1,0 +1,19 @@
+{
+  "package": "basecoat-css",
+  "version": "1.1.0",
+  "source": "https://github.com/hunvreus/basecoat",
+  "revision": "6769c83c9644ec4195ed30af028a9e66fe670215",
+  "registryMetadata": "https://registry.npmjs.org/basecoat-css/1.1.0",
+  "tarball": "https://registry.npmjs.org/basecoat-css/-/basecoat-css-1.1.0.tgz",
+  "integrity": "sha512-qQ25lbkdXiBQd8uBd4juOX1y2ut+Ww4Aaa7EwO9Is/jd143Ze/eRULQdJmiwAwzKKqkxtvg9YTJg79xXz2nLeg==",
+  "shasum": "fa4444a4f8a71196c4e3c7d24ddd14eacdd55260",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2025 Ronan Berder",
+  "retrieval": "Exact npm release installed with --ignore-scripts; bounded sources copied byte-for-byte from dist/components and dist/js.",
+  "structuralComponents": ["accordion", "alert", "badge", "button", "checkbox", "input", "native-select", "radio", "range", "table", "tabs", "textarea"],
+  "controllers": ["basecoat", "tabs", "accordion"],
+  "modifications": "Jan Toennemann <jt@critx.ai> scoped compiled structural rules and variables to .cx-ui, replaced global @property registrations with scoped initial values, and adapted native control appearance, wrapping, target sizes and focus for the review skin.",
+  "stylesheet": "crates/critx-regen/assets/review-ui/theme.css",
+  "runtimeNetworkDependencies": [],
+  "limits": "The integrity field identifies the upstream npm tarball. The outputs in the review skin manifest.json identify the shipped files."
+}

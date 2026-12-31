@@ -1,0 +1,12 @@
+{
+  "format": "critx-privacy/hephaestus",
+  "purpose": "Synthetic publication copy with direct and case identifiers removed",
+  "builtins": ["email", "home_path"],
+  "rules": [
+    {"id":"responsible-person","kind":"literal","pattern":"Example Person","replacement":"[responsible-subject-A]"},
+    {"id":"case-identifier","kind":"regex","pattern":"CASE-[0-9]{4}","replacement":"[case-reference]"}
+  ],
+  "files": [
+    {"source":"examples/privacy-common-synthetic.txt","destination":"publication-record.txt"}
+  ]
+}

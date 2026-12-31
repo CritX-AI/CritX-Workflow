@@ -1,0 +1,18 @@
+<div class="cx-guide-map">
+{% for group in docs_nav_groups %}
+<section class="cx-guide-map__group" data-nav-group="{{ group.id }}" aria-labelledby="map-{{ group.id }}">
+<h2 id="map-{{ group.id }}" class="cx-guide-map__heading">
+<svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#{{ group.icon }}"/></svg>
+<span>{{ group.label_html | safe }}</span>
+</h2>
+<ul role="list">
+{% for item in group.items %}
+<li>
+<a class="cx-guide-map__link" href="{% if item.route %}{{ nav_root }}{{ item.route }}{{ nav_leaf }}{% else %}{{ nav_home }}{% endif %}"{% if item.id == page.data.docs_nav_section and page.data.docs_nav_here %} aria-current="page"{% endif %}>{{ item.label_html | safe }}</a>
+{% if item.description %}<p>{{ item.description }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+</div>

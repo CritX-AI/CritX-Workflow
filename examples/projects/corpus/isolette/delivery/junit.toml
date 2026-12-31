@@ -1,0 +1,8 @@
+source = "junit"
+dialect = "junit"
+junit_line_base = "none"
+rows = "$[*]"
+
+[fields]
+case = "name:string"
+outcome = { select = "kind:string", optional = true, translate = { failure = "failed", error = "error", skipped = "skipped" } }

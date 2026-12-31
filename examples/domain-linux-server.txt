@@ -1,0 +1,12 @@
+Synthetic fixture only; no Linux host was executed.
+case=linux-service-baseline
+service_id=svc-api-01
+criterion=startup-latency-ms value=840 status=complete
+criterion=health-endpoint-ok value=true status=complete
+criterion=restart-policy value=on-failure status=complete
+criterion=operator-note status=failed note="journal excerpt unavailable in fixture"
+case=linux-service-fault
+criterion=startup-latency-ms status=missing note="no second startup sample was captured"
+criterion=health-endpoint-ok value=false status=complete
+criterion=restart-policy status=absent note="policy was outside this bounded fixture"
+criterion=operator-note value="owner must confirm distribution and rollback boundary" status=complete

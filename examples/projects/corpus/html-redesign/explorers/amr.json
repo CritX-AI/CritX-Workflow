@@ -1,0 +1,219 @@
+{
+  "slug": "amr",
+  "title": "The floor is part of the system",
+  "layout": "factory",
+  "overview": {
+    "label": "Whole factory",
+    "viewbox": [
+      0,
+      0,
+      1000,
+      600
+    ],
+    "hint": "Inspect the robot, changed surface, service bay and transfer cell in their shared floor context."
+  },
+  "motion_note": "The robot stays stationary. Moving dashes illustrate the qualified route only; the hold freezes route motion. No physical simulation or movement authorization.",
+  "targets": [
+    {
+      "id": "route-envelope",
+      "label": "Robot & stopping envelope",
+      "short": "Robot",
+      "point": [
+        462,
+        338
+      ],
+      "viewbox": [
+        220,
+        210,
+        600,
+        360
+      ],
+      "panel": "system",
+      "states": {
+        "normal": {
+          "title": "The route carries its assumptions",
+          "body": "The tote robot follows a familiar lane. Its independent scanner, safety controller and brake must stop the machine within the accepted envelope. The route file does not renew floor, payload or maintenance qualification.",
+          "observation": "1.0 m/s and 150 kg are synthetic design assumptions.",
+          "uncertainty": "The drawing establishes no protective-field dimensions.",
+          "next_target": "changed-floor",
+          "next_label": "Follow the route onto the floor",
+          "dive_label": "Inspect the stopping argument"
+        },
+        "anomaly": {
+          "title": "The path is unchanged; permission is not",
+          "body": "A changed floor and overdue inspection undermine the stopping argument. Keep motion inhibited while the team checks the actual response chain. Filtering inconvenient stops would remove a warning without restoring the missing physical premise.",
+          "observation": "The scripted investigation reports an unqualified stopping envelope.",
+          "uncertainty": "The Python model cannot measure traction or brake performance.",
+          "next_target": "changed-floor",
+          "next_label": "Examine the changed surface",
+          "dive_label": "Inspect the operating assumptions"
+        },
+        "mitigation": {
+          "title": "A latched hold buys investigation time",
+          "body": "The model withholds permission until its explicit qualification and maintenance inputs are accepted. Independent safety hardware must enforce the stop. Even a valid model reset is not site authorization to move this robot.",
+          "observation": "Eighteen host checks cover the supplied reference gate.",
+          "uncertainty": "Target response, real braking and physical acceptance remain unproved.",
+          "next_target": "site-release",
+          "next_label": "Follow permission to its owner",
+          "dive_label": "Inspect the stopping architecture"
+        }
+      }
+    },
+    {
+      "id": "changed-floor",
+      "label": "Floor & route qualification",
+      "short": "Floor",
+      "point": [
+        645,
+        390
+      ],
+      "viewbox": [
+        370,
+        215,
+        600,
+        360
+      ],
+      "panel": "dossier",
+      "states": {
+        "normal": {
+          "title": "A map is not a friction certificate",
+          "body": "This lane is assumed level, qualified and shared with trained adult workers under defined traffic rules. The site owns cleaning changes and local conditions. The floor, despite appearances, is an integration dependency.",
+          "observation": "The illustrative envelope includes floor, load and response assumptions.",
+          "uncertainty": "Actual field coverage and loaded braking require physical verification.",
+          "next_target": "service-bay",
+          "next_label": "Check the maintenance dependency",
+          "dive_label": "Read the operating domain"
+        },
+        "anomaly": {
+          "title": "The floor has made an unreviewed edit",
+          "body": "A cleaning change precedes repeated protective stops. Compare sensor interference with reduced friction; do not decide from correlation alone. The wet patch is a scripted clue that makes the missing qualification visible.",
+          "observation": "The scenario includes a failed loaded stopping-envelope observation.",
+          "uncertainty": "No physical brake trial was performed by the reference software.",
+          "next_target": "service-bay",
+          "next_label": "Bring in tires, brakes and records",
+          "dive_label": "Read the changed-condition evidence"
+        },
+        "mitigation": {
+          "title": "Restore conditions or qualify a new envelope",
+          "body": "Restoring the floor process is one candidate. A revised speed or installation is another. Each needs accepted evidence for the configured load, reaction chain and deceleration; a shorter calculated arrow does not settle those inputs.",
+          "observation": "Floor qualification remains an explicit restart prerequisite.",
+          "uncertainty": "A reduced speed alone does not establish stopping capability.",
+          "next_target": "site-release",
+          "next_label": "Take the candidate to site acceptance",
+          "dive_label": "Read the requalification obligations"
+        }
+      }
+    },
+    {
+      "id": "service-bay",
+      "label": "Inspection & retirement",
+      "short": "Service",
+      "point": [
+        146,
+        372
+      ],
+      "viewbox": [
+        20,
+        200,
+        600,
+        360
+      ],
+      "panel": "partners",
+      "states": {
+        "normal": {
+          "title": "Service has its own evidence trail",
+          "body": "Elin Marr records inspection scope, method, measured results and configuration. A charging dock can replenish energy; it cannot replenish an expired braking argument. Maintenance and operating permission remain separately owned decisions.",
+          "observation": "Service records bind work to the specific asset and configuration.",
+          "uncertainty": "A completed work order does not prove every safety requirement.",
+          "next_target": "site-release",
+          "next_label": "See who accepts the assembled system",
+          "dive_label": "Meet the service and site owners"
+        },
+        "anomaly": {
+          "title": "An overdue inspection is an open assumption",
+          "body": "Bring the cleaning revision together with tire, brake and maintenance records. Elin can report serviceability within her scope; Mira keeps the route suspended. The investigation must distinguish a signed task from accepted physical readiness.",
+          "observation": "The example brake inspection is overdue.",
+          "uncertainty": "Authenticity of a record does not establish adequacy of its test.",
+          "next_target": "changed-floor",
+          "next_label": "Compare service findings with the floor",
+          "dive_label": "Follow the maintenance handoff"
+        },
+        "mitigation": {
+          "title": "The lifecycle gate survives the service visit",
+          "body": "Accepted inspection evidence feeds the readiness review. At eventual retirement, physical isolation, credential revocation and preserved records must persist beyond reboot. The host model demonstrates an instance-level retirement latch, not deployed persistence.",
+          "observation": "Maintenance, restart and retirement have distinct accountable owners.",
+          "uncertainty": "Persistent retirement and authenticated production records are still required.",
+          "next_target": "site-release",
+          "next_label": "Bring the scoped evidence to Mira",
+          "dive_label": "Follow service through retirement"
+        }
+      }
+    },
+    {
+      "id": "site-release",
+      "label": "Transfer cell & site acceptance",
+      "short": "Site gate",
+      "point": [
+        712,
+        280
+      ],
+      "viewbox": [
+        370,
+        120,
+        600,
+        360
+      ],
+      "panel": "assurance",
+      "states": {
+        "normal": {
+          "title": "The journey ends at a shared workplace",
+          "body": "Cell B introduces worker interaction and transfer pinch points. Mira Dane owns this route’s operating permission; Jules Fen owns product release. A supplier certificate supports a scoped argument, not complete machine or site acceptance.",
+          "observation": "The site argument includes the route and loading interfaces.",
+          "uncertainty": "Component ratings alone do not validate the assembled safety functions.",
+          "next_target": "route-envelope",
+          "next_label": "Return to the complete motion argument",
+          "dive_label": "Inspect the lifecycle acceptance gates"
+        },
+        "anomaly": {
+          "title": "Suspend the route; make the reason visible",
+          "body": "Mira withholds restart while the changed site conditions and overdue inspection remain unresolved. Owen Kestrel checks that public reporting retains the hold, its reason and missing operating-hour denominators. A green dashboard must earn its color.",
+          "observation": "The public projection records the blocked route and open obligations.",
+          "uncertainty": "Public summaries cannot substitute for inspectable source evidence.",
+          "next_target": "service-bay",
+          "next_label": "Trace the open inspection to its owner",
+          "dive_label": "Inspect accountability and public indicators"
+        },
+        "mitigation": {
+          "title": "A restart is a decision with prerequisites",
+          "body": "Mira may reconsider the route only after configuration-specific physical qualification and site acceptance, closure of critical findings and the prescribed reset at standstill. Jules retains product release. This demonstration supplies no actual restart authorization.",
+          "observation": "Production and route restart remain BLOCKED in this bundle.",
+          "uncertainty": "No real factory acceptance or braking result is supplied.",
+          "next_target": "route-envelope",
+          "next_label": "Check what the software gate actually proves",
+          "dive_label": "Inspect release, maintenance and retirement evidence"
+        }
+      }
+    }
+  ],
+  "story_targets": [
+    "route-envelope",
+    "changed-floor",
+    "service-bay",
+    "site-release",
+    "site-release"
+  ],
+  "adventure_targets": {
+    "start": "changed-floor",
+    "flourish": "changed-floor",
+    "flourish_gap": "site-release",
+    "near": "route-envelope",
+    "near_decision": "site-release",
+    "near_gap": "changed-floor",
+    "investigate": "service-bay",
+    "host": "route-envelope",
+    "release": "site-release",
+    "early_gap": "service-bay",
+    "mitigation": "site-release",
+    "debrief": "site-release"
+  }
+}

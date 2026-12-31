@@ -1,0 +1,12 @@
+{
+  "plan": "66ca6e23e631b3a46a2d25082d194b48a08119aba31d27227aee228fbb4a4798",
+  "index": "ce9e2a0df5bd58745dbb418eddf24cf881550d451929fd6e1a819c7d88fb51a5",
+  "stage": "json-syntax",
+  "outcome": "completed",
+  "review": {
+    "byte_len": 4223,
+    "format": "critx.review/1",
+    "key": ".critx/work/isolette/review/review-r1.json",
+    "sha256": "bf83f0547f68c9c7b027c76bee9e6a0e211d60d47ac08123da632371af2c7c20"
+  }
+}

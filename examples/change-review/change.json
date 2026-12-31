@@ -1,0 +1,215 @@
+{
+  "format": "critx-review-change-input/1",
+  "title": "Retain the upper alarm command",
+  "rigor": "engineered",
+  "introduction": "Inspect the Isolette patch against REQ_MA_3. The review concerns one monitor dispatch, not the installed alarm.",
+  "decision_purpose": "Does the new branch preserve either prior command at the upper limit while still clearing strictly inside?",
+  "source_bindings": [
+    {
+      "id": "plan",
+      "path": "examples/change-review/plan.md",
+      "label": "Change intent and exclusions",
+      "baseline": {
+        "status": "new"
+      }
+    },
+    {
+      "id": "candidate",
+      "path": "examples/change-review/candidate.rs",
+      "label": "Rust alarm and heater decisions",
+      "baseline": {
+        "status": "bound",
+        "path": "examples/change-review/baseline.rs"
+      }
+    },
+    {
+      "id": "verification-plan",
+      "path": "examples/change-review/verification.md",
+      "label": "Regression and proof scope",
+      "baseline": {
+        "status": "new"
+      }
+    }
+  ],
+  "evidence_bindings": [],
+  "units": [
+    {
+      "id": "intent",
+      "label": "Identify the hazard",
+      "mechanism": "An alarm that clears as the chamber returns to the upper limit can conceal an excursion.",
+      "criticality": "high",
+      "audiences": [
+        "owner"
+      ],
+      "sources": [
+        "plan"
+      ],
+      "evidence": [],
+      "limits": [
+        "The model assumes a valid sample and mode."
+      ],
+      "owner_judgment": "Is this invariant adequate for the stated use, including its exclusions?"
+    },
+    {
+      "id": "upper-limit",
+      "label": "Retain the upper limit",
+      "mechanism": "Compare sample with both bounds before clearing the previous alarm command.",
+      "criticality": "high",
+      "audiences": [
+        "owner"
+      ],
+      "sources": [
+        "plan",
+        "candidate"
+      ],
+      "evidence": [],
+      "limits": [
+        "Whole-degree resolution is part of the rule."
+      ],
+      "owner_judgment": "Inspect the comparison and surrounding contract before assessing the change."
+    },
+    {
+      "id": "recovery",
+      "label": "Clear only after recovery",
+      "mechanism": "A sample strictly between ordered limits clears the alarm.",
+      "criticality": "medium",
+      "audiences": [
+        "owner"
+      ],
+      "sources": [
+        "candidate"
+      ],
+      "evidence": [],
+      "limits": [
+        "Equal limits admit no interior sample."
+      ],
+      "owner_judgment": "Check the complete function, not only the changed operator."
+    },
+    {
+      "id": "endpoint-checks",
+      "label": "Check the endpoint regression",
+      "mechanism": "Try both previous commands at 39 °C. The old fall-through fails only with the alarm on.",
+      "criticality": "high",
+      "audiences": [
+        "owner"
+      ],
+      "sources": [
+        "candidate",
+        "verification-plan"
+      ],
+      "evidence": [],
+      "limits": [
+        "The proof covers a dispatch, not installation or response times."
+      ],
+      "owner_judgment": "Select and retain the additional checks needed for the intended use."
+    }
+  ],
+  "prior_findings": [],
+  "glossary": [],
+  "resources": [],
+  "change_request": {
+    "format": "critx-review-change/1",
+    "id": "isolette-endpoint",
+    "nodes": [
+      {
+        "unit": "intent",
+        "phase": "planning",
+        "parent": null,
+        "relations": [],
+        "targets": [
+          {
+            "binding": "plan",
+            "version": "current",
+            "selection": {
+              "kind": "whole"
+            }
+          }
+        ],
+        "verification": null
+      },
+      {
+        "unit": "upper-limit",
+        "phase": "implementation",
+        "parent": null,
+        "relations": [
+          {
+            "unit": "intent",
+            "kind": "implements"
+          }
+        ],
+        "targets": [
+          {
+            "binding": "candidate",
+            "version": "current",
+            "selection": {
+              "kind": "utf8_range",
+              "start": 1441,
+              "end": 1497
+            }
+          },
+          {
+            "binding": "candidate",
+            "version": "baseline",
+            "selection": {
+              "kind": "whole"
+            }
+          }
+        ],
+        "verification": null
+      },
+      {
+        "unit": "recovery",
+        "phase": "implementation",
+        "parent": "upper-limit",
+        "relations": [],
+        "targets": [
+          {
+            "binding": "candidate",
+            "version": "current",
+            "selection": {
+              "kind": "utf8_range",
+              "start": 1441,
+              "end": 1572
+            }
+          }
+        ],
+        "verification": null
+      },
+      {
+        "unit": "endpoint-checks",
+        "phase": "verification",
+        "parent": null,
+        "relations": [
+          {
+            "unit": "upper-limit",
+            "kind": "verifies"
+          },
+          {
+            "unit": "recovery",
+            "kind": "verifies"
+          }
+        ],
+        "targets": [
+          {
+            "binding": "candidate",
+            "version": "current",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "binding": "verification-plan",
+            "version": "current",
+            "selection": {
+              "kind": "whole"
+            }
+          }
+        ],
+        "verification": {
+          "status": "not_run",
+          "reason": "This review supplies the host regression account. No installed alarm or clinical response test ran."
+        }
+      }
+    ]
+  }
+}
