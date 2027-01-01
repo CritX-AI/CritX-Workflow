@@ -201,7 +201,7 @@ async fn start_proxy(speed: Option<Speed>) -> Result<(String, Proxy)> {
         ])
         .stdout(Stdio::null());
     let mut proxy = Proxy(server.spawn()?);
-    let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(20);
     while tokio::time::Instant::now() < deadline {
         if proxy.0.try_wait()?.is_some() {
             return Err("claude-code-proxy exited before readiness".into());

@@ -783,7 +783,7 @@ exit "${CODE:-0}"
             .env("MODE", "cancel")
             .spawn()
             .unwrap();
-        let deadline = Instant::now() + Duration::from_secs(5);
+        let deadline = Instant::now() + Duration::from_secs(20);
         let ready = loop {
             let line = fs::read_to_string(f.at("trace.ready")).unwrap_or_default();
             if line.ends_with('\n') {
@@ -863,10 +863,23 @@ exit "${CODE:-0}"
     }
 
     fn install_proxy(f: &Fixture) {
+        // Prefer a direct interpreter over Apple's xcrun shim, even if the shim comes first.
+        let fallback = Path::new("/usr/bin/python3");
+        let python = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
+            .filter(|dir| dir.is_absolute())
+            .map(|dir| dir.join("python3"))
+            .filter(|path| !cfg!(target_os = "macos") || path != fallback)
+            .find(|path| {
+                path.metadata()
+                    .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+            })
+            .unwrap_or_else(|| fallback.to_owned());
+        symlink(python, f.at("bin/python3")).unwrap();
         let program = f.at("bin/claude-code-proxy");
         fs::write(
             &program,
-            r#"#!/usr/bin/python3
+            r#"#!/bin/sh
+exec python3 - "$@" <<'PY'
 import os, socket, sys
 assert sys.argv[1:3] == ["serve","--port"] and sys.argv[4:] == ["--no-monitor"]
 with open(os.environ["TRACE"] + ".tier", "w") as trace:
@@ -876,6 +889,7 @@ s.bind(("127.0.0.1",int(sys.argv[3])))
 s.listen()
 while True:
     s.accept()[0].close()
+PY
 "#,
         )
         .unwrap();
