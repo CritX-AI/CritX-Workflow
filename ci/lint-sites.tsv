@@ -1837,8 +1837,6 @@ clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/claude.rs
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	mission	1ee89017601b41d5	2
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	mission	79ec15b118ae2295	1
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	post_tool	1f77ce8fa37dc846	1
-clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	receipts_path	1f9ce95312765674	1
-clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	receipts_path	5569017f014eb55a	1
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	remember	22bcaab899311ad7	1
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	remember	7b91f4dec415b3db	1
 clippy::indexing_slicing	critx-workflow	crates/critx-workflow/src/host/hook.rs	retained_tests::long_summary_names_the_exact_full_record	051f64e3b2a4c98c	1
