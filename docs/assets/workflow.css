@@ -207,7 +207,7 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .workflow-content { grid-area: main; min-width: 0; max-width: 65ch; overflow-wrap: break-word; word-break: normal; hyphens: none; }
 .workflow-content :where(p, li, summary):not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { overflow-wrap: inherit; }
 .workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) { max-width: 100%; }
-.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) > :is(p, ul, ol, dl, details, .doc-note, .doc-lead, .doc-page-end, .table-scroll) { max-width: 72ch; }
+.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) > :is(p, ul, ol, dl, details, .doc-note, .doc-lead, .doc-page-end, .guide-footer, .table-scroll) { max-width: 72ch; }
 .workflow-content :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 1.5rem; }
 .workflow-content :target { outline: 1px solid var(--line-strong); outline-offset: .5rem; }
 @media (min-width: 761px) {
@@ -502,7 +502,7 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .doc-reading-options .regen-terms-domains > legend { font-size: .9375rem; font-weight: 600; }
 .doc-reading-options .cx-native-select { display: grid; }
 
-/* Page end: an interlaced pause, where to read next, then the exact source. */
+/* Page navigation, source details and license links. */
 .workflow-content .doc-page-end { margin-top: 3.5rem; }
 .doc-page-end > .cx-rule { margin-block-end: 1.5rem; }
 .doc-page-end .doc-interlace-counter { stroke: var(--weave-last, var(--verdigris-ink)); }
@@ -513,13 +513,22 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .doc-pager__label { display: inline-flex; align-items: center; gap: .4rem; color: var(--cx-muted-ink); font-size: .8125rem; }
 .doc-pager__label .cx-art { inline-size: 1rem; block-size: 1rem; color: currentColor; }
 .doc-pager__title { font: 600 1.0625rem/1.35 var(--doc-heading); }
-.doc-page-end .accordion { font-size: .9375rem; }
-.doc-page-end summary:has(> .cx-art) { display: flex; align-items: center; gap: .625rem; list-style: none; }
-.doc-page-end summary:has(> .cx-art)::-webkit-details-marker { display: none; }
-.doc-page-end summary > .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: currentColor; }
-.doc-page-end .resource-link { margin-inline-start: -1.25rem; }
-.doc-page-end .caption { margin: 0; padding-inline: 0; }
-.doc-source-details code { display: block; overflow-wrap: anywhere; font-size: .8125rem; }
+.source-note { margin-top: 2rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); color: var(--cx-muted-ink); font-size: .85rem; }
+.workflow-content .doc-page-end details.source-note > summary { min-block-size: 44px; margin: -.75rem -1rem; padding: .75rem 1rem; cursor: pointer; color: var(--ink); font-weight: 550; }
+.source-note dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; margin: .875rem 0 0; }
+.workflow-content .source-note dt { margin: 0; color: var(--cx-muted-ink); font-weight: 600; }
+.workflow-content .source-note dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.source-note code { font-size: .8rem; }
+.guide-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1.25rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--cx-muted-ink); line-height: 1.5; }
+/* Keep the 72ch measure in the article font size. */
+.guide-footer > * { font-size: .8125rem; }
+.guide-footer-links { display: flex; align-items: center; gap: 1.25rem; margin-inline-start: auto; }
+.guide-footer-links a { padding-block: .35rem; color: var(--half-ink, var(--ink)); text-underline-offset: .2em; }
+.guide-footer-links a:is(:hover, :focus-visible) { color: var(--context-ink); }
+@media (max-width: 22rem) {
+  .guide-footer, .guide-footer-links { column-gap: .75rem; }
+  .guide-footer > * { font-size: .75rem; }
+}
 /* Reading options. */
 :root[data-reading-focus] .workflow-nav { display: none; }
 :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toc" "main"; }

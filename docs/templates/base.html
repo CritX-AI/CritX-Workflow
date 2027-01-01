@@ -134,7 +134,7 @@
 </div>
 {% endif %}
 {% block content %}{% endblock %}
-<footer class="doc-page-end">
+<div class="doc-page-end">
 <div class="cx-rule" data-rule-kind="interlace" aria-hidden="true"><svg viewBox="0 0 600 64" preserveAspectRatio="xMidYMid meet"><path d="M0 42C140 42 180 10 300 26S460 50 600 22"/><path d="M0 46C140 46 180 14 300 30S460 54 600 26" opacity=".5"/><path class="doc-interlace-counter" d="M0 20C140 20 185 49 300 34S460 12 600 42"/></svg></div>
 {% for group in docs_nav_groups %}{% for item in group.items %}{% if item.id == page.data.docs_nav_section %}
 <nav class="doc-pager" aria-label="Continue reading">
@@ -147,9 +147,28 @@
 </nav>
 {% endif %}{% endfor %}{% endfor %}
 {% if not page.data.docs_nav_section %}<nav class="doc-pager" aria-label="Continue reading"><a class="doc-pager__previous" href="{{ nav_home }}"><span class="doc-pager__label"><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-arrow-left"/></svg>Back to</span><span class="doc-pager__title">{{ docs_short_name }} documentation</span></a></nav>{% endif %}
-<div class="accordion">
-{% if page.data.source_href is defined %}<details class="doc-source-details"><summary><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-document"/></svg>Exact page source</summary><div><p><a class="resource-link" href="{{ page.data.source_href }}" download><svg class="cx-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#carbon-download"/></svg>Download page Markdown</a></p><p class="caption"><span class="cx-nobr">SHA-256</span> <code>{{ page.data.source_sha256 }}</code></p></div></details>{% endif %}
+{% if page.data.planned_route is defined %}
+<details class="source-note">
+<summary>Page source and route</summary>
+<dl id="regen-documentation-source-path">
+{% if page.data.source_href is defined %}
+<dt>Source file</dt>
+<dd><a href="{{ page.data.source_href }}">{{ page.data.source_path }}</a> ({{ page.data.source_bytes }} bytes)</dd>
+<dt>Source SHA-256</dt>
+<dd><code>{{ page.data.source_sha256 }}</code></dd>
+{% endif %}
+<dt>Planned route</dt>
+<dd><code>{{ page.data.planned_route }}</code></dd>
+</dl>
+</details>
+{% endif %}
 </div>
+<footer class="guide-footer">
+<span>© 2027 Jan Toennemann</span>
+<nav class="guide-footer-links" aria-label="License and notices">
+<a href="{{ docs_assets }}licenses/LICENSE.txt">License (SUL-1.0)</a>
+<a href="{{ docs_assets }}licenses/NOTICE.txt">Notices</a>
+</nav>
 </footer>
 </article></div></main>
 <script src="{{ docs_assets }}critx-materials.js" defer></script>
