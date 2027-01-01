@@ -298,7 +298,11 @@ if mode in ("generic-field", "agy-field"):
     assert context["text"] and isinstance(context["remarks"],list)
 elif mode in ("generic-review", "generic-mcp"):
     assert context["text"] == "Pending"
-    assert any(remark["id"] == "readiness" for remark in context["remarks"])
+    if context["request"] == "Clarify the state.":
+        # The HTTP session accepted readiness before asking about the passage.
+        assert context["remarks"] == []
+    else:
+        assert any(remark["id"] == "readiness" for remark in context["remarks"])
 else:
     assert context == {
         "text": "Original **draft**.\n",
