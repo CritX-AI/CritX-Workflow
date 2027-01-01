@@ -124,7 +124,14 @@ jobs:
         name: Prepare Arch checkout tools
         run: |
           echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
-          pacman -Sy --noconfirm --needed git gcc make pkgconf openssl python curl ca-certificates
+          for attempt in {1..6}; do
+            pacman -Sy --disable-download-timeout --noconfirm --needed git gcc make pkgconf openssl python curl ca-certificates && break
+            if (( attempt == 6 )); then
+              echo "::error::Failed to install Arch checkout tools after 6 attempts."
+              exit 1
+            fi
+            sleep 15
+          done
           [[ $(uname -m) == x86_64 && $(getconf GNU_LIBC_VERSION) == 'glibc 2.44' ]] || {
             echo '::error::Expected x86_64 with glibc 2.44.'
             exit 1
@@ -134,27 +141,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: critx-workflow
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          repository: ${{ github.repository_owner }}/critx-foundation
-          ref: refs/tags/v0.4.0
-          path: critx-foundation
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          repository: ${{ github.repository_owner }}/ReGen
-          ref: refs/tags/v2.2.0
-          path: ReGen
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          repository: ${{ github.repository_owner }}/critx-cert
-          ref: refs/tags/v0.3.0
-          path: critx-cert
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - &rust
         name: Install pinned Rust toolchain
@@ -175,25 +161,22 @@ jobs:
           rustup toolchain install
           channel=$(awk -F '"' '/^channel[[:space:]]*=/ { print $2 }' rust-toolchain.toml)
           test "$(rustup show active-toolchain | cut -d' ' -f1)" = "$channel-$TARGET"
+          rustup default "$channel"
           printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
       - name: Test release contracts and examine the assurance case with CERT
         working-directory: critx-workflow
-        env:
-          TARGET: x86_64-unknown-linux-gnu
         run: |
           python3 -B -m unittest ci/test_release_packages.py
           python3 -B ci/proof-digests.py
           python3 -B ci/cert_gate.py case --bindings-only --repo .
-          cert=(--manifest-path ../critx-cert/Cargo.toml --config ../critx-cert/ci/cargo-siblings.toml --locked)
-          cargo fetch "${cert[@]}" --target "$TARGET"
-          cargo build "${cert[@]}" --offline --all-features --bin critx-cert --target-dir "$RUNNER_TEMP/cert-target"
-          python3 -B ci/cert_gate.py case --repo . --cert "$RUNNER_TEMP/cert-target/debug/critx-cert"
-      - name: Check standalone archives against the locked sibling checkouts
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version 0.3.0 --all-features --bin critx-cert)
+          python3 -B ci/cert_gate.py case --repo . --cert "$RUNNER_TEMP/ext-tools/bin/critx-cert"
+      - name: Check standalone archives against the locked crates.io dependencies
         working-directory: critx-workflow
         run: |
-          cargo fetch --locked --config ci/cargo-siblings.toml
-          python3 -B ci/check_packages.py --siblings-dir ..
+          cargo fetch --locked
+          python3 -B ci/check_packages.py
       - name: Package offline and install the locked commands during rehearsal
         working-directory: critx-workflow
         run: |

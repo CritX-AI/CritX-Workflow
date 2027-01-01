@@ -4,7 +4,6 @@
 # ubuntu-26.04 runs Arch with glibc 2.44 in a container sharing the hosted kernel.
 # windows-2025-vs2026 is Windows Server 2025 x64 build 26100, not Windows 11.
 # xcode-27 runs macOS 27 on Apple silicon with full Xcode rather than command-line tools.
-# Workflow checks the locked source overlay against the case-exact sibling checkouts.
 
 name: Native suite checks
 on:
@@ -36,42 +35,7 @@ env:
   GIT_CONFIG_VALUE_0: 'false'
 
 jobs:
-  siblings:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    outputs:
-      regen: ${{ steps.resolve.outputs.regen }}
-      foundation: ${{ steps.resolve.outputs.foundation }}
-      cert: ${{ steps.resolve.outputs.cert }}
-      guidelines: ${{ steps.resolve.outputs.guidelines }}
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-          sparse-checkout: critx-guidelines.lock
-          sparse-checkout-cone-mode: false
-      - id: resolve
-        name: Select the qualified sibling revisions
-        run: |
-          python3 -I -B - <<'PY'
-          import json, os, re
-
-          def checked(sha):
-              if not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{40}", sha):
-                  raise SystemExit("Invalid sibling commit")
-              return sha
-
-          with open("critx-guidelines.lock", encoding="utf-8") as lock:
-              guidelines = checked(json.load(lock)["commit"])
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              print("guidelines=" + guidelines, file=out)
-              print("foundation=b86812301dac7b67175e3c04f76fd519bd34865d", file=out)
-              print("cert=150f8b9e64521c27abe82c7b76f0840565685bc1", file=out)
-              print("regen=e80ec33638412bd2a05073bd4dd2df4f10025290", file=out)
-          PY
-
   linux:
-    needs: siblings
     timeout-minutes: 150
     if: &linux-events >-
       github.event_name == 'pull_request' ||
@@ -128,62 +92,26 @@ jobs:
           path: ${{ env.PRODUCT }}
           fetch-depth: 0
           persist-credentials: false
-      - &regen-checkout
-        id: regen
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: ${{ github.repository_owner }}/ReGen
-          ref: ${{ needs.siblings.outputs.regen }}
-          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          path: ReGen
-          persist-credentials: false
-      - &foundation-checkout
-        id: foundation
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: ${{ github.repository_owner }}/critx-foundation
-          ref: ${{ needs.siblings.outputs.foundation }}
-          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          path: critx-foundation
-          persist-credentials: false
-      - &cert-checkout
-        id: cert
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: ${{ github.repository_owner }}/critx-cert
-          ref: ${{ needs.siblings.outputs.cert }}
-          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          path: critx-cert
-          persist-credentials: false
+      - &guidelines-pin
+        name: Read the locked guidelines commit
+        id: guidelines-pin
+        run: |
+          lock="$PRODUCT/critx-guidelines.lock"
+          [[ $(wc -c < "$lock") -le 4096 ]] || { echo "::error::Guidelines lock exceeds 4096 bytes"; exit 1; }
+          jq -ers '
+            if length == 1 and (.[0].commit | type == "string" and length == 40 and test("^[0-9a-f]{40}$"))
+            then "commit=\(.[0].commit)"
+            else error("Expected a 40-hex commit in critx-guidelines.lock")
+            end
+          ' "$lock" >> "$GITHUB_OUTPUT"
       - &guidelines-checkout
         id: guidelines
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: ${{ github.repository_owner }}/critx-guidelines
-          ref: ${{ needs.siblings.outputs.guidelines }}
-          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          ref: ${{ steps.guidelines-pin.outputs.commit }}
           path: critx-guidelines
           persist-credentials: false
-      - &record-siblings
-        name: Record checked-out sibling commits
-        run: |
-          set -eu
-          regen=$(git -C ReGen rev-parse HEAD)
-          foundation=$(git -C critx-foundation rev-parse HEAD)
-          cert=$(git -C critx-cert rev-parse HEAD)
-          guidelines=$(git -C critx-guidelines rev-parse HEAD)
-          test "$regen" = "${{ needs.siblings.outputs.regen }}"
-          test "$foundation" = "${{ needs.siblings.outputs.foundation }}"
-          test "$cert" = "${{ needs.siblings.outputs.cert }}"
-          test "$guidelines" = "${{ needs.siblings.outputs.guidelines }}"
-          printf '{"ReGen":"%s","critx-foundation":"%s","critx-cert":"%s","critx-guidelines":"%s"}\n' \
-            "$regen" "$foundation" "$cert" "$guidelines" > sibling-commits.json
-      - name: Retain sibling commits
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: sibling-commits-${{ env.TARGET }}
-          path: sibling-commits.json
-          if-no-files-found: error
       - &setup-uv
         uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
         id: uv
@@ -244,6 +172,7 @@ jobs:
           # rustup reads the checked-in pin and components in this directory.
           pin=$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' rust-toolchain.toml)
           test "$(rustup show active-toolchain | cut -d' ' -f1)" = "$pin-$TARGET"
+          rustup default "$pin"
           rustup toolchain install 1.100.0 --profile minimal
           printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
@@ -263,9 +192,7 @@ jobs:
             TMPDIR=$(cd -P "${TMPDIR:-/tmp}" && pwd)
             export TMPDIR
           fi
-          common=(--locked --offline --target "$TARGET" --target-dir "$RUNNER_TEMP/target" "$@")
-          if [[ $suite != foundation ]]; then common+=(--no-default-features); fi
-          if [[ $suite != foundation && $suite != infrastructure-smoke ]]; then common+=(--config ci/cargo-siblings.toml); fi
+          common=(--locked --offline --no-default-features --target "$TARGET" --target-dir "$RUNNER_TEMP/target" "$@")
           selection=("${common[@]}" --all-targets --config-file "$config" --profile ci)
           cargo test --no-run --all-targets "${common[@]}"
           cargo nextest list "${selection[@]}" --message-format json > "$RUNNER_TEMP/$suite-nextest-list.json"
@@ -273,8 +200,6 @@ jobs:
           cp .test-chain-nextest/ci/junit.xml "$RUNNER_TEMP/$suite-junit.xml"
           cargo test --doc "${common[@]}" -- --test-threads=2
           SH
-      # The dependency-free fixture has its own lockfile: run before Cargo sees
-      # the product's workspace-level patches.
       - name: infrastructure-smoke
         if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}/crates/critx-runners/catalog/fixtures/rust-smoke
@@ -284,14 +209,12 @@ jobs:
         id: fetch
         if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
-        run: cargo fetch --locked --config ci/cargo-siblings.toml --target "$TARGET"
-      - name: Build ReGen for Workflow conversions
-        if: ${{ !cancelled() && steps.rust.outcome == 'success' && steps.regen.outcome == 'success' }}
-        working-directory: ${{ env.PRODUCT }}
+        run: cargo fetch --locked --target "$TARGET"
+      - name: Install ReGen for Workflow conversions
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
         run: |
-          cargo fetch --locked --manifest-path ../ReGen/Cargo.toml --target "$TARGET"
-          cargo build --locked --offline --manifest-path ../ReGen/Cargo.toml -p regen-cli --features workload --bin regen --target "$TARGET" --target-dir "$RUNNER_TEMP/regen-target"
-          bin="$RUNNER_TEMP/regen-target/$TARGET/debug"
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" regen-cli --version 2.2.0 --features workload --bin regen)
+          bin="$RUNNER_TEMP/ext-tools/bin"
           if [[ $RUNNER_OS == Windows ]]; then bin=$(cygpath -w "$bin"); fi
           echo "$bin" >> "$GITHUB_PATH"
       - name: workflow-combined
@@ -332,7 +255,7 @@ jobs:
             chown 65534:65534 "$tmp"
             export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER="setpriv --reuid=65534 --regid=65534 --clear-groups env TMPDIR=$tmp"
           fi
-          bash ci/workflow-native-database.sh --config ci/cargo-siblings.toml
+          bash ci/workflow-native-database.sh
       - name: workflow-mcp
         if: *workflow-ready
         working-directory: ${{ env.PRODUCT }}
@@ -377,12 +300,6 @@ jobs:
         if: *workflow-ready
         working-directory: ${{ env.PRODUCT }}
         run: bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" review-render ci/nextest.toml -p critx-review --features render
-      - name: foundation
-        if: ${{ !cancelled() && steps.rust.outcome == 'success' && steps.foundation.outcome == 'success' }}
-        working-directory: critx-foundation
-        run: |
-          cargo fetch --locked --target "$TARGET"
-          bash -e -o pipefail "$RUNNER_TEMP/rust-suite.sh" foundation "$GITHUB_WORKSPACE/$PRODUCT/ci/nextest.toml" -p critx-wire -p critx-protocol --features review
       - name: mapping-library
         if: *workflow-ready
         working-directory: ${{ env.PRODUCT }}
@@ -450,30 +367,30 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/target" CARGO_BUILD_TARGET="$TARGET" CARGO_NET_OFFLINE=true
           failed=()
           attempt() { "$@" || failed+=("$*"); }
-          attempt cargo check --config ci/cargo-siblings.toml --workspace --all-targets --locked --offline
-          attempt cargo check --config ci/cargo-siblings.toml --workspace --all-targets --all-features --locked --offline
+          attempt cargo check --workspace --all-targets --locked --offline
+          attempt cargo check --workspace --all-targets --all-features --locked --offline
           # Both explicit 1.100.0 release checks prove the declared rust-version.
-          attempt cargo +1.100.0 check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp
-          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow
-          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --no-default-features --features cli,artifact-signing
-          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features cli,mcp,durable-release --bins
-          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features cli,mcp,durable-release --bins
-          attempt cargo +1.100.0 check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp,durable-release
-          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features mcp --bin critx-workflow-mcp
-          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features mcp --bin critx-workflow-mcp
-          attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-regen --features render
-          attempt cargo check --locked --config ci/cargo-siblings.toml --offline -p critx-regen --features dev
-          attempt cargo check --config ci/cargo-siblings.toml -p critx-state --all-features
-          attempt cargo check --locked --config ci/cargo-siblings.toml -p critx-workflow --features native
+          attempt cargo +1.100.0 check --locked --release -p critx-workflow --features mcp
+          attempt cargo check --locked -p critx-workflow
+          attempt cargo check --locked -p critx-workflow --no-default-features --features cli,artifact-signing
+          attempt cargo check --locked -p critx-workflow --features cli,mcp,durable-release --bins
+          attempt cargo check --locked --release -p critx-workflow --features cli,mcp,durable-release --bins
+          attempt cargo +1.100.0 check --locked --release -p critx-workflow --features mcp,durable-release
+          attempt cargo check --locked -p critx-workflow --features mcp --bin critx-workflow-mcp
+          attempt cargo check --locked --release -p critx-workflow --features mcp --bin critx-workflow-mcp
+          attempt cargo check --locked --release -p critx-regen --features render
+          attempt cargo check --locked --offline -p critx-regen --features dev
+          attempt cargo check --locked -p critx-state --all-features
+          attempt cargo check --locked -p critx-workflow --features native
           if [[ $TARGET == x86_64-unknown-linux-gnu ]]; then
-            attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-runners --features local-exec --example native_oci_tool
-            attempt cargo check --locked --config ci/cargo-siblings.toml --release -p critx-workflow --features native --example native_engine
+            attempt cargo check --locked --release -p critx-runners --features local-exec --example native_oci_tool
+            attempt cargo check --locked --release -p critx-workflow --features native --example native_engine
           fi
-          attempt cargo check --config ci/cargo-siblings.toml -p critx-workflow --no-default-features --features cli,mcp --locked --offline
+          attempt cargo check -p critx-workflow --no-default-features --features cli,mcp --locked --offline
           for selection in mcp native native-database engine-bridge durable-release; do
-            attempt cargo check --config ci/cargo-siblings.toml -p critx-workflow --features "$selection" --all-targets --locked --offline
+            attempt cargo check -p critx-workflow --features "$selection" --all-targets --locked --offline
           done
-          attempt cargo check --config ci/cargo-siblings.toml -p critx-runners --features engine --locked --offline
+          attempt cargo check -p critx-runners --features engine --locked --offline
           while read -r package selections; do
             for feature in $selections; do
               # The native APIs are Linux x86_64 only. On other targets, check
@@ -484,7 +401,7 @@ jobs:
                   native|engine-bridge|native-database) selection="cli,$feature" ;;
                 esac
               fi
-              attempt cargo check --config ci/cargo-siblings.toml -p "critx-$package" --no-default-features --features "$selection" --locked --offline
+              attempt cargo check -p "critx-$package" --no-default-features --features "$selection" --locked --offline
             done
           done <<'FEATURES'
           workflow cli mcp host review mutate archive artifact-signing memory lcm redb-store sqlite-store native engine-bridge native-database durable-release
@@ -511,8 +428,8 @@ jobs:
           export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/first-use-target"
           features=render
           if [[ $RUNNER_OS == Linux ]]; then features=dev; fi
-          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features "$features" -- --source docs --output "$RUNNER_TEMP/manual" --offline
-          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features "$features" -- verify --root "$RUNNER_TEMP/manual" --source docs
+          cargo run --locked --release -p critx-regen --features "$features" -- --source docs --output "$RUNNER_TEMP/manual" --offline
+          cargo run --locked --release -p critx-regen --features "$features" -- verify --root "$RUNNER_TEMP/manual" --source docs
           python check_identity_colours.py --root "$RUNNER_TEMP/manual"
           python check_monospace.py --root "$RUNNER_TEMP/manual"
       - name: Check editing in the release preview
@@ -530,18 +447,14 @@ jobs:
             echo "Cannot determine the branch point with origin/$DEFAULT_BRANCH." >&2
             exit 1
           }
-          CARGO_TARGET_DIR="$RUNNER_TEMP/target" python -B ci/lint-sites.py --config ci/cargo-siblings.toml --base "$base"
+          CARGO_TARGET_DIR="$RUNNER_TEMP/target" python -B ci/lint-sites.py --base "$base"
       - name: Check locked dependency policy
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: |
           cargo install --root "$RUNNER_TEMP/tools" --locked cargo-deny --version 0.22.0
-          cargo fetch --locked --config ci/cargo-siblings.toml
+          cargo fetch --locked
           export PATH="$RUNNER_TEMP/tools/bin:$PATH"
-          mkdir -p .cargo
-          test ! -e .cargo/config.toml
-          trap 'rm -f .cargo/config.toml' EXIT
-          cp ci/cargo-siblings.toml .cargo/config.toml
           # Hosted jobs have no advisory cache. The release campaign checks its offline database.
           cargo deny --locked --offline check bans licenses sources
       - name: Check the recorded proof inputs
@@ -566,9 +479,9 @@ jobs:
           done
           rustup toolchain install nightly-2026-11-15 --profile minimal
           cargo install --root "$RUNNER_TEMP/tools" --locked cargo-fuzz --version 0.13.1
-          cargo fetch --locked --config ../ci/cargo-siblings.toml --target "$TARGET"
+          cargo fetch --locked --target "$TARGET"
           PATH="$RUNNER_TEMP/tools/bin:$PATH" CARGO_TARGET_DIR="$RUNNER_TEMP/fuzz-target" \
-            python -B -c 'from pathlib import Path; from run import build_targets; build_targets(Path("../ci/cargo-siblings.toml"), [])'
+            python -B -c 'from run import build_targets; build_targets([])'
       - name: Test the requirement trace checker
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.python.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
@@ -578,15 +491,13 @@ jobs:
         working-directory: ${{ env.PRODUCT }}
         run: python3 ci/check_trace.py
       - name: Examine test populations, assurance case, and derived ADD policy with CERT
-        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && steps.cert.outcome == 'success' && steps.python.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: |
           exe=''
           if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
-          cargo --config ../critx-cert/ci/cargo-siblings.toml build --locked \
-            --manifest-path ../critx-cert/Cargo.toml --all-features --bin critx-cert \
-            --target "$TARGET" --target-dir "$RUNNER_TEMP/cert-target"
-          cert_bin="$RUNNER_TEMP/cert-target/$TARGET/debug/critx-cert$exe"
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version 0.3.0 --all-features --bin critx-cert)
+          cert_bin="$RUNNER_TEMP/ext-tools/bin/critx-cert$exe"
           for list_file in "$RUNNER_TEMP"/*-nextest-list.json; do
             suite_prefix="${list_file%-nextest-list.json}"
             python -B ci/cert_gate.py junit --cert "$cert_bin" \
@@ -617,7 +528,6 @@ jobs:
           if-no-files-found: error
 
   web:
-    needs: siblings
     timeout-minutes: 60
     if: *linux-events
     name: Manual and browser diagnostics
@@ -627,11 +537,8 @@ jobs:
     steps:
       - *arch-tools
       - *source-checkout
-      - *regen-checkout
-      - *foundation-checkout
-      - *cert-checkout
+      - *guidelines-pin
       - *guidelines-checkout
-      - *record-siblings
       - *setup-uv
       - *native-python
       - *catalog-node
@@ -655,8 +562,8 @@ jobs:
         working-directory: ${{ env.PRODUCT }}
         run: |
           export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/target"
-          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features dev -- --source docs --output "$RUNNER_TEMP/manual" --offline
-          cargo run --locked --config ci/cargo-siblings.toml --release -p critx-regen --features dev -- verify --root "$RUNNER_TEMP/manual" --source docs
+          cargo run --locked --release -p critx-regen --features dev -- --source docs --output "$RUNNER_TEMP/manual" --offline
+          cargo run --locked --release -p critx-regen --features dev -- verify --root "$RUNNER_TEMP/manual" --source docs
       - name: Set up Chromium, Firefox and Playwright
         id: browsers
         if: &browser-ready ${{ !cancelled() && steps.manual.outcome == 'success' && steps.node.outcome == 'success' }}
@@ -710,7 +617,6 @@ jobs:
           exit 0
 
   macos:
-    needs: siblings
     timeout-minutes: 150
     if: >-
       github.event_name == 'pull_request' ||
@@ -730,7 +636,6 @@ jobs:
     steps: *suite_steps
 
   windows:
-    needs: siblings
     timeout-minutes: 150
     if: >-
       github.event_name == 'pull_request' ||

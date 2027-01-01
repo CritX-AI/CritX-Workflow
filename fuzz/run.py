@@ -11,7 +11,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tomllib
 from tempfile import TemporaryDirectory
 
 FUZZ = Path(__file__).resolve().parent
@@ -103,33 +102,16 @@ def campaign(args, build, selected):
     return 0 if passed else 1
 
 
-def build_targets(config, runner):
+def build_targets(runner):
     build = Path(os.environ.get("CARGO_TARGET_DIR", FUZZ / "target")).resolve()
-    # cargo-fuzz spawns Cargo. Reproduce the patches recorded in this lock,
-    # including its patch.unused rows, without introducing new providers.
-    with TemporaryDirectory() as directory:
-        cwd = FUZZ
-        lock = (FUZZ / "Cargo.lock").read_bytes()
-        if config:
-            overlay = config.resolve()
-            patches = tomllib.loads(overlay.read_text())["patch"]["crates-io"]
-            locked = tomllib.loads(lock.decode())
-            used = {p["name"] for p in locked["package"] if p["name"] in patches}
-            used.update(p["name"] for p in locked.get("patch", {}).get("unused", []))
-            base = overlay.parent.parent if overlay.parent.name in (".cargo", "ci") else overlay.parent
-            cwd = Path(directory)
-            config = cwd / ".cargo/config.toml"
-            config.parent.mkdir()
-            config.write_text("[patch.crates-io]\n" + "".join(
-                f'{json.dumps(k)} = {{ path = {json.dumps(str((base / p["path"]).resolve()))} }}\n'
-                for k, p in patches.items() if k in used))
-        command = [*runner, "env", "CARGO_NET_OFFLINE=true", "CARGO_BUILD_JOBS=2", "cargo", NIGHTLY]
-        subprocess.run([*command, "metadata", "--manifest-path", str(FUZZ / "Cargo.toml"), "--locked", "--offline",
-                        "--format-version", "1"], cwd=cwd, stdout=subprocess.DEVNULL, check=True)
-        subprocess.run([*command, "fuzz", "build", "--fuzz-dir", str(FUZZ), "--target-dir", str(build),
-                        "--codegen-units", "64"], cwd=cwd, check=True)
-        if lock != (FUZZ / "Cargo.lock").read_bytes():
-            sys.exit("cargo-fuzz changed the locked dependencies")
+    lock = (FUZZ / "Cargo.lock").read_bytes()
+    command = [*runner, "env", "CARGO_NET_OFFLINE=true", "CARGO_BUILD_JOBS=2", "cargo", NIGHTLY]
+    subprocess.run([*command, "metadata", "--manifest-path", str(FUZZ / "Cargo.toml"), "--locked", "--offline",
+                    "--format-version", "1"], cwd=FUZZ, stdout=subprocess.DEVNULL, check=True)
+    subprocess.run([*command, "fuzz", "build", "--fuzz-dir", str(FUZZ), "--target-dir", str(build),
+                    "--codegen-units", "64"], cwd=FUZZ, check=True)
+    if lock != (FUZZ / "Cargo.lock").read_bytes():
+        sys.exit("cargo-fuzz changed the locked dependencies")
     return build
 
 
@@ -141,7 +123,6 @@ def main():
     parser.add_argument("--jobs", type=int, default=1,
                         help=f"targets per batch (default: 1); budget N × {RSS_MIB:,} MiB RSS plus a margin")
     parser.add_argument("--output", type=Path, required=True, help="new campaign directory")
-    parser.add_argument("--config", type=Path, help="Cargo overlay for unpublished dependencies")
     parser.add_argument("--runner", nargs=argparse.REMAINDER, default=[], help="command prefix for each build and each batch session (last option)")
     argv = sys.argv[1:]
     # ArgumentParser treats a literal -- as its own separator even with REMAINDER.
@@ -157,7 +138,7 @@ def main():
         parser.error("--jobs must be positive")
     args.output.mkdir(parents=True, exist_ok=False)
     selected = targets if args.target == "all" else [args.target]
-    build = build_targets(args.config, args.runner)
+    build = build_targets(args.runner)
     return campaign(args, build, selected)
 
 
