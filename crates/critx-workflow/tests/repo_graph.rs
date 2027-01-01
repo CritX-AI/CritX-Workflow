@@ -985,6 +985,52 @@ fn git_at(dir: &Path, args: &[&str]) {
     assert!(git_env::run(|git| git.current_dir(dir).args(args).status()).success());
 }
 
+#[test]
+fn brief_prefers_evidence_gaps_and_refreshes_ignored_inputs() -> TestResult {
+    let tmp = tempfile::tempdir()?;
+    let ws = tmp.path();
+    git_at(ws, &["init", "-q"]);
+    fs::write(ws.join(".gitignore"), "evidence/\n")?;
+    fs::write(ws.join("lib.rs"), "pub fn example() {}\n")?;
+    let check = |expected: Option<(&str, &str)>| -> TestResult {
+        let (brief, code) = run_cli(ws, &["repo-graph", "brief"])?;
+        assert_eq!(code, 0, "{brief}");
+        let missing = brief
+            .get("missing")
+            .and_then(Value::as_array)
+            .ok_or("missing inputs")?;
+        assert_eq!(missing.contains(&json!("gaps")), expected.is_none());
+        let rows = match expected {
+            Some((key, summary)) => json!([{
+                "id": format!("gap:{}", sha256_hex(summary.as_bytes())),
+                "key": key, "line": 2, "summary": summary
+            }]),
+            None => json!([]),
+        };
+        assert_eq!(brief.pointer("/assurance/gaps"), Some(&rows));
+        Ok(())
+    };
+    check(None)?;
+    fs::write(ws.join("GAPS.md"), "# Gaps\nLegacy gap\n")?;
+    check(Some(("GAPS.md", "Legacy gap")))?;
+    fs::create_dir(ws.join("evidence"))?;
+    let gaps = ws.join("evidence/gaps.md");
+    fs::write(&gaps, "# Gaps\nCurrent gap\n")?;
+    check(Some(("evidence/gaps.md", "Current gap")))?;
+    fs::write(&gaps, [0xff])?;
+    let (error, code) = run_cli(ws, &["repo-graph", "brief"])?;
+    assert_eq!(code, 2, "{error}");
+    assert_eq!(
+        error.pointer("/error/code"),
+        Some(&json!("invalid_repo_graph"))
+    );
+    fs::remove_file(ws.join("GAPS.md"))?;
+    fs::write(&gaps, "# Gaps\nRevised gap\n")?;
+    check(Some(("evidence/gaps.md", "Revised gap")))?;
+    fs::remove_file(gaps)?;
+    check(None)
+}
+
 fn write_solution_case(ws: &Path, path: &str, evidence: &[u8]) -> TestResult {
     let case = json!({
         "format": "critx.assurance-case/2",
