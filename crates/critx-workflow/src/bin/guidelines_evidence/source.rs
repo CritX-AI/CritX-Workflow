@@ -10,6 +10,7 @@ use std::{
 
 const PROJECT: &str = "regen.project.json";
 const CI: &str = ".github/workflows/ci.yml";
+const GAPS: &str = "evidence/gaps.md";
 
 // Keep directories too: empty directories count in a recursive comparison.
 pub(super) type Tree = BTreeMap<String, Option<u64>>;
@@ -89,7 +90,7 @@ impl Selection<'_> {
     fn add(&mut self, name: &str) -> Result<()> {
         if !matches!(self.files.get(name), Some(Some(_)))
             || name == INPUT
-            || (name.starts_with("evidence/") && name != RECEIPT)
+            || (name.starts_with("evidence/") && !matches!(name, RECEIPT | GAPS))
         {
             return Err(format!("missing or reserved source: {name:?}").into());
         }
@@ -240,12 +241,15 @@ impl Selection<'_> {
 }
 
 fn check_export(files: &Tree) -> Result<()> {
+    if files.contains_key(GAPS) && files.contains_key("GAPS.md") {
+        return Err("both evidence/gaps.md and GAPS.md exist. Keep only evidence/gaps.md".into());
+    }
     for key in files.keys() {
         if matches!(
             key.as_str(),
             "public" | ".regen" | "build" | "target" | ".critx"
         ) || (key.starts_with("evidence/")
-            && !matches!(key.as_str(), ASSESSMENT | DOUBLE | RECEIPT))
+            && !matches!(key.as_str(), ASSESSMENT | DOUBLE | RECEIPT | GAPS))
         {
             return Err(format!("unexpected {key}; supply a clean Guidelines export").into());
         }
@@ -315,7 +319,11 @@ pub(super) fn select(root: &Path, commit: &str) -> Result<Sources> {
     }
     for name in [
         "README.md",
-        "GAPS.md",
+        if s.files.contains_key(GAPS) {
+            GAPS
+        } else {
+            "GAPS.md"
+        },
         "LICENSE",
         "NOTICE.md",
         CI,
@@ -409,6 +417,77 @@ fn check_commit(readme: &[u8], ci: &[u8], commit: &str) -> Result<()> {
         return Ok(());
     }
     Err(INVALID.into())
+}
+
+#[test]
+fn export_binds_one_gap_file_and_refuses_ambiguous_sources() -> Result<()> {
+    let export = tempfile::tempdir()?;
+    let root = export.path();
+    for dir in [
+        "evidence",
+        "cert",
+        ".github/workflows",
+        "skills/critx-guidelines/references",
+    ] {
+        fs::create_dir_all(root.join(dir))?;
+    }
+    let mut inventory = super::Inventory {
+        entries: Vec::new(),
+        format: critx_wire::INVENTORY_FORMAT,
+    };
+    for key in [CASE, ASSESSMENT, DOUBLE] {
+        fs::write(root.join(key), b"{}")?;
+        inventory.entries.push(Bytes::of(Key::parse(key)?, b"{}"));
+    }
+    inventory.bind(root)?;
+    for key in [
+        "cert/policy.json",
+        "LICENSE",
+        "NOTICE.md",
+        "skills/critx-guidelines/SKILL.md",
+        "skills/critx-guidelines/NOTICE.md",
+        "skills/critx-guidelines/references/checks.md",
+        "skills/critx-guidelines/references/lookup.md",
+    ] {
+        fs::write(root.join(key), "")?;
+    }
+    fs::write(
+        root.join("README.md"),
+        "git -C ../ReGen checkout --detach v2.2.0\n",
+    )?;
+    fs::write(root.join(CI), "repository: CritX-AI/ReGen\nref: v2.2.0\n")?;
+    fs::write(
+        root.join(INDEX),
+        r#"{"format":"critx.guidelines/2","version":"1.2.0","source":{"revision":1},
+        "checks":{"policy":"cert/policy.json","assurance_case":"assurance-case.json"}}"#,
+    )?;
+    fs::write(
+        root.join(PROJECT),
+        r#"{"format":"regen.project/2","kind":"guide","output":"public",
+        "config":"guide.json","libraries":{}}"#,
+    )?;
+    fs::write(
+        root.join("guide.json"),
+        r#"{"format":"regen.guide-selection/1","pages":[]}"#,
+    )?;
+
+    let sources = || select(root, "v2.2.0").map(|s| s.keys);
+    fs::write(root.join("evidence/gaps.md"), "Current gap")?;
+    let keys = sources()?;
+    assert!(keys.contains("evidence/gaps.md"));
+    assert!(!keys.contains("GAPS.md"));
+    fs::write(root.join("GAPS.md"), "Legacy gap")?;
+    let error = sources().err().ok_or("accepted both gap files")?;
+    assert!(
+        error
+            .to_string()
+            .contains("both evidence/gaps.md and GAPS.md")
+    );
+    fs::remove_file(root.join("evidence/gaps.md"))?;
+    assert!(sources()?.contains("GAPS.md"));
+    fs::remove_file(root.join("GAPS.md"))?;
+    assert!(sources().is_err());
+    Ok(())
 }
 
 #[test]
