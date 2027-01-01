@@ -7,7 +7,7 @@ Generate and verify an offline copy of the CritX Workflow 0.2.0 manual using `cr
 Once the [locked source dependencies](../README.md#resolve-the-locked-dependencies) are cached, build the manual from the repository root (POSIX shell or PowerShell):
 
 ```sh
-cargo --config ci/cargo-siblings.toml run --locked --release -p critx-regen --features render -- --source docs --output ../workflow-manual --offline
+cargo run --locked --release -p critx-regen --features render -- --source docs --output ../workflow-manual --offline
 ```
 
 Open `../workflow-manual/index.html` in a browser. To embed the interactive [product case](content/en/pages/product-case.md), add `--case-book FILE` pointing to the `book` member of `critx-workflow assurance-case-project assurance-case.json` (not the outer wrapper); the builder binds that exact input at `inputs/case-book.json` while keeping the authored Markdown download intact.
@@ -15,13 +15,13 @@ Open `../workflow-manual/index.html` in a browser. To embed the interactive [pro
 Verify the generated tree against `regen-manifest.json`, authored Markdown downloads, and any optional edition inventory:
 
 ```sh
-cargo --config ci/cargo-siblings.toml run --locked --release -p critx-regen --features render -- verify --root ../workflow-manual --source docs
+cargo run --locked --release -p critx-regen --features render -- verify --root ../workflow-manual --source docs
 ```
 
 To verify cross-manual links between Workflow and CritX CERT offline, supply both roots and sources:
 
 ```sh
-cargo --config ci/cargo-siblings.toml run --locked --release -p critx-regen --features render -- verify --root ../workflow-manual --source docs --peer-root ../cert-manual --peer-source ../critx-cert/docs
+cargo run --locked --release -p critx-regen --features render -- verify --root ../workflow-manual --source docs --peer-root ../cert-manual --peer-source ../critx-cert/docs
 ```
 
 `verify` prints one JSON summary reporting file and original counts per manual, `verified_local` relative references, and `verified_suite` cross-manual links without making network requests. It checks HTML/SVG fragments and literal CSS resources, reporting external links and context-dependent stylesheet fragments separately. Any mismatch stops verification; rebuild from intended sources into a fresh directory.
@@ -44,7 +44,7 @@ Files under `public/guides/` mirror the operator guides in `crates/critx-workflo
 For live editing with automatic rebuilds on save, run the loopback preview server against a separate output directory and press Enter in the terminal to stop it:
 
 ```sh
-cargo --config ci/cargo-siblings.toml run --locked --release -p critx-regen --features dev -- --dev --session workflow-manual --source docs --output ../workflow-preview --offline
+cargo run --locked --release -p critx-regen --features dev -- --dev --session workflow-manual --source docs --output ../workflow-preview --offline
 ```
 
 ## README figures

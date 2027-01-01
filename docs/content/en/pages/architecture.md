@@ -73,9 +73,9 @@ At freeze time, `critx-workflow` binds the repository policy, required checks an
 
 `Cargo.lock` pins [Foundation](https://github.com/CritX-AI/CritX-Foundation) (`critx-wire` and `critx-protocol` `0.4.0`), [ReGen](https://github.com/CritX-AI/ReGen) (`2.2.0` libraries; `critx-workflow infra` also invokes the external `regen` `2.2` CLI for deployment transformations), and [CritX CERT](https://critx.ai/cert/) (`0.3.0`).
 
-With the [sibling checkouts](/workflow/getting-started/#build-requirements) in place, run these commands from the Workflow root in a POSIX shell or PowerShell. Compare the CLI dependencies with the pure Rust `critx-context` core. Its minimal build should list no database backends. See [Build features by platform](/workflow/crates/) for feature selection.
+After you [cache the locked dependencies](/workflow/getting-started/#build-requirements), run these commands from the Workflow root in a POSIX shell or PowerShell. Compare the CLI dependencies with the pure Rust `critx-context` core. Its minimal build should list no database backends. See [Build features by platform](/workflow/crates/) for feature selection.
 
 ```sh
-cargo --config ci/cargo-siblings.toml tree --locked -p critx-workflow --depth 1 -e normal
-cargo --config ci/cargo-siblings.toml tree --locked -p critx-context --no-default-features --depth 1 -e normal
+cargo tree --locked -p critx-workflow --depth 1 -e normal
+cargo tree --locked -p critx-context --no-default-features --depth 1 -e normal
 ```

@@ -185,7 +185,7 @@ In a catalog workspace, use the `cli` feature and run `critx-workflow verify --i
 
 Remove `--plan-only` to start the selected campaign. A local run needs the matching runner toolchain, offline dependencies and, on Linux, the guarded validation script and user service manager. Use `critx-workflow verify status RUN` to check the retained inventory. Exit 0 reports a plan, a settled selection or an unchanged comparison. Exit 1 indicates pending or incomplete work. Exit 2 indicates a refusal. After correcting a missing input, use `critx-workflow verify --incremental --resume-from latest` to compare each cell and recheck its originals.
 
-The cell identity includes the resolved Cargo path providers from `ci/cargo-siblings.toml`. A changed provider source invalidates reuse even when the workspace and lockfile stay fixed. A null `providers_sha256` means the runner could not capture the full inventory. The cell then needs a fresh run.
+For projects that use a Cargo overlay, the cell identity includes its resolved path providers. A changed provider source invalidates reuse even when the workspace and lockfile stay fixed. A null `providers_sha256` means the runner could not capture the full inventory. The cell then needs a fresh run.
 
 For a full selection, use `critx-workflow verify --mode release --json` on a clean, complete Git tree. The Rust controller leaves unavailable transports and outstanding gates pending. Use the campaign guide in `tools/test-environments/X64-CAMPAIGN.md` for the existing multi-host procedure. Both domain acceptance and release authorization remain separate decisions.
 
