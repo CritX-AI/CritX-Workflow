@@ -152,16 +152,23 @@ fn launch(work: &Path, ready: impl FnOnce(&str)) -> studio::Result<studio::Finis
         data.insert(key, body.to_vec());
     }
     if work.join("ask-context").exists() {
-        let start = std::str::from_utf8(DRAFT).unwrap().find("Pending").unwrap() as u64;
+        let invalid = || studio::StudioError::invalid("fixture", "Missing pending remark");
+        let start = std::str::from_utf8(DRAFT)
+            .ok()
+            .and_then(|draft| draft.find("Pending"))
+            .and_then(|offset| u64::try_from(offset).ok())
+            .ok_or_else(invalid)?;
         for id in [
             "overlap",
+            "accepted",
+            "deferred",
             "unmatched",
             "rejected",
             "resolved",
             "adjacent",
             "point",
         ] {
-            let mut remark = r.remarks[0].clone();
+            let mut remark = r.remarks.first().ok_or_else(invalid)?.clone();
             remark.id = id.into();
             remark.text = format!("{id} finding");
             match id {
@@ -739,9 +746,10 @@ fn informational_agent_tasks_never_become_proposals_or_decisions() {
 
 #[cfg(feature = "acp")]
 #[test]
-fn ask_sends_and_records_only_the_selected_current_remarks() {
-    let root = tempfile::tempdir().unwrap();
-    std::fs::write(root.path().join("ask-context"), []).unwrap();
+fn ask_sends_and_records_only_the_selected_current_remarks()
+-> Result<(), Box<dyn std::error::Error>> {
+    let root = tempfile::tempdir()?;
+    std::fs::write(root.path().join("ask-context"), [])?;
     let server = Server::start(root.path());
     let mut v = server.state();
     let cell = element(&v, "Pending");
@@ -749,18 +757,34 @@ fn ask_sends_and_records_only_the_selected_current_remarks() {
         json!({"type":"ask","task":"explain","document":"draft.md","target":target,
             "remark":remark,"request":"Echo remarks"})
     };
-    let refused = |v: &Value, id| {
+    let refused = |v: &Value, id| -> Result<(), Box<dyn std::error::Error>> {
         let mut invalid = ask(&cell, Some(id));
-        invalid["revision"] = v["revision"].clone();
+        invalid.as_object_mut().ok_or("request")?.insert(
+            "revision".into(),
+            v.get("revision").ok_or("revision")?.clone(),
+        );
         let (status, error) = server.http("/api/action", Some(&invalid), "");
         assert_eq!(status, 400, "{error}");
         assert_eq!(
-            serde_json::from_str::<Value>(&error).unwrap()["code"],
-            "agent_remark"
+            serde_json::from_str::<Value>(&error)?.get("code"),
+            Some(&json!("agent_remark"))
         );
+        Ok(())
     };
-    refused(&v, "unmatched");
-    let unit = v["units"][0]["id"].clone();
+    refused(&v, "unmatched")?;
+    for (id, decision) in [
+        ("accepted", json!("accept")),
+        (
+            "deferred",
+            json!({"defer":{"reason":"Later","to":"Next review"}}),
+        ),
+    ] {
+        server.act(
+            &mut v,
+            json!({"type":"decide","select":{"ids":[id]},"decision":decision}),
+        );
+    }
+    let unit = v.pointer("/units/0/id").ok_or("unit")?.clone();
     server.act(
         &mut v,
         json!({"type":"judge","unit":unit,"verdict":"finding","remarks":["readiness"]}),
@@ -768,6 +792,10 @@ fn ask_sends_and_records_only_the_selected_current_remarks() {
     let overlap = json!({"id":"overlap","text":"overlap finding"});
     let cases = [
         (ask(&cell, Some("overlap")), json!([overlap])),
+        (
+            ask(&cell, Some("accepted")),
+            json!([{"id":"accepted","text":"accepted finding"}]),
+        ),
         (ask("document", None), json!([])),
         (
             ask(&cell, None),
@@ -778,20 +806,21 @@ fn ask_sends_and_records_only_the_selected_current_remarks() {
             ]),
         ),
     ];
+    fn last_answer(v: &Value) -> Option<&str> {
+        v.get("remarks")?.as_array()?.last()?.get("text")?.as_str()
+    }
     for (request, expected) in &cases {
         server.act(&mut v, request.clone());
-        let reply = v["remarks"].as_array().unwrap().last().unwrap();
-        let sent: Value = serde_json::from_str(reply["text"].as_str().unwrap()).unwrap();
+        let sent: Value = serde_json::from_str(last_answer(&v).ok_or("answer")?)?;
         assert_eq!(&sent, expected);
     }
     server.act(&mut v, json!({"type":"save"}));
     let work = root.path().join("field-notes");
     let saved = decode(
-        &std::fs::read(work.join("review/handoff-r1.json")).unwrap(),
+        &std::fs::read(work.join("review/handoff-r1.json"))?,
         &Limits::default(),
-    )
-    .unwrap();
-    let originals = store::originals(&saved).unwrap();
+    )?;
+    let originals = store::originals(&saved)?;
     let turns: Vec<_> = saved
         .evidence
         .iter()
@@ -799,11 +828,13 @@ fn ask_sends_and_records_only_the_selected_current_remarks() {
         .collect();
     assert_eq!(turns.len(), cases.len());
     for (turn, (_, expected)) in turns.iter().zip(&cases) {
-        let pin = &originals[turn.key()];
-        let body = std::fs::read(work.join("blobs").join(pin.sha256.as_str())).unwrap();
+        let pin = originals.get(turn.key()).ok_or("turn binding")?;
+        let body = std::fs::read(work.join("blobs").join(pin.sha256.as_str()))?;
         assert_eq!(Bytes::of(turn.key().clone(), &body), *pin);
         assert_eq!(
-            &serde_json::from_slice::<Value>(&body).unwrap()["remarks"],
+            serde_json::from_slice::<Value>(&body)?
+                .get("remarks")
+                .ok_or("remarks")?,
             expected
         );
     }
@@ -815,13 +846,11 @@ fn ask_sends_and_records_only_the_selected_current_remarks() {
             &mut v,
             json!({"type":"edit","document":"draft.md","target":other,"text":"Reviewed"}),
         );
-        refused(&v, "readiness");
+        refused(&v, "readiness")?;
         server.act(&mut v, ask(&cell, None));
-        assert_eq!(
-            v["remarks"].as_array().unwrap().last().unwrap()["text"],
-            "[]"
-        );
+        assert_eq!(last_answer(&v), Some("[]"));
     }
+    Ok(())
 }
 
 #[test]

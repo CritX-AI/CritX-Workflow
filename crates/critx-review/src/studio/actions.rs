@@ -171,8 +171,7 @@ fn subject<'a>(r: &'a Review, key: &Key) -> Result<&'a Subject> {
             )
         })
 }
-#[cfg(feature = "acp")]
-fn current_remark(v: &Remark, sub: &Subject) -> bool {
+pub(super) fn current_remark(v: &Remark, sub: &Subject) -> bool {
     v.anchor.document == sub.path
         && v.unmatched_reason.is_none()
         && v.anchor.revision == sub.original
@@ -205,17 +204,7 @@ fn ask_notes(
             "The remark no longer matches this document. Reload and select a current remark.",
         ));
     }
-    let disposed: BTreeSet<_> = review
-        .dispositions
-        .iter()
-        .filter(|d| {
-            matches!(
-                d.action,
-                Action::Reject { .. } | Action::Resolve { .. } | Action::Apply { .. }
-            )
-        })
-        .map(|d| &d.remark)
-        .collect();
+    let disposed: BTreeSet<_> = review.dispositions.iter().map(|d| &d.remark).collect();
     let mut notes = Vec::new();
     for v in &review.remarks {
         if !current_remark(v, sub)
