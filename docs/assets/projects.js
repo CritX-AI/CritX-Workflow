@@ -512,7 +512,8 @@
   const focusDrawing = (scroll = false) => {
     const drawing = [...book.querySelectorAll('.rgd-view:not([hidden]) svg.rgd-svg')]
       .find(svg => svg.getClientRects().length);
-    const selected = drawing?.querySelector('[data-selected]')?.closest('a');
+    const selected = drawing?.querySelector('a[data-selected], [data-selected] a') ||
+      drawing?.querySelector('[data-selected]')?.closest('a');
     const active = drawing?.querySelector('a[tabindex="0"]');
     // The responsive drawing may have appeared before ReGen moved its tab stop.
     const anchor = selected?.getClientRects().length ? selected : active || drawing?.querySelector('a[data-node]');
@@ -535,10 +536,13 @@
       if (!location.hash.startsWith('#find=')) show(null);
       if (id === 'chain') {
         focusDrawing(scroll);
-        // ReGen can replace the active drawing while it resizes after the drawer closes.
-        requestAnimationFrame(() => {
-          if (location.hash === '#chain' && document.activeElement === document.body) focusDrawing();
-        });
+        // Wait for the drawer's resize frame. Firefox can retain focus in the hidden SVG.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const focused = document.activeElement;
+          const drawing = focused?.closest('#chain svg.rgd-svg');
+          if (location.hash === '#chain' && (focused === document.body ||
+              (drawing && !drawing.getBoundingClientRect().width))) focusDrawing();
+        }));
       }
       return;
     }
