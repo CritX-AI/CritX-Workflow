@@ -134,7 +134,7 @@ Reconcile attempts, reuse bounds, and open gaps
 2. Keep a failure followed by a pass on the same inputs open as a possible nondeterminism issue. After a fix, cite both attempts so a reviewer can check that the test exposed the fault.
 3. Rerun affected checks after edits. Reuse an earlier result only when the property, domain, target, tool digest, features, Cargo lockfile and subject bytes match. Report separate denominators for requirements, platforms, format transformations, lines and branches.
 
-Record unresolved assumptions and tool limits as undeveloped GSN goals. For a proposed deferral, identify the owner and the condition for reopening it. Carry these gaps into [`critx-workflow decide WORK`](/workflow/evidence/) and the [assessor handoff](/workflow/assurance-driven-development/#case-handoff). Check the [verification rules](https://critx.ai/guidelines/verification/) and [limits of automated checks](https://critx.ai/guidelines/gaps/) against the claim.
+Record unresolved assumptions and tool limits as undeveloped GSN goals. For a proposed deferral, identify the owner and the condition for reopening it. Carry these gaps into [`critx-workflow decide WORK`](/workflow/evidence/) and the [assessor handoff](/workflow/assurance-driven-development/#case-handoff). Use the [assurance guidelines](https://critx.ai/guidelines/assurance/) and [verification rules](https://critx.ai/guidelines/verification/) to identify which claims still need evidence.
 
 :::heading level=2 id=policy-source
 Select the policy source
