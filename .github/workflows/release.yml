@@ -170,7 +170,7 @@ jobs:
           python3 -B -m unittest ci/test_release_packages.py
           python3 -B ci/proof-digests.py
           python3 -B ci/cert_gate.py case --bindings-only --repo .
-          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version 0.3.0 --all-features --bin critx-cert)
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version "=0.3.0" --all-features --bin critx-cert)
           python3 -B ci/cert_gate.py case --repo . --cert "$RUNNER_TEMP/ext-tools/bin/critx-cert"
       - name: Check standalone archives against the locked crates.io dependencies
         working-directory: critx-workflow

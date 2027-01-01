@@ -213,7 +213,7 @@ jobs:
       - name: Install ReGen for Workflow conversions
         if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
         run: |
-          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" regen-cli --version 2.2.0 --features workload --bin regen)
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" regen-cli --version "=2.2.0" --features workload --bin regen)
           bin="$RUNNER_TEMP/ext-tools/bin"
           if [[ $RUNNER_OS == Windows ]]; then bin=$(cygpath -w "$bin"); fi
           echo "$bin" >> "$GITHUB_PATH"
@@ -452,7 +452,7 @@ jobs:
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: |
-          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-deny --version 0.22.0
+          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-deny --version "=0.22.0"
           cargo fetch --locked
           export PATH="$RUNNER_TEMP/tools/bin:$PATH"
           # Hosted jobs have no advisory cache. The release campaign checks its offline database.
@@ -478,7 +478,7 @@ jobs:
             sleep 15
           done
           rustup toolchain install nightly-2026-11-15 --profile minimal
-          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-fuzz --version 0.13.1
+          cargo install --root "$RUNNER_TEMP/tools" --locked cargo-fuzz --version "=0.13.1"
           cargo fetch --locked --target "$TARGET"
           PATH="$RUNNER_TEMP/tools/bin:$PATH" CARGO_TARGET_DIR="$RUNNER_TEMP/fuzz-target" \
             python -B -c 'from run import build_targets; build_targets([])'
@@ -496,7 +496,7 @@ jobs:
         run: |
           exe=''
           if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
-          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version 0.3.0 --all-features --bin critx-cert)
+          (cd "$RUNNER_TEMP" && cargo install --locked --root "$RUNNER_TEMP/ext-tools" critx-cert --version "=0.3.0" --all-features --bin critx-cert)
           cert_bin="$RUNNER_TEMP/ext-tools/bin/critx-cert$exe"
           for list_file in "$RUNNER_TEMP"/*-nextest-list.json; do
             suite_prefix="${list_file%-nextest-list.json}"
