@@ -10,6 +10,16 @@ pub mod lifecycle;
     all(feature = "durable-release", unix)
 ))]
 pub mod native;
+// Cargo shares the Unix dependency between durable-release and Linux x86_64 native.
+#[cfg(all(
+    unix,
+    feature = "native",
+    not(any(
+        all(target_os = "linux", target_arch = "x86_64"),
+        feature = "durable-release"
+    ))
+))]
+use base64 as _;
 #[cfg(any(feature = "archive", feature = "durable-release"))]
 pub mod package_archive;
 pub mod packet;
