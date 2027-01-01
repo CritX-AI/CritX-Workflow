@@ -45,7 +45,7 @@ For containerized ReGen 2.2.0 execution without a local Rust build of `regen`, p
 podman pull ghcr.io/critx-ai/regen:v2.2.0
 ```
 
-`critx-cert` 0.3.0 requires `--features cli` for operational CLI commands (pass `--features cli,mcp` to also install `critx-cert-mcp`). Add `--features mcp` when installing `critx-workflow` to include the `critx-workflow-mcp` stdio server, `--features mutate` for interactive Review Studio file write-back and GSN editing, or `--features durable-sqlite` / `--features durable-release` on Linux and macOS for embedded SQLite missions and SQLite or PostgreSQL release rounds. To build directly from a source checkout with sibling repositories instead of crates.io, [resolve the locked dependencies](#resolve-the-locked-dependencies) first.
+`critx-cert` 0.3.0 requires `--features cli` for operational CLI commands (pass `--features cli,mcp` to also install `critx-cert-mcp`). Add `--features mcp` when installing `critx-workflow` to include the `critx-workflow-mcp` stdio server, `--features mutate` for interactive Review Studio file write-back and GSN editing, or `--features durable-sqlite` / `--features durable-release` on Linux and macOS for embedded SQLite missions and SQLite or PostgreSQL release rounds. To build directly from a Workflow source checkout, [resolve the locked dependencies](#resolve-the-locked-dependencies) first.
 
 ## Start with your project
 
@@ -102,7 +102,7 @@ Add a sentence to a chapter in a disposable local clone and inspect the paths Wo
 POSIX shell:
 
 ```sh
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners
+cargo build --locked -p critx-workflow -p critx-runners
 export PATH="${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH"
 trial=$(mktemp -d)
 git clone --quiet --local --no-hardlinks . "$trial/chapter"
@@ -119,7 +119,7 @@ jq -ec '.result | {work_id, changed: .selection.changed}' "$trial/selection.json
 Windows PowerShell or PowerShell 7:
 
 ```powershell
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
+cargo build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$PWD\target" }
 $env:Path = "$target\debug;$env:Path"
 $trial = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
@@ -226,22 +226,20 @@ The repository's [requirements record](docs/requirements.md) defines the identif
 
 ## Resolve the locked dependencies
 
-To build from a source checkout with sibling repositories, use Foundation at `b86812301dac7b67175e3c04f76fd519bd34865d` and CERT at `150f8b9e64521c27abe82c7b76f0840565685bc1` for the shared graph and ADD readers.
-
-Place the matching checkouts beside Workflow at `../ReGen` (`2.2.0`), `../critx-foundation` (`0.4.0`), and `../critx-cert` (`0.3.0`). Cargo resolves those paths through `ci/cargo-siblings.toml` and builds `critx-review` from this workspace.
+From the Workflow checkout root, fetch the packages pinned in `Cargo.lock`. Cargo downloads Foundation 0.4.0, CERT 0.3.0 and ReGen 2.2.0 from crates.io and checks the archives against the locked SHA-256 checksums.
 
 Install Git, `rustup`, a native linker, and a C compiler (the default `archive` feature compiles `zstd-sys`, and Review Studio and optional SQLite backends compile bundled SQLite). On Windows, install Git for Windows, the MSVC C++ build tools, and the Windows SDK. Only the walkthrough scripts require `jq` and Python 3 (`py` on Windows).
 
 POSIX shell:
 
 ```sh
-cargo --config ci/cargo-siblings.toml fetch --locked
+cargo fetch --locked
 ```
 
 Windows PowerShell or PowerShell 7:
 
 ```powershell
-cargo --config ci/cargo-siblings.toml fetch --locked; if ($LASTEXITCODE -ne 0) { throw 'cargo fetch failed' }
+cargo fetch --locked; if ($LASTEXITCODE -ne 0) { throw 'cargo fetch failed' }
 ```
 
 Once dependencies are cached, add `--offline` to subsequent Cargo builds or proceed to [Select a chapter edit](#select-a-chapter-edit).

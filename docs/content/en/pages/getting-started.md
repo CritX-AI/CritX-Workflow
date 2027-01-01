@@ -44,12 +44,12 @@ Change selection requires `critx-workflow` and a full-history Git repository (sh
 1. Build the locked binaries from the Workflow checkout root (follow [Supported systems](#build-requirements) first if dependencies are not cached; add `--offline` once cached) and prepend the target directory to `PATH`. Expect exit `0`; if Cargo reports a lockfile or toolchain mismatch, let `rustup` install the toolchain pinned in `rust-toolchain.toml`.
 
 ```sh
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners
+cargo build --locked -p critx-workflow -p critx-runners
 export PATH="${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH"
 ```
 
 ```powershell
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
+cargo build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$PWD\target" }
 $env:Path = "$target\debug;$env:Path"
 ```
@@ -178,20 +178,18 @@ Use the Rust toolchain pinned in `rust-toolchain.toml` (`1.100.1`) with Git, `ru
 
 ## Resolve the locked dependencies
 
-Use Foundation at `b86812301dac7b67175e3c04f76fd519bd34865d` and CERT at `150f8b9e64521c27abe82c7b76f0840565685bc1` for the shared graph and ADD readers.
-
-Place the matching Foundation 0.4.0, CERT 0.3.0 and ReGen 2.2.0 sources beside Workflow as `../critx-foundation`, `../critx-cert` and `../ReGen`. Cargo reads the sibling paths from `ci/cargo-siblings.toml`. Use the same configuration for each build. The disposable exercises also use `jq` and Python 3 (`py` on Windows).
+From the Workflow checkout root, fetch the packages pinned in `Cargo.lock`. Cargo downloads Foundation 0.4.0, CERT 0.3.0 and ReGen 2.2.0 from crates.io and checks the archives against the locked SHA-256 checksums. The disposable exercises also use `jq` and Python 3 (`py` on Windows).
 
 POSIX shell:
 
 ```sh
-cargo --config ci/cargo-siblings.toml fetch --locked
+cargo fetch --locked
 ```
 
 Windows PowerShell or PowerShell 7:
 
 ```powershell
-cargo --config ci/cargo-siblings.toml fetch --locked; if ($LASTEXITCODE -ne 0) { throw 'cargo fetch failed' }
+cargo fetch --locked; if ($LASTEXITCODE -ne 0) { throw 'cargo fetch failed' }
 ```
 
 ## Select a chapter edit
@@ -201,7 +199,7 @@ Try planless change selection in a disposable local clone without modifying your
 POSIX shell:
 
 ```sh
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners
+cargo build --locked -p critx-workflow -p critx-runners
 export PATH="${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH"
 trial=$(mktemp -d)
 git clone --quiet --local --no-hardlinks . "$trial/chapter"
@@ -218,7 +216,7 @@ jq -ec '.result | {work_id, changed: .selection.changed}' "$trial/selection.json
 Windows PowerShell or PowerShell 7:
 
 ```powershell
-cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
+cargo build --locked -p critx-workflow -p critx-runners; if ($LASTEXITCODE -ne 0) { throw 'cargo failed' }
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$PWD\target" }
 $env:Path = "$target\debug;$env:Path"
 $trial = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
