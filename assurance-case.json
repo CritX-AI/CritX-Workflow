@@ -87,7 +87,7 @@
         },
         {
           "path": "crates/critx-workflow/src/verify/bootstrap.rs",
-          "sha256": "sha256:045633babb274b1617103ad540441e50303c6414b278bfe709b53ec994c01028"
+          "sha256": "sha256:de09eb4799d07290f7ce638b2cadbc233ef32a87aebdad9eb1b4e0b4557d686e"
         },
         {
           "path": "crates/critx-workflow/src/add_loop/capture.rs",
