@@ -745,9 +745,42 @@ fn informational_agent_tasks_never_become_proposals_or_decisions() {
 }
 
 #[cfg(feature = "acp")]
+fn check_saved_remarks(
+    work: &Path,
+    cases: &[(Value, Value)],
+) -> Result<(), Box<dyn std::error::Error>> {
+    let saved = decode(
+        &std::fs::read(work.join("review/handoff-r1.json"))?,
+        &Limits::default(),
+    )?;
+    let originals = store::originals(&saved)?;
+    let turns: Vec<_> = saved
+        .evidence
+        .iter()
+        .filter(|e| e.key().as_str().starts_with("turns/"))
+        .collect();
+    assert_eq!(turns.len(), cases.len());
+    for (turn, (_, expected)) in turns.iter().zip(cases) {
+        let pin = originals.get(turn.key()).ok_or("turn binding")?;
+        let body = std::fs::read(work.join("blobs").join(pin.sha256.as_str()))?;
+        assert_eq!(Bytes::of(turn.key().clone(), &body), *pin);
+        assert_eq!(
+            serde_json::from_slice::<Value>(&body)?
+                .get("remarks")
+                .ok_or("remarks")?,
+            expected
+        );
+    }
+    Ok(())
+}
+
+#[cfg(feature = "acp")]
 #[test]
 fn ask_sends_and_records_only_the_selected_current_remarks()
 -> Result<(), Box<dyn std::error::Error>> {
+    fn last_answer(v: &Value) -> Option<&str> {
+        v.get("remarks")?.as_array()?.last()?.get("text")?.as_str()
+    }
     let root = tempfile::tempdir()?;
     std::fs::write(root.path().join("ask-context"), [])?;
     let server = Server::start(root.path());
@@ -806,38 +839,13 @@ fn ask_sends_and_records_only_the_selected_current_remarks()
             ]),
         ),
     ];
-    fn last_answer(v: &Value) -> Option<&str> {
-        v.get("remarks")?.as_array()?.last()?.get("text")?.as_str()
-    }
     for (request, expected) in &cases {
         server.act(&mut v, request.clone());
         let sent: Value = serde_json::from_str(last_answer(&v).ok_or("answer")?)?;
         assert_eq!(&sent, expected);
     }
     server.act(&mut v, json!({"type":"save"}));
-    let work = root.path().join("field-notes");
-    let saved = decode(
-        &std::fs::read(work.join("review/handoff-r1.json"))?,
-        &Limits::default(),
-    )?;
-    let originals = store::originals(&saved)?;
-    let turns: Vec<_> = saved
-        .evidence
-        .iter()
-        .filter(|e| e.key().as_str().starts_with("turns/"))
-        .collect();
-    assert_eq!(turns.len(), cases.len());
-    for (turn, (_, expected)) in turns.iter().zip(&cases) {
-        let pin = originals.get(turn.key()).ok_or("turn binding")?;
-        let body = std::fs::read(work.join("blobs").join(pin.sha256.as_str()))?;
-        assert_eq!(Bytes::of(turn.key().clone(), &body), *pin);
-        assert_eq!(
-            serde_json::from_slice::<Value>(&body)?
-                .get("remarks")
-                .ok_or("remarks")?,
-            expected
-        );
-    }
+    check_saved_remarks(&root.path().join("field-notes"), &cases)?;
     #[cfg(feature = "mutate")]
     {
         // Editing another cell leaves a projected display position for the old remark.
