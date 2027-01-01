@@ -535,8 +535,16 @@ fn verify_bubble_books(views_dir: &Path) -> TestResult {
         );
         assert!(!book.to_string().contains(" · "));
         let mut found = false;
-        for view in book["views"].as_array().ok_or("missing views")? {
-            for node in view["nodes"].as_array().ok_or("missing nodes")? {
+        for view in book
+            .get("views")
+            .and_then(Value::as_array)
+            .ok_or("missing views")?
+        {
+            for node in view
+                .get("nodes")
+                .and_then(Value::as_array)
+                .ok_or("missing nodes")?
+            {
                 let category = node
                     .pointer("/metadata/attributes/bubble_type")
                     .and_then(Value::as_str);
@@ -548,9 +556,14 @@ fn verify_bubble_books(views_dir: &Path) -> TestResult {
                     "{node}"
                 );
                 // A symbol view can repeat its parent file's label.
-                if node["label"] == label && node.get("child").is_some() {
+                if node.get("label").and_then(Value::as_str) == Some(label)
+                    && node.get("child").is_some()
+                {
                     assert_eq!(category, Some("schema"));
-                    assert_eq!(node["technical"], technical);
+                    assert_eq!(
+                        node.get("technical").and_then(Value::as_str),
+                        Some(technical)
+                    );
                     found = true;
                 }
             }
