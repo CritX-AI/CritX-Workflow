@@ -1496,7 +1496,7 @@ pub fn execute_in_session(
             let mut unavailable = json!({"release_lifecycle_authorization":"Local release promotion uses operator approval, not a lifecycle authorization"});
             let features = json!({"studio":cfg!(all(feature="cli",feature="review")),"runner":true,
                 "verification_engine":cfg!(feature="verify-engine"),
-                "verification_mission_compiler":cfg!(feature="durable-release"),
+                "verification_mission_compiler":cfg!(all(unix,feature="durable-release")),
                 "verification_remote_transport":false,
                 "verification_gate_dispatch":false,
                 "cli":cfg!(feature="cli"),"mcp":cfg!(feature="mcp"),"host":cfg!(all(feature="cli",feature="host")),"archive":cfg!(all(feature="cli",feature="archive")),"artifact_signing":cfg!(all(feature="cli",feature="artifact-signing")),"native":linux&&cfg!(all(feature="cli",feature="native")),"release_train":cfg!(feature="cli"),"release_tool":cfg!(all(unix,feature="durable-release")),"engine_bridge":linux&&cfg!(all(feature="cli",feature="engine-bridge")),"native_database":linux&&cfg!(all(feature="cli",feature="native-database")),"memory":unix_memory&&cfg!(all(any(feature="cli",feature="mcp"),feature="memory")),"mcp_memory":unix_memory&&cfg!(all(feature="memory",feature="mcp")),
