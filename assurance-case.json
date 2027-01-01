@@ -1227,7 +1227,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/src/package_archive.rs",
-        "sha256": "sha256:0bb353c1d7cb474102af43a09e9664d87bd10d863106a474ebac991fc349b4c1",
+        "sha256": "sha256:a144d52eb3bca4d7a409fbf1eb9fe3ee3608c194e244c3cce44d4f00654ad555",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
