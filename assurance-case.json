@@ -219,7 +219,7 @@
         },
         {
           "path": "docs/content/en/pages/reference/proofs.md",
-          "sha256": "sha256:0da6ec580b7b930304467aa4fae6959b6e90ce251c43310d137bed6fba4c5e94"
+          "sha256": "sha256:50709e78cbf79cb4d8cf78ffb4ebe17f06f1a92e7ed6d0d338cdd70dd377286d"
         },
         {
           "path": "fuzz/src/main.rs",
@@ -550,7 +550,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "docs/content/en/pages/verification-routes.md",
-        "sha256": "sha256:c307d9cbe00dca186e5216f92c2fd3edcba0c10e0c1636b66cdd8fdf67e4b1c7",
+        "sha256": "sha256:3a587c7d4d1501294347eefe9111bdbe86deed77ff14b2bff09ab0a4f3388905",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
