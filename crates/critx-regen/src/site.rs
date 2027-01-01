@@ -431,8 +431,24 @@ pub fn render_cancellable(
                 .data
                 .insert("source_href".into(), serde_json::Value::String(href));
             mapped.data.insert(
+                "source_path".into(),
+                serde_json::Value::String(format!("docs/{}", file.path)),
+            );
+            mapped.data.insert(
+                "source_bytes".into(),
+                serde_json::Value::from(file.bytes.len()),
+            );
+            mapped.data.insert(
                 "source_sha256".into(),
                 serde_json::Value::String(regen_core::sha256(&file.bytes)),
+            );
+            mapped.data.insert(
+                "planned_route".into(),
+                serde_json::Value::String(if slug.is_empty() {
+                    "index.html".into()
+                } else {
+                    format!("{slug}/index.html")
+                }),
             );
             source_destination = Some(destination);
             bind_api_reference(&mut mapped, source.api_reference.as_deref())?;
@@ -504,6 +520,10 @@ pub fn render_cancellable(
                 .context("generated artifact page requires a route")?
                 .clone();
             let data = format!("mapped/generated/{language}/{slug}.json");
+            mapped.data.insert(
+                "planned_route".into(),
+                serde_json::Value::String(format!("{slug}/index.html")),
+            );
             search.bind(
                 &mut mapped,
                 &slug,
