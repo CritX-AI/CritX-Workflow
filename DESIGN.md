@@ -59,9 +59,9 @@ components:
 
 ## Overview
 
-Hephaestus is the release identity: keep the release name in the masthead and illustrated opening, and place version numbers in the footer. The default theme pairs warm copper with Mineral planes, using Space Grotesk for headings and Exo 2 for body text; keep links underlined and keyboard focus visible. Render the animated mark where motion is permitted and the static artwork when reduced motion is selected.
+Keep the release name Hephaestus in the masthead and illustrated opening. The default theme pairs warm copper with Mineral planes, using Space Grotesk for headings and Exo 2 for body text; keep links underlined and keyboard focus visible. Render the animated mark where motion is permitted and the static artwork when reduced motion is selected.
 
-Align prose, commands and illustrations on one left edge. Give each example project its own illustration. Place source downloads, notices and provenance in the footer.
+Align prose, commands and illustrations on one left edge. Give each example project its own illustration. Place **Page source and route** below the chapter navigation and above the footer.
 
 ## Guide structure
 
@@ -92,7 +92,7 @@ For both identities, mix section or context ink into the surface at 5% in dark m
 
 `type-set.css` supplies local heading and body faces. ReGen supplies Terminess for commands, identifiers and machine text. Preserve exact spelling, selectable text, scaling and font notices. Section headings use `clamp(1.5rem, 2.4vw, 2rem)` at 1.25 line height; lead text uses 1.25rem at 1.5, dropping to 1.125rem on small screens.
 
-The masthead pairs the 36px corporate home link with a separate manual home link, release artwork, 1.3125rem release name and product label. Render a release exponent as selectable `sup` text. The overview pairs the illustrated mark with the product title (`clamp(2rem, 7cqi, 3.5rem)`) and release name below. Reserve numbers for `[[versions]]` in the footer except where a command or compatibility statement needs a version.
+The masthead pairs the 36px corporate home link with a separate manual home link, release artwork, 1.3125rem release name and product label. Render a release exponent as selectable `sup` text. The overview pairs the illustrated mark with the product title (`clamp(2rem, 7cqi, 3.5rem)`) and release name below. Include version numbers where a command or compatibility statement needs them.
 
 Use the [original CritX artwork](crates/critx-regen/assets/documentation-ui/NOTICE.txt) for the corporate link: `r1.svg` on dark surfaces and `r1-paper.svg` on light surfaces and in print. In forced colors, match the system palette rather than the reading preference. Workflow selects `hephaestus-favicon.svg` in its identity. Mounts without a `favicon_asset` use the shared `r1-tile.svg`.
 
@@ -116,7 +116,7 @@ Use the control and panel radii above. Preserve supplied artwork and Carbon geom
 - [Reading options](docs/assets/reading-theme.js): start dark. Offer light and device appearance, more space, hidden navigation, artwork motion and reset. Store choices only in the tab; storage failure must leave the page readable. [workflow.js](docs/assets/workflow.js) pauses artwork out of view or in a hidden tab. Reduced motion and forced colors override the motion choice.
 - [Page content](docs/templates/page.html): use the shell's native points, project illustrations, notes and disclosures. Keep each project's data tied to its supplied records; distinguish a scripted judgment from a live act.
 - Inspection: use native `regen-diagram` books for selectable relationships. Pass theme roles through the shell rather than styling renderer internals. Keep exact keys and source links reachable from [structured views](docs/assets/structured-docs.css). Filtering or following a relationship changes the view, never the finding.
-- Page end: keep **Source and release details** separate from **Exact page source**. The download and SHA-256 describe the authored Markdown, not the rendered HTML. The footer links the related manual, notices and versions.
+- **Page source and route** shows the installed HTML path. On authored pages, include the original Markdown download and its SHA-256 digest. Generated artifact pages show only the path. Limit the footer to the 2027 copyright notice and links to **License (SUL-1.0)** and **Notices**.
 
 ## Do's and Don'ts
 

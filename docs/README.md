@@ -37,7 +37,9 @@ python3 check_identity_colours.py --root ../workflow-manual
 python3 check_monospace.py --root ../workflow-manual
 ```
 
-Edit pages under `content/en/pages/` and regenerate; version strings belong in `identity.toml` for footer rendering rather than inline prose. Files under `public/guides/` mirror the operator guides in `crates/critx-workflow/` for offline reading — update both copies together so `critx-regen verify` matches every download against both originals.
+Edit pages under `content/en/pages/` and regenerate. Below the chapter navigation, expand **Page source and route** to check the Markdown download, its SHA-256 digest and the installed HTML path. Generated artifact pages show only the path. The footer contains the 2027 copyright notice and links to **License (SUL-1.0)** and **Notices**.
+
+Files under `public/guides/` mirror the operator guides in `crates/critx-workflow/` for offline reading — update both copies together so `critx-regen verify` matches every download against both originals.
 
 For live editing with automatic rebuilds on save, run the loopback preview server against a separate output directory and press Enter in the terminal to stop it:
 
