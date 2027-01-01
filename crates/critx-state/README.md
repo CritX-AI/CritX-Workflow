@@ -72,16 +72,16 @@ Changes use `add`, `revise`, `purge`, and `restore`. Purges verify archive readb
 
 ## Local verification
 
-Place the matching sibling checkouts beside Workflow at `../ReGen`, `../critx-foundation`, and `../critx-cert` and [resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies); the repository's committed `Cargo.lock` resolves sibling crates as path dependencies via `ci/cargo-siblings.toml`. Run these commands from the Workflow repository root:
+From the Workflow repository root, [resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies) and run the following commands.
 
 ```sh
-cargo --config ci/cargo-siblings.toml test --locked -p critx-state --no-default-features
-cargo --config ci/cargo-siblings.toml run --locked -p critx-state --example knowledge_lifecycle --no-default-features
-cargo --config ci/cargo-siblings.toml test --locked -p critx-state --no-default-features --features multi-user
-cargo --config ci/cargo-siblings.toml test --locked -p critx-state --no-default-features --features redb-store
-cargo --config ci/cargo-siblings.toml test --locked -p critx-state --no-default-features --features sqlite-store
-cargo --config ci/cargo-siblings.toml test --locked -p critx-state --no-default-features --features durable-sqlite,execution-ledger
-cargo --config ci/cargo-siblings.toml check --locked -p critx-state --all-features
+cargo test --locked -p critx-state --no-default-features
+cargo run --locked -p critx-state --example knowledge_lifecycle --no-default-features
+cargo test --locked -p critx-state --no-default-features --features multi-user
+cargo test --locked -p critx-state --no-default-features --features redb-store
+cargo test --locked -p critx-state --no-default-features --features sqlite-store
+cargo test --locked -p critx-state --no-default-features --features durable-sqlite,execution-ledger
+cargo check --locked -p critx-state --all-features
 ```
 
 Local tests do not qualify `redb`, `SQLite`, or `PostgreSQL` for remote TLS, failover, replication, migration, or power loss.

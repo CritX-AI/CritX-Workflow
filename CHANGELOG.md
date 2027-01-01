@@ -4,7 +4,7 @@
 
 On Linux and macOS, `durable-sqlite` enables workstation missions and release rounds with embedded SQLite. The `durable-release` feature supports SQLite and PostgreSQL release histories, owner answers and dashboard inspection. The `engine` feature of `critx-runners` now provides plan admission and step selection through `critx_runners::engine`. Local Podman execution still requires Linux x86_64.
 
-Workflow 0.2.0 uses ReGen 2.2.0, CritX CERT 0.3.0 and CritX Foundation 0.4.0. [Resolve the locked dependencies](README.md#resolve-the-locked-dependencies) with `ci/cargo-siblings.toml`, then build with `cargo --config ci/cargo-siblings.toml build --locked --offline -p critx-workflow -p critx-runners`. The ReGen default and minimal runner suites now use revision 2, which excludes the retired `regen-assets` package.
+Workflow 0.2.0 uses ReGen 2.2.0, CritX CERT 0.3.0 and CritX Foundation 0.4.0. [Resolve the locked dependencies](README.md#resolve-the-locked-dependencies), then build with `cargo build --locked -p critx-workflow -p critx-runners`. The ReGen default and minimal runner suites now use revision 2, which excludes the retired `regen-assets` package.
 
 ## Hephaestus suite 0.1.0
 
