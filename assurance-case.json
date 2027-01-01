@@ -6,8 +6,8 @@
     "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
     "root_goal": "G1",
     "revision": {
-      "number": 34,
-      "predecessor_sha256": "sha256:a337b7e6f20f73ef9bd1333198616af6e14c1a3d0f585408d9a4175fcb6ada21"
+      "number": 35,
+      "predecessor_sha256": "sha256:eb6b066eea480cefab542ffe897feb85ee0aba6ca28ef0daa658086e593a8ee9"
     },
     "modules": []
   },
@@ -1059,7 +1059,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/overlay.rs",
-        "sha256": "sha256:47e62b50b751f3528af6573cb8c1537f5647d43b6548a02f726c034f59ab5892",
+        "sha256": "sha256:924edacbd269ada3737d649fefa212125c3957b1196c03d4c8bb07c0fe966487",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"

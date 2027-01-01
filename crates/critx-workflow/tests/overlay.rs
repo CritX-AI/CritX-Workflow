@@ -14,6 +14,7 @@ type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 fn run(root: &Path, overlay: &Path, args: &[&str]) -> std::io::Result<Output> {
     Command::new(env!("CARGO_BIN_EXE_critx-workflow"))
+        .envs(git_env::ENV)
         .env("CRITX_OVERLAY_DIR", overlay)
         .arg("--root")
         .arg(root)
