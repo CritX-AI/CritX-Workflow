@@ -125,6 +125,7 @@ export async function studioAssistance(page, binary, python, width) {
     const passage = await page.$eval('.scope-remarks', n => n.textContent);
     assert.ok(passage.includes('field-1:') && passage.includes('field-3:') && !passage.includes('field-2:'));
     await page.keyboard.press('Escape');
+    if (await page.$eval('.phone-tabs', n => n.checkVisibility())) await page.click('.phone-tabs [data-tab="queue"]');
     await page.click('[data-note="field-1"]');
     await press('Ask agent');
     await fits('#inspector');
