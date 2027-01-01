@@ -990,15 +990,97 @@ fn clean_judgements_supply_challenge_credit_without_counter_goals() -> Test {
         }
         assert_unverified(ws)?;
         if let Some(report) = examine_bundle(&out, 1)? {
-            let rows = report["obligations"].as_array().ok_or("obligations")?;
-            assert!(rows.iter().any(|row|
-                row["criterion"] == "add-gates-complete" && row["outcome"] == "fail"
-            ), "{report}");
+            let rows = report
+                .get("obligations")
+                .and_then(Value::as_array)
+                .ok_or("obligations")?;
+            assert!(
+                rows.iter().any(
+                    |row| row.get("criterion") == Some(&json!("add-gates-complete"))
+                        && row.get("outcome") == Some(&json!("fail"))
+                ),
+                "{report}"
+            );
         }
     }
     set_field(&mut saved, "/judgements", json!([]))?;
     fs::write(ws.join("review.json"), serde_json::to_vec(&saved)?)?;
     assert_eq!(gate(&run(ws, &check, 1)?, "CHALLENGE")?, "unmet");
+    Ok(())
+}
+
+#[test]
+fn challenge_accepts_inventory_bound_originals_from_earlier_writers() -> Test {
+    let tmp = tempfile::tempdir()?;
+    let ws = tmp.path();
+    let mut case = fixture(ws)?;
+    without_challenges(&mut case)?;
+    fs::write(ws.join(CASE), serde_json::to_vec(&case)?)?;
+    project(ws)?;
+    fs::write(
+        ws.join("review.json"),
+        serde_json::to_vec(&clean_review()?)?,
+    )?;
+    // Keep the graph from before either original was supplied for the defective export.
+    run(ws, &["repo-graph", "build"], 0)?;
+    let incomplete = fs::read(ws.join(GRAPH))?;
+    review_originals(ws)?;
+    run(
+        ws,
+        &[
+            "add",
+            "bundle",
+            "--allow-design-only",
+            "--auto-graph",
+            "--output",
+            "out",
+            "--review",
+            "review.json",
+        ],
+        0,
+    )?;
+    let out = ws.join("out");
+    let entries = || -> Test<usize> {
+        Ok(read_inventory(&fs::read(out.join("inventory.json"))?, &Limits::default())?.len())
+    };
+    let complete = || -> Test {
+        assert_eq!(entries()?, 13);
+        run(ws, &["add", "status", "--bundle", "out"], 0)?;
+        examine_if_selected(&out)
+    };
+    complete()?;
+    // The graph still binds both originals. Only CHALLENGE omitted them.
+    let originals = ["originals/draft-1.md", "source.json"];
+    reseal(&out, |doc| {
+        let gates = doc
+            .get_mut("gates")
+            .and_then(Value::as_array_mut)
+            .ok_or("gates")?;
+        let challenge = gates
+            .iter_mut()
+            .find(|r| r.get("rule_id") == Some(&json!("CX-ADD-CHALLENGE")))
+            .ok_or("challenge gate")?;
+        let evidence = challenge
+            .get_mut("evidence")
+            .and_then(Value::as_array_mut)
+            .ok_or("evidence")?;
+        evidence.retain(|b| {
+            !originals
+                .iter()
+                .any(|key| b.get("key") == Some(&json!(key)))
+        });
+        Ok(())
+    })?;
+    complete()?;
+    for key in originals {
+        reseal(&out, |doc| omit(doc, key))?;
+        fs::remove_file(out.join(key))?;
+    }
+    fs::remove_dir(out.join("originals"))?;
+    rebind_original(&out, GRAPH, &incomplete)?;
+    assert_eq!(entries()?, 11);
+    assert_unverified(ws)?;
+    examine_bundle(&out, 1)?;
     Ok(())
 }
 
