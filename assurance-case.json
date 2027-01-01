@@ -6,8 +6,8 @@
     "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
     "root_goal": "G1",
     "revision": {
-      "number": 36,
-      "predecessor_sha256": "sha256:a6f8715400eed81e2645eac62327603666a33bc930adf724da79a47712191c1d"
+      "number": 37,
+      "predecessor_sha256": "sha256:8cee246463f0f713927880d167e367d0b678a743133ce7f74208db63eac83867"
     },
     "modules": []
   },
@@ -24,7 +24,7 @@
     {
       "id": "C1",
       "kind": "context",
-      "statement": "Workflow 0.2 revision 32 binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani records report four verified decision harnesses and three verified production harnesses for native permissions, observation ordinals and outbox phases within their stated bounds. The Review support-label property remains open at unwind 1. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
+      "statement": "Revision 37 of the Workflow 0.2 case binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani verified eight harnesses within their stated bounds. Four cover Workflow decisions and three cover native permissions, observation ordinals and outbox phases. At unwind 5, the Review harness verified that items with different labels have disjoint touched support under an admissible labeling. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -47,7 +47,7 @@
         },
         {
           "path": "crates/critx-workflow/src/repo_graph/brief.rs",
-          "sha256": "sha256:3b72142a3f4819e5fa1adf8e5cd9f2a232dac527a55363cd5ee07d8c3c028964"
+          "sha256": "sha256:431cac68df44d365a35fcd65dc2fe76246290aadc8c4e1a359ec750cbc80b07c"
         },
         {
           "path": "crates/critx-workflow/src/repo_graph/overlay.rs",
@@ -147,7 +147,7 @@
         },
         {
           "path": "crates/critx-workflow/src/bin/guidelines_evidence/source.rs",
-          "sha256": "sha256:9799fa4e72924462d512c82a5d3115b340741692aad60fad7c40603ec6a5e8d3"
+          "sha256": "sha256:c177548773f626281f7c21a67e436292b0044319917af1f4af6dfde49dbc3add"
         },
         {
           "path": "crates/critx-workflow/src/main.rs",
@@ -215,11 +215,11 @@
         },
         {
           "path": "crates/critx-review/proofs/results.json",
-          "sha256": "sha256:a3d4942883ceb3eb6288538757f6fb06b66215bf9020279b2520a68db99302bb"
+          "sha256": "sha256:916b35c48fd09b559670a331076784e39f80567f75119aaa1b387b4b73c07829"
         },
         {
           "path": "docs/content/en/pages/reference/proofs.md",
-          "sha256": "sha256:d202afa86287e63a063e9c6bab9d862d63e7c9ad58628cc296edc72268359871"
+          "sha256": "sha256:0da6ec580b7b930304467aa4fae6959b6e90ce251c43310d137bed6fba4c5e94"
         },
         {
           "path": "fuzz/src/main.rs",
@@ -852,7 +852,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-workflow/tests/repo_graph.rs",
-        "sha256": "sha256:b9d779b03f049179349509065a07dca2edec4caaf98bab48fecc787bcf682495",
+        "sha256": "sha256:0a3c6181a8ca869e94ab7254d7dd298e7958ea2cddeb1d1fe0bad0c09048753d",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1656,7 +1656,7 @@
     {
       "id": "Sn75",
       "kind": "solution",
-      "statement": "The decision consumer distinguishes an account label from a configured Studio reviewer, verifies person attestations and checks agent dispatch evidence before crediting a route. Tests exercise the attestation path. The separate review support-label proof remains open at unwind 1.",
+      "statement": "The decision consumer distinguishes an account label from a configured Studio reviewer, verifies person attestations and checks agent dispatch evidence before crediting a route. Tests exercise the attestation path. Kani verified the support-label property in reduction.rs at unwind 5 for up to three items, three support rows and two touched identifiers. The cover witness reaches two differently labeled items with distinct touched support. Packet decisions and judgment selection fall outside this proof.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
