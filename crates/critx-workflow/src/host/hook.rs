@@ -176,6 +176,8 @@ fn locate(file: &Path, candidates: &[Option<&Path>]) -> Option<(PathBuf, PathBuf
         if let Ok(relative) = file.strip_prefix(root)
             && !relative.as_os_str().is_empty()
         {
+            #[cfg(windows)]
+            let relative = PathBuf::from(relative.to_str()?.replace('\\', "/"));
             return Some((root.to_path_buf(), relative.to_path_buf()));
         }
     }
@@ -319,13 +321,11 @@ pub(super) fn mission(relative: &Path) -> String {
 
 pub(super) fn receipts_path(root: &Path) -> Option<PathBuf> {
     let host = host_file(root)?;
-    if Path::new(host["root"].as_str()?) != root {
+    if Path::new(host.get("root")?.as_str()?) != root {
         return None;
     }
-    RepositoryRoot::open_absolute(root)
-        .ok()?
-        .resolve(&Path::new(host["state"].as_str()?).join(RECEIPTS_FILE))
-        .ok()
+    let state = host.get("state")?.as_str()?;
+    super::install::destination(root, format!("{state}/{RECEIPTS_FILE}")).ok()
 }
 
 /// Keep the last result per artifact where an installation exists, and tell
@@ -427,7 +427,7 @@ fn mutation(
             .to_str()
             .ok_or("invalid path")?
             .replace(std::path::MAIN_SEPARATOR, "/");
-        if root.resolve(rel)?.is_dir() {
+        if root.resolve(Path::new(&key))?.is_dir() {
             return Err("whole-directory edits require an explicit file set".into());
         }
         if let Some(policy) = &policy {
