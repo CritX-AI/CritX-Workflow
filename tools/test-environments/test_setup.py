@@ -20,6 +20,50 @@ import setup as wizard
 import environment_tools as tools
 
 
+class WindowsAclPolicy(unittest.TestCase):
+    me = "S-1-5-21-1-2-3-1000"
+    other = "S-1-1-0"
+    installer = "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"
+
+    def check(self, *aces, owner=me, present=True, directory=True, private=False):
+        core._check_windows_acl(owner, present, aces, self.me, directory, private)
+
+    def test_owner_and_dacl_are_required(self):
+        self.check()
+        with self.assertRaises(core.SetupError):
+            self.check(present=False)
+        with self.assertRaises(core.SetupError):
+            self.check(owner=self.other)
+        self.check((1, 0, 0x10000000, self.other), private=True)
+        with self.assertRaises(core.SetupError):
+            self.check((9, 8, 0, self.me))
+
+    def test_owner_rights_follow_the_checked_owner(self):
+        grant = (0, 0, 0x10000000, "S-1-3-4")
+        for owner in (self.me, "S-1-5-18", "S-1-5-32-544"):
+            self.check(grant, owner=owner, private=True)
+        self.check(grant, owner=self.installer)
+        with self.assertRaises(core.SetupError):
+            self.check(grant, owner=self.installer, private=True)
+
+    def test_only_inherit_only_creator_is_private(self):
+        self.check((0, 8, 0x40000000, "S-1-3-0"), private=True)
+        with self.assertRaises(core.SetupError):
+            self.check((0, 0, 1, "S-1-3-0"), private=True)
+        self.check((0, 8, 0x40000000, self.other))
+        with self.assertRaises(core.SetupError):
+            self.check((0, 8, 1, self.other), private=True)
+
+    def test_writable_ancestry_and_file_writes(self):
+        for mask in (0x10000000, 0x40000000, 0x10000, 0x40000, 0x80000, 0x40):
+            with self.subTest(mask=mask), self.assertRaises(core.SetupError):
+                self.check((0, 0, mask, self.other))
+        for mask in (0x2, 0x4, 0x10, 0x100):
+            self.check((0, 0, mask, self.other))
+            with self.subTest(mask=mask), self.assertRaises(core.SetupError):
+                self.check((0, 0, mask, self.other), directory=False)
+
+
 class SetupBoundaries(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="critx-setup-test-")

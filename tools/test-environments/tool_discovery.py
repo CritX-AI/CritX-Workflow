@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import copy
-import ctypes
 import hashlib
 import itertools
 import os
@@ -12,7 +11,7 @@ import stat
 import struct
 import time
 
-from environment_core import SetupError, absolute, platform_key, strict_json
+from environment_core import SetupError, absolute, check_windows_node, platform_key, strict_json
 
 NAMES = {"uv": ("uv",), "python": ("python3", "python"),
          "nextest": ("cargo-nextest",), "node": ("node",), "rust": ("rustc",)}
@@ -38,79 +37,7 @@ def _catalog(ctx):
 
 def _windows_custody(path):
     """Inspect ACLs in-process: persisted validation must never spawn PowerShell."""
-    from ctypes import wintypes as w
-    advapi = ctypes.WinDLL("advapi32", use_last_error=True)
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    pointer = ctypes.c_void_p
-    advapi.GetNamedSecurityInfoW.argtypes = [w.LPWSTR, w.DWORD, w.DWORD, ctypes.POINTER(pointer), pointer,
-                                           ctypes.POINTER(pointer), pointer, ctypes.POINTER(pointer)]
-    advapi.GetNamedSecurityInfoW.restype = w.DWORD
-    advapi.ConvertSidToStringSidW.argtypes = [pointer, ctypes.POINTER(w.LPWSTR)]
-    advapi.ConvertSidToStringSidW.restype = w.BOOL
-    advapi.GetAce.argtypes = [pointer, w.DWORD, ctypes.POINTER(pointer)]
-    advapi.GetAce.restype = w.BOOL
-    advapi.OpenProcessToken.argtypes = [w.HANDLE, w.DWORD, ctypes.POINTER(w.HANDLE)]
-    advapi.GetTokenInformation.argtypes = [w.HANDLE, w.DWORD, pointer, w.DWORD, ctypes.POINTER(w.DWORD)]
-    kernel.GetCurrentProcess.restype = w.HANDLE
-    kernel.LocalFree.argtypes = [pointer]
-    kernel.CloseHandle.argtypes = [w.HANDLE]
-
-    def sid_text(sid):
-        text = w.LPWSTR()
-        if not advapi.ConvertSidToStringSidW(sid, ctypes.byref(text)):
-            raise SetupError("Windows SID custody inspection failed")
-        try:
-            return text.value
-        finally:
-            kernel.LocalFree(ctypes.cast(text, pointer))
-
-    token = w.HANDLE()
-    if not advapi.OpenProcessToken(kernel.GetCurrentProcess(), 8, ctypes.byref(token)):
-        raise SetupError("Windows token custody inspection failed")
-    try:
-        length = w.DWORD()
-        advapi.GetTokenInformation(token, 1, None, 0, ctypes.byref(length))
-        buffer = ctypes.create_string_buffer(length.value)
-        if not advapi.GetTokenInformation(token, 1, buffer, length, ctypes.byref(length)):
-            raise SetupError("Windows token custody inspection failed")
-        me = sid_text(ctypes.cast(buffer, ctypes.POINTER(pointer))[0])
-    finally:
-        kernel.CloseHandle(token)
-    trusted = {me, "S-1-5-18", "S-1-5-32-544",
-               "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"}
-    owner, acl, descriptor = pointer(), pointer(), pointer()
-    if advapi.GetNamedSecurityInfoW(str(path), 1, 5, ctypes.byref(owner), None,
-                                   ctypes.byref(acl), None, ctypes.byref(descriptor)):
-        raise SetupError("Windows ownership/ACL inspection failed")
-    try:
-        owner_sid = sid_text(owner)
-        if owner_sid not in trusted or not acl.value:
-            raise SetupError("Untrusted Windows owner or unrestricted ACL")
-        count = ctypes.c_ushort.from_address(acl.value + 4).value
-        for index in range(count):
-            ace = pointer()
-            if not advapi.GetAce(acl, index, ctypes.byref(ace)):
-                raise SetupError("Windows ACL inspection failed")
-            kind, flags = ctypes.string_at(ace, 2)
-            if flags & 8:  # INHERIT_ONLY_ACE has no rights on this object.
-                continue
-            if kind not in (0, 1):
-                raise SetupError("Unsupported Windows ACL entry; custody not established")
-            if kind == 1:
-                continue
-            mask = ctypes.c_uint32.from_address(ace.value + 4).value
-            # File writes; directory replacement/deletion. Preserve system/admin custody.
-            unsafe = 0x10000000 | 0x40000000 | 0x10000 | 0x40000 | 0x80000 | 0x40
-            if not path.is_dir():
-                unsafe |= 0x2 | 0x4 | 0x10 | 0x100
-            sid = sid_text(pointer(ace.value + 8))
-            # OWNER RIGHTS grants only the already checked owner (e.g. Python 0700 directories).
-            if sid == "S-1-3-4":
-                sid = owner_sid
-            if mask & unsafe and sid not in trusted:
-                raise SetupError("Writable Windows candidate ancestry")
-    finally:
-        kernel.LocalFree(descriptor)
+    check_windows_node(path, directory=path.is_dir())
 
 
 def _source_tree(ctx, path, *, managed=False):
@@ -287,7 +214,8 @@ def _locations(ctx, name, expected, bounded):
     roots = [(Path(value), "PATH") for value in path_dirs[:MAX_PATH_DIRS] if value] + roots
     seen = set()
     for directory, source in roots:
-        if not directory.is_absolute():
+        # A POSIX root has no drive when enumerating macOS locations on Windows.
+        if not directory.is_absolute() and not (ctx.system != "windows" and directory.as_posix().startswith("/")):
             continue
         for command in commands:
             path = directory / (command + suffix)
