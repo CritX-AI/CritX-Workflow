@@ -95,7 +95,14 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
-          pacman -Sy --noconfirm --needed git jq gcc
+          for attempt in {1..6}; do
+            pacman -Sy --disable-download-timeout --noconfirm --needed git jq gcc && break
+            if (( attempt == 6 )); then
+              echo "::error::Failed to install git jq gcc after 6 attempts."
+              exit 1
+            fi
+            sleep 15
+          done
           libc=$(getconf GNU_LIBC_VERSION)
           echo "::notice::$(uname -m) $libc"
           [[ $(uname -m) == x86_64 && $libc == 'glibc 2.44' ]] || { echo '::error::Expected x86_64 with glibc 2.44.'; exit 1; }
@@ -549,7 +556,14 @@ jobs:
         if: ${{ !cancelled() && runner.os == 'Linux' && steps.fetch.outcome == 'success' && steps.python.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}/fuzz
         run: |
-          pacman -S --noconfirm --needed clang compiler-rt
+          for attempt in {1..6}; do
+            pacman -S --disable-download-timeout --noconfirm --needed clang compiler-rt && break
+            if (( attempt == 6 )); then
+              echo "::error::Failed to install clang compiler-rt after 6 attempts."
+              exit 1
+            fi
+            sleep 15
+          done
           rustup toolchain install nightly-2026-11-15 --profile minimal
           cargo install --root "$RUNNER_TEMP/tools" --locked cargo-fuzz --version 0.13.1
           cargo fetch --locked --config ../ci/cargo-siblings.toml --target "$TARGET"
@@ -648,7 +662,14 @@ jobs:
         if: &browser-ready ${{ !cancelled() && steps.manual.outcome == 'success' && steps.node.outcome == 'success' }}
         continue-on-error: true
         run: |
-          pacman -S --noconfirm --needed chromium firefox
+          for attempt in {1..6}; do
+            pacman -S --disable-download-timeout --noconfirm --needed chromium firefox && break
+            if (( attempt == 6 )); then
+              echo "::error::Failed to install chromium firefox after 6 attempts."
+              exit 1
+            fi
+            sleep 15
+          done
           mkdir "$RUNNER_TEMP/playwright"
           curl -fsSLo "$RUNNER_TEMP/playwright.tgz" https://registry.npmjs.org/playwright-core/-/playwright-core-1.62.1.tgz
           echo "954be1e183d0ddb9748fe0d2d08b0b66a9210c74dd75c397aeb70303b9f08a00  $RUNNER_TEMP/playwright.tgz" | sha256sum -c -
