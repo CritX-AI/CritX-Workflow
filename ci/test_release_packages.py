@@ -218,6 +218,17 @@ class InventoryTests(unittest.TestCase):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_registry_lock_preserves_published_dependencies(self):
+        locked = release.snapshot(release.ROOT)
+        self.assertEqual(release.registry_lock(), locked)
+        self.assertEqual({key for key, binding in locked.items() if binding == (None, None)},
+                         {(name, version) for name, (version, _) in release.PACKAGES.items()})
+        for binding in ((None, None), (release.REGISTRY, "short")):
+            with self.subTest(binding=binding), patch.object(release, "snapshot", return_value={
+                    ("critx-wire", "0.4.0"): binding}):
+                with self.assertRaisesRegex(ValueError, "crates.io checksum"):
+                    release.registry_lock()
+
     def test_metadata_and_overlay_share_registry_dependency_semantics(self):
         with tempfile.TemporaryDirectory() as work:
             source = Path(work)

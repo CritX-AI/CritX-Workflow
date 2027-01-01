@@ -169,17 +169,11 @@ def unpack(archive, destination, name, stage):
     return source, hashlib.sha256(compressed).hexdigest()
 
 
-def sibling_paths(siblings):
-    config = tomllib.loads((ROOT / "ci/cargo-siblings.toml").read_text(encoding="utf-8"))
-    return {name: siblings / Path(item["path"]).relative_to("..")
-            for name, item in config["patch"]["crates-io"].items()}
-
-
 def overlay(config, paths):
     lines = ["[patch.crates-io]"]
     for name, directory in paths.items():
         if not (directory / "Cargo.toml").is_file():
-            raise ValueError(f"missing Cargo.toml for {name}, check --siblings-dir")
+            raise ValueError(f"missing Cargo.toml for {name}")
         lines.append(f"{name} = {{ path = {json.dumps(directory.as_posix(), ensure_ascii=False)} }}")
     config.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return config
@@ -193,14 +187,13 @@ def cargo(cwd, target, config, command, *args):
                     "--target-dir", target, "--quiet", *args], cwd=cwd, check=True)
 
 
-def check_packages(work, siblings):
+def check_packages(work):
     target = Path(os.environ.get("CARGO_TARGET_DIR", work / "target")).resolve()
     stage = work / "stage"
     stage_tree(ROOT, stage)
-    external = sibling_paths(siblings)
     # Cargo resolves normalized path dependencies even with --no-verify.
     local = {name: stage / directory for name, (_, directory) in PACKAGES.items()}
-    config = overlay(work / "stage.toml", external | local)
+    config = overlay(work / "stage.toml", local)
     extracted = work / "extracted"
     extracted.mkdir()
     shutil.copyfile(stage / "rust-toolchain.toml", extracted / "rust-toolchain.toml")
@@ -212,7 +205,7 @@ def check_packages(work, siblings):
 
     # No Workflow source or asset from the packaging stage can satisfy a check.
     shutil.rmtree(stage)
-    config = overlay(work / "archives.toml", external | sources)
+    config = overlay(work / "archives.toml", sources)
     for name, source in sources.items():
         flags = BIN_FLAGS.get(name, [])
         print("Checking", name, *flags, flush=True)
@@ -221,15 +214,13 @@ def check_packages(work, siblings):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--siblings-dir", type=Path, default=ROOT.parent,
-                        help="parent of critx-foundation, ReGen and critx-cert")
     parser.add_argument("--stage-only", type=Path, metavar="DIR", help="export HEAD for publication")
     args = parser.parse_args()
     if args.stage_only:
         stage_tree(ROOT, args.stage_only)
         return
     with tempfile.TemporaryDirectory(prefix="workflow-packages-") as directory:
-        check_packages(Path(directory).resolve(), args.siblings_dir.resolve())
+        check_packages(Path(directory).resolve())
 
 
 if __name__ == "__main__":

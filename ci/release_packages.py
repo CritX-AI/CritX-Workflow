@@ -440,15 +440,15 @@ def snapshot(directory):
 
 
 def registry_lock():
-    """Only Foundation, CERT and ReGen (including its vendor packages) change source."""
-    expected = snapshot(ROOT)
-    for (name, version), binding in expected.items():
-        if binding != (None, None) or name in PACKAGES:
-            continue
-        if name not in ("critx-wire", "critx-protocol", "critx-cert") and not name.startswith("regen-"):
-            raise ValueError(f"unexpected path dependency {name}")
-        expected[name, version] = (REGISTRY, wait_for(name, version))
-    return expected
+    """Only the nine distributions being packaged can have local bindings."""
+    locked = snapshot(ROOT)
+    for (name, version), (source, checksum) in locked.items():
+        if name in PACKAGES:
+            if version != PACKAGES[name][0] or (source, checksum) != (None, None):
+                raise ValueError(f"expected local package {name} {PACKAGES[name][0]}")
+        elif source != REGISTRY or not SHA256.fullmatch(checksum or ""):
+            raise ValueError(f"expected a crates.io checksum for {name} {version}")
+    return locked
 
 
 def published_fork():
@@ -631,9 +631,7 @@ def seal_crates(version, output, install_bins=True):
         packages.stage_tree(ROOT, stage)
         home.mkdir()
         (work / "rust-toolchain.toml").write_bytes((stage / "rust-toolchain.toml").read_bytes())
-        # Only the temporary export resolves sibling paths to their published versions.
         locked = registry_lock()
-        cargo(stage, home, "update", "--workspace")
         if snapshot(stage) != locked:
             raise ValueError("unexpected package, version, source or checksum change in Cargo.lock")
         cargo(stage, home, "fetch", "--locked")
