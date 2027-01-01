@@ -137,6 +137,8 @@ def run(blocks, executable, powershell, scratch):
     checkout = scratch / "workflow"
     if (ROOT / ".git").exists():
         subprocess.run(["git", "clone", "--quiet", "--local", "--no-hardlinks", str(ROOT), str(checkout)], env=env, check=True)
+        # A detached PR checkout may have no branches for the chapter clone to track.
+        subprocess.run(["git", "checkout", "--quiet", "-B", "main"], env=env, cwd=checkout, check=True)
     else:
         # The examples and catalog fixtures contain their own .critx policies.
         ignore = shutil.ignore_patterns("target", ".git", ".dd-12", ".omp")

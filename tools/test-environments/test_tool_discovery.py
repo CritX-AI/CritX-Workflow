@@ -355,7 +355,7 @@ class NativeDiscovery(unittest.TestCase):
         self.ctx.system = "macos"
         with patch.object(discovery, "_entries", return_value=[]):
             mac = list(discovery._locations(self.ctx, "python", "3.14.0", bounded))
-        self.assertTrue(any(str(path).startswith("/opt/homebrew/opt/python@3.14/libexec/bin/") for path, _ in mac))
+        self.assertTrue(any(path.as_posix().startswith("/opt/homebrew/opt/python@3.14/libexec/bin/") for path, _ in mac))
         self.ctx.system = "windows"
         self.ctx.host_env.update(LOCALAPPDATA=str(self.base / "AppData"), ProgramFiles=str(self.base / "ProgramFiles"))
         windows = list(discovery._locations(self.ctx, "python", "3.14.0", {}))

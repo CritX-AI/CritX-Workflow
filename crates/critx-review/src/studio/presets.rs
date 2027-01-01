@@ -822,7 +822,10 @@ pub(crate) fn resolve_program(command: &str) -> Option<OsString> {
     let mise = env::var_os("MISE_DATA_DIR")
         .map(PathBuf::from)
         .or_else(|| env::var_os("XDG_DATA_HOME").map(|dir| Path::new(&dir).join("mise")))
-        .or_else(|| home.as_ref().map(|dir| dir.join(".local/share/mise")));
+        .or_else(|| {
+            home.as_ref()
+                .map(|dir| dir.join(".local").join("share").join("mise"))
+        });
     resolve_in(
         command,
         env::split_paths(&paths),
@@ -1304,7 +1307,7 @@ default_effort = "high"
     #[test]
     fn available_harnesses_follow_catalog_order_without_shims() -> TestResult {
         let temp = temporary_directory()?;
-        let shims = temp.0.join("mise/shims");
+        let shims = temp.0.join("mise").join("shims");
         let bin = temp.0.join("bin");
         install(&shims, "agy")?;
         let resolve = |command: &str| {
@@ -1342,22 +1345,29 @@ default_effort = "high"
         let home = &temp.0;
         let mise = home.join("mise");
         let resolve = |command| resolve_in(command, std::iter::empty(), Some(home), Some(&mise));
-        let agy = install(&home.join(".antigravity/bin"), "agy")?;
-        let omp = install(&home.join(".local/bin"), "omp")?;
-        let pi = install(&home.join(".local/bin"), "pi")?;
+        let agy = install(&home.join(".antigravity").join("bin"), "agy")?;
+        let omp = install(&home.join(".local").join("bin"), "omp")?;
+        let pi = install(&home.join(".local").join("bin"), "pi")?;
         assert_eq!(resolve("agy"), Some(agy));
         assert_eq!(resolve("omp"), Some(omp));
         assert_eq!(resolve("pi"), Some(pi));
-        let versions = mise.join("installs/github-agentclientprotocol-claude-agent-acp");
+        let versions = mise
+            .join("installs")
+            .join("github-agentclientprotocol-claude-agent-acp");
         install(&versions.join("0.9.0"), "claude-agent-acp")?;
         let newest = install(&versions.join("0.101.0"), "claude-agent-acp")?;
         assert_eq!(resolve("claude-agent-acp"), Some(newest));
         let vibe = install(
-            &mise.join("installs/pypi-mistral-vibe/1.0/mistral-vibe/bin"),
+            &mise
+                .join("installs")
+                .join("pypi-mistral-vibe")
+                .join("1.0")
+                .join("mistral-vibe")
+                .join("bin"),
             "vibe-acp",
         )?;
         assert_eq!(resolve("vibe-acp"), Some(vibe));
-        let codex = install(&home.join(".local/bin"), "codex-acp")?;
+        let codex = install(&home.join(".local").join("bin"), "codex-acp")?;
         assert_eq!(resolve("codex-acp"), Some(codex));
         Ok(())
     }
