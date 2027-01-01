@@ -6,8 +6,8 @@
     "subject": "CritX Workflow 0.2 project onboarding, verification recipes, measurement and instrumentation evidence, local input boundaries, frozen work, repository graphs, ADD handoffs, runner provisioning, review and evidence continuity",
     "root_goal": "G1",
     "revision": {
-      "number": 37,
-      "predecessor_sha256": "sha256:8cee246463f0f713927880d167e367d0b678a743133ce7f74208db63eac83867"
+      "number": 38,
+      "predecessor_sha256": "sha256:35b3cb330c93405b17441174e0214590822ea9fa85c8b77dc236acba297132c7"
     },
     "modules": []
   },
@@ -24,7 +24,7 @@
     {
       "id": "C1",
       "kind": "context",
-      "statement": "Revision 37 of the Workflow 0.2 case binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani verified eight harnesses within their stated bounds. Four cover Workflow decisions and three cover native permissions, observation ordinals and outbox phases. At unwind 5, the Review harness verified that items with different labels have disjoint touched support under an admissible labeling. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
+      "statement": "Revision 38 of the Workflow 0.2 case binds design records and fixture procedures. Observed credit requires the actual run, platform and judgment records. A plan describes work. A Studio name records local session provenance. Kani verified eight harnesses within their stated bounds. Four cover Workflow decisions and three cover native permissions, observation ordinals and outbox phases. At unwind 5, the Review harness verified that items with different labels have disjoint touched support under an admissible labeling. Fuzz inputs stop at 64 KiB for registered readers, excluding Pi JSONL, Cargo gzip/tar, preview HTTP and raw MCP. These records establish neither campaign completion nor parity across Linux, macOS and Windows.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -431,7 +431,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "crates/critx-regen/tests/publication.rs",
-        "sha256": "sha256:19a2600bd01aa1c8b2f2078680945b08e6a5a8d31aca8ad805524d0769007175",
+        "sha256": "sha256:ace994522acb131626d12c7cc2497bae1f3515e12183381089ac1de6721e8686",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"

@@ -187,7 +187,20 @@ fn embedded_and_editable_shells_publish_the_same_verified_manual() -> Result<()>
         fs::read(root.join("shared/regen-manifest.json"))?,
         fs::read(root.join("embedded/regen-manifest.json"))?
     );
-    let html = fs::read_to_string(root.join("embedded/product-case/index.html"))?;
+    let html =
+        fs::read_to_string(root.join("embedded/product-case/index.html"))?.replace("&#x2F;", "/");
+    let source = fs::read(root.join("docs").join(PAGE))?;
+    assert!(html.contains("<summary>Page source and route</summary>"));
+    assert!(html.contains(&format!(
+        r#"href="../sources/{PAGE}">docs/{PAGE}</a> ({} bytes)"#,
+        source.len()
+    )));
+    assert!(html.contains(&regen_core::sha256(&source)));
+    assert!(html.contains("<code>product-case/index.html</code>"));
+    assert!(html.contains("<footer class=\"guide-footer\">"));
+    assert!(html.contains("© 2027 Jan Toennemann"));
+    assert!(html.contains(r#"href="../licenses/LICENSE.txt">License (SUL-1.0)</a>"#));
+    assert!(html.contains(r#"href="../licenses/NOTICE.txt">Notices</a>"#));
     assert!(!html.contains("data-rgd-initial"));
     let (before, map) = html
         .split_once("<div class=\"cx-guide-map\">")
@@ -197,10 +210,7 @@ fn embedded_and_editable_shells_publish_the_same_verified_manual() -> Result<()>
         .split_once("Check the evidence.")
         .context("text after map")?;
     assert!(map.contains("aria-labelledby=\"map-start\""));
-    assert!(
-        map.replace("&#x2F;", "/")
-            .contains("class=\"cx-guide-map__link\" href=\"../index.html\"")
-    );
+    assert!(map.contains("class=\"cx-guide-map__link\" href=\"../index.html\""));
     assert!(map.contains("<p>Guide</p>"));
     Ok(())
 }
