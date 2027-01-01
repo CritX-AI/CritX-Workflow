@@ -690,11 +690,16 @@ export async function requirementsChainArrival(page, url) {
       const ids = [...document.querySelectorAll('[id]')].map(n => n.id);
       return new Set(ids).size === ids.length;
     }), 'Project contains duplicate fragment IDs.');
-    const first = chain.locator('svg.rgd-svg:visible a[data-node][tabindex="0"]');
-    const file = `#chain-file-${await first.getAttribute('data-node')}`;
     await chain.evaluate(root => root.scrollIntoView({block: 'center', behavior: 'instant'}));
-    await first.press('Enter');
+    await settled(page);
+    const entry = chain.locator('svg.rgd-svg:visible a[data-node][tabindex="0"]');
+    const id = await entry.getAttribute('data-node');
+    const file = `#chain-file-${id}`;
+    await entry.press('Enter');
     await checkDrawer(page, file);
+    // Opening the drawer can switch responsive drawings. Follow the same
+    // file in the visible SVG even when the keyboard tab stop moves.
+    const first = chain.locator(`svg.rgd-svg:visible a[data-node="${id}"]`);
     const next = await first.evaluate(node => {
       const edge = [...document.querySelectorAll('#chain [data-detail-edge] pre code')]
         .map(n => JSON.parse(n.textContent)).find(e => e.from === node.dataset.node);
@@ -708,7 +713,7 @@ export async function requirementsChainArrival(page, url) {
       'Arrow navigation did not follow the drawing.');
     ensure(await chain.locator('[data-chain-current]').getAttribute('id') !== file.slice(1),
       'Arrow navigation did not update the drawer.');
-    await chain.locator(`svg.rgd-svg:visible [data-node="${file.slice('#chain-file-'.length)}"]`).focus();
+    await first.focus();
     await page.keyboard.press('Shift+Enter');
     await page.locator(`${file} h3:focus`).waitFor();
     await checkDrawer(page, file);
