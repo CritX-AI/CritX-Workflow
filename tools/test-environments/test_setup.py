@@ -25,8 +25,8 @@ class WindowsAclPolicy(unittest.TestCase):
     other = "S-1-1-0"
     installer = "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"
 
-    def check(self, *aces, owner=me, present=True, directory=True, private=False):
-        core._check_windows_acl(owner, present, aces, self.me, directory, private)
+    def check(self, *aces, owner=me, present=True, directory=True, private=False, own=False):
+        core._check_windows_acl(owner, present, aces, self.me, directory, private, own=own)
 
     def test_owner_and_dacl_are_required(self):
         self.check()
@@ -45,6 +45,14 @@ class WindowsAclPolicy(unittest.TestCase):
         self.check(grant, owner=self.installer)
         with self.assertRaises(core.SetupError):
             self.check(grant, owner=self.installer, private=True)
+
+    def test_private_tool_root_requires_current_owner(self):
+        for sid in (self.me, "S-1-3-4"):
+            grant = (0, 0, 0x10000000, sid)
+            self.check(grant, owner=self.me, private=True, own=True)
+            for owner in ("S-1-5-18", "S-1-5-32-544", self.installer):
+                with self.subTest(owner=owner, sid=sid), self.assertRaises(core.SetupError):
+                    self.check(grant, owner=owner, private=True, own=True)
 
     def test_only_inherit_only_creator_is_private(self):
         self.check((0, 8, 0x40000000, "S-1-3-0"), private=True)

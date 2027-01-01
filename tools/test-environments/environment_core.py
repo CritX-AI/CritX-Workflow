@@ -134,10 +134,10 @@ def _windows_descriptor(path):
 _CUSTODY_ERROR = "Windows ownership/ACL custody could not be established; inspect the selected path before setup"
 
 
-def _check_windows_acl(owner, dacl_present, aces, me, directory, private):
+def _check_windows_acl(owner, dacl_present, aces, me, directory, private, *, own=False):
     custodians = {me, "S-1-5-18", "S-1-5-32-544"}
     trusted = custodians | {"S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"}
-    if not dacl_present or owner not in trusted:
+    if not dacl_present or owner not in trusted or (own and owner != me):
         raise SetupError(_CUSTODY_ERROR)
     # Generic writes, deletion (including children), changing the DACL or taking ownership.
     unsafe = 0x10000000 | 0x40000000 | 0x10000 | 0x40000 | 0x80000 | 0x40
@@ -159,7 +159,7 @@ def _check_windows_acl(owner, dacl_present, aces, me, directory, private):
 
 
 @lru_cache(maxsize=256)
-def _verify_windows_descriptor(descriptor, directory, private):
+def _verify_windows_descriptor(descriptor, directory, private, *, own=False):
     # Cache only exact GetFileSecurityW bytes. Each access still reads the current node.
     import ctypes
     from ctypes import wintypes as w
@@ -244,16 +244,16 @@ def _verify_windows_descriptor(descriptor, directory, private):
                 mask = struct.unpack_from("<I", descriptor, offset + 4)[0]
                 yield kind, flags, mask, sid_text(pointer(ace.value + 8))
 
-        _check_windows_acl(owner_sid, bool(present.value), entries(), me, directory, private)
+        _check_windows_acl(owner_sid, bool(present.value), entries(), me, directory, private, own=own)
     except (OSError, AttributeError, ctypes.ArgumentError) as error:
         raise SetupError(_CUSTODY_ERROR) from error
 
 
-def check_windows_node(path, *, directory, private=False):
-    _verify_windows_descriptor(_windows_descriptor(path), directory, private)
+def check_windows_node(path, *, directory, private=False, own=False):
+    _verify_windows_descriptor(_windows_descriptor(path), directory, private, own=own)
 
 
-def windows_custody(path, *, private=False):
+def windows_custody(path, *, private=False, own=False):
     if os.name != "nt":
         return
     path = Path(path)
@@ -264,7 +264,8 @@ def windows_custody(path, *, private=False):
             continue
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
             raise SetupError("Reparse-point custody refused")
-        check_windows_node(node, directory=stat.S_ISDIR(info.st_mode), private=private and node == path)
+        check_windows_node(node, directory=stat.S_ISDIR(info.st_mode),
+                           private=private and node == path, own=own and node == path)
 
 
 def check_path(path):
@@ -288,7 +289,7 @@ def check_path(path):
     return path
 
 
-def private_directory(path):
+def private_directory(path, *, own=False):
     path = check_path(path)
     missing = []
     parent = path
@@ -304,7 +305,7 @@ def private_directory(path):
         info = path.stat()
         if info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise SetupError("Existing setup directory must be owned by you and mode 0700")
-    windows_custody(path, private=True)
+    windows_custody(path, private=True, own=own)
     return path
 
 

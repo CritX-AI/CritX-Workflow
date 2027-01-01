@@ -229,24 +229,7 @@ def prepare_root(ctx):
         allowed = {"bin", "python", "cache", "bootstrap", "bootstrap-receipt.json", "launcher.tsv"}
         if any(p.name not in allowed for p in ctx.root.iterdir()):
             raise SetupError("Bootstrapped root contains unrelated entries; inspect before adoption")
-    private_directory(ctx.root)
-    if ctx.system == "windows":
-        # Default LocalAppData inherits the account ACL. Refuse broader custom roots rather than rewriting their ACLs.
-        result = ctx.ps("""
-$p = $env:CRITX_SETUP_PARAMS | ConvertFrom-Json
-$me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$acl = Get-Acl -LiteralPath $p.root
-$owner = $acl.GetOwner([Security.Principal.SecurityIdentifier]).Value
-if ($owner -ne $me) { throw 'Tool root is not owned by this account' }
-foreach ($rule in $acl.Access) {
-  $sid = $rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value
-  if ($sid -eq 'S-1-3-4') { $sid = $owner }
-  if ($rule.AccessControlType -eq 'Allow' -and $sid -notin @($me,'S-1-5-18','S-1-5-32-544')) { throw 'Tool root grants access to another principal' }
-}
-'private'
-""")
-        if result.returncode or result.stdout.strip() != "private":
-            raise SetupError("Windows tool-root ACL is not private to the current account/SYSTEM/Administrators; inspect it before setup")
+    private_directory(ctx.root, own=True)
     if not marker.exists():
         write_private_file(marker, json.dumps(expected) + "\n")
 
