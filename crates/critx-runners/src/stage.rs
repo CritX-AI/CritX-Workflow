@@ -713,7 +713,9 @@ fn companion_decisions<'a>(
         .clone()
         .any(|location| location == Ok("vctip.exe"));
     locations.map(move |location| match location {
-        Ok("conhost.exe" | "getmac.exe") if !has_vctip => Err("no qualified vctip.exe in snapshot"),
+        Ok("conhost.exe" | "getmac.exe") if !has_vctip => {
+            Err("no qualified linker helper for system companion")
+        }
         other => other,
     })
 }
