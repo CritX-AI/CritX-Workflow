@@ -136,7 +136,7 @@ pub fn inspect(bytes: &[u8]) -> Value {
 }
 
 /// Refuse native operations on hosts that can only inspect supplied messages.
-#[cfg(feature = "cli")]
+#[cfg(all(feature = "cli", feature = "lcm"))]
 #[must_use]
 pub fn unavailable_session() -> Value {
     crate::lifecycle::refused(
@@ -149,7 +149,7 @@ pub fn unavailable_session() -> Value {
 }
 
 /// Read one portable inspection from stdin, without native session options.
-#[cfg(feature = "cli")]
+#[cfg(all(feature = "cli", feature = "lcm"))]
 pub fn run(
     args: impl IntoIterator<Item = std::ffi::OsString>,
     input: impl std::io::Read,
@@ -193,7 +193,7 @@ pub fn run(
     }
 }
 
-#[cfg(all(test, feature = "cli"))]
+#[cfg(all(test, feature = "cli", feature = "lcm"))]
 #[test]
 fn off_refuses_before_reading_messages() -> Result<(), serde_json::Error> {
     let source = br#"{"action":"inspect","messages":[{}],"offset":0,"limit":1}"#;

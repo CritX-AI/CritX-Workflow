@@ -32,7 +32,8 @@ pub use workspace::{RepositoryRoot, validate_relative_path};
 pub mod mcp;
 #[cfg(all(feature = "memory", any(target_os = "linux", target_os = "macos")))]
 pub mod memory;
-#[cfg(all(feature = "lcm", any(feature = "cli", feature = "mcp")))]
+// Even without a CLI or a native store, memory clients can inspect supplied batches.
+#[cfg(feature = "memory")]
 pub mod portable_context;
 
 #[cfg(any(

@@ -1850,7 +1850,8 @@ fn crate_only_dispatch_has_no_destination_draft() {
         publication_inputs(&rows),
         Ok((vec!["crate:app@1.0.0"], String::new()))
     );
-    rows[0] = row("release-draft", "found");
+    let [first, _] = &mut rows;
+    *first = row("release-draft", "found");
     assert!(publication_inputs(&rows).is_err());
 }
 

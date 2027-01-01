@@ -5,7 +5,7 @@ use super::{
 };
 use crate::decisions::{Settlement, outcome};
 use critx_runners::engine::{StageAttemptId, StageExecutor, StageReconciliation};
-#[cfg(feature = "durable-release")]
+#[cfg(all(feature = "durable-release", unix))]
 use critx_wire::canonical_json_bytes;
 use critx_wire::{Bytes, Key, Limits};
 use std::{
@@ -420,7 +420,7 @@ pub(super) fn check_inventory(dir: &Path, summary: &Value) -> Result<()> {
     Ok(())
 }
 
-#[cfg(feature = "durable-release")]
+#[cfg(all(feature = "durable-release", unix))]
 fn mission(cell: &Value, plan: &Value) -> Result<Value> {
     use critx_duroxide::engineering::{MissionIntent, MissionStep, Stage};
     use critx_wire::Digest;
@@ -622,7 +622,7 @@ fn run_with(
             reason = Some("platform or workspace transport unavailable".to_owned());
         }
         if plan.pointer("/selection/durable") == Some(&Value::Bool(true)) {
-            #[cfg(feature = "durable-release")]
+            #[cfg(all(feature = "durable-release", unix))]
             save(
                 &dir.join(format!("{unit}-mission.json")),
                 &mission(cell, plan)?,
