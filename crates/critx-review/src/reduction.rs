@@ -13,8 +13,8 @@ pub struct Support {
 /// Two item IDs share support if one touched occurrence can affect both.
 #[must_use]
 pub fn shares_support(support: &[Support], touched: &[u32], a: u32, b: u32) -> bool {
-    support.iter().any(|row| {
-        row.of == a && touched.contains(&row.on) && support.contains(&Support { of: b, on: row.on })
+    touched.iter().any(|&on| {
+        support.contains(&Support { of: a, on }) && support.contains(&Support { of: b, on })
     })
 }
 
@@ -85,6 +85,15 @@ mod proofs {
             let second: usize = kani::any();
             let shared: usize = kani::any();
             kani::assume(first < row_length && second < row_length && shared < touched_length);
+            kani::cover!(
+                touched.len() == 2
+                    && touched[0] != touched[1]
+                    && rows[first].of == items[left]
+                    && rows[second].of == items[right]
+                    && rows[first].on == touched[0]
+                    && rows[second].on == touched[1],
+                "differently labeled items each have distinct touched support"
+            );
             assert!(
                 !(rows[first].of == items[left]
                     && rows[second].of == items[right]
