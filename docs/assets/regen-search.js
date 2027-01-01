@@ -11,7 +11,8 @@
   const previous = panel.querySelector('[data-prev]'), next = panel.querySelector('[data-next]');
   const article = document.querySelector('main > article, article.workflow-content');
   if (!article) return;
-  const skip = 'script,style,template,svg,nav,footer,.code-tools,.doc-assurance-menu,.trial-fallback,' +
+  const skip = 'script,style,template,svg,nav,footer,.doc-page-end,.source-note,' +
+    '.code-tools,.doc-assurance-menu,.trial-fallback,' +
     '.rgd-description,.rgd-map-bar,.rgd-budget,.rgd-parents,.rgd-role-key,.rgd-case-key';
   const compact = text => text.replace(/\s+/gu, ' ').trim();
   const pattern = text => new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu');

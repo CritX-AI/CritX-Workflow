@@ -195,8 +195,19 @@ fn embedded_and_editable_shells_publish_the_same_verified_manual() -> Result<()>
         r#"href="../sources/{PAGE}">docs/{PAGE}</a> ({} bytes)"#,
         source.len()
     )));
-    assert!(html.contains(&regen_core::sha256(&source)));
+    let digest = regen_core::sha256(&source);
+    assert!(html.contains(&digest));
     assert!(html.contains("<code>product-case/index.html</code>"));
+    let index = fs::read_to_string(root.join("embedded/assets/regen-search-data.js"))?;
+    assert!(index.contains("Read the claim first."));
+    for field in [
+        "Page source and route",
+        "Source SHA-256",
+        "Planned route",
+        &digest,
+    ] {
+        assert!(!index.contains(field), "indexed page metadata: {field}");
+    }
     assert!(html.contains("<footer class=\"guide-footer\">"));
     assert!(html.contains("© 2027 Jan Toennemann"));
     assert!(html.contains(r#"href="../licenses/LICENSE.txt">License (SUL-1.0)</a>"#));
@@ -212,6 +223,69 @@ fn embedded_and_editable_shells_publish_the_same_verified_manual() -> Result<()>
     assert!(map.contains("aria-labelledby=\"map-start\""));
     assert!(map.contains("class=\"cx-guide-map__link\" href=\"../index.html\""));
     assert!(map.contains("<p>Guide</p>"));
+    Ok(())
+}
+
+#[test]
+fn localized_pages_show_their_installed_routes() -> Result<()> {
+    let temp = manual()?;
+    let root = temp.path();
+    let docs = root.join("docs");
+    let config = docs.join("regen.toml");
+    fs::write(
+        &config,
+        format!(
+            "{}\n[[languages]]\ncode='de'\nname='Deutsch'\n",
+            fs::read_to_string(&config)?
+        ),
+    )?;
+    let translated = docs.join("content/de");
+    fs::create_dir_all(translated.join("pages"))?;
+    fs::copy(
+        docs.join("content/en/site.yaml"),
+        translated.join("site.yaml"),
+    )?;
+    for entry in fs::read_dir(docs.join("content/en/pages"))? {
+        let file = entry?;
+        fs::copy(file.path(), translated.join("pages").join(file.file_name()))?;
+    }
+    success(publisher(root).args(["--source", "docs", "--output", "out", "--suite-shell"]))?;
+    for route in ["index.html", "de/index.html", "de/product-case/index.html"] {
+        let html = fs::read_to_string(root.join("out/cert").join(route))?.replace("&#x2F;", "/");
+        assert!(html.contains(&format!("<code>{route}</code>")), "{route}");
+    }
+    Ok(())
+}
+
+#[test]
+fn generated_artifact_discloses_only_its_planned_route() -> Result<()> {
+    let temp = manual()?;
+    let root = temp.path();
+    let docs = root.join("docs");
+    fs::write(
+        docs.join(PAGE),
+        format!("{PROSE}\n\n:::artifacts family=cert\n:::\n"),
+    )?;
+    fs::write(
+        docs.join("artifact-catalog.json"),
+        r#"{"format":"critx-doc-artifacts/1","artifacts":[
+            {"id":"example","label":"Example","family":"cert","kind":"example",
+             "source":"example.json","summary":"Summary","boundary":"Boundary"}
+        ],"relations":[]}"#,
+    )?;
+    fs::create_dir(root.join("records"))?;
+    fs::write(root.join("records/example.json"), "{}")?;
+    success(build(root, "out").args(["--suite-shell", "--artifact-root", "records"]))?;
+    let route = "artifacts/explore/example/index.html";
+    let html = fs::read_to_string(root.join("out").join(route))?.replace("&#x2F;", "/");
+    let (note, _) = html
+        .split_once("<summary>Page source and route</summary>")
+        .and_then(|(_, rest)| rest.split_once("</details>"))
+        .context("artifact source disclosure")?;
+    assert!(note.contains("<dt>Planned route</dt>"));
+    assert!(note.contains(&format!("<code>{route}</code>")));
+    assert!(!note.contains("Source file"));
+    assert!(!note.contains("Source SHA-256"));
     Ok(())
 }
 

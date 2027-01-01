@@ -22,6 +22,15 @@ pub fn page_source(path: &str) -> Option<(&str, &str)> {
     path.strip_prefix("content/")?.split_once("/pages/")
 }
 
+fn planned_route(slug: &str, language: &str, default_language: &str) -> String {
+    match (language == default_language, slug.is_empty()) {
+        (true, true) => "index.html".into(),
+        (true, false) => format!("{slug}/index.html"),
+        (false, true) => format!("{language}/index.html"),
+        (false, false) => format!("{language}/{slug}/index.html"),
+    }
+}
+
 /// Exact caller-supplied bytes at a portable logical path; never a fetch URL.
 #[derive(Debug)]
 pub struct SourceFile {
@@ -442,14 +451,6 @@ pub fn render_cancellable(
                 "source_sha256".into(),
                 serde_json::Value::String(regen_core::sha256(&file.bytes)),
             );
-            mapped.data.insert(
-                "planned_route".into(),
-                serde_json::Value::String(if slug.is_empty() {
-                    "index.html".into()
-                } else {
-                    format!("{slug}/index.html")
-                }),
-            );
             source_destination = Some(destination);
             bind_api_reference(&mut mapped, source.api_reference.as_deref())?;
             search.bind(
@@ -520,10 +521,6 @@ pub fn render_cancellable(
                 .context("generated artifact page requires a route")?
                 .clone();
             let data = format!("mapped/generated/{language}/{slug}.json");
-            mapped.data.insert(
-                "planned_route".into(),
-                serde_json::Value::String(format!("{slug}/index.html")),
-            );
             search.bind(
                 &mut mapped,
                 &slug,
