@@ -1391,7 +1391,7 @@ def gates(src, output, cfg, plan, execute):
             shutil.copyfile(overlay, local)
         run(f"rustfmt-{name}", repo, ["cargo", "fmt", "--all", "--", "--check"])
         # Respect each workspace's lint levels and the Workflow site baseline.
-        lint = ([sys.executable, "-I", "-B", "ci/lint-sites.py", "--config", "ci/cargo-siblings.toml"]
+        lint = ([sys.executable, "-I", "-B", "ci/lint-sites.py"]
                 if name == WORKFLOW else ["cargo", "clippy", "--locked", "--offline", "--workspace", "--all-targets"])
         run(f"clippy-{name}", repo, lint)
         run(f"cargo-deny-{name}", repo, ["cargo", "deny", "--locked", "--offline", "check", "advisories", "bans", "licenses", "sources"])
@@ -1430,7 +1430,7 @@ def fuzz_gate(wf, output, cfg, plan):
     fuzz = output.parent / "fuzz"
     guard = wf / cfg["targets"][LINUX]["guard"]
     args = [sys.executable, "-I", "-B", "fuzz/run.py", "all", "--seconds", str(plan["fuzz_seconds"]),
-            "--config", "ci/cargo-siblings.toml", "--output", str(fuzz), "--runner",
+            "--output", str(fuzz), "--runner",
             sys.executable, "-I", "-B", str(Path(__file__).resolve()), "--guard-batch", str(guard), str(output)]
     with (output / "fuzz.log").open("xb") as log:
         subprocess.run(args, cwd=wf, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=48 * 3600)
@@ -1546,8 +1546,9 @@ def select_runner(name, plan, wf, work, run):
              or runner_inputs_changed(plan.get("repo_graph_impact", {})))
     if not force and matches(RUNNER):
         return RUNNER
+    config = ["--config", "ci/cargo-siblings.toml"] if (wf / "ci/cargo-siblings.toml").is_file() else []
     run("bootstrap-runner", wf, ["cargo", "build", "--release", "--locked", "--offline",
-                                 "--config", "ci/cargo-siblings.toml", "-p", RUNNER, "--bin", RUNNER])
+                                 *config, "-p", RUNNER, "--bin", RUNNER])
     binary = str(build_path(name, work, plan) / "release" / (RUNNER + (".exe" if os.name == "nt" else "")))
     require(matches(binary), "snapshot runner target or catalog mismatch")
     return binary
