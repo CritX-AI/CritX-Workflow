@@ -44,7 +44,13 @@ The SQLite cache under `<work_root>/<work_id>/sessions/` stores unsaved working 
 
 ### Six-harness ACP and CLI assistance
 
-Select a remark, Markdown block, or code span and open **Ask agent** (`G`) to run `Explain`, `Summarise`, `Questions`, `Diagram`, or `Propose` (`acp::ask`). In **Source & review**, Studio sends the selected passage together with touching or overlapping remarks (including hidden remarks and earlier agent answers), and enabled MCP tools in the configured agent harness can read additional workspace data. Limits are 16 KiB UTF-8 for the prompt and 16 MiB for encoded context; open **Inspect remark context** and **Source and ACP limits** before submitting sensitive drafts. **Propose refinement** previews a complete diff before optional application, and neither answers nor applied proposals record a judgment.
+Select a remark, Markdown block, or code span and open **Ask agent** (`G`) to run `Explain`, `Summarise`, `Questions`, `Diagram`, or `Propose` (`acp::ask`).
+
+In **Source & review**, **Ask agent** sends the selected text and your prompt. Select a remark to include only that remark, even after disposition, as long as its anchor still matches the current revision.
+
+Without a selected remark, Studio sends no remarks for a whole document. For a passage, it includes only pending remarks with matching anchors that overlap the selected bytes. It excludes disposed remarks, unmatched anchors and earlier agent answers. A point anchor counts at either endpoint. List filters only control navigation. Open **Inspect remark context** to check which remarks will go to the agent before sending.
+
+The prompt limit is 16 KiB of UTF-8 text. Open **Source and ACP limits** to check the document digest and the 16 MiB limit on encoded context. **Propose refinement** previews a complete diff before optional application, and neither answers nor applied proposals record a judgment.
 
 `presets::Config::load` ships six built-in presets and supports custom operator catalogs (`review-agents.toml`):
 
@@ -69,7 +75,9 @@ Open a Dialectical GSN case (`critx.assurance-case/2`) with `critx-workflow revi
 
 Start from the root goal or **Element or relation** (which works even if a diagram fails to render), follow undeveloped goals, defeats, and challenges, and verify relative paths and SHA-256 digests under **Evidence and citations**. Use **Challenge** on an element or strategy to preview a counter-goal and its impact on support; **Apply changes** records an undoable draft edit, **Save** writes a review revision, and only **Write to** updates the file on disk.
 
-In Argument view, **Ask agent** sends the entire case (including paths and digests), its base digest, and your prompt without attaching external evidence files or review remarks, while enabled MCP tools in the configured harness can read additional workspace data. Switch to **Source & review** to scope requests to a selected passage together with touching or overlapping remarks (including hidden remarks and earlier agent answers), and open **Inspect remark context** before submitting sensitive drafts. Hosts bind `Options::argument` (`studio::Argument`) and, under `mutate`, `studio::ArgumentEditor`. Workflow enforces 1–16 operations per proposal, 64 KiB proposal JSON, 16 KiB prompt, 1 MiB case size, 1,024 nodes, 1,024 links, and 8 MiB per evidence file; agents cannot invent file paths, evidence, or `supported` status, and **Save** rechecks all bindings.
+In Argument view, **Ask agent** sends the entire case (including paths and digests), its base digest, and your prompt without attaching external evidence files or review remarks, while enabled MCP tools in the configured harness can read additional workspace data. Switch to **Source & review** to send a passage with [only the selected remark or matching pending remarks](#six-harness-acp-and-cli-assistance). Check **Inspect remark context** before sending.
+
+Hosts bind `Options::argument` (`studio::Argument`) and, under `mutate`, `studio::ArgumentEditor`. Workflow enforces 1–16 operations per proposal, 64 KiB proposal JSON, 16 KiB prompt, 1 MiB case size, 1,024 nodes, 1,024 links, and 8 MiB per evidence file; agents cannot invent file paths, evidence, or `supported` status, and **Save** rechecks all bindings.
 
 ## Group items by touched support
 

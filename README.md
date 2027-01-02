@@ -258,7 +258,11 @@ For a Dialectical GSN case (`critx.assurance-case/2`), run `critx-workflow revie
   <img alt="Review Studio shows an undeveloped alarm goal, its operating limits and the controls for editing or challenging the claim." src="docs/assets/gsn-studio-light.png">
 </picture>
 
-For cross-family critique inside Studio, select an installed [**Ask agent** preset](crates/critx-workflow/HOSTS.md#review-studio-acp-preset-for-antigravity). The `agy`, `omp`, `claude`, `vibe`, and `codex` presets support the Agent Client Protocol (ACP); `claude`, `vibe`, and `codex` also support single-turn CLI fallback, and `pi` runs a single CLI turn with MCP disabled in **Agent settings**. In Argument view, **Ask agent** transmits the entire case including paths and digests; in **Source & review**, it sends the selected passage together with touching or overlapping remarks (including hidden remarks and earlier agent answers), and enabled MCP tools in the configured harness can read additional workspace data. Check **Inspect remark context** before submitting sensitive drafts; agent replies record no reviewer judgment.
+For cross-family critique inside Studio, select an installed [**Ask agent** preset](crates/critx-workflow/HOSTS.md#review-studio-acp-preset-for-antigravity). The `agy`, `omp`, `claude`, `vibe`, and `codex` presets support the Agent Client Protocol (ACP); `claude`, `vibe`, and `codex` also support single-turn CLI fallback, and `pi` runs a single CLI turn with MCP disabled in **Agent settings**. In Argument view, **Ask agent** transmits the entire case including paths and digests. Agent replies record no reviewer judgment.
+
+In **Source & review**, **Ask agent** sends the selected text and your prompt. Select a remark to include only that remark, even after disposition, as long as its anchor still matches the current revision.
+
+Without a selected remark, Studio sends no remarks for a whole document. For a passage, it includes only pending remarks with matching anchors that overlap the selected bytes. It excludes disposed remarks, unmatched anchors and earlier agent answers. List filters only control navigation. Open **Inspect remark context** to check which remarks will go to the agent before sending. Enabled MCP tools can read additional workspace data.
 
 ### Prepare assurance-driven evidence for offline examination
 

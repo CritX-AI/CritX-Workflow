@@ -1648,7 +1648,7 @@ function showDetail() {
         textArea.placeholder = textArea.required ? "Describe the change you want" : "Optional focus or constraint for the agent";
       };
       setTask(task);
-      detail.replaceChildren(reviewScope(doc(), target, text), form);
+      detail.replaceChildren(reviewScope(doc(), target, text, r), form);
       const tasks = ["explain", "summarise", "questions"];
       if (!replaying) tasks.push("diagram");
       if (!view.argument) tasks.unshift("propose");
@@ -2104,57 +2104,47 @@ function requestLimits(form, input) {
   update();
   form.append(size);
 }
-function reviewScope(d, target, text) {
+function reviewScope(d, target, text, selected) {
   const scope = el("div", null, "agent-scope");
   const whole = target === "document";
   const encoder = new TextEncoder();
-  const ranges = new Map();
-  const range = id => {
-    if (id === "document") return [0, d.bytes];
-    const span = codeSpan(d, id);
+  const range = () => {
+    if (whole) return [0, d.bytes];
+    const span = codeSpan(d, target);
     if (span) return span;
-    if (!ranges.has(id)) {
-      const [blockId, ordinal] = id.split("-e");
-      const b = d.blocks[Number(blockId.slice(1)) - 1];
-      const item = ordinal ? b.elements.find(e => e.id === id) : b;
-      const start = item.byte_start ?? item.start;
-      ranges.set(id, [start, item.end ?? start + encoder.encode(item.text).length, item.kind]);
-    }
-    return ranges.get(id);
+    const [blockId, ordinal] = target.split("-e");
+    const b = d.blocks[Number(blockId.slice(1)) - 1];
+    const item = ordinal ? b.elements.find(e => e.id === target) : b;
+    const start = item.byte_start ?? item.start;
+    return [start, item.end ?? start + encoder.encode(item.text).length, item.kind];
   };
-  const [start, end, kind = target.startsWith("s") ? "source" : "block"] = range(target);
+  const [start, end, kind = target.startsWith("s") ? "source" : "block"] = range();
   const label = whole ? `Whole document (${d.bytes} bytes)` : `${cap(kind)} ${target}, bytes [${start}, ${end})`;
   scope.append(el("strong", label), el("p", d.status === "deleted" ? `${d.path} (deleted file, baseline)` : d.path, "meta"));
   if (!whole) scope.append(el("pre", text || "Empty selection"));
-  const remarks = whole ? "all remarks on this document" :
-    "remarks whose targets touch or overlap these bytes";
-  scope.append(el("p", `Includes ${remarks}, even hidden remarks and earlier agent answers. Review comments are excluded.`));
+  const remarks = selected
+    ? "Includes only the selected remark. Earlier agent answers and review comments are excluded."
+    : whole
+      ? "Whole-document questions include no remarks unless you start from a specific remark. Earlier agent answers and review comments are excluded."
+      : "Includes pending, matched remarks that overlap these bytes. Disposed remarks, unmatched anchors, earlier agent answers, and review comments are excluded.";
+  scope.append(el("p", remarks));
   if (view.settings?.enable_mcp)
     scope.append(el("p", "The agent can also read workspace data through " + view.mcp_servers.join(", ") + ".", "attention"));
   const inspect = el("details", null, "scope-remarks");
   inspect.append(el("summary", "Inspect remark context"));
-  const notes = view.remarks;
+  const notes = selected ? [selected] : whole ? [] : view.remarks;
   inspect.ontoggle = () => {
     if (!inspect.open || inspect.childElementCount > 1) return;
-    const unplaced = el("details");
     for (const n of notes) {
-      if (n.document !== d.path) continue;
-      if (!whole) {
-        if (!n.target) {
-          unplaced.append(el("p", `${n.id}: ${n.text}`));
-          continue;
-        }
-        // The service compares the complete target ranges, including touching endpoints.
-        const [from, to] = range(n.target);
-        if (from > end || to < start) continue;
+      if (n.document !== d.path || !n.current || !n.position) continue;
+      if (!selected) {
+        if (n.action || n.turn || n.endorsement) continue;
+        const {start: from, end: to} = n.position.span;
+        if (from === to ? from < start || from > end : from >= end || to <= start) continue;
       }
       inspect.append(el("p", `${n.id}: ${n.text}`));
     }
-    if (inspect.childElementCount === 1) inspect.append(el("p", "No matching remarks shown."));
-    if (unplaced.childElementCount) {
-      unplaced.prepend(el("summary", "Unplaced remarks: the host checks these anchors separately"));
-      inspect.append(unplaced);
-    }
+    if (inspect.childElementCount === 1) inspect.append(el("p", "No matching remarks."));
   };
   scope.append(inspect, el("p", "The selected agent harness may send this material to a remote provider.", "attention"));
   const source = el("details");
