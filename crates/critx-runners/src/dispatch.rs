@@ -702,6 +702,29 @@ fn freeze_file(root: &Path, key: &str, bytes: &[u8], shared: bool) -> Result<()>
     }
 }
 
+// Windows headroom varies between activities. Reuse the default frozen by
+// the first stage. The complete matrix must still match in freeze_file, and
+// job admission checks the ceiling against current headroom on every launch.
+fn cell_memory(o: &RunOptions<'_>, out: &Path, shared: bool) -> Result<u64> {
+    if let Some(bytes) = o.memory_bytes {
+        return Ok(bytes);
+    }
+    if shared && out.join("matrix.json").try_exists()? {
+        let limits = o.limits.json;
+        let bytes = read(out, "matrix.json", limits.max_bytes as u64)?;
+        return critx_wire::parse_bounded_json(&bytes, limits)?
+            .get("memory_bytes")
+            .and_then(serde_json::Value::as_u64)
+            .filter(|n| (1..=stage::DEFAULT_MEMORY).contains(n))
+            .ok_or_else(|| invalid("invalid frozen memory ceiling"));
+    }
+    #[cfg(test)]
+    let default_memory = o.default_memory;
+    #[cfg(not(test))]
+    let default_memory = stage::default_memory;
+    Ok(default_memory())
+}
+
 #[cfg(feature = "engine")]
 pub(crate) fn run_single(
     suite: &Suite,
@@ -974,11 +997,7 @@ fn execute_dispatch(
         catalog::ENVIRONMENT.into(),
         catalog::environment_request(HOST)?,
     );
-    #[cfg(test)]
-    let default_memory = o.default_memory;
-    #[cfg(not(test))]
-    let default_memory = stage::default_memory;
-    let memory_bytes = o.memory_bytes.unwrap_or_else(default_memory);
+    let memory_bytes = cell_memory(o, &out, shared)?;
     let lowered_default = o.memory_bytes.is_none() && memory_bytes < stage::DEFAULT_MEMORY;
     let max_attempts = if shared { 1 } else { 3 };
     let mut freeze = json!({"catalog_sha256":catalog_pin,"cell_id":cell,"suite":s,"target":HOST,"max_attempts":max_attempts,"plan":basis.plan,"context":basis.context,"memory_bytes":memory_bytes,"deadline_ms":o.deadline.as_millis()});
@@ -1954,7 +1973,8 @@ mod tests {
         let out = d.path().join("evidence");
         let mut opts = RunOptions::new(d.path(), &out);
         opts.launch = Some(fixture_stage);
-        let executor = StageExecutor::new(opts);
+        opts.default_memory = || 256 << 20;
+        let executor = StageExecutor::new(opts.clone());
         let test = StageAttemptId {
             suite: "infrastructure-smoke".into(),
             stage: "test".into(),
@@ -1968,6 +1988,8 @@ mod tests {
         assert!(executor.execute_once(&test).is_err());
         let receipt = executor.execute_once(&discover)?;
         assert_eq!(receipt.exit, 0);
+        opts.default_memory = || 128 << 20;
+        let executor = StageExecutor::new(opts);
         let run = executor.execute_once(&test)?;
         assert_eq!(run.exit, 0);
         assert_eq!(executor.execute_once(&test)?, run);

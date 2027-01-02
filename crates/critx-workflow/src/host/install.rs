@@ -1138,7 +1138,7 @@ fn build(request: &Request, previous: Option<&Record>) -> Result<Planned, String
             format!("{}/{BACKUP_DIR}/{path}", request.state),
         )?;
     }
-    let record = destination(&request.root, Path::new(&request.state).join(RECORD_FILE))?;
+    let record = destination(&request.root, format!("{}/{RECORD_FILE}", request.state))?;
     if record.exists() && previous.is_none() {
         refusals.push(format!(
             "{} exists and is not this installer's record; move it away",
@@ -1586,7 +1586,7 @@ pub(super) fn install(args: &[String]) -> Result<u8, String> {
         present,
         request: Some(request.record()),
     };
-    let record_path = destination(&request.root, Path::new(&request.state).join(RECORD_FILE))?;
+    let record_path = destination(&request.root, format!("{}/{RECORD_FILE}", request.state))?;
     fs::write(&record_path, record.bytes())
         .map_err(|error| format!("{}: {error}", record_path.display()))?;
     let mode = if arguments.switch("--apply") {
@@ -1779,7 +1779,7 @@ fn remove(root: &Path, record_path: &Path, record: &Record, report: bool) -> Res
     // Results the hook kept beside the record describe this installation only.
     let _ = fs::remove_file(destination(
         root,
-        Path::new(&record.state).join(super::hook::RECEIPTS_FILE),
+        format!("{}/{}", record.state, super::hook::RECEIPTS_FILE),
     )?);
     // Directories this installation created, deepest first; one that still holds something stays.
     let mut directories = record.directories.clone();

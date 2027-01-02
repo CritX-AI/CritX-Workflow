@@ -171,6 +171,61 @@ fn subject<'a>(r: &'a Review, key: &Key) -> Result<&'a Subject> {
             )
         })
 }
+pub(super) fn current_remark(v: &Remark, sub: &Subject) -> bool {
+    v.anchor.document == sub.path
+        && v.unmatched_reason.is_none()
+        && v.anchor.revision == sub.original
+}
+
+// Build the single list used for both the ACP packet and its retained evidence.
+#[cfg(feature = "acp")]
+fn ask_notes(
+    session: &Session,
+    review: &Review,
+    sub: &Subject,
+    draft: &Draft<'_>,
+    selected: Option<&str>,
+    range: &std::ops::Range<usize>,
+) -> Result<Value> {
+    let originals = Originals::load(review, &session.store)?;
+    let mut placement = originals.placement(review, &session.criteria)?;
+    let note = |v: &Remark| json!({"id":v.id,"text":v.text});
+    if let Some(id) = selected {
+        if let Some(v) = review
+            .remarks
+            .iter()
+            .find(|v| v.id == id && current_remark(v, sub))
+            && placement.position(&v.anchor, sub, draft)?.is_some()
+        {
+            return Ok(Value::Array(vec![note(v)]));
+        }
+        return Err(StudioError::invalid(
+            "agent_remark",
+            "The remark no longer matches this document. Reload and select a current remark.",
+        ));
+    }
+    let disposed: BTreeSet<_> = review.dispositions.iter().map(|d| &d.remark).collect();
+    let mut notes = Vec::new();
+    for v in &review.remarks {
+        if !current_remark(v, sub)
+            || disposed.contains(&v.id)
+            || is_endorsement(v, review)
+            || turn_context(v, &originals, review)?.is_some()
+        {
+            continue;
+        }
+        if let Some(position) = placement.position(&v.anchor, sub, draft)? {
+            let p = position.span;
+            if (p.start < range.end && p.end > range.start)
+                || (p.is_empty() && (range.start..=range.end).contains(&p.start))
+            {
+                notes.push(note(v));
+            }
+        }
+    }
+    Ok(Value::Array(notes))
+}
+
 fn decision_label(action: &Action) -> String {
     match action {
         Action::Accept => "Accepted".into(),
@@ -1303,35 +1358,13 @@ impl App {
                 let sub = subject(&r, &document)?.clone();
                 let b = s.store.original(&sub.original).map_err(error)?;
                 let draft = Draft::text(&document, &b)?;
-                if let Some(id) = &remark
-                    && !r
-                        .remarks
-                        .iter()
-                        .any(|v| v.id == *id && v.anchor.document == document)
-                {
-                    return Err(StudioError::invalid(
-                        "agent_remark",
-                        "The remark is no longer here. Reload before asking the agent.",
-                    ));
-                }
                 let anchor = draft.anchor(&target, &sub)?;
                 let range = draft.range(&target)?;
-                let originals = Originals::load(&r, &s.store)?;
-                let mut placement = originals.placement(&r, &s.criteria)?;
-                let mut notes = Vec::new();
-                for v in r.remarks.iter().filter(|v| v.anchor.document == document) {
-                    if target == "document"
-                        || placement
-                            .position(&v.anchor, &sub, &draft)?
-                            .is_some_and(|p| {
-                                draft
-                                    .range(&p.target)
-                                    .is_ok_and(|p| p.start <= range.end && p.end >= range.start)
-                            })
-                    {
-                        notes.push(json!({"id":v.id,"text":v.text}));
-                    }
-                }
+                let notes = if target == "document" && remark.is_none() {
+                    json!([])
+                } else {
+                    ask_notes(&s, &r, &sub, &draft, remark.as_deref(), &range)?
+                };
                 let settings = self.settings(&s)?;
                 let selection =
                     selection
@@ -1357,7 +1390,7 @@ impl App {
                     &selection,
                     task,
                     &draft.source[range.clone()],
-                    &json!(notes),
+                    &notes,
                     &request,
                     &self.cancelled,
                     self.agent_timeout,
@@ -1374,9 +1407,11 @@ impl App {
                 if s.expect(req.revision).is_err() {
                     r = s.review()?;
                     if subject(&r, &document)? != &sub
-                        || remark
-                            .as_ref()
-                            .is_some_and(|id| !r.remarks.iter().any(|v| v.id == *id))
+                        || remark.as_ref().is_some_and(|id| {
+                            !r.remarks
+                                .iter()
+                                .any(|v| v.id == *id && current_remark(v, &sub))
+                        })
                     {
                         return Err(conflict(
                             "The passage changed while the agent worked. Select its current version and ask again.",

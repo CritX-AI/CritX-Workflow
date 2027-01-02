@@ -131,52 +131,129 @@ def _windows_descriptor(path):
     return buffer[:needed.value]
 
 
+_CUSTODY_ERROR = "Windows ownership/ACL custody could not be established; inspect the selected path before setup"
+
+
+def _check_windows_acl(owner, dacl_present, aces, me, directory, private, *, own=False):
+    custodians = {me, "S-1-5-18", "S-1-5-32-544"}
+    trusted = custodians | {"S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464"}
+    if not dacl_present or owner not in trusted or (own and owner != me):
+        raise SetupError(_CUSTODY_ERROR)
+    # Generic writes, deletion (including children), changing the DACL or taking ownership.
+    unsafe = 0x10000000 | 0x40000000 | 0x10000 | 0x40000 | 0x80000 | 0x40
+    if not directory:
+        unsafe |= 0x2 | 0x4 | 0x10 | 0x100  # FileSystemRights.Write
+    for kind, flags, mask, sid in aces:
+        if kind == 1:  # ACCESS_DENIED_ACE
+            continue
+        if kind != 0:
+            raise SetupError(_CUSTODY_ERROR)
+        if sid == "S-1-3-4":  # OWNER RIGHTS
+            sid = owner
+        inherit_only = bool(flags & 0x08)
+        creator = sid == "S-1-3-0" and inherit_only
+        if private and not creator and sid not in custodians:
+            raise SetupError(_CUSTODY_ERROR)
+        if not inherit_only and mask & unsafe and sid not in trusted:
+            raise SetupError(_CUSTODY_ERROR)
+
+
 @lru_cache(maxsize=256)
-def _verify_windows_descriptor(descriptor, directory, private):
-    # Cache policy decisions on exact self-relative descriptor bytes, never a
-    # pathname. Every access still observes the current node and its ancestry.
-    script = r"""
-$ErrorActionPreference = 'Stop'
-$me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$trusted = @($me,'S-1-5-18','S-1-5-32-544','S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464')
-$bytes = [Convert]::FromBase64String([Console]::In.ReadToEnd())
-$raw = [Security.AccessControl.RawSecurityDescriptor]::new($bytes,0)
-if ($null -eq $raw.DiscretionaryAcl) { throw 'Null DACL refused' }
-$acl = if ($env:CRITX_CUSTODY_DIRECTORY -eq '1') { New-Object Security.AccessControl.DirectorySecurity } else { New-Object Security.AccessControl.FileSecurity }
-$acl.SetSecurityDescriptorBinaryForm($bytes)
-$owner = $acl.GetOwner([Security.Principal.SecurityIdentifier]).Value
-if ($owner -notin $trusted) { throw 'Untrusted Windows owner' }
-$unsafe = [Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor [Security.AccessControl.FileSystemRights]::Delete -bor [Security.AccessControl.FileSystemRights]::ChangePermissions -bor [Security.AccessControl.FileSystemRights]::TakeOwnership
-if ($env:CRITX_CUSTODY_DIRECTORY -ne '1') { $unsafe = $unsafe -bor [Security.AccessControl.FileSystemRights]::Write }
-foreach ($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
-  if ($rule.AccessControlType -ne 'Allow') { continue }
-  $sid = $rule.IdentityReference.Value
-  if ($sid -eq 'S-1-3-4') { $sid = $owner }
-  if ($env:CRITX_CUSTODY_PRIVATE -eq '1') {
-    $creator = $sid -eq 'S-1-3-0' -and ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly)
-    if (-not $creator -and $sid -notin @($me,'S-1-5-18','S-1-5-32-544')) { throw 'Directory ACL is not private' }
-  }
-  if ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly) { continue }
-  if (($rule.FileSystemRights -band $unsafe) -and $sid -notin $trusted) { throw 'Writable Windows custody ancestry' }
-}
-'verified'
-"""
-    encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
-    keys = ("SystemRoot", "SYSTEMROOT", "WINDIR", "PATH", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "TEMP", "TMP")
-    env = {key: os.environ[key] for key in keys if key in os.environ}
-    env.update(CRITX_CUSTODY_DIRECTORY="1" if directory else "0", CRITX_CUSTODY_PRIVATE="1" if private else "0")
-    powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+def _verify_windows_descriptor(descriptor, directory, private, *, own=False):
+    # Cache only exact GetFileSecurityW bytes. Each access still reads the current node.
+    import ctypes
+    from ctypes import wintypes as w
+
+    def require(ok):
+        if not ok:
+            raise SetupError(_CUSTODY_ERROR)
+
+    # SECURITY_DESCRIPTOR_RELATIVE has a 20-byte header. Bound its offsets before
+    # passing it to Win32, whose validation API does not take a buffer length.
+    require(20 <= len(descriptor) <= 131072)
+    control, owner_offset, group, sacl, dacl_offset = struct.unpack_from("<HIIII", descriptor, 2)
+    require(control & 0x8000 and owner_offset and not sacl)
+    for offset in (owner_offset, group):
+        if offset:
+            require(20 <= offset <= len(descriptor) - 8)
+            require(offset + 8 + 4 * descriptor[offset + 1] <= len(descriptor))
+    require(20 <= dacl_offset <= len(descriptor) - 8)
+    size, count = struct.unpack_from("<HH", descriptor, dacl_offset + 2)
+    require(8 + 4 * count <= size <= len(descriptor) - dacl_offset)
+
+    pointer = ctypes.c_void_p
+    out = ctypes.POINTER(pointer)
+    flag = ctypes.POINTER(w.BOOL)
+    ref = ctypes.byref
     try:
-        result = subprocess.run([str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
-                                input=base64.b64encode(descriptor), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                env=env, timeout=20, check=False)
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise SetupError("Windows ACL inspection was unavailable; no installer was admitted") from error
-    if result.returncode or result.stdout.strip() != b"verified":
-        raise SetupError("Windows ownership/ACL custody could not be established; inspect the selected path before setup")
+        api = ctypes.WinDLL("advapi32", use_last_error=True)
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        api.IsValidSecurityDescriptor.argtypes = [pointer]
+        api.GetSecurityDescriptorOwner.argtypes = [pointer, out, flag]
+        api.GetSecurityDescriptorDacl.argtypes = [pointer, flag, out, flag]
+        api.GetAce.argtypes = [pointer, w.DWORD, out]
+        api.ConvertSidToStringSidW.argtypes = [pointer, ctypes.POINTER(w.LPWSTR)]
+        api.OpenProcessToken.argtypes = [w.HANDLE, w.DWORD, ctypes.POINTER(w.HANDLE)]
+        api.GetTokenInformation.argtypes = [w.HANDLE, w.DWORD, pointer, w.DWORD, ctypes.POINTER(w.DWORD)]
+        kernel.GetCurrentProcess.restype = w.HANDLE
+        kernel.LocalFree.argtypes = [pointer]
+        kernel.LocalFree.restype = pointer
+        kernel.CloseHandle.argtypes = [w.HANDLE]
+
+        def sid_text(sid):
+            text = w.LPWSTR()
+            require(sid and api.ConvertSidToStringSidW(sid, ref(text)))
+            try:
+                require(text.value)
+                return text.value
+            finally:
+                require(not kernel.LocalFree(ctypes.cast(text, pointer)))
+
+        data = ctypes.create_string_buffer(descriptor)
+        require(api.IsValidSecurityDescriptor(data))
+        owner, dacl = pointer(), pointer()
+        present, defaulted = w.BOOL(), w.BOOL()
+        require(api.GetSecurityDescriptorOwner(data, ref(owner), ref(defaulted)))
+        require(api.GetSecurityDescriptorDacl(data, ref(present), ref(dacl), ref(defaulted)))
+        require(present.value and dacl.value)
+        owner_sid = sid_text(owner)
+
+        token = w.HANDLE()
+        require(api.OpenProcessToken(kernel.GetCurrentProcess(), 8, ref(token)))  # TOKEN_QUERY
+        try:
+            # TOKEN_USER contains SID_AND_ATTRIBUTES followed by a SID of at most 68 bytes.
+            user = ctypes.create_string_buffer(2 * ctypes.sizeof(pointer) + 68)
+            length = w.DWORD()
+            require(api.GetTokenInformation(token, 1, user, len(user), ref(length)))
+            me = sid_text(pointer.from_buffer(user))
+        finally:
+            require(kernel.CloseHandle(token))
+
+        def entries():
+            for index in range(count):
+                ace = pointer()
+                require(api.GetAce(dacl, index, ref(ace)) and ace.value)
+                offset = ace.value - ctypes.addressof(data)
+                require(dacl_offset + 8 <= offset <= dacl_offset + size - 4)
+                kind, flags, length = struct.unpack_from("<BBH", descriptor, offset)
+                require(4 <= length <= dacl_offset + size - offset)
+                if kind != 0:  # Only an allow ACE needs a mask and SID.
+                    yield kind, flags, 0, None
+                    continue
+                require(length >= 16 and 16 + 4 * descriptor[offset + 9] <= length)
+                mask = struct.unpack_from("<I", descriptor, offset + 4)[0]
+                yield kind, flags, mask, sid_text(pointer(ace.value + 8))
+
+        _check_windows_acl(owner_sid, bool(present.value), entries(), me, directory, private, own=own)
+    except (OSError, AttributeError, ctypes.ArgumentError) as error:
+        raise SetupError(_CUSTODY_ERROR) from error
 
 
-def windows_custody(path, *, private=False):
+def check_windows_node(path, *, directory, private=False, own=False):
+    _verify_windows_descriptor(_windows_descriptor(path), directory, private, own=own)
+
+
+def windows_custody(path, *, private=False, own=False):
     if os.name != "nt":
         return
     path = Path(path)
@@ -187,7 +264,8 @@ def windows_custody(path, *, private=False):
             continue
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
             raise SetupError("Reparse-point custody refused")
-        _verify_windows_descriptor(_windows_descriptor(node), stat.S_ISDIR(info.st_mode), private and node == path)
+        check_windows_node(node, directory=stat.S_ISDIR(info.st_mode),
+                           private=private and node == path, own=own and node == path)
 
 
 def check_path(path):
@@ -211,7 +289,7 @@ def check_path(path):
     return path
 
 
-def private_directory(path):
+def private_directory(path, *, own=False):
     path = check_path(path)
     missing = []
     parent = path
@@ -227,7 +305,7 @@ def private_directory(path):
         info = path.stat()
         if info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise SetupError("Existing setup directory must be owned by you and mode 0700")
-    windows_custody(path, private=True)
+    windows_custody(path, private=True, own=own)
     return path
 
 

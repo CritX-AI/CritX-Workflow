@@ -37,7 +37,7 @@ pub(super) fn attach(cmd: &mut Command, preset: &Preset) -> Result<Option<AgentC
                 .spawn()
                 .map_err(|_error| unavailable())?,
         );
-        let deadline = Instant::now() + Duration::from_secs(5);
+        let deadline = Instant::now() + Duration::from_secs(20);
         loop {
             if child
                 .0

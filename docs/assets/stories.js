@@ -55,8 +55,10 @@
     one('[data-progress]').textContent = inspecting === null ? `Act ${act + 1} of ${acts.length}` : point.textContent;
     if (!focus || mode === 'text') return;
     current.querySelector('h2').focus({preventScroll: true});
-    const bar = one('.story-bar');
-    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block: 'start'});
+    // The dock can fit with part of the bar above the viewport. Keep that position on a turn.
+    if (one('.story-spread').getBoundingClientRect().top < 0) {
+      one('.story-bar').scrollIntoView({block: 'start'});
+    }
   }
 
   function reset() {

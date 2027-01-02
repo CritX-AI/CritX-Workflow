@@ -1,5 +1,5 @@
 +++
-title = "Assess Workflow for your project"
+title = "Workflow assurance case"
 description = "Trace Workflow’s assurance claims to their code and tests."
 assurance = ["critx-workflow:G1", "critx-workflow:G11", "critx-workflow:G12", "critx-workflow:G13", "critx-workflow:G14", "critx-workflow:G30"]
 template = "page.html"
@@ -23,9 +23,11 @@ Start with [`assurance-case.json`](https://github.com/CritX-AI/CritX-Workflow/bl
 
 ## Read a review without changing it
 
-Start with `G8`. Run `critx-workflow review WORK --inspect` or use [the read-only MCP request](/workflow/cli-and-mcp/). Compare the bytes before and after the edit, then read the unjudged reasons and open remarks. `Sn55` shows how Workflow compares the saved claims. `Sn51` changes the original to check that old claims stop applying.
+Run `critx-workflow review WORK --inspect` or use [the read-only MCP request](/workflow/cli-and-mcp/). Workflow compares the current selection with the saved plan and original files. Compare the bytes before and after the edit, then check open remarks and the reasons each unit remains unjudged. If the original has changed, the saved judgment no longer applies.
 
-For agent assistance, check the text, remarks and file fingerprint shown before sending. `Sn56` exercises this interaction with a local ACP test peer. `Sn57` checks that an explanation stays separate from a decision. For route credit, follow `Sn9` to the decision rules in `Sn75`. Compare the configured reviewer with the Studio receipt, verified person attestation or admitted agent dispatch for that unit.
+Before asking an agent for help, check the text, remarks and file digest in the preview. Studio tests use a local ACP peer to check what the agent receives. Asking for an explanation records no review decision.
+
+To check whether a judgment earns credit, match the planned reviewer and the unit revision to the Studio receipt, verified person attestation or admitted agent dispatch. A witness for another unit earns no credit even when the text is identical.
 
 ## Scope and delivery transfer boundaries
 

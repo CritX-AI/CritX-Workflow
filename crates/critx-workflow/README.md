@@ -64,7 +64,11 @@ Lifecycle commands and checkout tests require `git` on `PATH` (on Windows, inclu
 
 Run `critx-workflow review draft.md` to open Review Studio on a standalone file, `review WORK --studio` to judge a planned delivery interactively, or `review WORK` to save derived review units headlessly without opening a browser. **Save** publishes a new immutable `critx.review/1` revision while leaving subject files untouched; only **Write to FILE** (with `--features mutate`) writes approved edits to disk. Use `--import FILE...` to load prior remarks and bound source inventories as undoable working steps.
 
-Open `critx-workflow review assurance-case.json --studio` to inspect a Dialectical GSN case (`critx.assurance-case/2`), or include `critx.assurance-set/1` descriptors in package reviews. Build with `--features mutate` for interactive argument edits, **Challenge** previews, and **Ask agent** proposals ([edit an assurance case](../critx-review/README.md#edit-an-assurance-case)); in Argument view, **Ask agent** sends the entire case, its digest, and your prompt, whereas in **Source & review** it sends the selected passage with touching or overlapping remarks (including hidden remarks and earlier agent answers), and enabled MCP tools can read additional workspace data.
+Open `critx-workflow review assurance-case.json --studio` to inspect a Dialectical GSN case (`critx.assurance-case/2`), or include `critx.assurance-set/1` descriptors in package reviews. Build with `--features mutate` for interactive argument edits, **Challenge** previews, and **Ask agent** proposals ([edit an assurance case](../critx-review/README.md#edit-an-assurance-case)). In Argument view, **Ask agent** sends the entire case, its digest, and your prompt.
+
+In **Source & review**, **Ask agent** sends the selected text and your prompt. Select a remark to include only that remark, even after disposition, as long as its anchor still matches the current revision.
+
+Without a selected remark, Studio sends no remarks for a whole document. For a passage, it includes only pending remarks with matching anchors that overlap the selected bytes. It excludes disposed remarks, unmatched anchors and earlier agent answers. List filters only control navigation. Open **Inspect remark context** to check which remarks will go to the agent before sending. Enabled MCP tools can read additional workspace data.
 
 To review tracked files across a checkout or a suite of repositories:
 

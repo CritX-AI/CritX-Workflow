@@ -46,7 +46,10 @@ impl<'a> Subject<'a> {
             use std::os::unix::fs::PermissionsExt as _;
             let mut guard = subject;
             for path in guard.before.keys() {
-                let meta = path.metadata()?;
+                let meta = path.symlink_metadata()?;
+                if meta.file_type().is_symlink() {
+                    continue;
+                }
                 guard.modes.push((path.clone(), meta.permissions()));
                 let mode = if meta.is_dir() { 0o555 } else { 0o444 };
                 fs::set_permissions(path, fs::Permissions::from_mode(mode))?;

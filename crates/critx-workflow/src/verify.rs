@@ -348,7 +348,7 @@ pub(crate) fn providers(dir: &Path) -> Option<Sha256Hex> {
     }
 }
 
-#[cfg(feature = "durable-release")]
+#[cfg(all(feature = "durable-release", unix))]
 pub(crate) fn mission_source(snapshot: &str, providers: &Sha256Hex) -> critx_wire::Digest {
     // Preserve the original registration for workspaces without an overlay.
     if providers == &sha256_hex(b"") {

@@ -126,14 +126,13 @@ def check_totals(lines, base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
-    parser.add_argument('--config', help='Cargo config overlay, if needed')
     parser.add_argument('--base', help='compare per-lint, per-crate totals with this Git revision')
     args = parser.parse_args()
     if sys.platform != 'linux' or platform.machine() != 'x86_64':
         parser.error('this site record covers Linux x86_64 only')
     sites = defaultdict(set)
     for profile in PROFILES:
-        command = ['cargo', 'clippy', *(['--config', args.config] if args.config else []), '--workspace', '--all-targets', '--locked', '--offline', '--target', 'x86_64-unknown-linux-gnu', *profile, '--message-format=json']
+        command = ['cargo', 'clippy', '--workspace', '--all-targets', '--locked', '--offline', '--target', 'x86_64-unknown-linux-gnu', *profile, '--message-format=json']
         with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True, encoding='utf-8') as proc:
             collect(proc.stdout, sites)
             if proc.wait():

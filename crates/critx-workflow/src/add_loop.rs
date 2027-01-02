@@ -418,6 +418,7 @@ struct Reviews {
     records: Vec<RecordRef>,
     evidence: Vec<Bytes>,
     approved: u64,
+    originals: BTreeSet<Key>,
     required: BTreeSet<Key>,
     covered: BTreeSet<Key>,
     objections: u64,
@@ -425,7 +426,9 @@ struct Reviews {
 }
 
 impl Reviews {
-    fn select(&mut self, argument: &Argument, lock: Option<&Bytes>) {
+    fn select(&mut self, argument: &Argument, case: Option<&RecordRef>, lock: Option<&Bytes>) {
+        self.originals.extend(case.map(|r| r.key.clone()));
+        self.originals.extend(lock.map(|b| b.key.clone()));
         self.required.extend(
             argument
                 .evidence
@@ -488,23 +491,19 @@ impl Reviews {
                     .iter()
                     .any(|r| r.severity == review::Severity::Blocking);
                 let delivery = saved.purpose == review::Purpose::DeliveredChange;
-                let mut covered = BTreeSet::new();
-                if (blocking || delivery)
-                    && !blockers_closed(reader, &saved, &mut self.evidence, &mut covered)?
-                {
-                    self.blocked += 1;
-                } else if !saved.judgements.is_empty()
+                let clean = !saved.judgements.is_empty()
                     && saved
                         .judgements
                         .iter()
-                        .all(|j| j.verdict == review::Verdict::Clean)
+                        .all(|j| j.verdict == review::Verdict::Clean);
+                let mut covered = BTreeSet::new();
+                if (blocking || delivery || clean)
+                    && !check_review(reader, &saved, self, clean, &mut covered)?
                 {
-                    if delivery && !current_units(reader, &saved, &mut self.evidence)? {
-                        self.blocked += 1;
-                    } else {
-                        self.approved += 1;
-                        self.covered.extend(covered);
-                    }
+                    self.blocked += 1;
+                } else if clean {
+                    self.approved += 1;
+                    self.covered.extend(covered);
                 }
             }
             _ => return Err("expected a review or critic verdict".into()),
@@ -640,33 +639,25 @@ fn source_members(
     Ok(true)
 }
 
-fn blockers_closed(
+fn check_review(
     reader: &Reader<'_>,
     saved: &review::Review,
-    evidence: &mut Vec<Bytes>,
+    reviews: &mut Reviews,
+    clean: bool,
     covered: &mut BTreeSet<Key>,
 ) -> Result<bool> {
-    let blocking = saved
-        .remarks
-        .iter()
-        .filter(|m| m.severity == review::Severity::Blocking);
-    let candidates: BTreeSet<_> = saved
-        .dispositions
-        .iter()
-        .filter(|d| {
-            !matches!(
-                d.action,
-                review::Action::Accept | review::Action::Defer { .. }
-            )
-        })
-        .map(|d| &d.remark)
-        .collect();
-    if blocking.clone().any(|m| !candidates.contains(&m.id)) {
-        return Ok(false);
-    }
     // Inventories name logical subjects. The saved revisions name their
     // retained originals, which may have different keys (e.g. after an edit).
-    let keys = witness_keys(saved);
+    let mut keys = witness_keys(saved);
+    let judged: BTreeSet<_> = saved.judgements.iter().map(|j| &j.origin).collect();
+    let mut records = saved
+        .origins
+        .iter()
+        .filter(|o| clean && judged.contains(&o.id))
+        .filter_map(|o| o.agent.as_ref())
+        .flat_map(|a| a.run.iter().chain(&a.route_receipt));
+    keys.extend(records.clone().map(|r| &r.key));
+    let evidence = &mut reviews.evidence;
     files::bound(
         "reviews",
         "artifacts/max_files",
@@ -686,26 +677,74 @@ fn blockers_closed(
         return Ok(false);
     }
     let witnesses = store::artifacts(&bodies)?;
-    let budget = usize::try_from(reader.remaining()).unwrap_or(usize::MAX);
-    // ADD has no independent diff baseline. Derive a whole-file unit from
-    // each retained subject. The current path check below binds its revision,
-    // and selection from the case, graph and policy catches omitted subjects.
-    let requirements = if saved.purpose == review::Purpose::DeliveredChange {
+    if records.any(|r| witnesses.bind(r).is_err()) {
+        return Ok(false);
+    }
+    let delivery = saved.purpose == review::Purpose::DeliveredChange;
+    // The logical path can differ from the retained original. Like CERT,
+    // take originals only from the case, lock and observed graph.
+    let subjects: BTreeMap<_, _> = saved
+        .subjects
+        .iter()
+        .filter(|s| reviews.originals.contains(&s.original.key))
+        .map(|s| (&s.path, &s.original))
+        .collect();
+    let selected = saved
+        .units
+        .iter()
+        .filter(|u| subjects.get(&u.subject).copied() == Some(&u.anchor.revision));
+    let requirements = if delivery {
+        if clean
+            && (selected.count() != saved.units.len() || !current_units(reader, saved, evidence)?)
+        {
+            return Ok(false);
+        }
+        // ADD has no independent diff baseline. Only whole-file judgments
+        // count towards the required delivery population.
         review::derive_requirements((&saved.subjects, &witnesses), None, &[])?
     } else {
-        review::Requirements::default()
+        review::Requirements {
+            units: selected.cloned().map(Into::into).collect(),
+        }
     };
+    let budget = usize::try_from(reader.remaining()).unwrap_or(usize::MAX);
     let report = match review::check_with_budget(saved, &witnesses, &requirements, budget) {
         Ok(report) => report,
         Err(e) if e.code == critx_wire::Code::Limit => return Err(e.into()),
         Err(_) => return Ok(false),
     };
-    for required in &requirements.units {
-        if !report.unjudged.contains_key(&required.unit.id) {
-            covered.insert(subject_key(&required.unit.subject)?);
+    if delivery {
+        for required in &requirements.units {
+            if !report.unjudged.contains_key(&required.unit.id) {
+                covered.insert(subject_key(&required.unit.subject)?);
+            }
         }
+    } else if clean && report.current.len() != saved.judgements.len() {
+        return Ok(false);
     }
-    let closed = review::closed_remarks(&report, |a, b| {
+    Ok(blockers_closed(saved, &report))
+}
+
+fn blockers_closed(saved: &review::Review, report: &review::Coverage<'_>) -> bool {
+    let blocking = saved
+        .remarks
+        .iter()
+        .filter(|m| m.severity == review::Severity::Blocking);
+    let candidates: BTreeSet<_> = saved
+        .dispositions
+        .iter()
+        .filter(|d| {
+            !matches!(
+                d.action,
+                review::Action::Accept | review::Action::Defer { .. }
+            )
+        })
+        .map(|d| &d.remark)
+        .collect();
+    if blocking.clone().any(|m| !candidates.contains(&m.id)) {
+        return false;
+    }
+    let closed = review::closed_remarks(report, |a, b| {
         a.text == b.text && a.kind == b.kind && a.criterion == b.criterion && a.anchor == b.anchor
     });
     let rejecting = rejecting_actors(saved);
@@ -714,12 +753,12 @@ fn blockers_closed(
         .iter()
         .map(|o| (&o.id, o.actor.as_str()))
         .collect();
-    Ok(blocking.into_iter().all(|m| {
+    blocking.into_iter().all(|m| {
         closed.contains(m.id.as_str())
             && rejecting
                 .get(m.id.as_str())
                 .is_none_or(|actor| origins.get(&m.origin) == Some(actor))
-    }))
+    })
 }
 
 fn subject_key(key: &Key) -> Result<Key> {
@@ -765,7 +804,7 @@ fn current_units(
     Ok(!saved.units.is_empty())
 }
 
-fn reviews(reader: &Reader<'_>, selected: &[String]) -> Result<Reviews> {
+fn inspect_reviews(reader: &Reader<'_>, selected: &[String], reviews: &mut Reviews) -> Result<()> {
     let mut keys: BTreeSet<_> = selected.iter().cloned().collect();
     // Only shared verdicts are discovered. Private work journals require explicit selection.
     for dir in [".critx", ".critx/critics", ".critx/verdicts"] {
@@ -789,7 +828,6 @@ fn reviews(reader: &Reader<'_>, selected: &[String]) -> Result<Reviews> {
             }
         }
     }
-    let mut reviews = Reviews::default();
     for key in keys {
         let (record, body) = record(reader, &key)?;
         if record.format != protocol::CriticVerdict::FORMAT && !selected.contains(&key) {
@@ -798,7 +836,7 @@ fn reviews(reader: &Reader<'_>, selected: &[String]) -> Result<Reviews> {
         reviews.inspect(reader, &record, &body)?;
         reviews.records.push(record);
     }
-    Ok(reviews)
+    Ok(())
 }
 
 fn policy(reader: &Reader<'_>, name: &str) -> Result<(Option<Bytes>, Option<String>)> {
@@ -861,17 +899,13 @@ impl Inputs {
     ) -> Result<Value> {
         let (lock, version) = policy(reader, self.lock.as_deref().unwrap_or(LOCK))?;
         let (case, argument) = argument(reader, self.case.as_deref().unwrap_or(CASE))?;
-        let mut reviews = reviews(reader, &self.review)?;
+        let mut reviews = Reviews::default();
+        reviews.select(&argument, case.as_ref(), lock.as_ref());
+        let mut graph = graph::assess(reader, self, destination, &mut reviews)?;
+        inspect_reviews(reader, &self.review, &mut reviews)?;
+        graph.trace.unresolved_challenges = argument.unresolved + reviews.objections;
         let challenged = reviews.passes(&argument);
         reviews.evidence.extend(case.iter().map(binding));
-        let graph = graph::assess(
-            reader,
-            self,
-            destination,
-            argument.unresolved + reviews.objections,
-        )?;
-        reviews.select(&argument, lock.as_ref());
-        reviews.required.extend(graph.subjects);
         let infra = files::infra(reader, self.infra.as_deref())?;
         let (transformations, transform) = transform::assess(
             reader,

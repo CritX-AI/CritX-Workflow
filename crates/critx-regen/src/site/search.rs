@@ -1,6 +1,6 @@
 //! Build the offline `ReGen` search index from the final article DOMs. Static
 //! downloads and review HTML are separate products, never guide passages.
-use super::capture;
+use super::{capture, planned_route};
 use anyhow::{Context, Result, ensure};
 use regen_core::{Cancellation, contracts::Limits};
 use regen_render::{
@@ -27,19 +27,14 @@ impl Index {
         default_language: &str,
         offline: bool,
     ) {
-        let mut route = String::new();
-        if language != default_language {
-            route.push_str(language);
-            route.push('/');
-        }
-        if !slug.is_empty() {
-            route.push_str(slug);
-            route.push('/');
-        }
-        let filename = format!("{route}index.html");
-        if offline {
-            route.clone_from(&filename);
-        }
+        let filename = planned_route(slug, language, default_language);
+        let route = if offline {
+            filename.clone()
+        } else {
+            filename.trim_end_matches("index.html").to_owned()
+        };
+        page.data
+            .insert("planned_route".into(), filename.clone().into());
         page.data.insert("route".into(), route.clone().into());
         self.pages.insert(filename, (route, page.title.clone()));
     }
@@ -108,7 +103,7 @@ fn skip(node: &DomNode) -> bool {
         if matches!(local.as_str(), "script" | "style" | "template" | "svg" | "nav" | "footer")
             || attributes.iter().any(|(_, name, value)| name == "class"
                 && value.split_ascii_whitespace().any(|class| matches!(class,
-                    "code-tools" | "doc-assurance-menu" | "trial-fallback"
+                    "doc-page-end" | "source-note" | "code-tools" | "doc-assurance-menu" | "trial-fallback"
                         | "rgd-description" | "rgd-map-bar" | "rgd-budget" | "rgd-parents"
                         | "rgd-role-key" | "rgd-case-key"))))
 }

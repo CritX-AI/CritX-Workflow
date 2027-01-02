@@ -64,16 +64,16 @@ Logical transfer covers canonical message captures and curation receipts only; r
 
 ## Local verification
 
-Place the matching sibling checkouts beside Workflow at `../ReGen`, `../critx-foundation`, and `../critx-cert` and [resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies); the repository's committed `Cargo.lock` resolves sibling crates as path dependencies via `ci/cargo-siblings.toml`. Run these commands from the Workflow repository root:
+From the Workflow repository root, [resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies) and run the following commands.
 
 ```sh
-cargo --config ci/cargo-siblings.toml test --locked -p critx-context --no-default-features
-cargo --config ci/cargo-siblings.toml test --locked -p critx-context --features unix-store
-cargo --config ci/cargo-siblings.toml test --locked -p critx-context --features redb-catalog
-cargo --config ci/cargo-siblings.toml test --locked -p critx-context --features sqlite-index
-cargo --config ci/cargo-siblings.toml test --locked -p critx-context --features unix-store,redb-catalog,sqlite-index
-cargo --config ci/cargo-siblings.toml run --locked -p critx-context --example logical_archive --no-default-features
-cargo --config ci/cargo-siblings.toml tree --locked -p critx-context --no-default-features
+cargo test --locked -p critx-context --no-default-features
+cargo test --locked -p critx-context --features unix-store
+cargo test --locked -p critx-context --features redb-catalog
+cargo test --locked -p critx-context --features sqlite-index
+cargo test --locked -p critx-context --features unix-store,redb-catalog,sqlite-index
+cargo run --locked -p critx-context --example logical_archive --no-default-features
+cargo tree --locked -p critx-context --no-default-features
 ```
 
 Local checks cover custody, curation, search fusion, and transfer invariants without qualifying power-loss durability or untested platforms. See [NOTICE.md](NOTICE.md), [LICENSE.integrations](LICENSE.integrations), and [source-provenance.json](source-provenance.json) for provenance and licensing; this crate grants no publication authority.

@@ -2,7 +2,7 @@
 use super::capture::{MAX_MANIFEST, MAX_TOTAL, Manifest};
 use super::{
     AddBundle, AddGateRow, AddTraceSummary, Bytes, Inputs, Key, Reader, RecordRef, RepositoryRoot,
-    Result, binding, gate, input_key, present, store,
+    Result, Reviews, binding, gate, input_key, present, store,
 };
 use crate::repo_graph::{
     self, DEFAULT_GRAPH_REL, DEFAULT_OVERLAY_REL, MAX_GRAPH_BYTES, MAX_OVERLAY_BYTES, scan,
@@ -18,7 +18,7 @@ use std::{
 
 // The same selected implementation, verification and policy inputs are
 // available to both the live producer and the offline bundle reader.
-fn subjects(graph: &RepoGraph) -> BTreeSet<Key> {
+fn select(graph: &RepoGraph, reviews: &mut Reviews) {
     use critx_protocol::repo_graph::{EdgeKind, InputKind};
     let targets: BTreeSet<_> = graph
         .edges
@@ -43,16 +43,17 @@ fn subjects(graph: &RepoGraph) -> BTreeSet<Key> {
                 .map(|i| &i.source_id),
         )
         .collect();
-    graph
-        .nodes
-        .iter()
-        .filter(|n| targets.contains(&n.id))
-        .filter_map(|n| n.source.as_ref().map(|b| b.key.clone()))
-        .collect()
+    for node in &graph.nodes {
+        if let Some(pin) = &node.source {
+            reviews.originals.insert(pin.key.clone());
+            if targets.contains(&node.id) {
+                reviews.required.insert(pin.key.clone());
+            }
+        }
+    }
 }
 
 pub(super) struct Assessment {
-    pub subjects: BTreeSet<Key>,
     pub record: Option<RecordRef>,
     pub overlay: Option<RecordRef>,
     pub trace: AddTraceSummary,
@@ -81,7 +82,6 @@ fn examine(
     reader: &Reader<'_>,
     graph: &RepoGraph,
     overlay: Option<&GraphOverlay>,
-    unresolved: u64,
     evidence: &mut Vec<Bytes>,
 ) -> Result<(AddTraceSummary, bool)> {
     let resolved = resolve(graph, overlay)?;
@@ -91,7 +91,7 @@ fn examine(
         implemented_count: coverage.implemented.len() as u64,
         verified_count: coverage.verified.len() as u64,
         stale_overlay_notes: coverage.stale_overlay_notes as u64,
-        unresolved_challenges: unresolved,
+        unresolved_challenges: 0,
     };
     let mut originals = BTreeMap::new();
     let mut pass = coverage.passes;
@@ -158,14 +158,13 @@ pub(super) fn verify(
     reader: &Reader<'_>,
     bundle: &AddBundle,
     entries: &[Bytes],
-    required: &mut BTreeSet<Key>,
-    unresolved: u64,
+    reviews: &mut Reviews,
 ) -> Result<bool> {
     let graph = RepoGraph::decode(
         &reader.bounded(&bundle.repo_graph.key, MAX_GRAPH_BYTES)?,
         &Limits::default(),
     )?;
-    required.extend(subjects(&graph));
+    select(&graph, reviews);
     let overlay = bundle
         .repo_graph_overlay
         .as_ref()
@@ -178,8 +177,9 @@ pub(super) fn verify(
         .transpose()?;
     let mut evidence = vec![binding(&bundle.repo_graph)];
     evidence.extend(bundle.repo_graph_overlay.iter().map(binding));
-    let (summary, pass) = examine(reader, &graph, overlay.as_ref(), unresolved, &mut evidence)?;
+    let (summary, pass) = examine(reader, &graph, overlay.as_ref(), &mut evidence)?;
     let row = gate("GRAPH-IMPACT", pass, evidence, "");
+    // A verified handoff has no unresolved challenges. Recheck review closure separately.
     Ok(pass
         && summary == bundle.trace_summary
         && bundle.gates.contains(&row)
@@ -196,13 +196,12 @@ pub(super) fn assess(
     reader: &Reader<'_>,
     inputs: &Inputs,
     destination: Option<&Path>,
-    unresolved: u64,
+    reviews: &mut Reviews,
 ) -> Result<Assessment> {
     let root = reader.root;
     let name = inputs.graph.as_deref().unwrap_or(DEFAULT_GRAPH_REL);
     let exists = present(root, name)?;
     let mut assessment = Assessment {
-        subjects: BTreeSet::new(),
         record: None,
         overlay: None,
         pending: None,
@@ -212,7 +211,7 @@ pub(super) fn assess(
             implemented_count: 0,
             verified_count: 0,
             stale_overlay_notes: 0,
-            unresolved_challenges: unresolved,
+            unresolved_challenges: 0,
         },
         gate: gate(
             "GRAPH-IMPACT",
@@ -284,8 +283,8 @@ pub(super) fn assess(
     } else {
         None
     };
-    let (summary, pass) = examine(reader, &live, overlay.as_ref(), unresolved, &mut evidence)?;
-    assessment.subjects = subjects(&live);
+    let (summary, pass) = examine(reader, &live, overlay.as_ref(), &mut evidence)?;
+    select(&live, reviews);
     assessment.trace = summary;
     assessment.requirement_trace = Some(super::evidence::summarize_requirement_trace(&live));
     assessment.gate = gate(

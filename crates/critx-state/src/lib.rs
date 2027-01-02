@@ -28,6 +28,14 @@ pub mod durable_sqlite {
     #[cfg(unix)]
     pub use rustix;
 }
+// The file backends use rustix only on Linux, but durable SQLite needs it on all Unix targets.
+#[cfg(all(
+    unix,
+    not(target_os = "linux"),
+    any(feature = "files-execution-ledger", feature = "files-receiver-state"),
+    not(feature = "durable-sqlite")
+))]
+use rustix as _;
 pub mod store;
 #[cfg(test)]
 #[path = "../tests/support/store_parent.rs"]

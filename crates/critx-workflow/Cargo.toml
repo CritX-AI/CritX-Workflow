@@ -78,7 +78,6 @@ critx-wire.workspace = true
 critx-protocol = { version = "=0.4.0", default-features = false, features = ["review"] }
 critx-review = { version = "=0.1.0", path = "../critx-review", default-features = false }
 critx-state = { path = "../critx-state", version = "=0.2.0", default-features = false }
-tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["std", "fmt", "env-filter"], optional = true }
 clap = { workspace = true, optional = true }
 semver = "=1.0.28"
 serde = { workspace = true }
@@ -112,6 +111,7 @@ tokio-postgres = { version = "=0.7.18", default-features = false, optional = tru
 bytes = { version = "=1.12.1", default-features = false, optional = true }
 
 [target.'cfg(unix)'.dependencies]
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["std", "fmt", "env-filter"], optional = true }
 duroxide = { version = "=0.1.30", default-features = false, optional = true }
 base64 = { version = "0.22.1", optional = true }
 critx-duroxide = { path = "../critx-duroxide", version = "=0.2.0", default-features = false, optional = true }

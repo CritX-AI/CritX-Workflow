@@ -84,14 +84,9 @@ fn binary_pin(path: &Path) -> Result<Sha256Hex> {
 }
 
 pub(super) fn delegate(root: &RepositoryRoot, state: &Path, basis: &Value) -> Result<(Value, u8)> {
-    if basis["workspace"] != "critx-workflow"
-        || !root
-            .canonical_path()
-            .join("ci/cargo-siblings.toml")
-            .is_file()
-    {
+    if basis["workspace"] != "critx-workflow" {
         return Err(invalid(
-            "runner bootstrap needs the captured Workflow workspace and sibling configuration",
+            "runner bootstrap needs the captured Workflow workspace",
         ));
     }
     private(state)?;
@@ -191,32 +186,36 @@ pub(super) fn resume(root: &RepositoryRoot) -> Result<(Value, u8)> {
     super::plan(root, &request, release, &state, Some(&record))
 }
 
+fn build_command(root: &RepositoryRoot, cmd: &mut Command) {
+    cmd.current_dir(root.canonical_path())
+        .args(["build", "--release", "--locked", "--offline"]);
+    let config = "ci/cargo-siblings.toml";
+    if root.canonical_path().join(config).is_file() {
+        cmd.args(["--config", config]);
+    }
+    cmd.args([
+        "-p",
+        "critx-runners",
+        "--bin",
+        "critx-runners",
+        "-p",
+        "critx-workflow",
+        "--bin",
+        "critx-workflow",
+        "--no-default-features",
+        "--features",
+        if cfg!(feature = "durable-release") {
+            "critx-workflow/durable-release"
+        } else {
+            "critx-workflow/cli"
+        },
+    ]);
+}
+
 fn build(root: &RepositoryRoot, dir: &Path, target: &Path) -> Result<()> {
-    let status = guarded(root, dir, Path::new("cargo"))?
-        .current_dir(root.canonical_path())
-        .args([
-            "build",
-            "--release",
-            "--locked",
-            "--offline",
-            "--config",
-            "ci/cargo-siblings.toml",
-            "-p",
-            "critx-runners",
-            "--bin",
-            "critx-runners",
-            "-p",
-            "critx-workflow",
-            "--bin",
-            "critx-workflow",
-            "--no-default-features",
-            "--features",
-            if cfg!(feature = "durable-release") {
-                "critx-workflow/durable-release"
-            } else {
-                "critx-workflow/cli"
-            },
-        ])
+    let mut cmd = guarded(root, dir, Path::new("cargo"))?;
+    build_command(root, &mut cmd);
+    let status = cmd
         .env("CARGO_TARGET_DIR", target)
         .env("CARGO_BUILD_BUILD_DIR", target.join("build-dir"))
         .stdin(Stdio::null())
@@ -229,6 +228,41 @@ fn build(root: &RepositoryRoot, dir: &Path, target: &Path) -> Result<()> {
     if cfg!(target_os = "linux") {
         guard::pair(dir, 0)?;
     }
+    Ok(())
+}
+
+#[cfg(test)]
+#[test]
+fn bootstrap_uses_optional_sibling_config() -> std::result::Result<(), Box<dyn std::error::Error>> {
+    let temp = tempfile::tempdir()?;
+    let root = RepositoryRoot::open_absolute(temp.path())?;
+    let state = temp.path().join(super::STATE);
+    let basis = json!({"workspace":"critx-workflow","snapshot":"stale"});
+    let err = delegate(&root, &state, &basis)
+        .err()
+        .ok_or("accepted stale snapshot")?;
+    assert!(err.to_string().contains("campaign snapshot drift"));
+    let args = || {
+        let mut cmd = Command::new("cargo");
+        build_command(&root, &mut cmd);
+        cmd.get_args()
+            .map(std::ffi::OsStr::to_owned)
+            .collect::<Vec<_>>()
+    };
+    let standalone = args();
+    assert!(standalone.iter().any(|arg| arg == "--locked"));
+    assert!(standalone.iter().any(|arg| arg == "--offline"));
+    assert!(!standalone.iter().any(|arg| arg == "--config"));
+    std::fs::create_dir(temp.path().join("ci"))?;
+    std::fs::write(
+        temp.path().join("ci/cargo-siblings.toml"),
+        "[patch.crates-io]",
+    )?;
+    assert!(
+        args()
+            .windows(2)
+            .any(|pair| pair == ["--config", "ci/cargo-siblings.toml"])
+    );
     Ok(())
 }
 

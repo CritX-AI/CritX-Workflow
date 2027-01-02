@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: SUL-1.0
 """Compare first-use examples with their printed output in a disposable checkout.
 
-Exercise the locked build from a committed checkout or an exported source
-tree with the same sibling sources as the documented Cargo configuration.
+Exercise the locked build from a committed checkout or an exported source tree.
 """
 
 import argparse
 from contextlib import contextmanager
-import json
 import ntpath
 import os
 from pathlib import Path
@@ -20,8 +18,6 @@ from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FOUNDATION_SHA = "b86812301dac7b67175e3c04f76fd519bd34865d"
-CERT_SHA = "150f8b9e64521c27abe82c7b76f0840565685bc1"
 PLATFORMS = {"linux": "sh", "macos": "sh", "windows": "powershell"}
 DEPENDENCIES = "Resolve the locked dependencies"
 SECTIONS = {
@@ -37,9 +33,6 @@ FENCE = re.compile(rb"^```([^\r\n]*)\r?\n(.*?)^```\r?$", re.M | re.S)
 def examples(platform):
     blocks = []
     for page, sections in EXAMPLES.items():
-        for pin in (FOUNDATION_SHA, CERT_SHA):
-            if pin not in (ROOT / page).read_text(encoding="utf-8"):
-                raise ValueError(f"{page}: missing candidate revision {pin}")
         chapters = re.split(rb"^## ([^\r\n]+)\r?$", (ROOT / page).read_bytes(), flags=re.M)
         for heading, shape in sections.items():
             location = f"{page}: {heading}"
@@ -137,6 +130,8 @@ def run(blocks, executable, powershell, scratch):
     checkout = scratch / "workflow"
     if (ROOT / ".git").exists():
         subprocess.run(["git", "clone", "--quiet", "--local", "--no-hardlinks", str(ROOT), str(checkout)], env=env, check=True)
+        # A detached PR checkout may have no branches for the chapter clone to track.
+        subprocess.run(["git", "checkout", "--quiet", "-B", "main"], env=env, cwd=checkout, check=True)
     else:
         # The examples and catalog fixtures contain their own .critx policies.
         ignore = shutil.ignore_patterns("target", ".git", ".dd-12", ".omp")
@@ -148,22 +143,6 @@ def run(blocks, executable, powershell, scratch):
                      ["-c", "user.name=First Use", "-c", "user.email=first-use@example.invalid",
                       "commit", "--no-gpg-sign", "--quiet", "-m", "First-use sources"]):
             subprocess.run(["git", *args], env=env, cwd=checkout, check=True)
-    # Cargo resolves paths in ci/cargo-siblings.toml from the project root.
-    # Preserve the selected sources when moving only Workflow into scratch.
-    # The chapter clone below uses HEAD and never inherits these local paths.
-    config = checkout / "ci/cargo-siblings.toml"
-    if config.is_symlink() or not config.is_file():
-        raise ValueError("expected a regular ci/cargo-siblings.toml")
-
-    def sibling(match):
-        path = ROOT / match[1]
-        return "path = " + json.dumps(path.resolve().as_posix(), ensure_ascii=False)
-
-    config.write_text(re.sub(
-        r'path = "(\.\./[^"]+)"',
-        sibling,
-        config.read_text(encoding="utf-8"),
-    ), encoding="utf-8")
     marker = f"first-use-{uuid4().hex}:".encode()
     source = scratch / "commands"
     source.write_bytes(shell_script(blocks, marker, powershell))

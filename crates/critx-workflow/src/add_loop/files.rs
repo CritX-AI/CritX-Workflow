@@ -410,15 +410,19 @@ fn semantics(
     {
         return Ok(false);
     }
-    reviews.select(&facts, lock.as_ref());
+    reviews.select(&facts, Some(case), lock.as_ref());
+    if !graph::verify(reader, bundle, expected, reviews)? {
+        return Ok(false);
+    }
     for reference in &bundle.reviews {
         reviews.inspect(reader, reference, &reader.regular(&reference.key)?)?;
     }
     if !reviews.passes(&facts)
-        || !bundle.gates.iter().any(|g| {
-            g.rule_id == "CX-ADD-CHALLENGE"
-                && reviews.evidence.iter().all(|e| contains(&g.evidence, e))
-        })
+        || !reviews.evidence.iter().all(|e| contains(expected, e))
+        || !bundle
+            .gates
+            .iter()
+            .any(|g| g.rule_id == "CX-ADD-CHALLENGE" && g.status != AddGateStatus::Unmet)
     {
         return Ok(false);
     }
@@ -451,16 +455,10 @@ fn semantics(
             .collect(),
         None,
     )?;
-    if records != bundle.transformations || row != *transform || row.status == AddGateStatus::Unmet
-    {
-        return Ok(false);
-    }
-    graph::verify(
-        reader,
-        bundle,
-        expected,
-        &mut reviews.required,
-        facts.unresolved + reviews.objections,
+    Ok(
+        records == bundle.transformations
+            && row == *transform
+            && row.status != AddGateStatus::Unmet,
     )
 }
 

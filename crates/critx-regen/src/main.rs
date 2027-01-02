@@ -706,6 +706,7 @@ fn generate(
     }
     ensure_directory_for_copy(&asset_target.join("licenses"), &mut budget)?;
     for (name, bytes) in [
+        ("LICENSE.txt", include_str!("../LICENSE")),
         (
             "NOTICE.txt",
             include_str!("../assets/documentation-ui/NOTICE.txt"),

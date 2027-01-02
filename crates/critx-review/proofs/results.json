@@ -2,9 +2,9 @@
   "platform": "x86_64-unknown-linux-gnu",
   "verifier": "Kani Rust Verifier 0.68.0 (cargo plugin)",
   "directory": "crates/critx-review/proofs/kani",
-  "command": "timeout 60s cargo kani --output-format=terse -j 2 --harness units_with_different_labels_share_no_touched_support --unwind 1",
+  "command": "CARGO_BUILD_BUILD_DIR=\"$CARGO_TARGET_DIR/kani\" cargo kani --output-format=terse -j 2 --harness units_with_different_labels_share_no_touched_support",
   "inputs": {
-    "src/reduction.rs": "8883dd0b85c932e62f02e039e9b14185b0aed7c1e31b5b966a50d92cd0e54570",
+    "src/reduction.rs": "2d41c5b9ee8103d19738b9d70c271758e9b338dc35134b9122e1dd32beb051b1",
     "proofs/kani/lib.rs": "a850c8dda2d2b06ed1f0e2c2854651e3e66c5a20f734906768bf46f2d998b9fb",
     "proofs/kani/Cargo.toml": "a43d8e56d29218067cbad2924bd75aa8477ed79fda4a6ff08d59491fd1c2a8e4",
     "proofs/kani/Cargo.lock": "2f7213451617a408e077773c504abf86041b8b5242143e945f022fa4269936d3",
@@ -13,13 +13,13 @@
   "harnesses": [
     {
       "harness": "reduction::proofs::units_with_different_labels_share_no_touched_support",
-      "result": "open",
-      "seconds": null,
-      "bound": "0..3 items, 0..3 support rows, 0..2 touched identifiers, unwind 1",
+      "result": "verified",
+      "seconds": 262.30682,
+      "bound": "0..=3 items, 0..=3 support rows, 0..=2 touched identifiers, arbitrary u32 identifiers and labels, #[kani::unwind(5)]. The cover was satisfied for two differently labeled items with distinct touched occurrences.",
       "source": "src/reduction.rs"
     }
   ],
-  "verification_scope": "Kani stopped on the array construction unwinding assertion at unwind 1. The support-label property remains open. Packet decisions and judgment selection are outside this workspace.",
-  "run_result": "unwinding_assertion",
-  "wall_limit_seconds": 60
+  "verification_scope": "Under an admissible labeling, items with different labels share no touched support. Kani checked the predicate and the underlying support rows in reduction.rs without stubs. Packet decisions and judgment selection fall outside this proof.",
+  "run_result": "completed",
+  "wall_limit_seconds": 1800
 }

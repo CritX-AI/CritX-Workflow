@@ -65,6 +65,8 @@ Match `selection.expected_members` to `nextest` discovery and JUnit member outco
 
 ## Evaluate delivery criteria and close assessor findings
 
+CI and promotion scripts must check `.result.state == "fulfilled"` because `critx-workflow decide` exits `0` for any valid decision, even when the state is `"unfulfilled"`.
+
 1. Run `critx-workflow decide WORK` in the checkout that froze the plan. Expect per-criterion statuses alongside the overall delivery state (`fulfilled`, `awaiting_acceptance` when only a native owner judgment remains, `blocked` when a required check is unavailable, or `unfulfilled`); verify `classification_anchors` and [`target_file_sha256`](/workflow/change-review/#check-files-and-capture-enrolled-inputs) to confirm which policy commit governed classification.
 2. When an external recipient returns a `critx.examination/1` report after an [offline handoff](/workflow/handoff/#compare), match its inventory SHA-256 and disputed obligation ID to your retained snapshot: restore missing originals on byte mismatches, add and run discriminating tests on coverage gaps, or record passage dispositions in Review Studio.
 3. Re-run `critx-workflow decide WORK` on the updated evidence in the originating checkout. Reserved [domain acceptance](term:domain-acceptance) remains a human act in an admitted native session, and even a `fulfilled` decision requires separate [release authorization](term:release-authorization) before external publication (`AoU-5`).

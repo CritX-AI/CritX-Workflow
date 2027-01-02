@@ -3,11 +3,17 @@ use crate::{records::Head, runtime::ProviderIdentity};
 use critx_wire::{Digest, JsonLimits, canonical_json_bytes, parse_bounded_json};
 use serde::{Deserialize, Serialize};
 #[cfg(unix)]
-use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt};
+use std::os::unix::fs::OpenOptionsExt;
 use std::{
     fs::{self, File, OpenOptions},
-    io::{Read, Write},
-    path::{Component, Path, PathBuf},
+    io::Write,
+    path::{Path, PathBuf},
+};
+#[cfg(target_os = "linux")]
+use std::{
+    io::Read,
+    os::unix::fs::{DirBuilderExt, MetadataExt},
+    path::Component,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

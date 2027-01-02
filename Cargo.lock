@@ -665,6 +665,8 @@ dependencies = [
 [[package]]
 name = "critx-cert"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "80aa53e508b34acaa13f506c2d2a5154ce35e71bdc2a203f9580883976e639dd"
 dependencies = [
  "critx-protocol",
  "critx-wire",
@@ -728,6 +730,8 @@ dependencies = [
 [[package]]
 name = "critx-protocol"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a19d3bc19f55563a07285d9e10bbd8baa23d4422917e80351e39832ebc94354"
 dependencies = [
  "critx-wire",
  "petgraph",
@@ -860,6 +864,8 @@ dependencies = [
 [[package]]
 name = "critx-wire"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e718693f9e4513180489015701545d301ce528940a59d9a2f0e1333b1cd958ed"
 dependencies = [
  "semver",
  "serde",
@@ -2862,6 +2868,8 @@ dependencies = [
 [[package]]
 name = "regen-build"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ff17d67940f2e16dfaea2a3a391d7c7534a4d7a392b4c1f5c66d6ce78aaf9a57"
 dependencies = [
  "regen-core",
  "regen-formats",
@@ -2873,6 +2881,8 @@ dependencies = [
 [[package]]
 name = "regen-core"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e774a1f70e987246f62a37ee4b35d99ae508127ab73213bfcec295c1c72e3256"
 dependencies = [
  "serde",
  "serde_json",
@@ -2882,6 +2892,8 @@ dependencies = [
 [[package]]
 name = "regen-db"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "58563e9c65b61bd97848eb5d071deb0c277103488a3151fdf18fcbcabb3ea377"
 dependencies = [
  "regen-core",
  "regen-formats",
@@ -2892,6 +2904,8 @@ dependencies = [
 [[package]]
 name = "regen-dev"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d0da15858fafe8c8fd0d993ea110f3900f17bd7d1778a70e6a90da00c77d389"
 dependencies = [
  "axum",
  "hyper",
@@ -2907,6 +2921,8 @@ dependencies = [
 [[package]]
 name = "regen-formats"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05d551b3805d72eb690f45d1b827c4f08d4b649b2ca809d59031b2fa64424354"
 dependencies = [
  "flate2",
  "pulldown-cmark",
@@ -2925,6 +2941,8 @@ dependencies = [
 [[package]]
 name = "regen-host"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87f4223ad8c37d176ae335ba15382cb226f54a7ea7653805c13474f7ca321c75"
 dependencies = [
  "regen-core",
  "regen-formats",
@@ -2936,6 +2954,8 @@ dependencies = [
 [[package]]
 name = "regen-render"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175f72fe2be1190451954a4ef13b6b66241132dcb2c7fb661ba27f09a4300033"
 dependencies = [
  "pulldown-cmark",
  "regen-core",
@@ -2950,6 +2970,8 @@ dependencies = [
 [[package]]
 name = "regen-state"
 version = "2.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f320050525eb66c8aa8ee0dba385351ed644414d97b6ab224cf947c08900dee"
 dependencies = [
  "regen-core",
  "regen-formats",
@@ -2960,6 +2982,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-granit-parser"
 version = "2.0.0-regen.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "957c1a55835c71a71a4a0527f4e5b27994f0de2fe02b21b6b24d4a113555b659"
 dependencies = [
  "arraydeque",
  "smallvec",
@@ -2968,6 +2992,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-html5ever"
 version = "0.40.1-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ccde0ad86c2c49965b1baa212091ddad5014141546071865212156aa987e13b"
 dependencies = [
  "log",
  "memchr",
@@ -2977,6 +3003,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-markup5ever"
 version = "0.40.0-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "92474d47b8863bcc43b535515b34c0858ae2ef6cb9395845d586bd1ac995712a"
 dependencies = [
  "log",
  "tendril",
@@ -2986,6 +3014,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-pest"
 version = "2.9.4-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0908823a6934c7527e6f8faa052ce63ed77c7035581d86031aa39478b0266d0d"
 dependencies = [
  "memchr",
  "psm",
@@ -2996,6 +3026,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-pest-derive"
 version = "2.9.4-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d1455b301a2d69781d7063805b248cdc1d5f099c47f4127ca1929c909ff9a28"
 dependencies = [
  "regen-vendor-pest",
  "regen-vendor-pest-generator",
@@ -3004,6 +3036,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-pest-generator"
 version = "2.9.4-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "946131758cf4e0ca1df0bcd393c075ad612521f58f2f59c9a7b330cc5db87886"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3015,6 +3049,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-pest-meta"
 version = "2.9.4-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f65345c3cfda0d983aeac0a4bf9026ef43a09e4186682aa3cc41d0bd2d118fc"
 dependencies = [
  "regen-vendor-pest",
 ]
@@ -3022,6 +3058,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-serde-saphyr"
 version = "2.0.0-regen.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4a558040a5176e687381402918b053b44ba30961671e1822ff88ce7989bf3856"
 dependencies = [
  "annotate-snippets",
  "base64 0.23.1",
@@ -3037,6 +3075,8 @@ dependencies = [
 [[package]]
 name = "regen-vendor-tera"
 version = "1.20.1-regen.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af898192c713e5611358c1fbedc4a67713170248a4f00a527eb792933b1ba19f"
 dependencies = [
  "globwalk",
  "lazy_static",

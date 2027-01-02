@@ -518,11 +518,71 @@ fn collect_files(base: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -
 }
 
 #[cfg(unix)]
+fn verify_bubble_books(views_dir: &Path) -> TestResult {
+    for (folder, label, technical) in [
+        ("bubbles", "schemas", "~1.5 MiB, 1 file"),
+        (
+            "semantic",
+            "schemas/telemetry.schema.json",
+            "~1.5 MiB, 1 package",
+        ),
+    ] {
+        let book: Value =
+            serde_json::from_slice(&fs::read(views_dir.join(folder).join("bubble-book.json"))?)?;
+        assert_eq!(
+            book.pointer("/views/0/layout/metric"),
+            Some(&json!("bytes"))
+        );
+        assert!(!book.to_string().contains(" · "));
+        let mut found = false;
+        for view in book
+            .get("views")
+            .and_then(Value::as_array)
+            .ok_or("missing views")?
+        {
+            for node in view
+                .get("nodes")
+                .and_then(Value::as_array)
+                .ok_or("missing nodes")?
+            {
+                let category = node
+                    .pointer("/metadata/attributes/bubble_type")
+                    .and_then(Value::as_str);
+                assert!(
+                    matches!(
+                        category,
+                        Some("rust" | "proof" | "test" | "schema" | "docs" | "tooling")
+                    ),
+                    "{node}"
+                );
+                // A symbol view can repeat its parent file's label.
+                if node.get("label").and_then(Value::as_str) == Some(label)
+                    && node.get("child").is_some()
+                {
+                    assert_eq!(category, Some("schema"));
+                    assert_eq!(
+                        node.get("technical").and_then(Value::as_str),
+                        Some(technical)
+                    );
+                    found = true;
+                }
+            }
+        }
+        assert!(found, "missing {label} in {folder}");
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
 #[test]
 fn render_dir_emits_valid_regen_graph_ledger_and_multi_view_architecture_book() -> TestResult {
     let tmp = tempfile::tempdir()?;
     let ws = tmp.path().canonicalize()?.join("ws");
     create_sample_workspace(&ws)?;
+    let schema = ws.join("schemas/telemetry.schema.json");
+    let mut bytes = fs::read(&schema)?;
+    bytes.resize(1536 * 1024, b' ');
+    fs::write(schema, bytes)?;
     let regen_bin = find_or_mock_regen(tmp.path())?;
     let views_dir = tmp.path().join("rendered-views");
 
@@ -577,13 +637,7 @@ fn render_dir_emits_valid_regen_graph_ledger_and_multi_view_architecture_book() 
     for page in ["sbom/index.html", "bubbles/index.html"] {
         assert!(views_dir.join(page).is_file() && ledger.contains(&format!("../{page}")));
     }
-    let book: Value =
-        serde_json::from_slice(&fs::read(views_dir.join("bubbles/bubble-book.json"))?)?;
-    assert_eq!(
-        book.pointer("/views/0/layout/metric")
-            .and_then(Value::as_str),
-        Some("bytes")
-    );
+    verify_bubble_books(&views_dir)?;
     let bytes = fs::read(views_dir.join("sbom/sbom.cdx.json"))?;
     assert_eq!(
         built.pointer("/result/render/sbom_sha256"),
@@ -638,7 +692,7 @@ async fn mcp_critx_repo_graph_serves_queries_and_enforces_root_boundaries() -> T
     );
 
     let sbom = client.call_tool(call(json!({"action":"sbom"}))).await?;
-    assert_eq!(sbom.is_error, Some(false));
+    assert_eq!(sbom.is_error, Some(false), "{:?}", sbom.structured_content);
     assert_eq!(
         sbom.structured_content
             .as_ref()
@@ -929,6 +983,52 @@ fn multi_repo_umbrella_namespaces_distinct_gsn_cases_and_connects_away_goals() -
 
 fn git_at(dir: &Path, args: &[&str]) {
     assert!(git_env::run(|git| git.current_dir(dir).args(args).status()).success());
+}
+
+#[test]
+fn brief_prefers_evidence_gaps_and_refreshes_ignored_inputs() -> TestResult {
+    let tmp = tempfile::tempdir()?;
+    let ws = tmp.path();
+    git_at(ws, &["init", "-q"]);
+    fs::write(ws.join(".gitignore"), "evidence/\n")?;
+    fs::write(ws.join("lib.rs"), "pub fn example() {}\n")?;
+    let check = |expected: Option<(&str, &str)>| -> TestResult {
+        let (brief, code) = run_cli(ws, &["repo-graph", "brief"])?;
+        assert_eq!(code, 0, "{brief}");
+        let missing = brief
+            .get("missing")
+            .and_then(Value::as_array)
+            .ok_or("missing inputs")?;
+        assert_eq!(missing.contains(&json!("gaps")), expected.is_none());
+        let rows = match expected {
+            Some((key, summary)) => json!([{
+                "id": format!("gap:{}", sha256_hex(summary.as_bytes())),
+                "key": key, "line": 2, "summary": summary
+            }]),
+            None => json!([]),
+        };
+        assert_eq!(brief.pointer("/assurance/gaps"), Some(&rows));
+        Ok(())
+    };
+    check(None)?;
+    fs::write(ws.join("GAPS.md"), "# Gaps\nLegacy gap\n")?;
+    check(Some(("GAPS.md", "Legacy gap")))?;
+    fs::create_dir(ws.join("evidence"))?;
+    let gaps = ws.join("evidence/gaps.md");
+    fs::write(&gaps, "# Gaps\nCurrent gap\n")?;
+    check(Some(("evidence/gaps.md", "Current gap")))?;
+    fs::write(&gaps, [0xff])?;
+    let (error, code) = run_cli(ws, &["repo-graph", "brief"])?;
+    assert_eq!(code, 2, "{error}");
+    assert_eq!(
+        error.pointer("/error/code"),
+        Some(&json!("invalid_repo_graph"))
+    );
+    fs::remove_file(ws.join("GAPS.md"))?;
+    fs::write(&gaps, "# Gaps\nRevised gap\n")?;
+    check(Some(("evidence/gaps.md", "Revised gap")))?;
+    fs::remove_file(gaps)?;
+    check(None)
 }
 
 fn write_solution_case(ws: &Path, path: &str, evidence: &[u8]) -> TestResult {

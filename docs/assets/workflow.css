@@ -207,7 +207,7 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .workflow-content { grid-area: main; min-width: 0; max-width: 65ch; overflow-wrap: break-word; word-break: normal; hyphens: none; }
 .workflow-content :where(p, li, summary):not(:where(.regen-showcase, .rgd-book, .rge-exploration, .structured-explorer) *) { overflow-wrap: inherit; }
 .workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) { max-width: 100%; }
-.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) > :is(p, ul, ol, dl, details, .doc-note, .doc-lead, .doc-page-end, .table-scroll) { max-width: 72ch; }
+.workflow-content:has(.rge-exploration, .rgd-book, .rgd-static, .regen-showcase, .doc-projects, .cx-guide-map, .doc-title[data-page-kind="overview"]) > :is(p, ul, ol, dl, details, .doc-note, .doc-lead, .doc-page-end, .guide-footer, .table-scroll) { max-width: 72ch; }
 .workflow-content :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 1.5rem; }
 .workflow-content :target { outline: 1px solid var(--line-strong); outline-offset: .5rem; }
 @media (min-width: 761px) {
@@ -502,7 +502,7 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .doc-reading-options .regen-terms-domains > legend { font-size: .9375rem; font-weight: 600; }
 .doc-reading-options .cx-native-select { display: grid; }
 
-/* Page end: an interlaced pause, where to read next, then the exact source. */
+/* Page navigation, source details and license links. */
 .workflow-content .doc-page-end { margin-top: 3.5rem; }
 .doc-page-end > .cx-rule { margin-block-end: 1.5rem; }
 .doc-page-end .doc-interlace-counter { stroke: var(--weave-last, var(--verdigris-ink)); }
@@ -513,13 +513,22 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
 .doc-pager__label { display: inline-flex; align-items: center; gap: .4rem; color: var(--cx-muted-ink); font-size: .8125rem; }
 .doc-pager__label .cx-art { inline-size: 1rem; block-size: 1rem; color: currentColor; }
 .doc-pager__title { font: 600 1.0625rem/1.35 var(--doc-heading); }
-.doc-page-end .accordion { font-size: .9375rem; }
-.doc-page-end summary:has(> .cx-art) { display: flex; align-items: center; gap: .625rem; list-style: none; }
-.doc-page-end summary:has(> .cx-art)::-webkit-details-marker { display: none; }
-.doc-page-end summary > .cx-art { inline-size: 1.125rem; block-size: 1.125rem; color: currentColor; }
-.doc-page-end .resource-link { margin-inline-start: -1.25rem; }
-.doc-page-end .caption { margin: 0; padding-inline: 0; }
-.doc-source-details code { display: block; overflow-wrap: anywhere; font-size: .8125rem; }
+.source-note { margin-top: 2rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); color: var(--cx-muted-ink); font-size: .85rem; }
+.workflow-content .doc-page-end details.source-note > summary { min-block-size: 44px; margin: -.75rem -1rem; padding: .75rem 1rem; cursor: pointer; color: var(--ink); font-weight: 550; }
+.source-note dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; margin: .875rem 0 0; }
+.workflow-content .source-note dt { margin: 0; color: var(--cx-muted-ink); font-weight: 600; }
+.workflow-content .source-note dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.source-note code { font-size: .8rem; }
+.guide-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1.25rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--cx-muted-ink); line-height: 1.5; }
+/* Keep the 72ch measure in the article font size. */
+.guide-footer > * { font-size: .8125rem; }
+.guide-footer-links { display: flex; align-items: center; gap: 1.25rem; margin-inline-start: auto; }
+.guide-footer-links a { padding-block: .35rem; color: var(--half-ink, var(--ink)); text-underline-offset: .2em; }
+.guide-footer-links a:is(:hover, :focus-visible) { color: var(--context-ink); }
+@media (max-width: 22rem) {
+  .guide-footer, .guide-footer-links { column-gap: .75rem; }
+  .guide-footer > * { font-size: .75rem; }
+}
 /* Reading options. */
 :root[data-reading-focus] .workflow-nav { display: none; }
 :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "toc" "main"; }
@@ -530,18 +539,14 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
   :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr) var(--doc-toc-width); grid-template-areas: "main toc"; }
 }
 @media (max-width: 760px) {
-  .workflow-shell, :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "toc" "main"; grid-template-rows: auto; padding-top: 1rem; }
+  .workflow-shell, :root[data-reading-focus] .workflow-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "toc" "main"; grid-template-rows: auto; padding-top: .65rem; }
   :root[data-reading-focus] .workflow-shell { grid-template-areas: "toc" "main"; }
   .workflow-nav { margin-bottom: .75rem; border-block: 1px solid var(--line); }
   .workflow-nav nav { margin-bottom: 1rem; }
-  .workflow-nav + .doc-toc { margin-top: -.75rem; border-top: 0; }
-  .doc-masthead__inner { padding-block: .5rem; column-gap: .375rem; }
+  .workflow-nav + .doc-toc { margin-top: 0; border-top: 0; }
+  .workflow-nav > summary, .doc-toc > summary { min-height: 44px; padding-block: .45rem; }
+  .doc-context-bar { margin-block: .45rem .8rem; }
   .rgd-static { padding-inline: .5rem; }
-  .doc-masthead__identity { flex: 1 1 100%; }
-  .guide-search { flex: 1 1 0; max-width: none; }
-  .doc-reading > summary { padding-inline: .5rem; min-width: 44px; justify-content: center; }
-  .release-lockup__art { width: 40px; height: 40px; }
-  .release-lockup__product { font-size: 1rem; }
   /* The lockup keeps its static artwork on small screens, without the weave. */
   .doc-title { gap: 1rem; }
   .doc-title > .cx-pictogram-art { display: none; }
@@ -559,7 +564,7 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
   .workflow-doc .doc-points [data-pictogram] { inline-size: 3rem; block-size: 3rem; }
   .workflow-content .doc-points p { max-width: 60ch; }
 }
-@media (max-width: 32rem), (min-width: 761px) and (max-width: 920px) {
+@media (max-width: 32rem), (max-width: 760px), (min-width: 761px) and (max-width: 920px) {
   .doc-reading > summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 32rem) {
@@ -570,6 +575,31 @@ html:has(> body.workflow-doc) { min-width: 0; background: var(--void); scrollbar
   .workflow-content :where(p, li, dd, dt, summary, figcaption) > code[data-whole] {
     display: inline-block; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;
   }
+}
+/* Keep the release and repository together above search and reading options. */
+@media (max-width: 760px) {
+  .doc-masthead { padding-block: .3rem; }
+  .doc-masthead__inner { --control-gap: .5rem; padding-block: .2rem; gap: .38rem var(--control-gap); }
+  .doc-masthead__identity { order: 1; flex: 1 1 0; min-width: 0; gap: .35rem .55rem; }
+  .doc-repo-link { order: 2; flex: none; margin-inline-start: auto; }
+  .guide-search { order: 3; flex: 1 1 calc(100% - 44px - var(--control-gap)); min-width: 0; max-width: none; position: static; }
+  .guide-search input { min-height: 44px; }
+  .doc-reading { order: 4; flex: none; }
+  .doc-reading > summary { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  #search-results, .doc-reading-options { inset-inline: var(--gutter); width: auto; max-width: none; }
+  .doc-reading-options :is(.cx-native-select, select) { min-width: 0; }
+  .release-lockup { min-height: 44px; gap: .55rem; padding-inline-start: .55rem; }
+  .release-lockup__art, .release-lockup__art img { width: 38px; height: 38px; flex-basis: 38px; }
+  .release-lockup__art img { max-width: 100%; max-height: 100%; }
+  .release-lockup__copy .release-name { font-size: 1.06rem; }
+  .release-lockup__product { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 760px) and (max-width: 23.5rem) {
+  .doc-masthead__inner { --control-gap: .2rem; }
+  .doc-masthead__identity { column-gap: var(--control-gap); }
+  .release-lockup { gap: .2rem; padding-inline-start: .2rem; }
+  .release-lockup__art, .release-lockup__art img { width: 34px; height: 34px; flex-basis: 34px; }
+  .release-lockup__product { font-size: .74rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .workflow-doc *, .workflow-doc *::before, .workflow-doc *::after { scroll-behavior: auto; transition: none !important; animation: none !important; }

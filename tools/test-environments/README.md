@@ -119,7 +119,7 @@ sources/
   critx-cert/      Cargo.toml + Cargo.lock
 ```
 
-Building Workflow 0.2.0 from source also requires CritX Foundation and the sibling paths documented in [Resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies); a passing source check alone does not guarantee offline Cargo resolution.
+Before building Workflow offline, fetch the locked dependencies from crates.io as described in [Resolve the locked dependencies](../../README.md#resolve-the-locked-dependencies). The source check alone does not verify that Cargo can resolve them offline.
 
 ## Reports, resume, and verification boundary
 

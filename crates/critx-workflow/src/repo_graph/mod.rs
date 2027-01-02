@@ -715,7 +715,9 @@ fn resolve_render_dir(
     from_mcp: bool,
 ) -> Result<PathBuf, GraphError> {
     let requested = Path::new(dir_str);
-    if from_mcp && requested.is_absolute() {
+    // On Windows a rooted path can replace the workspace directory without
+    // specifying a drive, so is_absolute() alone misses /tmp and \tmp.
+    if from_mcp && requested.has_root() {
         return Err(GraphError::refuse(
             "mcp_render_dir_must_be_relative",
             dir_str,

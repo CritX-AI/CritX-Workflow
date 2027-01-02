@@ -9,10 +9,22 @@ use critx_wire::{Limits, canonical_json_bytes, sha256_hex};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const CACHE: &str = ".critx/cache/repo-brief.json";
 const STAMP: &str = ".critx/cache/repo-brief.sha256";
+const GAPS: &str = "evidence/gaps.md";
+const LEGACY_GAPS: &str = "GAPS.md";
+
+fn gap_file(root: &RepositoryRoot) -> Result<Option<(&'static str, PathBuf)>, GraphError> {
+    for key in [GAPS, LEGACY_GAPS] {
+        let path = super::resolve_workspace_read_path(root, key)?;
+        if path.is_file() {
+            return Ok(Some((key, path)));
+        }
+    }
+    Ok(None)
+}
 
 fn generator() -> (String, critx_wire::Sha256Hex, critx_wire::Sha256Hex, Value) {
     (
@@ -54,6 +66,8 @@ fn stamp(root: &RepositoryRoot, bytes: &[u8]) -> Result<Vec<u8>, GraphError> {
             generator(),
             pins,
             env,
+            // Removing an ignored gap file leaves the manifest unchanged.
+            gap_file(root)?.map(|(key, _)| key),
             sha256_hex(include_bytes!("../../assets/brief-invariants.json")),
         ))?,
     ))
@@ -93,9 +107,14 @@ fn cached(root: &RepositoryRoot, current: bool) -> Option<RepoBrief> {
     let snap = snapshot::working(root, &[]).ok()?;
     if b.manifest_sha256 != snap.digest().ok()?
         || b.git_tree != snap.tree
-        || ["assurance-case.json", "GAPS.md", "critx-guidelines.lock"]
-            .iter()
-            .any(|key| root.canonical_path().join(key).exists() && !snap.files.contains_key(*key))
+        || [
+            "assurance-case.json",
+            GAPS,
+            LEGACY_GAPS,
+            "critx-guidelines.lock",
+        ]
+        .iter()
+        .any(|key| root.canonical_path().join(key).exists() && !snap.files.contains_key(*key))
     {
         return None;
     }
@@ -141,10 +160,8 @@ fn assurance(
                 .ok_or_else(|| invalid("missing statement"))?
         ));
     }
-    let path = super::resolve_workspace_read_path(root, "GAPS.md")?;
-    if path.is_file() {
-        let bytes =
-            super::scan::read_bounded_regular(&path, super::scan::MAX_SOURCE_BYTES, "GAPS.md")?;
+    if let Some((key, path)) = gap_file(root)? {
+        let bytes = super::scan::read_bounded_regular(&path, super::scan::MAX_SOURCE_BYTES, key)?;
         for (i, line) in std::str::from_utf8(&bytes)
             .map_err(invalid)?
             .lines()
@@ -152,7 +169,10 @@ fn assurance(
         {
             let text = short(line);
             if !text.is_empty() && !text.starts_with('#') {
-                gaps.push(json!({"id":format!("gap:{}",sha256_hex(line.as_bytes())),"key":"GAPS.md","line":i+1,"summary":text}));
+                gaps.push(json!({
+                    "id": format!("gap:{}", sha256_hex(line.as_bytes())),
+                    "key": key, "line": i + 1, "summary": text
+                }));
             }
         }
         sort_rows(&mut gaps);

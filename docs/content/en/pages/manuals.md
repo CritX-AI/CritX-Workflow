@@ -25,7 +25,11 @@ cargo run --locked --release -p critx-regen --features render -- --source docs -
 cargo run --locked --release -p critx-regen --features render -- verify --root ../workflow-manual --source docs
 ```
 
-3. Open `../workflow-manual/index.html` directly from disk in a browser (no HTTP server required) and inspect **Exact page source** in any page footer to verify its downloadable Markdown and SHA-256 digest. Append `--case-book book.json` during generation when embedding a projected `regen.diagram/1` book on the [product-case page](/workflow/product-case/).
+3. Open `../workflow-manual/index.html` directly from disk in a browser. Below the chapter navigation, expand **Page source and route**. Download the Markdown from **Source file** and compare its SHA-256 digest with **Source SHA-256**. **Planned route** gives the HTML file’s path relative to the manual root. Generated artifact pages show only the route.
+
+The footer contains the 2027 copyright notice and links to **License (SUL-1.0)** and **Notices**.
+
+Append `--case-book book.json` during generation when embedding a projected `regen.diagram/1` book on the [product-case page](/workflow/product-case/).
 
 ## Render the companion CERT manual and cross-verify suite links
 

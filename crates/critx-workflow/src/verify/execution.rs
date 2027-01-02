@@ -5,7 +5,7 @@ use super::{
 };
 use crate::decisions::{Settlement, outcome};
 use critx_runners::engine::{StageAttemptId, StageExecutor, StageReconciliation};
-#[cfg(feature = "durable-release")]
+#[cfg(all(feature = "durable-release", unix))]
 use critx_wire::canonical_json_bytes;
 use critx_wire::{Bytes, Key, Limits};
 use std::{
@@ -420,7 +420,7 @@ pub(super) fn check_inventory(dir: &Path, summary: &Value) -> Result<()> {
     Ok(())
 }
 
-#[cfg(feature = "durable-release")]
+#[cfg(all(feature = "durable-release", unix))]
 fn mission(cell: &Value, plan: &Value) -> Result<Value> {
     use critx_duroxide::engineering::{MissionIntent, MissionStep, Stage};
     use critx_wire::Digest;
@@ -622,7 +622,7 @@ fn run_with(
             reason = Some("platform or workspace transport unavailable".to_owned());
         }
         if plan.pointer("/selection/durable") == Some(&Value::Bool(true)) {
-            #[cfg(feature = "durable-release")]
+            #[cfg(all(feature = "durable-release", unix))]
             save(
                 &dir.join(format!("{unit}-mission.json")),
                 &mission(cell, plan)?,
@@ -782,11 +782,12 @@ mod recovery_tests {
         let tmp = tempfile::tempdir()?;
         let root = RepositoryRoot::open_absolute(tmp.path())?;
         std::fs::write(tmp.path().join("subject.json"), b"{}")?;
-        let journal = tmp.path().join(".critx/verify");
+        // Keep the canonical Windows prefix through the nested attempt IDs.
+        let journal = root.state().resolve(Path::new(super::STATE))?;
         let cell = |name: &str| -> Result<_> {
             let suite = catalog::suite(name).map_err(super::invalid)?;
             super::super::Identity {
-                providers: super::super::providers(tmp.path()).as_ref(),
+                providers: super::super::providers(root.canonical_path()).as_ref(),
                 release: false,
                 bootstrap: false,
                 planner: "fixture",
@@ -862,12 +863,12 @@ mod recovery_tests {
         let source = provider.join("src/lib.rs");
         fs::write(&source, "pub fn first() {}")?;
         let root = RepositoryRoot::open_absolute(&dir)?;
-        let journal = dir.join(".critx/verify");
+        let journal = root.state().resolve(Path::new(super::STATE))?;
         let snapshot = snapshot::working(&root, &[])?.digest()?;
         let cell = || -> Result<_> {
             let suite = catalog::suite("json-keys").map_err(super::invalid)?;
             super::super::Identity {
-                providers: super::super::providers(&dir).as_ref(),
+                providers: super::super::providers(root.canonical_path()).as_ref(),
                 release: false,
                 bootstrap: false,
                 planner: "fixture",
@@ -894,7 +895,7 @@ mod recovery_tests {
     fn reused_row_reports_ignored_test_ids_and_count() -> Test {
         let tmp = tempfile::tempdir()?;
         let root = RepositoryRoot::open_absolute(tmp.path())?;
-        let journal = tmp.path().join(".critx/verify");
+        let journal = root.state().resolve(Path::new(super::STATE))?;
         let mut plan = json!({"mode":"incremental","incremental":true,"gates":[],
             "snapshot":snapshot::working(&root,&[])?.digest()?,
             "cells":[{"key":"stage/suite","stage":"stage","input_sha256":sha256_hex(b"suite")}]});

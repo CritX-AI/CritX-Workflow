@@ -20,7 +20,7 @@ fn invalid(message: &'static str) -> io::Error {
 /// # Errors
 /// The file cannot be read or is outside the compressed package budget.
 #[cfg_attr(
-    all(test, not(feature = "durable-release")),
+    all(test, not(all(feature = "durable-release", unix))),
     expect(
         dead_code_pub_in_binary,
         unused_attributes,

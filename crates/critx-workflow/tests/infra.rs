@@ -1,23 +1,17 @@
 #![cfg(feature = "cli")]
 
+#[cfg(unix)]
 use critx_wire::{Limits, read_inventory};
 use serde_json::Value;
-use std::{
-    error::Error,
-    fs,
-    path::{Path, PathBuf},
-    process::Command,
-};
+use std::{error::Error, fs, path::Path, process::Command};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
+#[cfg(unix)]
 fn write_executable(path: &Path, script: &str) -> TestResult {
+    use std::os::unix::fs::PermissionsExt as _;
     fs::write(path, script)?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt as _;
-        fs::set_permissions(path, fs::Permissions::from_mode(0o755))?;
-    }
+    fs::set_permissions(path, fs::Permissions::from_mode(0o755))?;
     Ok(())
 }
 
@@ -45,6 +39,7 @@ fn run_infra(
     Ok((json_out, output.status.code()))
 }
 
+#[cfg(unix)]
 const MOCK_CONVERT: &str = r#"SUBCMD="$1"
 shift
 
@@ -99,7 +94,8 @@ fi
 
 "#;
 
-fn build_mock_regen(bin_dir: &Path, mode: &str) -> Result<PathBuf, Box<dyn Error>> {
+#[cfg(unix)]
+fn build_mock_regen(bin_dir: &Path, mode: &str) -> Result<std::path::PathBuf, Box<dyn Error>> {
     let regen_path = bin_dir.join("regen");
     let candidate = serde_json::json!({
         "name": "'$FNAME'", "format": "'$TO'",
@@ -877,21 +873,26 @@ async fn mcp_infra_stages_dry_run_in_overlay_and_refuses_live_apply_or_regen_ove
     let ws = base.join("subject");
     let overlay = base.join("overlay");
     let state = base.join("state");
-    let bin = base.join("bin");
     fs::create_dir_all(&ws)?;
     fs::create_dir_all(&overlay)?;
     fs::create_dir_all(&state)?;
-    fs::create_dir_all(&bin)?;
 
-    let regen_bin = build_mock_regen(&bin, "normal")?;
-    let host_json = json!({
-        "format": "critx-host/1",
-        "tools": { "regen": regen_bin }
-    });
-    fs::write(
-        ws.join("critx-host.json"),
-        serde_json::to_vec_pretty(&host_json)?,
-    )?;
+    // The shell fixture is Unix-only. Windows uses the workload-enabled
+    // regen.exe installed on PATH by the conversion build.
+    #[cfg(unix)]
+    {
+        let bin = base.join("bin");
+        fs::create_dir_all(&bin)?;
+        let regen_bin = build_mock_regen(&bin, "normal")?;
+        let host_json = json!({
+            "format": "critx-host/1",
+            "tools": { "regen": regen_bin }
+        });
+        fs::write(
+            ws.join("critx-host.json"),
+            serde_json::to_vec_pretty(&host_json)?,
+        )?;
+    }
 
     let mut child = tokio::process::Command::new(env!("CARGO_BIN_EXE_critx-workflow-mcp"))
         .arg("--root")

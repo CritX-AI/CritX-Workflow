@@ -1373,7 +1373,10 @@ fn parser_owned_data_key(key: &str) -> bool {
             | "terms"
             | "toc_html"
             | "source_href"
+            | "source_path"
+            | "source_bytes"
             | "source_sha256"
+            | "planned_route"
             | "docs_api_href"
             | "docs_animated_svg"
             | "docs_animated_asset"
@@ -5436,13 +5439,10 @@ mod tests {
         let parser = WorkflowMarkdownParser::without_glossary();
         let valid = source(":::heading level=3\nHeading\n:::\n");
         assert!(parse(&parser, &valid.replace("level=3", "levle=3")).is_err());
-        assert!(
-            parse(
-                &parser,
-                &valid.replacen("title =", "body_html = \"override\"\ntitle =", 1)
-            )
-            .is_err()
-        );
+        for key in ["body_html", "source_path", "source_bytes", "planned_route"] {
+            let shadow = valid.replacen("title =", &format!("{key} = \"override\"\ntitle ="), 1);
+            assert!(parse(&parser, &shadow).is_err(), "{key}");
+        }
         Ok(())
     }
 

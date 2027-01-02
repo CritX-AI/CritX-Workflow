@@ -207,6 +207,9 @@ export async function projectPresentation(page, url, viewport) {
       await checkCode(page, label);
       await chain.locator('[data-chain-close]').click();
       ensure(!await chain.locator('.atlas-chain__drawer').isVisible(), `${label}: Close left the drawer open`);
+      // Opening the drawer resizes the drawing. Double-click the source at
+      // its new position so both pointer events reach the same file.
+      await pick(page, source, '#chain-file-source');
       await pick(page, source, '#chain-file-source', true);
       await chain.getByRole('button', {name: 'Enter full screen'}).click();
       await checkSelection(chain, '#chain-file-source', 'File details');
@@ -403,7 +406,10 @@ export async function incidentStory(page, url, project, width, captures) {
   };
   await expectText(story.locator('[data-progress]'), 'Act 1 of 5');
   await capture('opening');
-  await story.locator('.story-bar').evaluate(bar => bar.scrollIntoView({block: 'start'}));
+  await story.locator('.story-bar').evaluate(bar => bar.scrollIntoView({block: 'start', behavior: 'instant'}));
+  // The dock can sit below the fold when the scene controls wrap. Bring it
+  // into view once, before measuring that all five turns stay in place.
+  await frame.locator('[data-next]').evaluate(next => next.scrollIntoView({block: 'nearest', behavior: 'instant'}));
   await settled(page);
   const initial = await geometry();
   // BiDi's element click can scroll a visible control to the centre before
@@ -566,16 +572,22 @@ async function pick(page, item, hash, twice = false) {
   await chain.evaluate(root => root.scrollIntoView({block: 'center', behavior: 'instant'}));
   await settled(page);
   const fit = chain.getByRole('button', {name: 'Fit the whole drawing'});
-  if (await fit.isEnabled()) await fit.click();
+  if (await fit.isEnabled()) {
+    await fit.click();
+    // BiDi can center the Fit button, leaving the top of the drawer offscreen.
+    await chain.evaluate(root => root.scrollIntoView({block: 'center', behavior: 'instant'}));
+  }
   await settled(page);
   // Hit-test at the visible pointer position so BiDi cannot recenter the page.
-  const {x, y, top} = await item.evaluate(node => {
+  const point = await item.evaluate(node => {
     const box = node.getBoundingClientRect();
-    return {x: box.x + box.width / 2, y: box.y + box.height / 2, top: scrollY};
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    return node.contains(document.elementFromPoint(x, y)) ? {x, y, top: scrollY} : null;
   });
-  await page.mouse.click(x, y, {clickCount: twice ? 2 : 1});
+  ensure(point, `${hash}: drawing target obscured or outside the viewport`);
+  await page.mouse.click(point.x, point.y, {clickCount: twice ? 2 : 1});
   await checkDrawer(page, hash);
-  ensure(await page.evaluate(() => scrollY) === top, `${hash}: selection moved the page`);
+  ensure(await page.evaluate(() => scrollY) === point.top, `${hash}: selection moved the page`);
 }
 
 async function checkSelection(chain, hash, name) {
@@ -656,7 +668,11 @@ async function checkStepRows(page) {
       ensure(row.aligned, `${step}: the mark for "${row.label}" is not beside its first line.`);
     }
     await page.keyboard.press('Escape');
+    await settled(page);
     await drawingFocus(page);
+    ensure(await page.evaluate(edge => location.hash === '#chain' &&
+      document.activeElement.dataset.rgdSelectId === edge, step.slice('chain-step-'.length)),
+      `${step}: Escape did not return to the conversion link.`);
   }
 }
 
@@ -678,11 +694,16 @@ export async function requirementsChainArrival(page, url) {
       const ids = [...document.querySelectorAll('[id]')].map(n => n.id);
       return new Set(ids).size === ids.length;
     }), 'Project contains duplicate fragment IDs.');
-    const first = chain.locator('svg.rgd-svg:visible a[data-node][tabindex="0"]');
-    const file = `#chain-file-${await first.getAttribute('data-node')}`;
     await chain.evaluate(root => root.scrollIntoView({block: 'center', behavior: 'instant'}));
-    await first.press('Enter');
+    await settled(page);
+    const entry = chain.locator('svg.rgd-svg:visible a[data-node][tabindex="0"]');
+    const id = await entry.getAttribute('data-node');
+    const file = `#chain-file-${id}`;
+    await entry.press('Enter');
     await checkDrawer(page, file);
+    // Opening the drawer can switch responsive drawings. Follow the same
+    // file in the visible SVG even when the keyboard tab stop moves.
+    const first = chain.locator(`svg.rgd-svg:visible a[data-node="${id}"]`);
     const next = await first.evaluate(node => {
       const edge = [...document.querySelectorAll('#chain [data-detail-edge] pre code')]
         .map(n => JSON.parse(n.textContent)).find(e => e.from === node.dataset.node);
@@ -696,7 +717,7 @@ export async function requirementsChainArrival(page, url) {
       'Arrow navigation did not follow the drawing.');
     ensure(await chain.locator('[data-chain-current]').getAttribute('id') !== file.slice(1),
       'Arrow navigation did not update the drawer.');
-    await chain.locator(`svg.rgd-svg:visible [data-node="${file.slice('#chain-file-'.length)}"]`).focus();
+    await first.focus();
     await page.keyboard.press('Shift+Enter');
     await page.locator(`${file} h3:focus`).waitFor();
     await checkDrawer(page, file);

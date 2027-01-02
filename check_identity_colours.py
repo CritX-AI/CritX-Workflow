@@ -489,7 +489,7 @@ class PageParser(html.parser.HTMLParser):
 
 
 def pages(root):
-    return sorted(str(path.relative_to(root)) for path in root.rglob("*.html"))
+    return sorted(path.relative_to(root).as_posix() for path in root.rglob("*.html"))
 
 
 def resolve_href(root, tree, page, href):
@@ -617,7 +617,7 @@ def check_static(record, deploy):
             for href in parser.links:
                 path = resolve_href(deploy, tree_dir, page, href)
                 if path and path.is_file():
-                    sheets.append((os.path.normpath(str(path.relative_to(deploy))), path.read_text(encoding="utf-8", errors="replace")))
+                    sheets.append((Path(os.path.normpath(path.relative_to(deploy))).as_posix(), path.read_text(encoding="utf-8", errors="replace")))
                 else:
                     failures.append({"part": "static", "reason": "linked stylesheet not in the tree",
                                      "page": f"{tree_dir}/{page}", "href": href})

@@ -31,7 +31,7 @@ The recipe uses `critx.inventory/1` to identify the supplied source and report b
 
 ## Export and scrub a verification package
 
-1. Run `critx-runners capabilities` on both sender and recipient hosts to verify that `detail.host` and `detail.suites` cover the planned cell (`json-keys` in this walkthrough, which checks `subject.json` for duplicate JSON keys). To build the runner from a [sibling checkout](/workflow/getting-started/#build-requirements), run `cargo --config ci/cargo-siblings.toml build --locked -p critx-runners` from the Workflow root.
+1. Run `critx-runners capabilities` on both sender and recipient hosts to verify that `detail.host` and `detail.suites` cover the planned cell (`json-keys` in this walkthrough, which checks `subject.json` for duplicate JSON keys). To build the runner from a [Workflow checkout](/workflow/getting-started/#build-requirements), run `cargo build --locked -p critx-runners` from the Workflow root.
 2. Stage `subject.json` inside a disposable input directory (`POSIX` or `PowerShell`). Expect an isolated workspace containing your target JSON file.
 
 ```sh

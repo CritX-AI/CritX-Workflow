@@ -317,24 +317,22 @@
       section.scrollIntoView({block: 'nearest', behavior: 'instant'});
     }
   };
+  const drawingSelector = article => {
+    const file = article.dataset.kind === 'file';
+    const id = CSS.escape(article.id.slice(file ? 'chain-file-'.length : 'chain-step-'.length));
+    return file ? `[data-node="${id}"]` : `:is([data-edge="${id}"], [data-edge-label="${id}"])`;
+  };
   const syncCanvasHighlight = article => {
     const view = book.querySelector('.rgd-view:not([hidden])');
     if (!view || !article) return;
-    const isFile = article.id.startsWith('chain-file-');
-    const targetId = isFile ? article.id.slice('chain-file-'.length) : article.id.slice('chain-step-'.length);
-    const current = isFile
-      ? view.querySelector(`svg [data-node="${CSS.escape(targetId)}"][data-selected]`)
-      : view.querySelector(`svg [data-edge="${CSS.escape(targetId)}"][data-selected], svg [data-edge-label="${CSS.escape(targetId)}"][data-selected]`);
-    if (current) return;
+    const selector = drawingSelector(article);
+    if (view.querySelector(`svg ${selector}[data-selected]`)) return;
     view.querySelectorAll('svg [data-selected], svg [data-near-focus], svg [data-relation-focus]').forEach(el => {
       el.removeAttribute('data-selected');
       el.removeAttribute('data-near-focus');
       el.removeAttribute('data-relation-focus');
     });
-    const matches = isFile
-      ? view.querySelectorAll(`svg [data-node="${CSS.escape(targetId)}"]`)
-      : view.querySelectorAll(`svg [data-edge="${CSS.escape(targetId)}"], svg [data-edge-label="${CSS.escape(targetId)}"]`);
-    matches.forEach(el => el.setAttribute('data-selected', ''));
+    view.querySelectorAll(`svg ${selector}`).forEach(el => el.setAttribute('data-selected', ''));
   };
   const show = article => {
     if (article?.hasAttribute('data-chain-current')) return;
@@ -426,6 +424,17 @@
     const button = event.target.closest('[data-chain-explore]');
     if (button) navigate(`#${button.closest('[data-chain-detail]').id}/coverage`);
   });
+  const escapeDrawer = event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !section.hasAttribute('data-chain-open') ||
+        active || document.fullscreenElement ||
+        document.querySelector('dialog[open], [aria-modal="true"], [data-rg-full]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    close.click();
+  };
+  // ReGen handles open panels during capture. Handle the drawing before
+  // the book clears its selection and replaces the fragment on Escape.
+  for (const drawing of book.querySelectorAll('svg.rgd-svg')) drawing.addEventListener('keydown', escapeDrawer);
   section.addEventListener('keydown', event => {
     if (event.target.closest('[data-rg-full]')) return;
     if (event.key === 'Enter' && event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey &&
@@ -433,11 +442,13 @@
       section.querySelector('[data-chain-current] h3')?.focus({preventScroll: true});
     }
     if (event.key === 'Escape' && !event.defaultPrevented) {
-      if (section.hasAttribute('data-chain-open') && !active) {
-        event.preventDefault();
-        close.click();
-      } else releaseEngagement();
+      if (section.hasAttribute('data-chain-open')) escapeDrawer(event);
+      else releaseEngagement();
     }
+  });
+  // Opening the drawer can hide the focused SVG and leave Firefox on body.
+  addEventListener('keydown', event => {
+    if (event.target === document.body) escapeDrawer(event);
   });
 
   // One lazy file per trace. Its script works on file: URLs without a fetch.
@@ -509,10 +520,13 @@
     host.rgxExplorer.open(part);
     keepWorkbenchInView();
   };
-  const focusDrawing = (scroll = false) => {
+  const focusDrawing = (scroll = false, article = null) => {
     const drawing = [...book.querySelectorAll('.rgd-view:not([hidden]) svg.rgd-svg')]
       .find(svg => svg.getClientRects().length);
-    const selected = drawing?.querySelector('[data-selected]')?.closest('a');
+    // Edge labels can be separate from the link around the connector.
+    const selector = article ? drawingSelector(article) : '[data-selected]';
+    const selected = drawing?.querySelector(`a${selector}, ${selector} a`) ||
+      drawing?.querySelector(selector)?.closest('a');
     const active = drawing?.querySelector('a[tabindex="0"]');
     // The responsive drawing may have appeared before ReGen moved its tab stop.
     const anchor = selected?.getClientRects().length ? selected : active || drawing?.querySelector('a[data-node]');
@@ -531,14 +545,17 @@
       return active.host.rgxExplorer.close(false);
     }
     if (!detail) {
+      const previous = section.querySelector('[data-chain-current]');
       // The search passage selects its own drawer, even if it resolves before this route.
       if (!location.hash.startsWith('#find=')) show(null);
       if (id === 'chain') {
-        focusDrawing(scroll);
-        // ReGen can replace the active drawing while it resizes after the drawer closes.
-        requestAnimationFrame(() => {
-          if (location.hash === '#chain' && document.activeElement === document.body) focusDrawing();
-        });
+        focusDrawing(scroll, previous);
+        // ReGen can move focus to another tab stop as the responsive drawing changes.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const focused = document.activeElement;
+          const drawing = focused?.closest('#chain svg.rgd-svg');
+          if (location.hash === '#chain' && (focused === document.body || drawing)) focusDrawing(false, previous);
+        }));
       }
       return;
     }

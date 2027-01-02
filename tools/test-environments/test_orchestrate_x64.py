@@ -413,7 +413,6 @@ class Campaign(unittest.TestCase):
             (repo / "ci/check_trace.py").touch()
             (repo / "assurance-case.json").touch()
             (repo / "Cargo.toml").touch()
-        (wf / "ci/cargo-siblings.toml").write_text("[patch.crates-io]")
         (output / "workflow-combined").mkdir(parents=True)
         (output / "workflow-combined/junit.xml").touch()
         (wf / "fuzz/corpus/reader").mkdir(parents=True)
@@ -455,13 +454,15 @@ class Campaign(unittest.TestCase):
             fuzz_run.assert_called_once()
             fuzz_args = fuzz_run.call_args.args[0]
             self.assertIn("fuzz/run.py", fuzz_args)
+            self.assertNotIn("--config", fuzz_args)
             self.assertEqual(fuzz_args[fuzz_args.index("--seconds") + 1], "7")
         for repo in (wf, regen, foundation):
             self.assertEqual(commands["trace-" + repo.name][0], repo)
             self.assertIn("case", commands["gsn-completeness-" + repo.name][1])
             self.assertEqual(commands["cargo-deny-" + repo.name][1][:5],
                              ["cargo", "deny", "--locked", "--offline", "check"])
-        self.assertEqual((wf / ".cargo/config.toml").read_bytes(), (wf / "ci/cargo-siblings.toml").read_bytes())
+        self.assertNotIn("--config", commands["clippy-" + wf.name][1])
+        self.assertFalse((wf / ".cargo/config.toml").exists())
         self.assertIn(f"CRITX_CERT_BIN={Path('/bin/cert').resolve()}", commands["add-bundle"][1])
         self.assertIn("add_loop", commands["add-bundle"][1])
         self.assertTrue(commands["add-bundle"][2]["nonempty"])
@@ -496,11 +497,13 @@ class Campaign(unittest.TestCase):
         self.assertIn("themes/argent", commands["host-theme-argent"][1])
         self.assertIn("--browsers", commands["chromium-firefox"][1])
         plan = C["make_plan"](self.cfg, "release")
+        (wf / "ci/cargo-siblings.toml").write_text("[patch.crates-io]")
         plan["reused_gates"] = ["inspector", "fuzz", *(s for s in commands if s != "kani-wire-encode-1")]
         commands.clear()
         with patch.object(subprocess, "run", side_effect=AssertionError), patch.object(shutil, "which", return_value="/bin/cert"):
             C["gates"](src, output, self.cfg, plan, run)
         self.assertEqual(list(commands), ["kani-wire-encode-1"])
+        self.assertEqual((wf / ".cargo/config.toml").read_bytes(), (wf / "ci/cargo-siblings.toml").read_bytes())
 
     def test_arm_plan_and_both_aliases(self):
         out = io.StringIO()
@@ -681,7 +684,10 @@ class Campaign(unittest.TestCase):
         name = C["MAC"]
         plan = C["make_plan"](self.cfg, "rehearsal", mac=True)
         stage = plan["stages"][name]
-        wf = Path(__file__).resolve().parents[2]
+        wf = self.root / C["WORKFLOW"]
+        shutil.copytree(Path(__file__).resolve().parents[2] / C["CATALOG"], wf / C["CATALOG"])
+        overlay = wf / "ci/cargo-siblings.toml"
+        overlay.parent.mkdir()
         for stale, force, impact in ((False, False, {}), (True, False, {}), (False, True, {}),
                                      (False, False, dict(affected_packages=["critx-runners"])),
                                      (False, False, dict(changed_by_repo={"critx-workflow": [C["CATALOG"] + "nextest.toml"]}))):
@@ -689,6 +695,10 @@ class Campaign(unittest.TestCase):
             def capabilities(argv, *args, **kwargs):
                 pin = "old" if stale and argv[0] == C["RUNNER"] else stage["catalog_sha256"]
                 return json.dumps(dict(exit=0, detail=dict(host=stage["triple"], catalog_sha256=pin)))
+            if force:
+                overlay.touch()
+            else:
+                overlay.unlink(missing_ok=True)
             plan["bootstrap_remote_runner"] = force
             plan["repo_graph_impact"] = impact
             with patch.dict(C["select_runner"].__globals__, capture=capabilities):
@@ -696,8 +706,9 @@ class Campaign(unittest.TestCase):
                                             lambda label, cwd, command: builds.append(command))
             self.assertEqual(len(builds), int(stale or force or bool(impact)))
             if builds:
-                self.assertIn("--offline", builds[0])
-                self.assertIn("--locked", builds[0])
+                config = ["--config", "ci/cargo-siblings.toml"] if force else []
+                self.assertEqual(builds[0], ["cargo", "build", "--release", "--locked", "--offline",
+                                             *config, "-p", C["RUNNER"], "--bin", C["RUNNER"]])
                 self.assertTrue(Path(binary).is_absolute())
 
     def test_restricted_transports(self):
