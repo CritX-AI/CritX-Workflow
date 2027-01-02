@@ -176,7 +176,7 @@ group = "system"
 
 [[nav]]
 id = "product-case"
-label = "Assess Workflow for your project"
+label = "Workflow assurance case"
 route = "product-case"
 group = "system"
 
@@ -200,7 +200,7 @@ pictogram = "carbon-pictogram-data"
 
 [[nav]]
 id = "cli-and-mcp"
-label = "Assurance commands and MCP"
+label = "CLI commands and MCP"
 route = "cli-and-mcp"
 group = "read"
 
