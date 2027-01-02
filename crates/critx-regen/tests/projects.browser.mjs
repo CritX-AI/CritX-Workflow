@@ -668,7 +668,11 @@ async function checkStepRows(page) {
       ensure(row.aligned, `${step}: the mark for "${row.label}" is not beside its first line.`);
     }
     await page.keyboard.press('Escape');
+    await settled(page);
     await drawingFocus(page);
+    ensure(await page.evaluate(edge => location.hash === '#chain' &&
+      document.activeElement.dataset.rgdSelectId === edge, step.slice('chain-step-'.length)),
+      `${step}: Escape did not return to the conversion link.`);
   }
 }
 
